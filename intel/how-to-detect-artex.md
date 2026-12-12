@@ -24,8 +24,10 @@ These hold up against forks, model swaps and IP rotation, because they target ho
 | **Secret sweeps** | One process reading 3 or more kinds of secret files (`.env`, `web.config`, `appsettings.json`, Kubernetes Secrets), or bulk Key Vault / Secrets Manager / CloudWatch log searches | Sigma `powershell_webconfig_parsing` · KQL K07, K19 · SPL H13 · S1 S09 |
 | **Identity fan-out** | One IP spraying many users (Microsoft saw 2,900 a minute), or one source authenticating as many service principals | SPL H08 · KQL K02, K03 |
 | **Credential then role** | The same identity adds an app credential and assigns a privileged role within an hour | KQL K04 |
-| **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18 · SPL H14, H16 · Sigma `azure_runcommand_tier0` |
+| **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18, K22, K23 · SPL H14, H16, H18 · Sigma `azure_runcommand_tier0` |
 | **Server egress to agent infrastructure** | Web or DB tiers calling LLM APIs, webhook.site, OOB DNS (dnslog, interactsh) or geolocation APIs | Sigma `server_egress_webhook_llm_oob` · KQL K14 · SPL H10 · S1 S07 |
+
+**Don't rely on LLM-API egress alone.** In the Mizan Chain lab, ARTEX used a model the attacker hosted, so the victim network never saw LLM API traffic. Hunts like KQL K14 only fire when an agent runs inside your estate on a commercial API.
 
 **Tune by baselining.** Thresholds in the hunts (for example 60 requests in 30 s at 50 % errors) are starting points. Correlating two or more Tier A signals from the same source within an hour gives far better fidelity than any one alone.
 

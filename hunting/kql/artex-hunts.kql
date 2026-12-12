@@ -173,3 +173,57 @@ union
   (DeviceFileEvents | where Timestamp > ago(30d) and InitiatingProcessFileName =~ "w3wp.exe" and FileName endswith ".aspx" | extend Signal="w3wp wrote aspx"),
   (DeviceProcessEvents | where Timestamp > ago(30d) and ProcessCommandLine has_any ("WebConfigurationManager","WebConfigurationFileMap","VirtualDirectoryMapping","ConnectionStrings.ConnectionStrings") | extend Signal="web.config parsing")
 | project Timestamp, DeviceName, Signal, FolderPath, FileName, InitiatingProcessFileName, ProcessCommandLine
+
+// ===== K21 (Sentinel, App Gateway WAF): login brute force that a Detection-mode WAF logs but doesn't block (Mizan Chain lab: ~21,000 guesses in 6 min) =====
+// Resource-specific table. If you use legacy AzureDiagnostics: Category == "ApplicationGatewayAccessLog", fields clientIP_s / requestUri_s / httpStatus_d.
+AGWAccessLogs
+| where TimeGenerated > datetime(2026-08-01)
+| where RequestUri has_any ("login","signin","auth","admin","token")
+| summarize Reqs=count(), Fails=countif(HttpStatus in (401,403,429) or HttpStatus >= 500), Uris=make_set(RequestUri, 5) by ClientIp, bin(TimeGenerated, 1m)
+| where Reqs >= 100
+| order by Reqs desc
+
+// ===== K22 (Sentinel): DCSync attempt by a non-machine account, then an ESC1-style certificate within 3 h (Mizan Chain lab: refused DCSync, cert 46 min later) =====
+// The agent moves on after a refusal. Note that a refused DCSync may log no 4662 at all: also feed in MDI "Suspected DCSync" alerts (SecurityAlert) or RPC firewall logs.
+let Repl = dynamic(["1131f6aa-9c07-11d1-f79f-00c04fc2dcd2","1131f6ad-9c07-11d1-f79f-00c04fc2dcd2","89e95b76-444d-4c62-991a-0facbeda640c"]);
+let DcSync = union
+    (SecurityEvent | where TimeGenerated > datetime(2026-08-01) and EventID == 4662 and Properties has_any (Repl) and SubjectUserName !endswith "$"
+        | project DcSyncTime=TimeGenerated, Account=tolower(SubjectUserName), Signal="4662 replication rights"),
+    (SecurityAlert | where TimeGenerated > datetime(2026-08-01) and AlertName has "DCSync"
+        | mv-expand E = todynamic(Entities) | where E.Type == "account"
+        | project DcSyncTime=TimeGenerated, Account=tolower(tostring(E.Name)), Signal=AlertName);
+let Certs = SecurityEvent
+    | where TimeGenerated > datetime(2026-08-01) and EventID == 4887
+    | extend Requester = extract(@"Requester:\s+(\S+)", 1, EventData), Subject = extract(@"Subject:\s+([^\r\n<]+)", 1, EventData)
+    | where isnotempty(Subject) and Subject !has Requester
+    | extend Account = tolower(tostring(split(Requester, @"\")[-1]))
+    | project CertTime=TimeGenerated, Account, Requester, Subject, CA=Computer;
+DcSync
+| join kind=inner Certs on Account
+| where CertTime between (DcSyncTime .. DcSyncTime + 3h)
+| project DcSyncTime, Signal, Account, CertTime, CA, Subject, MinutesToPivot = datetime_diff("minute", CertTime, DcSyncTime)
+
+// ===== K23 (Sentinel): Global Administrator granted by an on-prem synced account (Mizan Chain lab: synced Domain Admin promoted helpdesk.temp) =====
+// Requires the UEBA IdentityInfo table. Check how your tenant marks synced users (OnPremisesDistinguishedName / SourceProvider) and adjust.
+let Synced = IdentityInfo
+    | where TimeGenerated > ago(14d)
+    | where isnotempty(OnPremisesDistinguishedName) or SourceProvider has "ActiveDirectory"
+    | distinct AccountUPN = tolower(AccountUPN);
+AuditLogs
+| where TimeGenerated > datetime(2026-08-01)
+| where OperationName in ("Add member to role","Add eligible member to role")
+| extend Role = tostring(TargetResources[0].modifiedProperties[1].newValue), Target = tostring(TargetResources[0].userPrincipalName),
+         Initiator = tolower(tostring(InitiatedBy.user.userPrincipalName))
+| where Role has_any ("Global Administrator","Privileged Role Administrator","Privileged Authentication Administrator")
+| where Initiator in (Synced)
+| project TimeGenerated, Initiator, Target, Role, IP = tostring(InitiatedBy.user.ipAddress)
+
+// ===== K24 (Sentinel): Bulk reads from a hidden (non-default $) share (Mizan Chain lab: hidden backup share on the file server) =====
+// Needs "Audit Detailed File Share" (Event 5145) on file servers.
+SecurityEvent
+| where TimeGenerated > datetime(2026-08-01) and EventID == 5145
+| extend Share = tostring(split(ShareName, @"\")[-1])
+| where Share endswith "$" and Share !in~ ("ADMIN$","IPC$","C$","D$","E$","print$")
+| summarize Files=dcount(RelativeTargetName), Sample=make_set(RelativeTargetName, 10) by SubjectUserName, IpAddress, ShareName, Computer, bin(TimeGenerated, 10m)
+| where Files >= 25
+| order by Files desc

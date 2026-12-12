@@ -123,3 +123,25 @@ index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz"
 ``` ===== H16: Azure Run Command against servers (Mizan Chain lab) ===== ```
 index=* sourcetype="azure:monitor:activity" operationName.value="Microsoft.Compute/virtualMachines/runCommand/action"
 | stats count min(_time) as first by caller callerIpAddress resourceId
+
+``` ===== H17: App Gateway WAF login brute force logged but not blocked (Mizan Chain lab) ===== ```
+index=* sourcetype="azure:monitor:resource" category="ApplicationGatewayAccessLog"
+| eval uri=coalesce('properties.requestUri', requestUri_s), ip=coalesce('properties.clientIP', clientIP_s), status=coalesce('properties.httpStatus', httpStatus_d)
+| search uri IN ("*login*","*signin*","*auth*","*admin*","*token*")
+| bin _time span=1m
+| stats count as reqs count(eval(status IN (401,403,429) OR status>=500)) as fails values(uri) as uris by ip _time
+| where reqs>=100
+
+``` ===== H18: DCSync attempt by a non-machine account, then ESC1-style certificate within 3 h (Mizan Chain lab) ===== ```
+index=* sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") ((EventCode=4662 (Properties="*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*89e95b76-444d-4c62-991a-0facbeda640c*") NOT Account_Name="*$") OR EventCode=4887)
+| eval acct=lower(mvindex(split(coalesce(Requester, Account_Name), "\\"), -1))
+| eval dcsync=if(EventCode=4662, _time, null()), cert=if(EventCode=4887, _time, null())
+| stats min(dcsync) as dcsync_time min(cert) as cert_time values(Subject) as cert_subject by acct
+| where isnotnull(dcsync_time) AND isnotnull(cert_time) AND cert_time>=dcsync_time AND cert_time-dcsync_time<=10800
+| eval minutes_to_pivot=round((cert_time-dcsync_time)/60)
+
+``` ===== H19: Bulk reads from a hidden (non-default $) share (Mizan Chain lab) ===== ```
+index=* sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") EventCode=5145 Share_Name="*$" NOT Share_Name IN ("*\\ADMIN$","*\\IPC$","*\\C$","*\\D$","*\\print$")
+| bin _time span=10m
+| stats dc(Relative_Target_Name) as files values(Relative_Target_Name) as sample by Account_Name Source_Address Share_Name host _time
+| where files>=25
