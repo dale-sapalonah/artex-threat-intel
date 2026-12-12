@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-12T22:42:46Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-12T23:04:48Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**2807 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**2812 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (5)
 
@@ -84,7 +84,7 @@ _Generated 2026-12-12T22:42:46Z from `iocs.csv`. Network values are defanged her
 | `8788/tcp` | ARTEX (tool) | Traffic-recording proxy default port | medium | ARTEX-SRC-7faef39 (T3) |
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC-7faef39 (T3) |
 
-## string (4)
+## string (5)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -92,6 +92,7 @@ _Generated 2026-12-12T22:42:46Z from `iocs.csv`. Network values are defanged her
 | `github.com/Autumn-27/artex` | ARTEX (tool) | Go module path embedded in ARTEX binaries (survives -trimpath) | high | ARTEX-SRC-7faef39 (T3) |
 | `github.com/Autumn-27/norma` | ARTEX (tool) | Go module path of the norma agent SDK embedded in ARTEX binaries | high | ARTEX-SRC-7faef39 (T3), RL-202611 (T2) |
 | `%ARTEX_PROBE_UNSET%` | ARTEX (generic) | Unset template placeholder leaked in requests | high | RL-202611 (T2) |
+| `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC-7faef39 (T3) |
 
 ## domain (9)
 
@@ -154,7 +155,7 @@ _Generated 2026-12-12T22:42:46Z from `iocs.csv`. Network values are defanged her
 | `24205314-2b89-4e07-a2a4-579e898a5640` | Storm-0940 | ConnectWise MS Teams app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
 | `0de14c77-b9b0-4137-9360-34878a929827` | Storm-0940 | ConnectWise MS Graph app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
 
-## filename (11)
+## filename (14)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -169,13 +170,17 @@ _Generated 2026-12-12T22:42:46Z from `iocs.csv`. Network values are defanged her
 | `artex-mcp-server` | ARTEX (tool) | MCP server binary | high | ARTEX-SRC-7faef39 (T3) |
 | `artex-mcp-bridge` | ARTEX (tool) | MCP bridge binary | high | ARTEX-SRC-7faef39 (T3) |
 | `msdtc.exe` | Unattributed (financial campaign) | AdaptixC2 backdoor name (masquerades as MSDTC; check path/signature) | medium | SOPHOS-CTU-202611 (T2) |
+| `harvest_static.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
+| `spider_mpa.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
+| `runtime_harvest.js` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
 
-## filename-pattern (2)
+## filename-pattern (3)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `artex-probe-*` | ARTEX (generic) | Probe files written during upload/capability tests (5-digit incrementing suffix) | high | GTIG-20261030 (T2), TODYL-20261116 (T4), S1-20261113 (T2) |
 | `pwn*.aspx` | AntiFox (ARTEX-family fork) | ASPX webshell in upload dir, created by w3wp.exe (also cfg*.txt, wc*.txt, el*.txt staging) | high | AWN-20261110 (T2) |
+| `artex-exec-*` | ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | medium | ARTEX-SRC-7faef39 (T3) |
 
 ## path (8)
 
@@ -288,15 +293,15 @@ _2542 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `154[.]36[.]136[.]23` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2) |
 | `154[.]64[.]252[.]77` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2) |
 | `156[.]251[.]11[.]39` | ARTEX (generic) | ARTEX panel :8787, SMB toolkit | medium | S1-20261113 (T2) |
-| `157[.]22[.]126[.]128` | ARTEX (generic) | Recon against Azure AI workloads | medium | S1-20261113 (T2) |
+| `157[.]22[.]126[.]128` | ARTEX (generic) | Recon against Azure AI workloads | medium | S1-20261113 (T2), MSFT-20261105 (T2) |
 | `169[.]128[.]55[.]214` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `199[.]19[.]77[.]18` | ARTEX (generic) | Tor exit node | medium | S1-20261113 (T2) |
-| `199[.]19[.]77[.]84` | ARTEX (generic) | Suspected ARTEX use | medium | S1-20261113 (T2) |
+| `199[.]19[.]77[.]18` | ARTEX (generic) | Tor exit node | medium | S1-20261113 (T2), MSFT-20261105 (T2) |
+| `199[.]19[.]77[.]84` | ARTEX (generic) | Suspected ARTEX use | medium | S1-20261113 (T2), MSFT-20261105 (T2) |
 | `202[.]95[.]14[.]60` | ARTEX (generic) | Open directory :18090 | medium | S1-20261113 (T2) |
 | `212[.]129[.]221[.]26` | ARTEX (generic) | Open directory :8080 | medium | S1-20261113 (T2), TALOS-RL-202611 (T2) |
 | `23[.]248[.]226[.]250` | ARTEX (generic) | Jump server, open directory :18099, JNDI/LDAP :8001 | medium | S1-20261113 (T2) |
 | `45[.]145[.]228[.]25` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2), TALOS-RL-202611 (T2) |
-| `65[.]87[.]223[.]26` | ARTEX (generic) | Shell commands in user agents | medium | S1-20261113 (T2) |
+| `65[.]87[.]223[.]26` | ARTEX (generic) | Shell commands in user agents | medium | S1-20261113 (T2), MSFT-20261105 (T2) |
 | `82[.]158[.]88[.]233` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2), TALOS-RL-202611 (T2) |
 | `88[.]229[.]22[.]232` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2) |
 | `103[.]158[.]45[.]246` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
