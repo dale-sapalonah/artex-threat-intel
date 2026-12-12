@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12T22:42:46Z",
-  "count": 2807,
+  "generated": "2026-12-12T23:04:48Z",
+  "count": 2812,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -2216,6 +2216,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "MSFT-20261105",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-05",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
         }
       ],
       "first_seen": ""
@@ -2254,6 +2260,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "MSFT-20261105",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-05",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
         }
       ],
       "first_seen": ""
@@ -2270,6 +2282,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "MSFT-20261105",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-05",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
         }
       ],
       "first_seen": ""
@@ -2368,6 +2386,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "MSFT-20261105",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-05",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
         }
       ],
       "first_seen": ""
@@ -45648,6 +45672,86 @@
           "publisher": "Cisco Talos and ReversingLabs",
           "date": "2026-11-01",
           "url": "https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-pace:artex-pace@127.0.0.1:8788",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-exec-*",
+      "type": "filename-pattern",
+      "actor": "ARTEX (tool)",
+      "context": "Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "harvest_static.py",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "ARTEX api-recon skill script (skills/api-recon/scripts)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "spider_mpa.py",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "ARTEX api-recon skill script (skills/api-recon/scripts)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "runtime_harvest.js",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "ARTEX api-recon skill script (skills/api-recon/scripts)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
         }
       ],
       "first_seen": ""

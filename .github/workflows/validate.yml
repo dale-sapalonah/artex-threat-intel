@@ -18,7 +18,7 @@ jobs:
           python3 - <<'PY'
           import glob, yaml, sys
           ids = set()
-          for f in glob.glob("detections/sigma/*.yml"):
+          for f in glob.glob("detections/sigma/**/*.yml", recursive=True):
               d = yaml.safe_load(open(f))
               for k in ("title", "id", "logsource", "detection", "level"):
                   assert k in d, f"{f}: missing {k}"

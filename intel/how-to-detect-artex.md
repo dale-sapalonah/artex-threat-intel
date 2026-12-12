@@ -41,6 +41,10 @@ IPs, domains and hashes still pay off. Many ARTEX operators are sloppy, have poo
 
 Default strings and fingerprints from the ARTEX code and from vendor reports: user agents (`artex-*`, `norma/*`, `ARTEX-Assessment/1.0`), `artex-probe-*` files, `ArtexProbe` accounts, `artx` paths, intent IDs, console title and favicon, and port 8787. **A hit is close to certain. A miss proves nothing.** See [tool-artifacts.md](tool-artifacts.md), the Sigma `artex_*` rules, YARA and Suricata.
 
+## Don't start from zero: tested upstream content
+
+Most of the behaviours above already have free, tested rules from Splunk, SigmaHQ, Elastic and Microsoft. Splunk's lab run against ARTEX matched *Internal Vertical Port Scan* and *Windows Multiple Users Remotely Failed To Authenticate From Host*. See [detections/TESTED-UPSTREAM.md](../detections/TESTED-UPSTREAM.md) for the full map, with the test level for each rule. Deploy those, then add this repo's ARTEX-specific hunts and the tempo correlation on top.
+
 ## Priority if you have one day
 
 1. Run the Tier A hunts for web/DB servers spawning shells and for credential-then-role over the last 90 days.

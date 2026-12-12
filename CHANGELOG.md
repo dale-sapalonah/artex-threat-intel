@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-12: Tested, free upstream detection content
+- New [detections/TESTED-UPSTREAM.md](detections/TESTED-UPSTREAM.md) maps ARTEX behaviours to free content that has already been tested, graded A–E by test evidence.
+- **Tested against ARTEX:** Splunk Threat Research lab (10 Dec 2026). Two ESCU detections matched.
+- Linked: 23 Splunk `security_content` production detections, each with an `attack_data` unit test (Apache-2.0).
+- Imported: 21 SigmaHQ rules, unchanged (DRL 1.1, authors kept, NOTICE added). 4 are SigmaHQ regression-tested.
+- Imported: 6 Microsoft Sentinel community hunting queries, unchanged (MIT, NOTICE with authors). ARTEXAgentFrameworkOnHost strings were checked against the ARTEX source.
+- Linked only: 5 Elastic production rules and the Elastic Security Labs ES|QL hunt (Elastic License 2.0).
+- New source MSFT-20261105 (Microsoft, 5 Nov 2026). It now corroborates 4 existing IPs and its 5 Defender XDR hunts are linked.
+- 5 ARTEX source artifacts added: the `artex-pace` proxy credential, the `artex-exec-*` temp dir and 3 api-recon skill scripts.
+- CI now also validates the upstream Sigma folder.
+
 ## 2026-12-12: Community review and tier-2 vendor expansion
 - New tier-2 sources, each checked at the original: Cisco Talos/ReversingLabs official IOC list, ReversingLabs fork research, Datadog Security Labs (AWS), Wiz Research, Arctic Wolf Labs (AntiFox), CrowdStrike (South Korea finance).
 - `sources.csv` gains a `tier` column (1 government, 2 major vendor, 3 source code, 4 community). IOCS.md shows the tier for each source.
