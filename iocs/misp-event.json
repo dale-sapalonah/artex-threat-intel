@@ -1,0 +1,1764 @@
+{
+  "Event": {
+    "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
+    "info": "ARTEX agentic AI framework intrusions (community IOC set)",
+    "date": "2026-12-12",
+    "threat_level_id": "1",
+    "analysis": "1",
+    "distribution": "3",
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "misp-galaxy:tool=\"ARTEX\""
+      }
+    ],
+    "Attribute": [
+      {
+        "uuid": "bfb3c7dd-4c05-552a-9d52-49156358d501",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
+        "comment": "VAPOR PANDA | GameHook binary renamed svchost.exe, sideloads BLOODALCHEMY | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "f5c0c6ba-e3c4-532f-8bb6-6f95c4497687",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4",
+        "comment": "VAPOR PANDA | BLOODALCHEMY loader DLL graphics-hook-filter64.dll | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "aca3366f-b0ad-54d7-8a3f-d4b8d35393cd",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab",
+        "comment": "VAPOR PANDA | BLOODALCHEMY encrypted payload graphics-hook_config.bin | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "50402f6a-f640-51e7-ad58-d135709ea18e",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
+        "comment": "Unattributed | Backdoored ARTEX component | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "5ce930a9-b322-5cd5-8fd5-3965752247d6",
+        "category": "Network activity",
+        "type": "x509-fingerprint-sha256",
+        "value": "C7A884AFCD7F91408921890D9617BEF6BFAC3DAE992BC25BB9C48C0395A60842",
+        "comment": "ARTEX (generic) | Default ARTEX console TLS certificate, issuer O=ARTEX | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "ec2af2a5-67e9-5677-9f44-a22ac3b43f91",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "nginxmysql.com",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "274ef198-c271-5b3c-ba83-1553b9e9d2d4",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "sqlserver-sqlite.com",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "578256b3-ac5e-5f48-9054-57e9da7fdf0f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "www.ddduuuppp.com",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "3411f8f6-1335-5cab-b84c-4e6b1cdcac9b",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "xcai.pro",
+        "comment": "Multiple | LLM API reseller used to power ARTEX (South Korea financial campaign) | FBI-FLASH-261113;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "e1d563ea-b2d1-5de7-aac6-0717186b534c",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "direct.xcai.pro",
+        "comment": "Multiple | LLM API reseller endpoint | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "e14facc5-45f7-5d8f-878e-9cc572c997fb",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "fofoapi.com",
+        "comment": "Unattributed | Listed as ARTEX-related infrastructure | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "63a06bcd-75ca-58a3-91e9-6f7ea9e37b7f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "u6ud2s.dnslog.cn",
+        "comment": "Unattributed | OOB DNS callback domain | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "a0063cda-b148-589f-b31b-1cce6d4b27ad",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-auth-pentest",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | FBI-PSA-261205",
+        "to_ids": true
+      },
+      {
+        "uuid": "f55f0002-2904-52d7-92c2-cab0415473e9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-enrich/",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125",
+        "to_ids": true
+      },
+      {
+        "uuid": "c33e2c71-c9ef-5c8a-96cd-191d992dccbd",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "norma/",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "39722d05-c368-5a4a-a1d7-e356b62226fc",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-readonly/1.0",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "49fe03a7-6a39-59cc-a628-05d309c3e9b3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-pentest/1.0",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "4837105a-212b-563c-bf0a-157f5948f6fe",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-audit/1.0",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "692e311a-15e8-500b-bee0-06e1f93a29c8",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-spawn/1",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "4c308784-4d4b-5726-baa1-da0cfc35a3cc",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-verify/1.0",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "f795dbaf-06a5-5e23-80fc-c02fb61f79b5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-worker/1.0",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "ff77804b-bbd3-58b8-8184-1bdc3033828b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-i21861-canary",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "b2495abc-5a27-5143-a7b4-5dca20acaf41",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 ARTeX",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "575649d4-859e-51bd-9a33-77307e94327f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTeX-authorized-pentest",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "b647efaa-1eb8-5a44-a403-59bc81228583",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ReconProbe/1.0",
+        "comment": "Storm-0940 | ARTEX/agent user-agent (substring match) | TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "164c24e9-5e4b-5539-b4da-7dca6f421a9b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "azure-toolkit/1.0",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "d8500ca4-7b05-5ce7-92dd-f350f4b9a9b1",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "python-requests/2.34.2",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "b91e3391-9fd6-59ba-86d9-2e39c1f6116e",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "python-requests/2.31.0",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "57e28b9c-e625-5dfc-9102-e54ebea8daea",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Python-urllib/3.12",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "fef52d89-0288-54b8-9bf6-ea442d5fbc5a",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "curl/7.88.1",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "76919705-c449-5fb1-a6b2-a0663292ed12",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex-probe-*",
+        "comment": "ARTEX (generic) | Probe files written during upload/capability tests (5-digit incrementing suffix) | GTIG-20261030;TODYL-20261116;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "3de0d145-a314-5cd7-83dd-93b6f01edc46",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "cl1217.jsp",
+        "comment": "Unattributed | JSP webshell | GTIG-20261030;TODYL-20261116",
+        "to_ids": true
+      },
+      {
+        "uuid": "4aaca8ba-6005-5e37-ab1f-d5700a73c6a6",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "f1219a.jsp",
+        "comment": "Unattributed | JSP webshell | GTIG-20261030;TODYL-20261116",
+        "to_ids": true
+      },
+      {
+        "uuid": "9d4e1a16-71d7-55cc-8a8b-704f772fa34e",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "z1219.jsp",
+        "comment": "Unattributed | JSP webshell written via MySQL general_log poisoning | GTIG-20261030;TODYL-20261116",
+        "to_ids": true
+      },
+      {
+        "uuid": "29e8cc6e-7e0c-510d-85da-898eab94190a",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "graphics-hook-filter64.dll",
+        "comment": "VAPOR PANDA | BLOODALCHEMY loader | CS-20261029",
+        "to_ids": true
+      },
+      {
+        "uuid": "ee35caea-f1db-5d10-83ff-27c9284271db",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "graphics-hook_config.bin",
+        "comment": "VAPOR PANDA | BLOODALCHEMY payload | CS-20261029",
+        "to_ids": true
+      },
+      {
+        "uuid": "7436d36b-9bc2-5a19-819b-781a8dd95bd7",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\ProgramData\\artx5v\\",
+        "comment": "VAPOR PANDA | ARTEX working directory | CS-20261029;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "84946820-8434-53f1-b5e2-1aa192177637",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\Windows\\Temp\\artx_*",
+        "comment": "Unattributed | artx_ prefixed files | HUNTRESS-20261207",
+        "to_ids": false
+      },
+      {
+        "uuid": "e9009244-5704-5eab-9d95-3c3b238628c3",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\Users\\Public\\artx*.ps1",
+        "comment": "Unattributed | artx prefixed PowerShell scripts | HUNTRESS-20261207",
+        "to_ids": false
+      },
+      {
+        "uuid": "c921a839-49ec-5d5b-8ad7-1ff14c307309",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/tmp/zz*.jsp",
+        "comment": "Unattributed | zz-prefixed JSP files (Tomcat intrusion) | HUNTRESS-20261207",
+        "to_ids": false
+      },
+      {
+        "uuid": "5035aa7b-4b3f-59d1-b88b-41aa85081481",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/tmp/zzorig.txt",
+        "comment": "Unattributed | Staging file deleted by attacker | HUNTRESS-20261207",
+        "to_ids": false
+      },
+      {
+        "uuid": "eeb00e99-29c5-5af7-9db1-c7319de91599",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/app/artex",
+        "comment": "ARTEX (generic) | ARTEX container binary; parent of sh -c | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "d94383e9-96dd-5734-bcfc-664e8fca04c1",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "tomicdd/artex",
+        "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "c8939b6f-71a9-5285-a9f4-81e3b42ae196",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "congdonglinux/artex",
+        "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "df098623-b981-5286-877c-11bd2acf68a9",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "webhook.site",
+        "comment": "Multiple | Exfil/OOB callbacks via rotating URLs (491 in one GTIG case); legit service | FBI-FLASH-261113;GTIG-20261030;TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "77bb46eb-e85c-5f62-b482-8a0cc6e06e51",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "api.db-ip.com",
+        "comment": "Multiple | Victim geolocation lookup; legit service | FBI-FLASH-261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "1d0e7049-b105-5a43-9fa2-e1f17d7c79e5",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "api.anthropic.com",
+        "comment": "Multiple | LLM API; anomalous only from servers with no AI use | FBI-FLASH-261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "6bcf46ca-f950-51f2-9722-2a5e17f0d117",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "api.deepseek.com",
+        "comment": "Multiple | LLM API; anomalous only from servers with no AI use | FBI-FLASH-261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "4fb5e655-b7e8-5eff-9d74-a0ffe7b114dc",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "open.bigmodel.cn",
+        "comment": "Multiple | LLM API (GLM); anomalous only from servers with no AI use | FBI-FLASH-261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "aa42b2b0-5fed-5f56-a8ce-e07ab31855e3",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "api.x.ai",
+        "comment": "Multiple | LLM API (Grok); anomalous only from servers with no AI use | FBI-FLASH-261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "94c62722-e911-52de-bc59-055a3fb0485e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.172.64.60",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | MSFT-20261021;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "6c365b88-5b13-59ed-8b42-9deef129538d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.172.64.99",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | MSFT-20261021;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "764533c6-6fd8-56ea-a744-e6085934ece5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.172.64.128",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | MSFT-20261021;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "8c3b844a-a517-5dec-aa4d-3b37282f08fd",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.88.186",
+        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "52de1597-f5b4-5415-a75b-bdcaf86a9a47",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.89.186",
+        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "e7eed0a7-59c9-5915-821e-73c99232e2dd",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.90.217",
+        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "5fca328e-7f40-5a4f-8cee-db121e710caa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.194.150.21",
+        "comment": "Storm-0940 | Per Wiz (via Todyl) | TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "094e5288-c142-503a-a6ae-4f15250c0cce",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "167.88.172.97",
+        "comment": "Storm-0940 | Per Wiz (via Todyl) | TODYL-20261116",
+        "to_ids": false
+      },
+      {
+        "uuid": "c9d173f0-846c-54ce-ac22-e879776c9aab",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "199.19.95.66",
+        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "82354504-b1b8-5a90-ba64-1251229cf9a9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "199.19.95.67",
+        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "188e387c-6f50-5eac-be8c-2d1924f4e1c2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "199.19.95.68",
+        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "151a21a2-0167-5523-b3b8-86a206cc6986",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.92.240.238",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "319ae2e4-4aa0-5ea7-b91c-1def22c0e98c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.11.168.45",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "1cdcf198-165a-5406-a3be-a2928ba9f9e4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "178.16.54.129",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "adb330f8-7359-58a7-8c01-ad5677b95bdc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "31.77.229.35",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "5da25f4d-9136-56d2-a4d7-786abba404cb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.11.167.52",
+        "comment": "Storm-3358 | C2 server | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "fceab498-966b-5e28-a349-81252e9f9187",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "38.244.50.120",
+        "comment": "Unknown (South Korea financial campaign) | ARTEX console (ports 443, 8090) | FBI-FLASH-261113;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "67d022cc-954a-5108-b47e-631a52c70116",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.53.80.20",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "74bb101a-901a-5d0a-ae81-6abbbd85a56d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "205.214.59.31",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "89425f4c-da31-5b4d-90ba-4ef9433f4228",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "124.155.252.63",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "92011e91-017e-53e7-b61c-785502fe4b25",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.201.79.246",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "f3e1ceb6-3e21-51dd-a4ef-196708d5e4ee",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.248.249.90",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "5bce33b6-ceb4-5dc0-b082-d0c95741cd84",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.158.220.98",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "d74218b6-ff55-5790-95b4-fcca158084fc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.248.148.84",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "066c8b99-dac8-5383-9974-9626aaadc18b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "203.160.133.172",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "d8583a9a-3551-5d14-a598-5a6c940dc87b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "209.209.85.38",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | FBI-FLASH-261113;S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "5eaa521c-eb7f-5f7b-952e-2460204c3826",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.153.126.223",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "8b9a8429-2434-5f61-8cc5-2f38b9e2726f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "89.46.234.50",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "7c180d7d-4e03-53b7-ad02-2ca8a127a327",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.121.47.20",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113",
+        "to_ids": true
+      },
+      {
+        "uuid": "13f54624-a848-5e7b-9af5-acd845d0e6a8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "102.216.154.102",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "e5240c85-02de-51db-9310-c7e01f20bd77",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.54.154.32",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "3d04734b-00c7-5d7d-9083-48a67fe44420",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.54.154.40",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "a1edbc78-9690-5bf6-bbc2-e1ff81440e52",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "118.107.47.11",
+        "comment": "ARTEX (generic) | Open directory :9999 | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "3af1c5e6-9da8-5f8e-8e29-e4ead9ab9e9c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.31.86",
+        "comment": "ARTEX (generic) | Open directory :18888, ARTEX panel :878 | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "1f9b4be6-b810-504d-8cdb-ea305e9a3d36",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "149.88.85.20",
+        "comment": "ARTEX (generic) | Open directory :8899 | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "8ffa23d0-4054-5cf1-840f-673cf7b5c42e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.36.136.197",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "42477627-db99-5457-a275-745e2ca579eb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.36.136.23",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "8123be6c-7829-5b62-b883-0e8b7ad0b45b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.64.252.77",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "cd0b684c-b165-5b0b-90e6-713698d09131",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "156.251.11.39",
+        "comment": "ARTEX (generic) | ARTEX panel :8787, SMB toolkit | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "f50a2c7e-8843-5070-a683-ef77eccca188",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "157.22.126.128",
+        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "8c0d09dd-6e2e-5a71-bae6-1eec79874426",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "169.128.55.214",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "9f7a672b-5af6-5e8e-87d8-c6d3ccb10fd5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "199.19.77.18",
+        "comment": "ARTEX (generic) | Tor exit node | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "da39b249-3cdf-5f43-9a0a-a716495ff61d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "199.19.77.84",
+        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "6960b5b2-e80c-5077-8912-e0da3ddf1347",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "202.95.14.60",
+        "comment": "ARTEX (generic) | Open directory :18090 | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "2d0a44ea-87f4-571c-8678-fdb825b33d35",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "212.129.221.26",
+        "comment": "ARTEX (generic) | Open directory :8080 | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "25e79fe4-f1f9-58d0-b7fa-ab1e9049cd20",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.248.226.250",
+        "comment": "ARTEX (generic) | Jump server, open directory :18099, JNDI/LDAP :8001 | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "f9fac35b-383c-5ed7-a2ac-0e43617e4e83",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.145.228.25",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "05c951bd-e2aa-59e7-a92c-7ff02fce3c17",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "65.87.223.26",
+        "comment": "ARTEX (generic) | Shell commands in user agents | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "d675f73b-d502-599d-a785-3016de593c91",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "82.158.88.233",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "303f0719-3079-5984-b10e-b68d1f1d4a1d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "88.229.22.232",
+        "comment": "ARTEX (generic) | ARTEX in AWS | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "b2d00f8c-791c-56f2-90d7-36964cf96820",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.158.45.246",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "688c94a6-ea15-56b7-98c2-6bb18a90905c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.152.181.15",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "a7e78f91-5a9b-5133-aab9-650d9cafe922",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "193.86.97.83",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "9cd6a092-2419-5c95-97f5-4367f0ac6c14",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "220.134.98.202",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "86ea2cc9-0093-5604-bc00-e3093e7c0455",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.78.226.43",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "19e03ded-ab6c-51d1-a3c7-cd09d71cc9e4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "109.120.37.30",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "213c2724-ac78-5ed7-9355-7fba8a2bac67",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.160.21.61",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "3bf5684f-0c5d-5d44-957d-19069214a6f8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "193.86.97.86",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "c193e0aa-6692-588f-8316-7b60af9e73a8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "220.174.100.46",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "54070267-585f-5659-9e92-4fcba851c6d5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "81.177.186.247",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "4e1f70c5-5165-5068-90ca-d2555855ea78",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "109.237.233.52",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "9d22f576-4ef6-5854-bcaa-e8c763104afa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.19.2.152",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "0fd27bc3-9a6e-5250-9e42-97c12fd95b8e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "193.86.97.89",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "7909fbc8-ed00-50f7-8819-ad5f4b10ada2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "220.83.251.183",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "3485a6a5-86d6-5d4b-9ad8-e63d2d9f566b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "84.245.108.83",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "a8e9d459-3a08-5676-a17e-ad04afeee138",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "112.120.34.17",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "ee007ebc-7d03-5872-907b-c73610ab2261",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.25.249.207",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "19ac7d50-5618-5d97-bd4a-fc7f8ddbaee1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "194.1.227.97",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "41f9824e-a177-55e9-a1a8-9d72b077df6a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.227.197.229",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "4ea97833-ab39-5822-b516-b4e2ec62e31a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "87.229.96.242",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "6df672e5-ca57-59e6-864c-9ba9ce724992",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "121.143.99.191",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "98f594bc-b621-537c-92cc-a5990ecaa10d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.52.173.122",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "0741284b-cfac-5619-92a2-622bb01c2e26",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "197.248.143.246",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "b3fe9fd8-e099-53c2-a388-db28cd9fc634",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.227.198.206",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "9aaf1b03-f6f5-5a78-be38-4a8676c58ace",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "87.255.201.8",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e41f8532-ae6e-50a6-b23c-1cbda359c190",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "122.117.135.202",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "6606ebd6-8511-53b9-81e9-80e947ade446",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.67.78.178",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "327cc1c7-781a-5413-8f49-9b79ad3efac1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "202.126.93.163",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "b3ce70ee-10c1-5dcb-acf8-465042bebb04",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "31.31.226.238",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "295d0636-41e6-507c-8899-b114525333e8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "89.203.148.103",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "9dd4a8b8-96dd-5b1b-a755-ba1a20ec9733",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "122.45.170.63",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "d5b6d029-5dfe-5620-8fd8-dc0a8d19b6ba",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.74.60.80",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "b7f68017-4992-50db-a02c-bc9468891a34",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "211.21.221.71",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e620ea26-555c-57a4-b7e9-c949898dc31c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "34.156.218.56",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "cc615bd5-1486-5a17-be80-4dad88eccd80",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "89.28.166.14",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "0ede8489-4b40-56c5-8334-2280c8552627",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "128.0.182.166",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "42789c67-fd9d-544f-aa30-757757bb53fc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.90.164.218",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "034bbf25-66b1-521f-91f3-f2e3ced0d61f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "211.73.189.137",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "a0aa5cc7-daf9-5f9e-8464-cc2d189aaacb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.161.237.184",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "2bbe46b0-fa06-5c5f-8aa5-43cbfe79cc3d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.103.248.111",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "c1ecfefd-52db-5d0a-aec8-1e7934f16e22",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "146.70.100.98",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "5592ca7a-2800-5557-bd31-c1fdb2c6b595",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.90.164.4",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "efd90004-98b7-5b18-85ec-3157ed0e5d71",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "211.73.189.140",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "6f1223dc-03c7-5ad9-8dfe-ce09e299f4bd",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.172.90.130",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "7568eab4-8fcd-56e2-be31-1f9ac05c187e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.205.93.210",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "454c2aa3-cf36-5ae6-9337-7fbcda772694",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "149.255.35.138",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "02cc4857-a924-55ff-95c1-9e6c6480f1a1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.93.93.158",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "690fd93f-7aa6-5094-8ad2-76f01c43a2a5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "211.75.35.49",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "80870815-f88f-5453-a729-e499b3a8d787",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.5.45.97",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "45384ac3-7750-54d4-8705-67ac000f3483",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.234.162.115",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "196121df-2675-543d-b126-bbf34a65a859",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "151.237.57.129",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "34c83153-c4a5-553b-abb4-06512573181d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.103.56.47",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "fb6041ef-5ac3-5551-86c5-c97ca74f29f4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "212.158.152.157",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "1ad499ff-3454-5df6-900e-daadc3f27a74",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.71.45.246",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "4d3f6272-898c-5994-94af-3b0e34fc2899",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.92.103.116",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e5b8a40e-cdb9-50a9-b3fe-6a9e4e4bc371",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "167.250.91.129",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "d9a9a0ee-ec10-58ff-8e4d-30aeb9962279",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.92.155",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "0afefa37-8dca-5686-bc14-2242af3d39eb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "212.158.152.61",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "fa0e1697-d3ad-56f2-b15e-fedd1de68501",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "46.167.234.222",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "6995ca56-d68a-573c-ab8d-fcbc8cb6cb30",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "93.183.128.31",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "c1a4072d-c508-5925-aaff-700006ebb5d9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.82.66.119",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "3b701c95-7ba7-56b8-b85e-ca42277e0a08",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.95.47",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "f49ccdf1-1ad2-5582-92c1-5730f68ef84f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "212.49.22.46",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "5913f80e-295b-5cb8-a5ca-3f3288e8b0f2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "46.175.172.34",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "aa2701fe-6377-5dbe-a839-0998926e842b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "146.70.143.155",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "f800de53-f521-54d8-a85e-427ac4560ed8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "176.121.7.75",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "d4c18ccb-56fc-50db-89a8-3ab4503b48a9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "188.120.212.214",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "75358bb1-543f-5b9c-968f-fd7cc4186879",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "212.81.208.106",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "5d8ed406-91fb-559e-9319-638888d4a20b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "46.23.55.118",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e51320b8-9095-5ad2-a269-a84ac4bba5c4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "89.40.206.70",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "99bb7801-0a1a-5c69-88ee-8d2adb37c6ab",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "176.226.140.53",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "15b5ff01-34b0-5548-bb7b-ec57b5313804",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "188.130.130.111",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "bf336531-f189-567b-a55d-badfb4c257d3",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "213.184.245.27",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "793d272a-251b-536e-8da0-a135e163228c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "46.23.55.171",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "5597ad6c-9578-5b70-bfaf-992c1b5f6ae3",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "178.77.217.52",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "2d2f87f9-ed3d-5dfb-8a5c-a32ae5fb2ebe",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "176.62.228.82",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "25354e06-9261-5c4d-a2c1-ab020f7e8482",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "188.75.131.212",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "b39d0103-5667-5131-a8c5-6a70d3d2ba0e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "213.191.117.153",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "5a677860-fe99-5467-b186-1d24d75fbaa1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "46.33.102.18",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "1baf3db7-318d-5957-afa4-e987a095b5f8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "181.188.202.22",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "2628740a-6510-5a04-9842-bdc44c4d4b72",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "176.62.229.206",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "d8e0ee22-c6dd-56c6-9467-226951446238",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "188.75.152.58",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e8f1e40d-a4eb-5205-ab90-78da1121cc9d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "213.81.174.19",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "67115513-631e-5668-b63f-9e2602263f4b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.238.57.250",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "3503a570-35bc-59fb-be86-b16121448728",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "193.228.206.214",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "829e8b87-66bb-591b-9ee4-c276e76f03a4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "177.129.204.54",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "4638e876-2b31-53d2-ab0a-d982c382e713",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "189.1.185.123",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "b79c799c-28e2-59ac-bbab-adb252de2b78",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.183.125.200",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "5006067f-b2dc-5da1-9d37-0ee4c8800fc7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "59.126.49.238",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "ff8511ea-e7b8-51b6-bb1f-f152cc3b955a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "193.86.97.133",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "3e1ef4c3-99f2-5284-994a-faf9ad15e1d2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "177.52.118.155",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "ea0f06e6-9edf-5cb2-badd-eaf7f41b130a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "190.47.106.10",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "c43d5186-c362-5afe-a1a6-c583be611138",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.183.125.201",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "19a47c3b-1ee3-503e-a37e-0805c45eed89",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "60.249.180.219",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e671bcdf-9008-53df-a557-3b6528b9da64",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "220.132.193.35",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "8c8bf67f-8b98-51ef-b765-e8ea65aa6077",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "178.72.246.229",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "328e6d45-2459-58fe-a370-22e68dbc2762",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "191.187.225.252",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "9dd4e023-671c-5ef7-8405-5e06916e3a40",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "220.117.140.186",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "e09e6299-610a-514b-9d10-e56d8545efd9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "66.165.246.73",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "907482b7-4b30-5340-84c4-3bce03e5ac98",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "220.133.207.128",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "2625881f-bddd-57ed-b057-e9cd5d18fa2e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.250.56.25",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "4aa919e9-0bf3-5f63-8e59-9eee7116be4a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.253.237.154",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "to_ids": false
+      },
+      {
+        "uuid": "9817c669-73aa-53cd-a810-718d8a0fc370",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-Assessment/1.0",
+        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "9f2f0032-70d0-564d-9bfa-7007b691f046",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-update-check",
+        "comment": "ARTEX (tool) | ARTEX console update check to api.github.com | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "f862ee7a-0b4f-56df-beb9-1d3ab4892bb1",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ghcr.io/baarai/artex",
+        "comment": "ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | ARTEX-SRC-7faef39",
+        "to_ids": false
+      },
+      {
+        "uuid": "cf263bd1-5b67-56e6-aa99-96e5fd3c1480",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex-exec-wrap",
+        "comment": "ARTEX (tool) | Worker command wrapper binary /usr/local/bin/artex-exec-wrap | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "6916d5d7-5aa1-5c46-bddf-a6b94d7b01db",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex-runner",
+        "comment": "ARTEX (tool) | Sandbox runner binary | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "24bdb251-4c1c-5f6f-82bc-568c4c34d9eb",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex-egress-proxy",
+        "comment": "ARTEX (tool) | Egress proxy binary | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "d8cc83e2-1e64-520c-8073-66279afc6816",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex-mcp-server",
+        "comment": "ARTEX (tool) | MCP server binary | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "1d328995-8fdc-5b70-aec6-c9b3ff8ec884",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex-mcp-bridge",
+        "comment": "ARTEX (tool) | MCP bridge binary | ARTEX-SRC-7faef39",
+        "to_ids": true
+      },
+      {
+        "uuid": "0e08777c-706d-5975-bc4d-d25bd06de596",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/opt/artex/",
+        "comment": "ARTEX (tool) | Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos | ARTEX-SRC-7faef39",
+        "to_ids": false
+      },
+      {
+        "uuid": "489f5e6e-6c08-5e5d-83bd-9fba293563bf",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.202.161.25",
+        "comment": "Unattributed (financial campaign) | Primary ARTEX host | SOPHOS-CTU-202611",
+        "to_ids": true
+      },
+      {
+        "uuid": "32518f9f-a9cd-515d-bc16-6915394ae235",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.249.89.172",
+        "comment": "Unattributed (financial campaign) | Second ARTEX host, AdaptixC2 listeners, malformed SSH banner :54444 | SOPHOS-CTU-202611",
+        "to_ids": true
+      },
+      {
+        "uuid": "e7270b5d-0501-5eda-8bba-1c758604d9b3",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5",
+        "comment": "Unattributed (financial campaign) | AdaptixC2 backdoor msdtc.exe | SOPHOS-CTU-202611",
+        "to_ids": true
+      },
+      {
+        "uuid": "63ac072f-1468-5526-a862-b161739df9a5",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "ddffc01fd55a2139e3cf9820625f82d4070e586f",
+        "comment": "Unattributed (financial campaign) | AdaptixC2 backdoor msdtc.exe | SOPHOS-CTU-202611",
+        "to_ids": false
+      },
+      {
+        "uuid": "8a0de899-d322-592d-9e24-44735e634f66",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "46e6d7b5ed6f14b6d8d4de59d449e8d6",
+        "comment": "Unattributed (financial campaign) | AdaptixC2 backdoor msdtc.exe | SOPHOS-CTU-202611",
+        "to_ids": false
+      },
+      {
+        "uuid": "729811a3-576b-5ad4-87a4-980dd5ea3b4c",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "msdtc.exe",
+        "comment": "Unattributed (financial campaign) | AdaptixC2 backdoor name (masquerades as MSDTC; check path/signature) | SOPHOS-CTU-202611",
+        "to_ids": false
+      },
+      {
+        "uuid": "c9bcfcad-a9d5-56ee-9a99-4f6b6f4696b3",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/etc/ispip.clang.cn/all_cn.txt",
+        "comment": "Unattributed (financial campaign) | File on ARTEX host | SOPHOS-CTU-202611",
+        "to_ids": false
+      }
+    ]
+  }
+}

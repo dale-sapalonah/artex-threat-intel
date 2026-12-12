@@ -1,0 +1,24 @@
+title: BLOODALCHEMY GameHook Side-Loading (VAPOR PANDA via ARTEX)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f07
+status: experimental
+description: Detects svchost.exe outside System32/SysWOW64 loading graphics-hook-filter64.dll, the BLOODALCHEMY loader sideloaded by a renamed GameHook binary.
+references:
+    - https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.defense-evasion
+    - attack.t1574.002
+    - attack.t1036.005
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        ImageLoaded|endswith: '\graphics-hook-filter64.dll'
+    filter_legit_obs:
+        Image|contains: '\obs-studio\'
+    condition: selection and not filter_legit_obs
+falsepositives:
+    - OBS Studio installs outside the default path (the legitimate DLL name belongs to OBS)
+level: high

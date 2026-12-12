@@ -1,0 +1,29 @@
+title: svchost.exe or msdtc.exe Running From Unexpected Path
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f08
+status: experimental
+description: Masquerading binaries seen in ARTEX intrusions, GameHook renamed svchost.exe (CrowdStrike) and AdaptixC2 as msdtc.exe (Sophos).
+references:
+    - https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+    - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.defense-evasion
+    - attack.t1036.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\svchost.exe'
+            - '\msdtc.exe'
+    filter_legit:
+        Image|startswith:
+            - 'C:\Windows\System32\'
+            - 'C:\Windows\SysWOW64\'
+            - 'C:\Windows\WinSxS\'
+    condition: selection and not filter_legit
+falsepositives:
+    - Rare; investigate every hit
+level: high

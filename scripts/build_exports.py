@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Build every derived IOC export from iocs/iocs.csv and iocs/sources.csv.
+
+iocs.csv is the single source of truth. Edit it, then run:
+    python3 scripts/build_exports.py
+Outputs (all regenerated, do not hand-edit):
+    iocs/iocs.json, iocs/stix2.json, iocs/misp-event.json,
+    iocs/blocklists/*.txt, iocs/IOCS.md
+"""
+import csv
+import json
+import os
+import uuid
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IOC_DIR = os.path.join(ROOT, "iocs")
+NS = uuid.UUID("6f1d8a52-9a0e-4f52-9b8e-a27e7c0a1e11")  # fixed namespace -> stable STIX ids
+CONF = {"high": 85, "medium": 60, "low": 30}
+
+
+def defang(v, t):
+    if t in ("ipv4", "domain", "domain-dualuse"):
+        return v.replace(".", "[.]")
+    return v
+
+
+def load():
+    with open(os.path.join(IOC_DIR, "iocs.csv"), newline="") as f:
+        iocs = list(csv.DictReader(f))
+    with open(os.path.join(IOC_DIR, "sources.csv"), newline="") as f:
+        sources = {r["source_id"]: r for r in csv.DictReader(f)}
+    for r in iocs:
+        for s in r["sources"].split(";"):
+            if s not in sources:
+                raise SystemExit(f"Unknown source id {s!r} on {r['indicator']}")
+    return iocs, sources
+
+
+def stix_pattern(r):
+    v, t = r["indicator"], r["type"]
+    esc = v.replace("\\", "\\\\").replace("'", "\\'")
+    return {
+        "ipv4": f"[ipv4-addr:value = '{esc}']",
+        "domain": f"[domain-name:value = '{esc}']",
+        "sha256": f"[file:hashes.'SHA-256' = '{esc}']",
+        "sha1": f"[file:hashes.'SHA-1' = '{esc}']",
+        "md5": f"[file:hashes.MD5 = '{esc}']",
+        "x509-cn": f"[x509-certificate:subject LIKE '%CN={esc}%']",
+        "x509-sha256": f"[x509-certificate:hashes.'SHA-256' = '{esc}']",
+        "filename": f"[file:name = '{esc}']",
+        "user-agent": f"[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' LIKE '%{esc}%']",
+    }.get(t)
+
+
+def main():
+    iocs, sources = load()
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # JSON
+    out = []
+    for r in iocs:
+        out.append({**r, "sources": [
+            {"id": s, "publisher": sources[s]["publisher"], "date": sources[s]["date"], "url": sources[s]["url"]}
+            for s in r["sources"].split(";")]})
+    with open(os.path.join(IOC_DIR, "iocs.json"), "w") as f:
+        json.dump({"generated": now, "count": len(out), "indicators": out}, f, indent=2)
+
+    # STIX 2.1
+    objs = [{"type": "identity", "spec_version": "2.1", "id": "identity--" + str(uuid.uuid5(NS, "producer")),
+             "created": "2026-12-12T00:00:00Z", "modified": "2026-12-12T00:00:00Z",
+             "name": "artex-threat-intel (community)", "identity_class": "organization"}]
+    ident = objs[0]["id"]
+    for r in iocs:
+        p = stix_pattern(r)
+        if not p or r["type"] == "domain-dualuse":
+            continue
+        src = [sources[s] for s in r["sources"].split(";")]
+        objs.append({
+            "type": "indicator", "spec_version": "2.1",
+            "id": "indicator--" + str(uuid.uuid5(NS, r["type"] + ":" + r["indicator"])),
+            "created_by_ref": ident, "created": "2026-12-12T00:00:00Z", "modified": now,
+            "name": f"{r['actor']}: {r['context']}"[:250], "pattern": p, "pattern_type": "stix",
+            "valid_from": min(s["date"] for s in src) + "T00:00:00Z",
+            "confidence": CONF.get(r["confidence"], 50), "labels": ["artex", r["type"]],
+            "external_references": [{"source_name": s["publisher"], "description": s["title"], "url": s["url"]} for s in src],
+            "object_marking_refs": ["marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"],  # TLP:CLEAR
+        })
+    with open(os.path.join(IOC_DIR, "stix2.json"), "w") as f:
+        json.dump({"type": "bundle", "id": "bundle--" + str(uuid.uuid5(NS, "bundle")), "objects": objs}, f, indent=2)
+
+    # MISP
+    mtype = {"ipv4": ("Network activity", "ip-dst"), "domain": ("Network activity", "domain"),
+             "domain-dualuse": ("Network activity", "domain"), "sha256": ("Payload delivery", "sha256"), "sha1": ("Payload delivery", "sha1"), "md5": ("Payload delivery", "md5"),
+             "x509-sha256": ("Network activity", "x509-fingerprint-sha256"), "filename": ("Artifacts dropped", "filename"),
+             "user-agent": ("Network activity", "user-agent"), "path": ("Artifacts dropped", "filename"),
+             "filename-pattern": ("Artifacts dropped", "filename"), "docker-image": ("Artifacts dropped", "text")}
+    attrs = []
+    for r in iocs:
+        if r["type"] not in mtype:
+            continue
+        cat, t = mtype[r["type"]]
+        attrs.append({"uuid": str(uuid.uuid5(NS, "misp:" + r["type"] + ":" + r["indicator"])), "category": cat, "type": t,
+                      "value": r["indicator"], "comment": f"{r['actor']} | {r['context']} | {r['sources']}"[:255],
+                      "to_ids": r["confidence"] == "high" and r["type"] in ("ipv4", "domain", "sha256", "user-agent", "filename")})
+    misp = {"Event": {"uuid": str(uuid.uuid5(NS, "misp-event")), "info": "ARTEX agentic AI framework intrusions (community IOC set)",
+                      "date": now[:10], "threat_level_id": "1", "analysis": "1", "distribution": "3",
+                      "Tag": [{"name": "tlp:clear"}, {"name": "misp-galaxy:tool=\"ARTEX\""}], "Attribute": attrs}}
+    with open(os.path.join(IOC_DIR, "misp-event.json"), "w") as f:
+        json.dump(misp, f, indent=2)
+
+    # Blocklists (high/medium confidence only; dual-use never)
+    bl = os.path.join(IOC_DIR, "blocklists")
+    os.makedirs(bl, exist_ok=True)
+    groups = {"ipv4.txt": ["ipv4"], "domains.txt": ["domain"], "hashes.txt": ["sha256", "sha1", "md5"], "user-agents.txt": ["user-agent"]}
+    for fn, types in groups.items():
+        vals = sorted({r["indicator"] for r in iocs if r["type"] in types and r["confidence"] in ("high", "medium")})
+        with open(os.path.join(bl, fn), "w") as f:
+            f.write(f"# ARTEX community IOCs ({', '.join(types)}), high+medium confidence. Generated {now}.\n")
+            f.write("# Network IOCs are short-lived and may be reassigned: hunt first, block with care.\n")
+            f.write("\n".join(vals) + "\n")
+
+    # Markdown table
+    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "entra-app-id", "filename", "filename-pattern",
+             "path", "account-pattern", "sql-agent-job", "intent-id", "docker-image", "av-detection", "ipv4"]
+    lines = ["# ARTEX IOC table", "", f"_Generated {now} from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._", "",
+             f"**{len(iocs)} indicators.** Every row is traceable to at least one primary source listed in [sources.csv](sources.csv).", ""]
+    for t in order:
+        rows = [r for r in iocs if r["type"] == t]
+        if not rows:
+            continue
+        lines += [f"## {t} ({len(rows)})", "", "| Indicator | Actor | Context | Confidence | Sources |", "|---|---|---|---|---|"]
+        for r in rows:
+            v = defang(r["indicator"], t).replace("|", "\\|")
+            lines.append(f"| `{v}` | {r['actor']} | {r['context']} | {r['confidence']} | {r['sources'].replace(';', ', ')} |")
+        lines.append("")
+    with open(os.path.join(IOC_DIR, "IOCS.md"), "w") as f:
+        f.write("\n".join(lines))
+    print(f"Built exports for {len(iocs)} indicators ({len(objs) - 1} STIX indicators, {len(attrs)} MISP attributes)")
+
+
+if __name__ == "__main__":
+    main()

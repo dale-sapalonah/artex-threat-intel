@@ -1,0 +1,4232 @@
+{
+  "generated": "2026-12-12T22:31:45Z",
+  "count": 236,
+  "indicators": [
+    {
+      "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
+      "type": "sha256",
+      "actor": "VAPOR PANDA",
+      "context": "GameHook binary renamed svchost.exe, sideloads BLOODALCHEMY",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4",
+      "type": "sha256",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY loader DLL graphics-hook-filter64.dll",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab",
+      "type": "sha256",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY encrypted payload graphics-hook_config.bin",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
+      "type": "sha256",
+      "actor": "Unattributed",
+      "context": "Backdoored ARTEX component",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "C7A884AFCD7F91408921890D9617BEF6BFAC3DAE992BC25BB9C48C0395A60842",
+      "type": "x509-sha256",
+      "actor": "ARTEX (generic)",
+      "context": "Default ARTEX console TLS certificate, issuer O=ARTEX",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "nginxmysql.com",
+      "type": "domain",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY C2",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "sqlserver-sqlite.com",
+      "type": "domain",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY C2",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "www.ddduuuppp.com",
+      "type": "domain",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY C2",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "xcai.pro",
+      "type": "domain",
+      "actor": "Multiple",
+      "context": "LLM API reseller used to power ARTEX (South Korea financial campaign)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "direct.xcai.pro",
+      "type": "domain",
+      "actor": "Multiple",
+      "context": "LLM API reseller endpoint",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "fofoapi.com",
+      "type": "domain",
+      "actor": "Unattributed",
+      "context": "Listed as ARTEX-related infrastructure",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "u6ud2s.dnslog.cn",
+      "type": "domain",
+      "actor": "Unattributed",
+      "context": "OOB DNS callback domain",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "506e08f9-6e9a-4da4-942b-a099a03644ae",
+      "type": "entra-app-id",
+      "actor": "Storm-0940",
+      "context": "ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "24205314-2b89-4e07-a2a4-579e898a5640",
+      "type": "entra-app-id",
+      "actor": "Storm-0940",
+      "context": "ConnectWise MS Teams app; review, do not blindly block (legit vendor app)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "0de14c77-b9b0-4137-9360-34878a929827",
+      "type": "entra-app-id",
+      "actor": "Storm-0940",
+      "context": "ConnectWise MS Graph app; review, do not blindly block (legit vendor app)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-auth-pentest",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-enrich/",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261125",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-25",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "norma/",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261125",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-25",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-readonly/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-pentest/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-audit/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-spawn/1",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-verify/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX-worker/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-i21861-canary",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Mozilla/5.0 ARTeX",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTeX-authorized-pentest",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ReconProbe/1.0",
+      "type": "user-agent",
+      "actor": "Storm-0940",
+      "context": "ARTEX/agent user-agent (substring match)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "azure-toolkit/1.0",
+      "type": "user-agent",
+      "actor": "Storm-0940",
+      "context": "Generic tool UA, only meaningful with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "python-requests/2.34.2",
+      "type": "user-agent",
+      "actor": "Storm-0940",
+      "context": "Generic tool UA, only meaningful with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "python-requests/2.31.0",
+      "type": "user-agent",
+      "actor": "Storm-0940",
+      "context": "Generic tool UA, only meaningful with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Python-urllib/3.12",
+      "type": "user-agent",
+      "actor": "Storm-0940",
+      "context": "Generic tool UA, only meaningful with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "curl/7.88.1",
+      "type": "user-agent",
+      "actor": "Storm-0940",
+      "context": "Generic tool UA, only meaningful with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-probe-*",
+      "type": "filename-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "Probe files written during upload/capability tests (5-digit incrementing suffix)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "GTIG-20261030",
+          "publisher": "Google Threat Intelligence Group",
+          "date": "2026-10-30",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "cl1217.jsp",
+      "type": "filename",
+      "actor": "Unattributed",
+      "context": "JSP webshell",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "GTIG-20261030",
+          "publisher": "Google Threat Intelligence Group",
+          "date": "2026-10-30",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "f1219a.jsp",
+      "type": "filename",
+      "actor": "Unattributed",
+      "context": "JSP webshell",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "GTIG-20261030",
+          "publisher": "Google Threat Intelligence Group",
+          "date": "2026-10-30",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "z1219.jsp",
+      "type": "filename",
+      "actor": "Unattributed",
+      "context": "JSP webshell written via MySQL general_log poisoning",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "GTIG-20261030",
+          "publisher": "Google Threat Intelligence Group",
+          "date": "2026-10-30",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "graphics-hook-filter64.dll",
+      "type": "filename",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY loader",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "graphics-hook_config.bin",
+      "type": "filename",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY payload",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "C:\\ProgramData\\artx5v\\",
+      "type": "path",
+      "actor": "VAPOR PANDA",
+      "context": "ARTEX working directory",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "C:\\Windows\\Temp\\artx_*",
+      "type": "path",
+      "actor": "Unattributed",
+      "context": "artx_ prefixed files",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HUNTRESS-20261207",
+          "publisher": "Huntress",
+          "date": "2026-12-07",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "C:\\Users\\Public\\artx*.ps1",
+      "type": "path",
+      "actor": "Unattributed",
+      "context": "artx prefixed PowerShell scripts",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HUNTRESS-20261207",
+          "publisher": "Huntress",
+          "date": "2026-12-07",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/tmp/zz*.jsp",
+      "type": "path",
+      "actor": "Unattributed",
+      "context": "zz-prefixed JSP files (Tomcat intrusion)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HUNTRESS-20261207",
+          "publisher": "Huntress",
+          "date": "2026-12-07",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/tmp/zzorig.txt",
+      "type": "path",
+      "actor": "Unattributed",
+      "context": "Staging file deleted by attacker",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HUNTRESS-20261207",
+          "publisher": "Huntress",
+          "date": "2026-12-07",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/app/artex",
+      "type": "path",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX container binary; parent of sh -c",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ArtexProbe",
+      "type": "account-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "Accounts created by ARTEX with plaintext passwords",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "GTIG-20261030",
+          "publisher": "Google Threat Intelligence Group",
+          "date": "2026-10-30",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "zz201_*",
+      "type": "sql-agent-job",
+      "actor": "Unattributed",
+      "context": "SQL Server Agent job name pattern (SQLSERVERAGENT Event ID 208)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HUNTRESS-20261207",
+          "publisher": "Huntress",
+          "date": "2026-12-07",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "i<digits> (e.g. i34211)",
+      "type": "intent-id",
+      "actor": "ARTEX (generic)",
+      "context": "Leaked ARTEX planner intent ID in command telemetry",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HUNTRESS-20261207",
+          "publisher": "Huntress",
+          "date": "2026-12-07",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "tomicdd/artex",
+      "type": "docker-image",
+      "actor": "ARTEX (generic)",
+      "context": "Docker image of ARTEX; treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "congdonglinux/artex",
+      "type": "docker-image",
+      "actor": "ARTEX (generic)",
+      "context": "Docker image of ARTEX; treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Behavior:Win64/ArtexAI",
+      "type": "av-detection",
+      "actor": "ARTEX (generic)",
+      "context": "Microsoft Defender Antivirus behavioural detection",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261125",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-25",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "webhook.site",
+      "type": "domain-dualuse",
+      "actor": "Multiple",
+      "context": "Exfil/OOB callbacks via rotating URLs (491 in one GTIG case); legit service",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "GTIG-20261030",
+          "publisher": "Google Threat Intelligence Group",
+          "date": "2026-10-30",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "api.db-ip.com",
+      "type": "domain-dualuse",
+      "actor": "Multiple",
+      "context": "Victim geolocation lookup; legit service",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "api.anthropic.com",
+      "type": "domain-dualuse",
+      "actor": "Multiple",
+      "context": "LLM API; anomalous only from servers with no AI use",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "api.deepseek.com",
+      "type": "domain-dualuse",
+      "actor": "Multiple",
+      "context": "LLM API; anomalous only from servers with no AI use",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "open.bigmodel.cn",
+      "type": "domain-dualuse",
+      "actor": "Multiple",
+      "context": "LLM API (GLM); anomalous only from servers with no AI use",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "api.x.ai",
+      "type": "domain-dualuse",
+      "actor": "Multiple",
+      "context": "LLM API (Grok); anomalous only from servers with no AI use",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "144.172.64.60",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "ConnectWise campaign infrastructure / password spray",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "144.172.64.99",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "ConnectWise campaign infrastructure / password spray",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "144.172.64.128",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "ConnectWise campaign infrastructure / password spray",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "187.15.88.186",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "187.15.89.186",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "187.15.90.217",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261021",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-10-21",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "104.194.150.21",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "Per Wiz (via Todyl)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "167.88.172.97",
+      "type": "ipv4",
+      "actor": "Storm-0940",
+      "context": "Per Wiz (via Todyl)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "199.19.95.66",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "WISP C2 nodes",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "199.19.95.67",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "WISP C2 nodes",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "199.19.95.68",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "WISP C2 nodes",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "91.92.240.238",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "ARTEX servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "85.11.168.45",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "ARTEX servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "178.16.54.129",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "ARTEX servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "31.77.229.35",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "ARTEX servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "85.11.167.52",
+      "type": "ipv4",
+      "actor": "Storm-3358",
+      "context": "C2 server",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261106",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-06",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+        },
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "TODYL-20261116",
+          "publisher": "Todyl",
+          "date": "2026-11-16",
+          "url": "https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "38.244.50.120",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "ARTEX console (ports 443, 8090)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "101.53.80.20",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "205.214.59.31",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "124.155.252.63",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "154.201.79.246",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "23.248.249.90",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "23.158.220.98",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "103.248.148.84",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "203.160.133.172",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "209.209.85.38",
+      "type": "ipv4",
+      "actor": "Unknown (South Korea financial campaign)",
+      "context": "Proxy",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-FLASH-261113",
+          "publisher": "FBI",
+          "date": "2026-11-13",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.153.126.223",
+      "type": "ipv4",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY C2 resolution",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "89.46.234.50",
+      "type": "ipv4",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY C2 resolution",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "192.121.47.20",
+      "type": "ipv4",
+      "actor": "VAPOR PANDA",
+      "context": "BLOODALCHEMY C2 resolution",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CS-20261029",
+          "publisher": "CrowdStrike",
+          "date": "2026-10-29",
+          "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+        },
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "102.216.154.102",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "103.54.154.32",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "103.54.154.40",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "118.107.47.11",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Open directory :9999",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "130.94.31.86",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Open directory :18888, ARTEX panel :878",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "149.88.85.20",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Open directory :8899",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "154.36.136.197",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "154.36.136.23",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "154.64.252.77",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "156.251.11.39",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX panel :8787, SMB toolkit",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "157.22.126.128",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Recon against Azure AI workloads",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "169.128.55.214",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "199.19.77.18",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Tor exit node",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "199.19.77.84",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Suspected ARTEX use",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "202.95.14.60",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Open directory :18090",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "212.129.221.26",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Open directory :8080",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "23.248.226.250",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Jump server, open directory :18099, JNDI/LDAP :8001",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.145.228.25",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "65.87.223.26",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Shell commands in user agents",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "82.158.88.233",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "88.229.22.232",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX in AWS",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "S1-20261113",
+          "publisher": "SentinelOne",
+          "date": "2026-11-13",
+          "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "103.158.45.246",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.152.181.15",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "193.86.97.83",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "220.134.98.202",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "80.78.226.43",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "109.120.37.30",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.160.21.61",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "193.86.97.86",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "220.174.100.46",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "81.177.186.247",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "109.237.233.52",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.19.2.152",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "193.86.97.89",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "220.83.251.183",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "84.245.108.83",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "112.120.34.17",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.25.249.207",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "194.1.227.97",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "23.227.197.229",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "87.229.96.242",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "121.143.99.191",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.52.173.122",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "197.248.143.246",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "23.227.198.206",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "87.255.201.8",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "122.117.135.202",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.67.78.178",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "202.126.93.163",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "31.31.226.238",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "89.203.148.103",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "122.45.170.63",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.74.60.80",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "211.21.221.71",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "34.156.218.56",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "89.28.166.14",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "128.0.182.166",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.90.164.218",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "211.73.189.137",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.161.237.184",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "91.103.248.111",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "146.70.100.98",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.90.164.4",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "211.73.189.140",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.172.90.130",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "91.205.93.210",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "149.255.35.138",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "185.93.93.158",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "211.75.35.49",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.5.45.97",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "91.234.162.115",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "151.237.57.129",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "187.103.56.47",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "212.158.152.157",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.71.45.246",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "91.92.103.116",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "167.250.91.129",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "187.15.92.155",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "212.158.152.61",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "46.167.234.222",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "93.183.128.31",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "172.82.66.119",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "187.15.95.47",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "212.49.22.46",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "46.175.172.34",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "146.70.143.155",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "176.121.7.75",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "188.120.212.214",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "212.81.208.106",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "46.23.55.118",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "89.40.206.70",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "176.226.140.53",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "188.130.130.111",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "213.184.245.27",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "46.23.55.171",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "178.77.217.52",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "176.62.228.82",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "188.75.131.212",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "213.191.117.153",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "46.33.102.18",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "181.188.202.22",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "176.62.229.206",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "188.75.152.58",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "213.81.174.19",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "49.238.57.250",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "193.228.206.214",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "177.129.204.54",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "189.1.185.123",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "216.183.125.200",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "59.126.49.238",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "193.86.97.133",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "177.52.118.155",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "190.47.106.10",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "216.183.125.201",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "60.249.180.219",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "220.132.193.35",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "178.72.246.229",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "191.187.225.252",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "220.117.140.186",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "66.165.246.73",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "220.133.207.128",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "80.250.56.25",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "80.253.237.154",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "FBI PSA source IP (proxy/VPN, may be reassigned)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "FBI-PSA-261205",
+          "publisher": "FBI IC3",
+          "date": "2026-12-05",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX-Assessment/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-update-check",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "ARTEX console update check to api.github.com",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "X-Keenable-Title: ARTEX",
+      "type": "http-header",
+      "actor": "ARTEX (tool)",
+      "context": "Outbound web-search request header to api.keenable.ai",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX \u2014 Autonomous Penetration Testing Console",
+      "type": "http-title",
+      "actor": "ARTEX (tool)",
+      "context": "Default console page title",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "-576220750",
+      "type": "favicon-mmh3",
+      "actor": "ARTEX (tool)",
+      "context": "Console favicon (Shodan http.favicon.hash)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b",
+      "type": "favicon-sha256",
+      "actor": "ARTEX (tool)",
+      "context": "Console favicon.ico SHA-256",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "8787/tcp",
+      "type": "port",
+      "actor": "ARTEX (tool)",
+      "context": "Console web UI/API default port (also reported by SentinelOne)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "8788/tcp",
+      "type": "port",
+      "actor": "ARTEX (tool)",
+      "context": "Traffic-recording proxy default port",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "8789/tcp",
+      "type": "port",
+      "actor": "ARTEX (tool)",
+      "context": "artex-runner default port",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ghcr.io/baarai/artex",
+      "type": "docker-image",
+      "actor": "ARTEX (tool)",
+      "context": "Official console image (also -runner, -worker, -egress-proxy)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-exec-wrap",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "Worker command wrapper binary /usr/local/bin/artex-exec-wrap",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-runner",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "Sandbox runner binary",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-egress-proxy",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "Egress proxy binary",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-mcp-server",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "MCP server binary",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-mcp-bridge",
+      "type": "filename",
+      "actor": "ARTEX (tool)",
+      "context": "MCP bridge binary",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-probe:open",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Network-isolation self-test output in worker pods (also artex-probe:blocked/noenv/error)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/opt/artex/",
+      "type": "path",
+      "actor": "ARTEX (tool)",
+      "context": "Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "github.com/Autumn-27/artex",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Go module path embedded in ARTEX binaries (survives -trimpath)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "github.com/Autumn-27/norma",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Go module path of the norma agent SDK embedded in ARTEX binaries",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-7faef39",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-12",
+          "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "85.202.161.25",
+      "type": "ipv4",
+      "actor": "Unattributed (financial campaign)",
+      "context": "Primary ARTEX host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "45.249.89.172",
+      "type": "ipv4",
+      "actor": "Unattributed (financial campaign)",
+      "context": "Second ARTEX host, AdaptixC2 listeners, malformed SSH banner :54444",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5",
+      "type": "sha256",
+      "actor": "Unattributed (financial campaign)",
+      "context": "AdaptixC2 backdoor msdtc.exe",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ddffc01fd55a2139e3cf9820625f82d4070e586f",
+      "type": "sha1",
+      "actor": "Unattributed (financial campaign)",
+      "context": "AdaptixC2 backdoor msdtc.exe",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "46e6d7b5ed6f14b6d8d4de59d449e8d6",
+      "type": "md5",
+      "actor": "Unattributed (financial campaign)",
+      "context": "AdaptixC2 backdoor msdtc.exe",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "msdtc.exe",
+      "type": "filename",
+      "actor": "Unattributed (financial campaign)",
+      "context": "AdaptixC2 backdoor name (masquerades as MSDTC; check path/signature)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "dc-https-443",
+      "type": "x509-cn",
+      "actor": "Unattributed (financial campaign)",
+      "context": "Self-signed TLS certificate CN on ARTEX/C2 host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/etc/ispip.clang.cn/all_cn.txt",
+      "type": "path",
+      "actor": "Unattributed (financial campaign)",
+      "context": "File on ARTEX host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-CTU-202611",
+          "publisher": "Sophos Counter Threat Unit",
+          "date": "2026-11-20",
+          "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+        }
+      ],
+      "first_seen": ""
+    }
+  ]
+}

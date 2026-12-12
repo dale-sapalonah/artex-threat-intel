@@ -1,0 +1,77 @@
+// ARTEX hunting pack: SentinelOne Singularity Data Lake / Deep Visibility PowerQuery (S1QL v2). TLP:CLEAR.
+// Paste one block at a time into Event Search (PowerQuery mode). Set the time range: start 2026-08-01 for retro hunts.
+// Field names follow the S1 OCSF-aligned schema (src.process.*, tgt.process.*, tgt.file.*, event.dns.request, dst.ip.address).
+
+// ===== S01: Web/DB server process spawning shell or downloader =====
+event.type = 'Process Creation'
+  and src.process.name in:anycase ('w3wp.exe','sqlservr.exe','tomcat9.exe','tomcat.exe','java.exe','httpd.exe','nginx.exe','php-cgi.exe','mysqld.exe','node.exe','php-fpm')
+  and tgt.process.name in:anycase ('cmd.exe','powershell.exe','pwsh.exe','curl.exe','certutil.exe','bitsadmin.exe','whoami.exe','sh','bash','curl','wget','nc')
+| group count = count(), cmds = array_agg_distinct(tgt.process.cmdline) by endpoint.name, src.process.name, tgt.process.name, src.process.user
+| sort -count
+| limit 500
+
+// ===== S02: ARTEX marker strings, paths, binaries and images in command lines =====
+event.type = 'Process Creation'
+  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
+| columns event.time, endpoint.name, src.process.name, src.process.cmdline, tgt.process.name, tgt.process.cmdline, src.process.user
+| sort -event.time
+
+// ===== S03: /app/artex spawning sh -c (ARTEX container on Linux) =====
+event.type = 'Process Creation'
+  and (src.process.image.path contains '/app/artex' or src.process.name in ('artex','artex-runner','artex-exec-wrap'))
+| group count = count(), cmds = array_agg_distinct(tgt.process.cmdline) by endpoint.name, src.process.image.path
+| sort -count
+
+// ===== S04: ARTEX file artifacts =====
+event.category = 'file'
+  and ( tgt.file.name contains:anycase 'artex-probe-'
+        or tgt.file.name in:anycase ('cl1217.jsp','f1219a.jsp','z1219.jsp','graphics-hook-filter64.dll','graphics-hook_config.bin','zzorig.txt')
+        or tgt.file.path contains:anycase ('\\ProgramData\\artx5v\\','\\Windows\\Temp\\artx_','\\Users\\Public\\artx','/opt/artex/')
+        or (tgt.file.path contains '/tmp/zz' and tgt.file.name contains:anycase '.jsp') )
+| columns event.time, endpoint.name, event.type, tgt.file.path, tgt.file.sha256, src.process.name, src.process.cmdline
+| sort -event.time
+
+// ===== S05: Known ARTEX-campaign hashes (process or file) =====
+tgt.file.sha256 in ('49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068','3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4','364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab','d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573','527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5')
+  or src.process.image.sha256 in ('49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068','527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5')
+| columns event.time, endpoint.name, event.type, src.process.image.path, tgt.file.path, tgt.file.sha256
+
+// ===== S06: BLOODALCHEMY side-load: svchost.exe outside System32 or loading graphics-hook-filter64.dll =====
+( event.type = 'Process Creation' and tgt.process.name in:anycase ('svchost.exe','msdtc.exe')
+  and not (tgt.process.image.path contains:anycase ('\\Windows\\System32\\','\\Windows\\SysWOW64\\','\\Windows\\WinSxS\\')) )
+  or ( event.type = 'Module Load' and module.path contains:anycase 'graphics-hook-filter64.dll' and not (src.process.image.path contains:anycase 'obs-studio') )
+| columns event.time, endpoint.name, event.type, tgt.process.image.path, src.process.image.path, module.path, tgt.process.image.sha256
+
+// ===== S07: DNS to webhook.site, OOB DNS, LLM APIs, resellers and BLOODALCHEMY C2 =====
+event.type = 'DNS Resolved'
+  and event.dns.request contains:anycase ('webhook.site','dnslog.cn','oast.fun','oast.pro','oast.live','interact.sh','xcai.pro','api.deepseek.com','open.bigmodel.cn','api.x.ai','api.db-ip.com','nginxmysql.com','sqlserver-sqlite.com','ddduuuppp.com','fofoapi.com')
+| group count = count(), domains = array_agg_distinct(event.dns.request) by endpoint.name, src.process.name, endpoint.os
+| sort -count
+
+// ===== S08: Connections to ARTEX IOC IPs (high-confidence subset; full list in iocs/blocklists/ipv4.txt) =====
+event.category = 'ip'
+  and dst.ip.address in ('144.172.64.60','144.172.64.99','144.172.64.128','199.19.95.66','199.19.95.67','199.19.95.68','91.92.240.238','85.11.168.45','178.16.54.129','31.77.229.35','85.11.167.52','38.244.50.120','45.153.126.223','89.46.234.50','192.121.47.20','85.202.161.25','45.249.89.172')
+| group count = count(), ports = array_agg_distinct(dst.port.number) by endpoint.name, src.process.name, dst.ip.address
+| sort -count
+
+// ===== S09: Secret-file sweep (one process reading 3+ kinds of secret files within minutes) =====
+event.type = 'File Read'
+  and tgt.file.name in:anycase ('.env','web.config','appsettings.json','credentials','config.json','id_rsa','.git-credentials','wp-config.php','application.properties','settings.py')
+| group kinds = estimate_distinct(tgt.file.name), files = array_agg_distinct(tgt.file.path) by endpoint.name, src.process.name, src.process.cmdline
+| filter kinds >= 3
+| sort -kinds
+
+// ===== S10: Encoded PowerShell children of sqlservr.exe (Huntress) =====
+event.type = 'Process Creation'
+  and src.process.name in:anycase ('sqlservr.exe','cmd.exe')
+  and tgt.process.name in:anycase ('powershell.exe','pwsh.exe')
+  and tgt.process.cmdline contains:anycase ('-EncodedCommand','-enc ','-NoProfile -Command Write-Output')
+| columns event.time, endpoint.name, src.process.parent.name, src.process.name, tgt.process.cmdline, tgt.process.user
+
+// ===== S11: Machine-speed command burst on one host (>= 25 child processes from one parent in 30 s) =====
+event.type = 'Process Creation'
+  and src.process.name in:anycase ('w3wp.exe','sqlservr.exe','java.exe','cmd.exe','sh','bash','python3','python')
+| let bucket = timebucket(event.time, '30s')
+| group n = count(), distinct_cmds = estimate_distinct(tgt.process.cmdline) by endpoint.name, src.process.uid, src.process.name, bucket
+| filter n >= 25 and distinct_cmds >= 10
+| sort -n

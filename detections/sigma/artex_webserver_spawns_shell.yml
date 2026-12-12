@@ -1,0 +1,42 @@
+title: Web or Database Server Spawning Shell or Downloader (ARTEX Pattern)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f04
+status: experimental
+description: Web server and database processes spawning shells, PowerShell or download utilities, the most common post-exploitation step in ARTEX intrusions (sqlservr to cmd as SYSTEM, Tomcat/IIS to shell).
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.execution
+    - attack.t1059
+    - attack.initial-access
+    - attack.t1190
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\w3wp.exe'
+            - '\sqlservr.exe'
+            - '\tomcat.exe'
+            - '\tomcat9.exe'
+            - '\java.exe'
+            - '\httpd.exe'
+            - '\nginx.exe'
+            - '\php-cgi.exe'
+            - '\mysqld.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\curl.exe'
+            - '\certutil.exe'
+            - '\bitsadmin.exe'
+            - '\whoami.exe'
+    condition: all of selection_*
+falsepositives:
+    - Admin scripts or monitoring agents launched by these services; baseline before alerting
+level: high

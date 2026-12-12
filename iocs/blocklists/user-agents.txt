@@ -1,0 +1,17 @@
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-12T22:31:45Z.
+# Network IOCs are short-lived and may be reassigned: hunt first, block with care.
+ARTEX-Assessment/1.0
+ARTEX-worker/1.0
+ARTeX-authorized-pentest
+Mozilla/5.0 ARTeX
+ReconProbe/1.0
+artex-audit/1.0
+artex-auth-pentest
+artex-enrich/
+artex-i21861-canary
+artex-pentest/1.0
+artex-readonly/1.0
+artex-spawn/1
+artex-update-check
+artex-verify/1.0
+norma/

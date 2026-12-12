@@ -1,0 +1,24 @@
+title: SQL Server Agent Failed Job With zz Prefix (ARTEX)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f0c
+status: experimental
+description: Failed SQL Server Agent jobs named like zz201_136494 (Event ID 208) seen in an ARTEX intrusion.
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.execution
+    - attack.t1053
+logsource:
+    product: windows
+    service: application
+detection:
+    selection:
+        Provider_Name|contains: 'SQLSERVERAGENT'
+        EventID: 208
+    keyword:
+        - 'zz201_'
+    condition: selection and keyword
+falsepositives:
+    - Unlikely
+level: high

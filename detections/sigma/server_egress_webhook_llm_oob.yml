@@ -1,0 +1,46 @@
+title: Server Process DNS Query to webhook.site, OOB DNS or LLM API
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f09
+status: experimental
+description: ARTEX exfiltrates and confirms blind bugs through webhook.site and OOB DNS, and is powered by LLM APIs. Hits from web/database servers that have no AI role are suspicious.
+references:
+    - https://www.ic3.gov/CSA/2026/261113.pdf
+    - https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.exfiltration
+    - attack.t1567
+    - attack.command-and-control
+    - attack.t1102
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection_oob:
+        QueryName|endswith:
+            - 'webhook.site'
+            - '.dnslog.cn'
+            - '.oast.fun'
+            - '.oast.pro'
+            - '.oast.live'
+            - '.interact.sh'
+            - 'xcai.pro'
+    selection_llm:
+        QueryName:
+            - 'api.deepseek.com'
+            - 'open.bigmodel.cn'
+            - 'api.x.ai'
+            - 'api.anthropic.com'
+            - 'api.openai.com'
+    selection_server_proc:
+        Image|endswith:
+            - '\w3wp.exe'
+            - '\sqlservr.exe'
+            - '\java.exe'
+            - '\powershell.exe'
+            - '\cmd.exe'
+            - '\curl.exe'
+    condition: (selection_oob or selection_llm) and selection_server_proc
+falsepositives:
+    - Developers testing webhooks; sanctioned AI integrations (allowlist by host)
+level: medium

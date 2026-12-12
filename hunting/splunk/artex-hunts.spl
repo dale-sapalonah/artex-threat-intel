@@ -1,0 +1,103 @@
+``` ARTEX hunting pack for Splunk (TLP:CLEAR)
+    Lookback: start at 2026-08-01 (earliest malicious ARTEX use reported by GTIG/FBI).
+    Field names follow CIM where possible. Adjust index/sourcetype macros to your environment.
+    IOC lookups: upload iocs/blocklists/*.txt as lookups, or use the CSV:
+      | inputlookup artex_iocs.csv   (iocs/iocs.csv, fields: indicator,type,actor,context,confidence,sources)
+```
+
+``` ===== H01: Any traffic to or from ARTEX IOC IPs (FBI, Microsoft, CrowdStrike, Sophos, SentinelOne) ===== ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last values(All_Traffic.dest_port) as ports
+    from datamodel=Network_Traffic by All_Traffic.src All_Traffic.dest
+| rename All_Traffic.* as *
+| lookup artex_iocs.csv indicator as src OUTPUT actor as src_actor context as src_ctx
+| lookup artex_iocs.csv indicator as dest OUTPUT actor as dest_actor context as dest_ctx
+| where isnotnull(src_actor) OR isnotnull(dest_actor)
+| convert ctime(first) ctime(last)
+
+``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
+index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+| eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
+| stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
+| convert ctime(first) ctime(last)
+| sort - count
+
+``` ===== H03: Machine-speed web bursts with high error rate (behavioural, framework-agnostic) =====
+    >= 60 requests in 30 s from one source with >= 50 % 4xx/5xx and many distinct paths. Tune thresholds. ```
+| tstats summariesonly=false count from datamodel=Web by _time span=30s Web.src Web.dest Web.status Web.uri_path
+| rename Web.* as *
+| eval err=if(status>=400,1,0)
+| stats sum(count) as reqs sum(eval(err*count)) as errs dc(uri_path) as paths by _time src dest
+| eval err_rate=round(errs/reqs*100,1)
+| where reqs>=60 AND err_rate>=50 AND paths>=30
+| sort - reqs
+
+``` ===== H04: Web server or database process spawning shell / downloader ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
+    from datamodel=Endpoint.Processes
+    where Processes.parent_process_name IN ("w3wp.exe","sqlservr.exe","tomcat*.exe","java.exe","httpd.exe","nginx.exe","php-cgi.exe","mysqld.exe","php-fpm*","node.exe")
+      Processes.process_name IN ("cmd.exe","powershell.exe","pwsh.exe","curl.exe","certutil.exe","bitsadmin.exe","whoami.exe","sh","bash","curl","wget","nc","ncat")
+    by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
+| rename Processes.* as *
+| convert ctime(first)
+
+``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
+    from datamodel=Endpoint.Processes
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+        OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
+        OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
+    by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
+| rename Processes.* as *
+
+| tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Filesystem
+    where (Filesystem.file_name="artex-probe-*" OR Filesystem.file_name IN ("cl1217.jsp","f1219a.jsp","z1219.jsp","graphics-hook-filter64.dll","graphics-hook_config.bin")
+        OR Filesystem.file_path="*\\ProgramData\\artx5v\\*" OR Filesystem.file_path="*\\Windows\\Temp\\artx_*" OR Filesystem.file_path="*\\Users\\Public\\artx*" OR Filesystem.file_path="/tmp/zz*.jsp")
+    by Filesystem.dest Filesystem.file_path Filesystem.file_name Filesystem.process_name
+| rename Filesystem.* as *
+
+``` ===== H06: Known ARTEX-campaign file hashes ===== ```
+| tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Processes
+    where Processes.process_hash IN ("*49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068*","*3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4*","*364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab*","*d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573*","*527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5*")
+    by Processes.dest Processes.process_path Processes.process_hash
+| rename Processes.* as *
+
+``` ===== H07: Masquerading svchost.exe / msdtc.exe outside System32 ===== ```
+| tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Processes
+    where Processes.process_name IN ("svchost.exe","msdtc.exe") NOT Processes.process_path IN ("C:\\Windows\\System32\\*","C:\\Windows\\SysWOW64\\*","C:\\Windows\\WinSxS\\*")
+    by Processes.dest Processes.process_path Processes.parent_process_name Processes.process_hash
+| rename Processes.* as *
+
+``` ===== H08: Password-spray burst (Entra ID / O365 via Splunk Add-on for Microsoft Cloud Services) =====
+    Microsoft saw up to 2,900 failed sign-ins a minute from Storm-0940. ```
+index=* sourcetype IN ("azure:aad:signin","o365:management:activity") (status.errorCode!=0 OR ResultStatus="Failed" OR Operation="UserLoginFailed")
+| eval ip=coalesce(ipAddress, ClientIP, src_ip), user=coalesce(userPrincipalName, UserId, user)
+| bin _time span=1m
+| stats count as fails dc(user) as users by _time ip
+| where fails>=50 AND users>=10
+| lookup artex_iocs.csv indicator as ip OUTPUT actor
+| sort - fails
+
+``` ===== H09: SQL Server Agent failed jobs named zz* (Huntress) ===== ```
+index=* (sourcetype="WinEventLog:Application" OR sourcetype="XmlWinEventLog:Application") EventCode=208 SourceName="*SQLSERVERAGENT*" "zz201_"
+| stats count min(_time) as first values(Message) as msg by host
+| convert ctime(first)
+
+``` ===== H10: Server-tier egress to webhook.site, OOB DNS, LLM APIs and resellers ===== ```
+| tstats summariesonly=false count min(_time) as first from datamodel=Network_Resolution
+    where (DNS.query="*webhook.site" OR DNS.query="*.dnslog.cn" OR DNS.query="*.oast.*" OR DNS.query="*.interact.sh" OR DNS.query="*xcai.pro"
+        OR DNS.query IN ("api.deepseek.com","open.bigmodel.cn","api.x.ai","api.anthropic.com","api.openai.com","api.db-ip.com"))
+    by DNS.src DNS.query
+| rename DNS.* as *
+``` Filter src to your server subnets: | search src IN (10.10.*, ...) ```
+
+``` ===== H11: AWS permission-check burst (GTIG: 27 checks in 23 s) ===== ```
+index=* sourcetype="aws:cloudtrail" (eventName IN ("GetCallerIdentity","SimulatePrincipalPolicy","ListAttachedUserPolicies","GetAccountAuthorizationDetails") OR errorCode IN ("AccessDenied","UnauthorizedOperation","Client.UnauthorizedOperation") OR requestParameters.dryRun="true")
+| bin _time span=30s
+| stats count dc(eventName) as apis dc(eventSource) as services values(eventName) as calls by _time userIdentity.arn sourceIPAddress userAgent
+| where count>=20 AND apis>=8
+| sort - count
+
+``` ===== H12: Exposed ARTEX console on your estate (web response / scanner data) ===== ```
+index=* ("ARTEX — Autonomous Penetration Testing Console" OR "artex-update-check" OR "X-Keenable-Title")
+| stats count min(_time) as first by host src dest sourcetype

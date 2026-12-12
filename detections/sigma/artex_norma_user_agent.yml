@@ -1,0 +1,20 @@
+title: ARTEX Norma Web-Fetch User-Agent
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f02
+status: experimental
+description: Detects the norma/* User-Agent used by the agents' built-in web-fetch tool.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|startswith: 'norma/'
+    condition: selection
+falsepositives:
+    - Other tools built on the norma SDK
+level: medium

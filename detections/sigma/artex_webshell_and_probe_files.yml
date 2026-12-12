@@ -1,0 +1,37 @@
+title: ARTEX Probe Files and JSP Webshell Names
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f03
+status: experimental
+description: Detects creation of file names left by ARTEX upload/capability tests and short-lived JSP webshells seen in ARTEX intrusions.
+references:
+    - https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: file_event
+detection:
+    selection_probe:
+        TargetFilename|contains: 'artex-probe-'
+    selection_jsp:
+        TargetFilename|endswith:
+            - '\cl1217.jsp'
+            - '\f1219a.jsp'
+            - '\z1219.jsp'
+            - '/cl1217.jsp'
+            - '/f1219a.jsp'
+            - '/z1219.jsp'
+    selection_zz:
+        TargetFilename|startswith: '/tmp/zz'
+        TargetFilename|endswith: '.jsp'
+    selection_artx:
+        TargetFilename|contains:
+            - '\Windows\Temp\artx_'
+            - '\Users\Public\artx'
+            - '\ProgramData\artx5v\'
+    condition: 1 of selection_*
+falsepositives:
+    - Authorised penetration tests using ARTEX
+level: high

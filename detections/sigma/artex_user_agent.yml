@@ -1,0 +1,29 @@
+title: ARTEX Agentic Framework User-Agent
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f01
+status: experimental
+description: Detects HTTP requests whose User-Agent carries a default or self-identifying ARTEX string. High fidelity, low coverage (forks can change it). Confirm against authorised pentests.
+references:
+    - https://www.ic3.gov/PSA/2026/PSA261205
+    - https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://github.com/BaaRai/ARTEX/blob/7faef393b5661a765e2e12991f40490f65dfa2c6/config/task_user_agents.go
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|contains:
+            - 'artex-'
+            - 'ARTEX-'
+            - 'ARTeX'
+            - 'artex-enrich/'
+            - 'ReconProbe/'
+    condition: selection
+falsepositives:
+    - Authorised penetration tests using ARTEX
+level: high

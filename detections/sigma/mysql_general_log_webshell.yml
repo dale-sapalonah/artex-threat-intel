@@ -1,0 +1,21 @@
+title: MySQL general_log File Pointed at Web Path (Webshell Write)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f0b
+status: experimental
+description: ARTEX agents wrote JSP webshells by repointing MySQL general_log_file into the web root (GTIG). Detects the SQL in database query/audit logs or command lines.
+references:
+    - https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    product: mysql
+    service: audit
+detection:
+    keywords:
+        - 'SET GLOBAL general_log_file'
+    condition: keywords
+falsepositives:
+    - DBA log rotation (check the target path is not web-served)
+level: high

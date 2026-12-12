@@ -1,0 +1,146 @@
+// ARTEX hunting pack: Microsoft Sentinel and Defender XDR (TLP:CLEAR)
+// Lookback: from 2026-08-01. Tables noted per query. Run each block separately.
+// The IOC list loads straight from this repo. If the repo is private, paste the values in instead.
+
+// ===== K00: IOC loader (reuse in other queries) =====
+let ArtexIOCs = externaldata(indicator:string, type:string, actor:string, context:string, confidence:string, sources:string, first_seen:string)
+    [@"https://raw.githubusercontent.com/dale-sapalonah/artex-threat-intel/main/iocs/iocs.csv"]
+    with (format="csv", ignoreFirstRecord=true);
+ArtexIOCs | summarize count() by type
+
+// ===== K01 (Sentinel): Sign-ins from ARTEX IOC IPs, interactive and service principal =====
+let ArtexIPs = externaldata(indicator:string, type:string, actor:string, context:string, confidence:string, sources:string, first_seen:string)
+    [@"https://raw.githubusercontent.com/dale-sapalonah/artex-threat-intel/main/iocs/iocs.csv"]
+    with (format="csv", ignoreFirstRecord=true) | where type == "ipv4" | project IPAddress = indicator, actor, context;
+union isfuzzy=true
+    (SigninLogs | extend Kind="User"),
+    (AADNonInteractiveUserSignInLogs | extend Kind="NonInteractive"),
+    (AADServicePrincipalSignInLogs | extend Kind="ServicePrincipal", UserPrincipalName = ServicePrincipalName)
+| where TimeGenerated > datetime(2026-08-01)
+| join kind=inner ArtexIPs on IPAddress
+| summarize Attempts=count(), Success=countif(ResultType == "0"), Users=make_set(UserPrincipalName, 50), Apps=make_set(AppDisplayName, 20),
+    First=min(TimeGenerated), Last=max(TimeGenerated) by IPAddress, actor, context, Kind
+| order by Success desc, Attempts desc
+
+// ===== K02 (Sentinel): Password-spray burst (Storm-0940 peaked at 2,900 failures/min) =====
+SigninLogs
+| where TimeGenerated > ago(30d)
+| where ResultType in ("50126","50053","50055","50056","50057","50076","530032")
+| summarize Fails=count(), Users=dcount(UserPrincipalName), UAs=make_set(UserAgent, 10) by IPAddress, bin(TimeGenerated, 1m)
+| where Fails >= 50 and Users >= 10
+| order by Fails desc
+
+// ===== K03 (Sentinel): One IP authenticating as many service principals / apps (OAuth supply-chain pivot) =====
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(30d)
+| summarize SPs=dcount(ServicePrincipalId), Apps=make_set(ServicePrincipalName, 25), Resources=dcount(ResourceDisplayName), Events=count()
+    by IPAddress, bin(TimeGenerated, 10m)
+| where SPs >= 3 or Resources >= 5
+| order by SPs desc
+
+// ===== K04 (Sentinel): Same identity adds app credential AND assigns a role within 1 hour (T1098.001 + T1098.003) =====
+let Creds = AuditLogs
+    | where OperationName has_any ("Add service principal credentials", "Update application – Certificates and secrets management", "Add application credentials")
+    | extend Actor = coalesce(tostring(InitiatedBy.app.servicePrincipalId), tostring(InitiatedBy.user.userPrincipalName)),
+             Target = tostring(TargetResources[0].displayName)
+    | project CredTime=TimeGenerated, Actor, CredTarget=Target, CredOp=OperationName;
+let Roles = AuditLogs
+    | where OperationName has_any ("Add member to role", "Add eligible member to role", "Add app role assignment to service principal")
+    | extend Actor = coalesce(tostring(InitiatedBy.app.servicePrincipalId), tostring(InitiatedBy.user.userPrincipalName)),
+             Role = tostring(TargetResources[0].modifiedProperties[1].newValue), RoleTarget = tostring(TargetResources[0].displayName)
+    | project RoleTime=TimeGenerated, Actor, Role, RoleTarget;
+Creds | join kind=inner Roles on Actor
+| where abs(datetime_diff("minute", RoleTime, CredTime)) <= 60
+| project CredTime, RoleTime, Actor, CredTarget, CredOp, Role, RoleTarget
+
+// ===== K05 (Sentinel): ConnectWise app IDs abused by Storm-0940: review all activity =====
+let CWApps = dynamic(["506e08f9-6e9a-4da4-942b-a099a03644ae","24205314-2b89-4e07-a2a4-579e898a5640","0de14c77-b9b0-4137-9360-34878a929827"]);
+AADServicePrincipalSignInLogs
+| where TimeGenerated > datetime(2026-08-01) and AppId in (CWApps)
+| summarize Events=count(), IPs=make_set(IPAddress, 50), Resources=make_set(ResourceDisplayName, 20), First=min(TimeGenerated), Last=max(TimeGenerated) by AppId, ServicePrincipalName
+// Pivot: unusual IPs vs your baseline, any IP in the IOC list, Graph calls after 2026-10-01.
+
+// ===== K06 (Sentinel): ArtexProbe accounts and rapid account creation =====
+AuditLogs
+| where TimeGenerated > datetime(2026-08-01)
+| where OperationName in ("Add user", "Add service principal", "Add application")
+| extend Target = tostring(TargetResources[0].userPrincipalName), TargetName = tostring(TargetResources[0].displayName),
+         Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| where Target has "artex" or TargetName has "artex" or Target has "ArtexProbe" or TargetName has "ArtexProbe"
+| project TimeGenerated, OperationName, Actor, Target, TargetName
+
+// ===== K07 (Sentinel): Key Vault bulk secret reads (T1555.006) =====
+AzureDiagnostics
+| where TimeGenerated > ago(30d) and ResourceProvider == "MICROSOFT.KEYVAULT" and OperationName in ("SecretGet","SecretList","KeyGet","CertificateGet")
+| summarize Reads=count(), Secrets=dcount(id_s), Vaults=dcount(Resource) by CallerIPAddress, identity_claim_appid_g, bin(TimeGenerated, 5m)
+| where Secrets >= 15
+| order by Secrets desc
+
+// ===== K08 (Sentinel): ARM deployments/validate sweep (GTIG: 11 resource types in 8 s) =====
+AzureActivity
+| where TimeGenerated > ago(30d)
+| where OperationNameValue has "deployments/validate" or (OperationNameValue endswith "/action" and ActivityStatusValue == "Failure")
+| summarize Ops=count(), Types=dcount(ResourceProviderValue), List=make_set(OperationNameValue, 20) by Caller, CallerIpAddress, bin(TimeGenerated, 30s)
+| where Ops >= 10 and Types >= 5
+
+// ===== K09 (Sentinel, IIS/WAF): ARTEX user-agents and machine-speed error bursts =====
+W3CIISLog
+| where TimeGenerated > datetime(2026-08-01)
+| summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe") or csUserAgent startswith "norma/"),
+    UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
+| where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
+| order by ArtexUA desc, Reqs desc
+
+// ===== K10 (Defender XDR): Web/DB server process spawning shells or downloaders =====
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("w3wp.exe","sqlservr.exe","tomcat9.exe","tomcat.exe","java.exe","httpd.exe","nginx.exe","php-cgi.exe","mysqld.exe","node.exe")
+| where FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","curl.exe","certutil.exe","bitsadmin.exe","whoami.exe","bash","sh","curl","wget")
+| summarize Count=count(), Cmds=make_set(ProcessCommandLine, 25), First=min(Timestamp) by DeviceName, InitiatingProcessFileName, FileName, AccountName
+| order by Count desc
+
+// ===== K11 (Defender XDR): ARTEX marker commands, paths and binaries =====
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex")
+    or ProcessCommandLine matches regex @"(?i)\\artx_|\\Users\\Public\\artx"
+| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
+
+// ===== K12 (Defender XDR): ARTEX file artifacts and known hashes =====
+let Hashes = dynamic(["49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068","3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4",
+    "364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab","d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
+    "527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5"]);
+DeviceFileEvents
+| where Timestamp > datetime(2026-08-01)
+| where SHA256 in (Hashes)
+    or FileName startswith "artex-probe-" or FileName in~ ("cl1217.jsp","f1219a.jsp","z1219.jsp","graphics-hook-filter64.dll","graphics-hook_config.bin")
+    or FolderPath has_any (@"\ProgramData\artx5v\", @"\Windows\Temp\artx_", @"\Users\Public\artx")
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine
+
+// ===== K13 (Defender XDR): svchost.exe / msdtc.exe running outside System32 =====
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("svchost.exe","msdtc.exe")
+| where not(FolderPath startswith @"C:\Windows\System32\" or FolderPath startswith @"C:\Windows\SysWOW64\" or FolderPath startswith @"C:\Windows\WinSxS\")
+| project Timestamp, DeviceName, FolderPath, SHA256, InitiatingProcessFileName, ProcessCommandLine
+
+// ===== K14 (Defender XDR): Server egress to webhook.site, OOB DNS, LLM APIs and resellers =====
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any ("webhook.site","dnslog.cn","oast.fun","oast.pro","oast.live","interact.sh","xcai.pro","api.deepseek.com","open.bigmodel.cn","api.x.ai","api.db-ip.com")
+| join kind=leftouter (DeviceInfo | summarize arg_max(Timestamp, DeviceType, OSPlatform) by DeviceId) on DeviceId
+| where DeviceType == "Server" or InitiatingProcessFileName in~ ("w3wp.exe","sqlservr.exe","java.exe","curl.exe","powershell.exe")
+| summarize Hits=count(), Urls=make_set(RemoteUrl, 20), First=min(Timestamp) by DeviceName, InitiatingProcessFileName
+
+// ===== K15 (Defender XDR): Defender ArtexAI behaviour detection =====
+AlertEvidence
+| where Timestamp > datetime(2026-08-01)
+| where Title has "ArtexAI" or ThreatFamily has "ArtexAI"
+| summarize by Timestamp, AlertId, Title, DeviceName, FileName, SHA256
+
+// ===== K16 (Defender XDR): SQL Server Agent zz* job failures surfaced via MDE =====
+DeviceEvents
+| where Timestamp > datetime(2026-08-01)
+| where AdditionalFields has "zz201_"
+| project Timestamp, DeviceName, ActionType, AdditionalFields

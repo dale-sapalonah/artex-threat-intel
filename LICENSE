@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 artex-threat-intel contributors
+
+The contents of this repository (threat intelligence, indicators, documentation and
+detection logic) are licensed under the Creative Commons Attribution 4.0 International
+License. You may share and adapt the material for any purpose, including commercially,
+provided you give appropriate credit, link to the license, and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Indicators and excerpts attributed to third-party sources remain subject to those
+sources' terms; see iocs/sources.csv for original publications.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
