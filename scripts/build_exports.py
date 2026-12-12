@@ -49,6 +49,7 @@ def stix_pattern(r):
         "x509-cn": f"[x509-certificate:subject LIKE '%CN={esc}%']",
         "x509-sha256": f"[x509-certificate:hashes.'SHA-256' = '{esc}']",
         "filename": f"[file:name = '{esc}']",
+        "uri-path": f"[url:value LIKE '%{esc}%']",
         "user-agent": f"[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' LIKE '%{esc}%']",
     }.get(t)
 
@@ -119,20 +120,34 @@ def main():
             f.write(f"# ARTEX community IOCs ({', '.join(types)}), high+medium confidence. Generated {now}.\n")
             f.write("# Network IOCs are short-lived and may be reassigned: hunt first, block with care.\n")
             f.write("\n".join(vals) + "\n")
+    low_ips = sorted({r["indicator"] for r in iocs if r["type"] == "ipv4" and r["confidence"] == "low"})
+    with open(os.path.join(bl, "ipv4-hunt-low.txt"), "w") as f:
+        f.write(f"# ARTEX-related IPs at LOW confidence (mostly exposed ARTEX consoles from Talos/ReversingLabs scans). Generated {now}.\n")
+        f.write("# HUNT ONLY: match against logs for context. Do not block; exposure is not proof of misuse.\n")
+        f.write("\n".join(low_ips) + "\n")
 
     # Markdown table
+    tier_of = {k: v.get("tier", "?") for k, v in sources.items()}
     order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "entra-app-id", "filename", "filename-pattern",
-             "path", "account-pattern", "sql-agent-job", "intent-id", "docker-image", "av-detection", "ipv4"]
+             "path", "account-pattern", "sql-agent-job", "intent-id", "docker-image", "av-detection", "uri-path", "s3-key", "banner-sha1", "ipv4"]
     lines = ["# ARTEX IOC table", "", f"_Generated {now} from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._", "",
-             f"**{len(iocs)} indicators.** Every row is traceable to at least one primary source listed in [sources.csv](sources.csv).", ""]
+             f"**{len(iocs)} indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.", ""]
     for t in order:
         rows = [r for r in iocs if r["type"] == t]
         if not rows:
             continue
-        lines += [f"## {t} ({len(rows)})", "", "| Indicator | Actor | Context | Confidence | Sources |", "|---|---|---|---|---|"]
+        hidden = 0
+        if t == "ipv4":
+            hidden = sum(1 for r in rows if r["confidence"] == "low")
+            rows = [r for r in rows if r["confidence"] != "low"]
+        lines += [f"## {t} ({len(rows) + hidden})", ""]
+        if hidden:
+            lines += [f"_{hidden} low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._", ""]
+        lines += ["| Indicator | Actor | Context | Confidence | Sources (tier) |", "|---|---|---|---|---|"]
         for r in rows:
             v = defang(r["indicator"], t).replace("|", "\\|")
-            lines.append(f"| `{v}` | {r['actor']} | {r['context']} | {r['confidence']} | {r['sources'].replace(';', ', ')} |")
+            src = ", ".join(f"{x} (T{tier_of.get(x, '?')})" for x in r["sources"].split(";"))
+            lines.append(f"| `{v}` | {r['actor']} | {r['context']} | {r['confidence']} | {src} |")
         lines.append("")
     with open(os.path.join(IOC_DIR, "IOCS.md"), "w") as f:
         f.write("\n".join(lines))

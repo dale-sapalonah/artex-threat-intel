@@ -1,0 +1,22 @@
+title: IIS Worker Process Creates ASPX File (ARTEX-family Webshell)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f0d
+status: experimental
+description: w3wp.exe writing .aspx files, as seen when the AntiFox ARTEX-family fork dropped pwn*.aspx webshells in upload directories (Arctic Wolf).
+references:
+    - https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\w3wp.exe'
+        TargetFilename|endswith: '.aspx'
+    condition: selection
+falsepositives:
+    - Application deployments that run inside the worker process (rare; baseline)
+level: high

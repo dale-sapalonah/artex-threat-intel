@@ -1,0 +1,21 @@
+title: Azure Run Command Executed on a VM
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f0f
+status: experimental
+description: Azure Run Command used in the ARTEX vs Mizan Chain lab to copy NTDS from a domain controller as SYSTEM. Prioritise hits on DCs, CAs and Tier-0 VMs.
+references:
+    - https://agenticir.si/research/artex-vs-mizan-chain
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.execution
+    - attack.t1651
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        operationName: 'MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION'
+    condition: selection
+falsepositives:
+    - Legitimate admin use (correlate with change tickets)
+level: medium

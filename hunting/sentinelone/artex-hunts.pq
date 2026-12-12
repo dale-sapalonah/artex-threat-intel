@@ -75,3 +75,9 @@ event.type = 'Process Creation'
 | group n = count(), distinct_cmds = estimate_distinct(tgt.process.cmdline) by endpoint.name, src.process.uid, src.process.name, bucket
 | filter n >= 25 and distinct_cmds >= 10
 | sort -n
+
+// ===== S12: w3wp.exe writing .aspx / PowerShell parsing web.config (Arctic Wolf, AntiFox fork) =====
+( event.category = 'file' and src.process.name = 'w3wp.exe' and tgt.file.name contains:anycase '.aspx' )
+  or ( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('WebConfigurationManager','WebConfigurationFileMap','VirtualDirectoryMapping','ConnectionStrings.ConnectionStrings') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.file.path, tgt.process.cmdline
+| sort -event.time
