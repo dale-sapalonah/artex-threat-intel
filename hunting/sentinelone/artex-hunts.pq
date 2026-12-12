@@ -1,4 +1,5 @@
 // ARTEX hunting pack: SentinelOne Singularity Data Lake / Deep Visibility PowerQuery (S1QL v2). TLP:CLEAR.
+// PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
 // Paste one block at a time into Event Search (PowerQuery mode). Set the time range: start 2026-08-01 for retro hunts.
 // Field names follow the S1 OCSF-aligned schema (src.process.*, tgt.process.*, tgt.file.*, event.dns.request, dst.ip.address).
 
@@ -75,3 +76,9 @@ event.type = 'Process Creation'
 | group n = count(), distinct_cmds = estimate_distinct(tgt.process.cmdline) by endpoint.name, src.process.uid, src.process.name, bucket
 | filter n >= 25 and distinct_cmds >= 10
 | sort -n
+
+// ===== S12: w3wp.exe writing .aspx / PowerShell parsing web.config (Arctic Wolf, AntiFox fork) =====
+( event.category = 'file' and src.process.name = 'w3wp.exe' and tgt.file.name contains:anycase '.aspx' )
+  or ( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('WebConfigurationManager','WebConfigurationFileMap','VirtualDirectoryMapping','ConnectionStrings.ConnectionStrings') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.file.path, tgt.process.cmdline
+| sort -event.time

@@ -1,5 +1,6 @@
-# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-12T22:31:45Z.
+# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-12T22:42:46Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
+artex-hqheizfk.invalid
 direct.xcai.pro
 fofoapi.com
 nginxmysql.com
@@ -7,3 +8,4 @@ sqlserver-sqlite.com
 u6ud2s.dnslog.cn
 www.ddduuuppp.com
 xcai.pro
+zeofast.cn

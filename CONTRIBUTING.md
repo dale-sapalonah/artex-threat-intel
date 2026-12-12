@@ -11,6 +11,10 @@ Every indicator and claim must trace to a **credible, citable source**. In order
 3. **Primary artifacts**: the ARTEX source code itself, or your own first-hand incident data (say so explicitly).
 4. Smaller vendors and blogs are accepted **only as corroboration** of 1 to 3, and are labelled as such.
 
+Each source in `iocs/sources.csv` carries a `tier` (1 to 4) matching this list. Tier 4 sources may appear only alongside a tier 1 to 3 source for the same value, never alone in the blocklists.
+
+Community projects are catalogued in [`community/`](community/README.md). Use them to find original reports, and import from those reports.
+
 **Not accepted:** AI-generated summaries, uncited social media posts, or "copied from another feed" without the original source. If you can't link to it, it doesn't go in.
 
 ## Adding IOCs

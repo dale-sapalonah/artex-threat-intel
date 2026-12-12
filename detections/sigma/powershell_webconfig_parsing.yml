@@ -1,0 +1,25 @@
+title: PowerShell Parsing web.config Connection Strings (ARTEX-family Post-Exploitation)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f0e
+status: experimental
+description: PowerShell using .NET configuration classes to read web.config connection strings and app settings after webshell access (Arctic Wolf, AntiFox).
+references:
+    - https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md
+author: artex-threat-intel community
+date: 2026-12-12
+tags:
+    - attack.credential-access
+    - attack.t1552.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains:
+            - 'WebConfigurationManager'
+            - 'WebConfigurationFileMap'
+            - 'VirtualDirectoryMapping'
+            - 'ConnectionStrings.ConnectionStrings'
+    condition: selection
+falsepositives:
+    - Admin scripts that audit IIS configuration
+level: high

@@ -1,8 +1,10 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-12T22:31:45Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-12T22:42:46Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARTEX-Assessment/1.0
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
+Mozilla/5.0 (ARTEX)
+Mozilla/5.0 (spa-api-recon
 Mozilla/5.0 ARTeX
 ReconProbe/1.0
 artex-audit/1.0

@@ -1,4 +1,5 @@
 ``` ARTEX hunting pack for Splunk (TLP:CLEAR)
+   PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
     Lookback: start at 2026-08-01 (earliest malicious ARTEX use reported by GTIG/FBI).
     Field names follow CIM where possible. Adjust index/sourcetype macros to your environment.
     IOC lookups: upload iocs/blocklists/*.txt as lookups, or use the CSV:
@@ -101,3 +102,24 @@ index=* sourcetype="aws:cloudtrail" (eventName IN ("GetCallerIdentity","Simulate
 ``` ===== H12: Exposed ARTEX console on your estate (web response / scanner data) ===== ```
 index=* ("ARTEX — Autonomous Penetration Testing Console" OR "artex-update-check" OR "X-Keenable-Title")
 | stats count min(_time) as first by host src dest sourcetype
+
+``` ===== H13: CloudWatch FilterLogEvents sweep with limit=1000 (Datadog Security Labs) ===== ```
+index=* sourcetype="aws:cloudtrail" eventName="FilterLogEvents"
+| bin _time span=10m
+| stats count values(requestParameters.filterPattern) as patterns values(requestParameters.limit) as limits by _time userIdentity.arn sourceIPAddress
+| where count>=20
+
+``` ===== H14: Cognito self-signup followed by credential exchange and discovery (Datadog) ===== ```
+index=* sourcetype="aws:cloudtrail" (eventName IN ("SignUp","InitiateAuth","GetId","GetCredentialsForIdentity") OR (userIdentity.type="AssumedRole" userIdentity.arn="*CognitoIdentityCredentials*" eventName IN ("ListBuckets","ListSecrets","DescribeParameters","ListFunctions20150331")))
+| stats count values(eventName) as events min(_time) as first max(_time) as last by sourceIPAddress
+| where mvcount(events)>=3
+| convert ctime(first) ctime(last)
+
+``` ===== H15: ARTEX placeholder probe paths and keys (Wiz, Datadog) ===== ```
+index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz" OR "artex-hqheizfk.invalid" OR "%ARTEX_PROBE_UNSET%")
+| stats count min(_time) as first by sourcetype src_ip host
+| convert ctime(first)
+
+``` ===== H16: Azure Run Command against servers (Mizan Chain lab) ===== ```
+index=* sourcetype="azure:monitor:activity" operationName.value="Microsoft.Compute/virtualMachines/runCommand/action"
+| stats count min(_time) as first by caller callerIpAddress resourceId

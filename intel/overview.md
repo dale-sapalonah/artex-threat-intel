@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-12. TLP:CLEAR._
+_Last reviewed: 2026-12-12 (community-source review added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -29,11 +29,26 @@ The FBI, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no new expl
 | Unnamed (Sophos CTU) | Unknown (three hypotheses) | Exposed ARTEX host, financial targeting from 9 Oct to 11 Nov 2026, AdaptixC2 as `msdtc.exe` | Sophos CTU |
 | Onyx Sleet, Pearl Sleet (DPRK), Crystal Typhoon, Salt Typhoon (PRC) | State-backed | Microsoft says these actors have **integrated ARTEX into their tooling**, but it ties **no campaign or IOCs** to them | Microsoft 25 Nov |
 
+## Forks and related frameworks
+
+ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
+
+## Cloud behaviour (AWS)
+
+Datadog Security Labs (9 Nov 2026) saw ARTEX:
+- start with **anonymous S3 reads**;
+- use stolen long-term keys mainly for **CloudWatch `FilterLogEvents` sweeps** with `limit=1000`, searching for company names, `password`, `AKIA` and storage links;
+- **self-register in public Cognito user pools**, exchange the tokens for AWS credentials (`CognitoIdentityCredentials`) and run discovery such as `ListBuckets`, `ListSecrets` and `DescribeParameters`.
+
+Wiz (22 Oct 2026) documents the identity-provider playbook: SSO and OAuth probing (alg=none JWTs, invalid `state`), password-reset abuse, Cognito `SignUp`/`ForgotPassword`, and the placeholder 404 path `/zzz-nonexistent-xyz123`.
+
 ## Exposure
 
 SentinelOne counted at least 2,500 systems that host or have hosted ARTEX panels, with 1,608 live and public (13 Nov 2026). The console listens on **8787/tcp** by default (source code; SentinelOne also saw panels on 8787 and 878). Find exposed consoles by the page title `ARTEX — Autonomous Penetration Testing Console`, by favicon mmh3 `-576220750`, or by the default TLS certificate SHA-256 `C7A884AF…A60842` with issuer `O=ARTEX`.
 
 ## Detection philosophy
+
+**ARTEX is not a C2 implant.** It has no beacon or jitter to signature. It automates well-known tools at machine speed. Full guide: [How to detect ARTEX](how-to-detect-artex.md).
 
 String IOCs are easy to strip in a fork, and network IOCs churn through proxies and VPNs. The FBI warns that its IPs may be reassigned. Build long-term detection on **behaviour** that every agentic framework shares:
 
@@ -54,6 +69,10 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 - The CISA alert of 30 Nov 2026 could not be retrieved for this release. It will be added when it can be verified.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
 - **VAPOR PANDA scale:** CrowdStrike's 29 Oct post says more than 200 orgs in at least 14 countries. Some secondary reporting cites about 290 orgs in nearly 60 countries. That figure is not confirmed from a primary source here.
+
+## Lab evidence
+
+A full ARTEX run against a purpose-built Azure, AD and Entra environment (Renzon Cruz, "Mizan Chain", 6 Dec 2026, community source) went from one prompt to **Entra Global Admin in 4 h 14 m**. Data left in about 30 seconds, and the first alert came at 3.5 minutes. The run used AD CS (ESC1-like), Azure Run Command on the DC and Kubernetes Secrets. See [community/mizan-chain-lab.md](../community/mizan-chain-lab.md).
 
 ## What was deliberately left out
 

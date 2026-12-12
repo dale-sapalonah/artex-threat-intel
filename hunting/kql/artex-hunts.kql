@@ -1,4 +1,5 @@
 // ARTEX hunting pack: Microsoft Sentinel and Defender XDR (TLP:CLEAR)
+// PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
 // Lookback: from 2026-08-01. Tables noted per query. Run each block separately.
 // The IOC list loads straight from this repo. If the repo is private, paste the values in instead.
 
@@ -144,3 +145,31 @@ DeviceEvents
 | where Timestamp > datetime(2026-08-01)
 | where AdditionalFields has "zz201_"
 | project Timestamp, DeviceName, ActionType, AdditionalFields
+
+// ===== K17 (Sentinel): Azure Run Command against domain controllers / CAs (Mizan Chain lab: NTDS copy via Run Command) =====
+AzureActivity
+| where TimeGenerated > datetime(2026-08-01)
+| where OperationNameValue =~ "Microsoft.Compute/virtualMachines/runCommand/action" or OperationNameValue has "runCommands/write"
+| extend VM = tostring(split(_ResourceId, "/")[-1])
+| summarize Runs=count(), First=min(TimeGenerated), Last=max(TimeGenerated) by Caller, CallerIpAddress, VM
+// Prioritise VMs that are DCs, CAs or Tier-0; any Run Command there outside change windows is critical.
+
+// ===== K18 (Sentinel): AD CS certificate issued where requester and subject differ (ESC1-style, Mizan Chain lab) =====
+SecurityEvent
+| where TimeGenerated > datetime(2026-08-01) and EventID == 4887
+| extend Requester = extract(@"Requester:\s+(\S+)", 1, EventData), Subject = extract(@"Subject:\s+([^\r\n<]+)", 1, EventData)
+| where isnotempty(Subject) and Subject !has Requester
+| project TimeGenerated, Computer, Requester, Subject, EventData
+
+// ===== K19 (Sentinel/AWS connector): CloudWatch FilterLogEvents sweep with limit=1000 (Datadog Security Labs) =====
+AWSCloudTrail
+| where TimeGenerated > datetime(2026-08-01) and EventName == "FilterLogEvents"
+| extend Limit = tostring(parse_json(RequestParameters).limit), Pattern = tostring(parse_json(RequestParameters).filterPattern)
+| summarize Calls=count(), Patterns=make_set(Pattern, 25), Limits=make_set(Limit) by UserIdentityArn, SourceIpAddress, bin(TimeGenerated, 10m)
+| where Calls >= 20
+
+// ===== K20 (Defender XDR): w3wp.exe writing .aspx files / PowerShell parsing web.config (Arctic Wolf, AntiFox) =====
+union
+  (DeviceFileEvents | where Timestamp > ago(30d) and InitiatingProcessFileName =~ "w3wp.exe" and FileName endswith ".aspx" | extend Signal="w3wp wrote aspx"),
+  (DeviceProcessEvents | where Timestamp > ago(30d) and ProcessCommandLine has_any ("WebConfigurationManager","WebConfigurationFileMap","VirtualDirectoryMapping","ConnectionStrings.ConnectionStrings") | extend Signal="web.config parsing")
+| project Timestamp, DeviceName, Signal, FolderPath, FileName, InitiatingProcessFileName, ProcessCommandLine
