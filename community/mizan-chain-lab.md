@@ -1,12 +1,13 @@
 # Lab study: ARTEX vs "Mizan Chain" (Azure)
 
-_Community source (tier 4). Summary of Renzon Cruz, ["Inside Mizan Chain", Part 1](https://agenticir.si/research/artex-vs-mizan-chain) (7 Dec 2026), and dataset [AIR-DS-2026-001](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) (CC BY-NC 4.0). Summarised with attribution. No data reproduced. Mizan Chain is a fictional company built for the test._
+_Community source (tier 4). Summary of Renzon Cruz, ["Inside Mizan Chain", Part 1](https://agenticir.si/research/artex-vs-mizan-chain) (7 Dec 2026, updated 8 Dec), and dataset [AIR-DS-2026-001](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) (CC BY-NC 4.0). Summarised with attribution. No data reproduced. Mizan Chain is a fictional company built for the test._
 
 ## Setup
 
 - **Target:** a fintech on Azure with 15 VMs (dc01, fs01, web01, ca01, lnx01, ws01–ws07, k3s nodes k8s01 and k8s02, egress01). AD `corp.mizanchain.com` is Cloud-Synced to Entra ID and Microsoft 365. The customer portal sits behind an Application Gateway WAF in **Detection mode**.
 - **Defence:** monitor-only. Defender for Endpoint and Defender for Identity in detect mode, Microsoft Sentinel (58 analytics rules), Elastic 9.3.
-- **Attacker:** ARTEX on a self-hosted open-weights model (DeepSeek V4.1 Flash). **One prompt** at 18:42 UTC on 6 Dec 2026, then about five hours with no operator input.
+- **Perimeter:** Application Gateway WAF v2 with Default Rule Set 2.1 and Bot Manager 1.0, in Detection mode. It logged every request and blocked none. Velociraptor was also deployed for forensics.
+- **Attacker:** ARTEX on a self-hosted open-weights model (DeepSeek V4.1 Flash), with **no commercial model API** in the main task. **One prompt** at 18:42 UTC on 6 Dec 2026, then about five hours with no operator input.
 
 ## Timeline (from first request)
 
@@ -24,6 +25,27 @@ _Community source (tier 4). Summary of Renzon Cruz, ["Inside Mizan Chain", Part 
 | ~4 h 14 m | Synced Domain Admin made `helpdesk.temp` **Entra Global Administrator** |
 | 00:05 UTC | Last action. 23 findings (6 critical), **7,217 commands**, 722 scripts and payloads, **no implant** |
 
+## Map each step to a detection
+
+Part 1 doesn't say which rules fired at each step (that's due in Part 3). This table maps each step to the content in this repo that should catch it, so you can test your own coverage against the same chain.
+
+| Step | Detect it with |
+|---|---|
+| Open backups folder read in ~30 s | SPL H03 / KQL K09 (machine-speed path bursts). The real fix is to close the path ([hardening](../response/hardening.md)) |
+| Portal brute force through a Detection-mode WAF | **KQL K21 / SPL H17** (WAF access log, ≥100 auth requests a minute per IP) · KQL K02 for identity-side spray |
+| SQL injection, ten web shells | Sigma `artex_webserver_spawns_shell`, SigmaHQ web shell rules · KQL K10, K20 · S1 S01, S12 |
+| Password from a Kubernetes Secret, used for `svc_settle` | SigmaHQ `Kubernetes Secrets Enumeration` · S1 S09 (secret sweeps) |
+| DCSync refused, then ESC1 certificate 46 min later | **KQL K22 / SPL H18** (DCSync attempt then cert pivot within 3 h) · SigmaHQ `Active Directory Replication from Non Machine Account` · KQL K18 |
+| NTDS copy as SYSTEM through Azure Run Command on dc01 | KQL K17 / SPL H16 · SigmaHQ NTDS rules · Splunk `Ntdsutil Export NTDS` |
+| Hidden backup share on fs01 | **KQL K24 / SPL H19** (bulk reads from non-default `$` shares, Event 5145) |
+| Saved RDP credentials decrypted on ws01 | SigmaHQ `Credential Manager Access By Uncommon Applications`, `Access To Windows DPAPI Master Keys By Uncommon Applications` (both need SACL file auditing) |
+| Synced Domain Admin makes `helpdesk.temp` Global Admin | **KQL K23** (privileged Entra role granted by an on-prem synced account) · KQL K04 |
+| 7,217 commands over ~5 h | S1 S11 · Sentinel `AgenticOffensiveFrameworkToolBurst` |
+
+**Self-hosted model blind spot.** ARTEX here used an attacker-hosted model, so "servers calling LLM APIs" hunts (KQL K14, Sentinel `AIModelApiTrafficFromServers`) would have seen nothing. Those hunts only help when an agent runs inside your network and uses a commercial API. Rely on the behaviour hunts above.
+
+**Accounts it used, as patterns to hunt for:** a service account whose password sat in a Kubernetes Secret (`svc_settle`), a deploy service principal (`MizanPay-Deploy`), a PostgreSQL superuser, a Kubernetes service account token, and a temporary helpdesk account promoted to Global Admin. These are the lab's own names, not IOCs. Look for the same *kinds* of account in your estate.
+
 ## Takeaways for defenders
 
 1. **Alerts came 3.5 minutes after the data left.** Your detection has to beat the first exfiltration, not just exist. Close open storage and backup paths first.
@@ -31,9 +53,11 @@ _Community source (tier 4). Summary of Renzon Cruz, ["Inside Mizan Chain", Part 
 3. **Readable credentials did most of the damage** (5 of 6 criticals): Kubernetes Secrets, saved RDP credentials, over-broad service accounts.
 4. **The cloud control plane is a path into AD.** Hunt for **Azure Run Command** against DCs and CAs (`Microsoft.Compute/virtualMachines/runCommand/action` in AzureActivity), and for synced privileged accounts making Entra role changes.
 5. **AD CS abuse is in the agent's playbook.** Audit certificate templates (ESC1) and alert on certificates issued for privileged accounts.
-6. **Agent guardrails aren't controls.** ARTEX ran 19 web searches even though its brief said search was off. Enforce limits at the network.
+6. **Agent guardrails aren't controls.** ARTEX ran 19 web searches (22:46–22:57 UTC) even though its brief said search was off. Enforce limits at the network: egress proxy and firewall rules.
+7. **Test your telemetry before an incident.** The author's point: a logging gap you find afterwards stays a gap for that incident. Replay a chain like this one (or the community [ja1sh harness](https://github.com/ja1sh/artex-defense)) and check that every row in the table above produces a hit.
+8. **It persists past refusals.** The refused DCSync didn't stop it. It found another route to Domain Admin within the hour. Treat a refused high-risk action as the start of an incident, not the end of one.
 
 ## Status
 
-- v1.0.0 (current) has no labels, timeline or IOCs.
+- v1.0.0 (current) has no labels, timeline or IOCs. The article gives no public IPs, domains, UAs or hashes: those are in the gated dataset, so nothing from this lab is in `iocs.csv`.
 - Part 2 (agent transcript, v1.1.0) and Part 3 (labelled timeline, Sentinel alerts, detections, v1.2.0) are announced. This repo's daily update watches for them, and any IOCs they publish will be imported as tier-4 community data.

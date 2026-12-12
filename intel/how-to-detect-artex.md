@@ -1,8 +1,8 @@
 # How to detect ARTEX: behaviour first, indicators second
 
-## ARTEX is not Cobalt Strike
+## ARTEX is not a C2 framework
 
-Implants such as Cobalt Strike, Sliver or Brute Ratel have their **own** signatures: a beacon with a sleep-and-jitter pattern, malleable C2 profiles, named pipes, reflective loaders and in-memory artifacts. You can write rules for the implant itself.
+C2 frameworks such as Cobalt Strike, Sliver or Brute Ratel have their **own** signatures: a beacon with a sleep-and-jitter pattern, malleable C2 profiles, named pipes, reflective loaders and in-memory artifacts. You can write rules for the implant itself.
 
 **ARTEX has nothing like that.** It is an orchestration layer: an LLM planner that drives **existing, well-known tools** at machine speed. Those tools include nmap, curl, ffuf, nuclei, sqlmap, Playwright, PowerShell, cmd and bash. Sometimes they include a C2 framework the operator brings along, such as AdaptixC2, vshell, WISP, BLOODALCHEMY, Chisel or SoftEther. On the target, ARTEX's activity looks like those tools, because it *is* those tools.
 
@@ -24,8 +24,10 @@ These hold up against forks, model swaps and IP rotation, because they target ho
 | **Secret sweeps** | One process reading 3 or more kinds of secret files (`.env`, `web.config`, `appsettings.json`, Kubernetes Secrets), or bulk Key Vault / Secrets Manager / CloudWatch log searches | Sigma `powershell_webconfig_parsing` · KQL K07, K19 · SPL H13 · S1 S09 |
 | **Identity fan-out** | One IP spraying many users (Microsoft saw 2,900 a minute), or one source authenticating as many service principals | SPL H08 · KQL K02, K03 |
 | **Credential then role** | The same identity adds an app credential and assigns a privileged role within an hour | KQL K04 |
-| **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18 · SPL H14, H16 · Sigma `azure_runcommand_tier0` |
+| **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18, K22, K23 · SPL H14, H16, H18 · Sigma `azure_runcommand_tier0` |
 | **Server egress to agent infrastructure** | Web or DB tiers calling LLM APIs, webhook.site, OOB DNS (dnslog, interactsh) or geolocation APIs | Sigma `server_egress_webhook_llm_oob` · KQL K14 · SPL H10 · S1 S07 |
+
+**Don't rely on LLM-API egress alone.** In the Mizan Chain lab, ARTEX used a model the attacker hosted, so the victim network never saw LLM API traffic. Hunts like KQL K14 only fire when an agent runs inside your estate on a commercial API.
 
 **Tune by baselining.** Thresholds in the hunts (for example 60 requests in 30 s at 50 % errors) are starting points. Correlating two or more Tier A signals from the same source within an hour gives far better fidelity than any one alone.
 

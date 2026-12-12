@@ -75,7 +75,7 @@ Apache-2.0, pinned to commit `619baa8673`. Every row is `status: production` and
 
 ## C/D. SigmaHQ rules (imported, DRL 1.1)
 
-21 rules copied unchanged from [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) @ `97a340da81` into [`detections/sigma/upstream-sigmahq/`](sigma/upstream-sigmahq/). Licence and authors: see [`NOTICE.md`](sigma/upstream-sigmahq/NOTICE.md). Convert them with `sigma convert -t splunk|kusto|...` (pySigma).
+25 rules copied unchanged from [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) @ `97a340da81` into [`detections/sigma/upstream-sigmahq/`](sigma/upstream-sigmahq/). Licence and authors: see [`NOTICE.md`](sigma/upstream-sigmahq/NOTICE.md). Convert them with `sigma convert -t splunk|kusto|...` (pySigma).
 
 | ARTEX behaviour | Rule | Tested |
 |---|---|---|
@@ -83,12 +83,14 @@ Apache-2.0, pinned to commit `619baa8673`. Every row is `status: production` and
 | MS-SQL abuse | Suspicious Child Process Of SQL Server; Detection of PowerShell Execution via Sqlps.exe | D |
 | IIS secrets | Microsoft IIS Connection Strings Decryption | D |
 | NTDS dump (Mizan Chain path) | **Suspicious Process Patterns NTDS.DIT Exfil**; NTDS.DIT Creation By Uncommon Process; Suspicious Usage Of Active Directory Diagnostic Tool (ntdsutil.exe) | C (bold) / D |
+| DCSync, remote secretsdump | Active Directory Replication from Non Machine Account - DcSync Indicator; Possible Impacket SecretDump Remote Activity | D |
+| Saved credential / DPAPI theft | Credential Manager Access By Uncommon Applications; Access To Windows DPAPI Master Keys By Uncommon Applications | D |
 | AD CS and Kerberos | HackTool - Certipy Execution; Kerberoasting Activity - Initial Query | D |
 | Tunnels | PUA - Chisel Tunneling Tool Execution; HackTool - SharpChisel Execution | D |
 | curl-driven download and custom UA | **Curl Web Request With Potential Custom User-Agent**; **File Download From IP URL Via Curl.EXE**; **Suspicious Curl.EXE Download** | C |
 | Cloud identity / K8s | Password Spray Activity (Entra ID Protection); Kubernetes Secrets Enumeration | D |
 
-All 21 are SigmaHQ status `test`. Our own rules in `detections/sigma/*.yml` remain the ARTEX-specific layer (UAs, console titles, tool paths).
+All 25 are SigmaHQ status `test`. Our own rules in `detections/sigma/*.yml` remain the ARTEX-specific layer (UAs, console titles, tool paths).
 
 ## D. Elastic production rules (link only, Elastic License 2.0)
 

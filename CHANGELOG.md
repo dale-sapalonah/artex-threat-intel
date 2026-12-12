@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-12: Mizan Chain Part 1 coverage
+- Re-read Renzon Cruz's [ARTEX vs Mizan Chain, Part 1](https://agenticir.si/research/artex-vs-mizan-chain) (tier 4, CC BY-NC: summarised, credited, nothing copied). The lab summary now maps each attack step to detections in this repo. It also covers the self-hosted model blind spot, the WAF setup, account patterns and three new takeaways.
+- 4 new KQL hunts: K21 WAF login brute force, K22 refused DCSync then ESC1 pivot, K23 Global Admin granted by a synced account, K24 hidden-share bulk reads.
+- 3 new SPL hunts: H17–H19, matching K21, K22 and K24.
+- 4 more SigmaHQ rules (DRL 1.1, unchanged): DCSync from a non-machine account, Impacket secretsdump, Credential Manager access, DPAPI master key access.
+- No IOCs added: the article publishes none.
+- Heading renamed from "ARTEX is not Cobalt Strike" to "ARTEX is not a C2 framework" (README and how-to guide). Cobalt Strike and Sliver stay as examples.
+
 ## 2026-12-12: Tested, free upstream detection content
 - New [detections/TESTED-UPSTREAM.md](detections/TESTED-UPSTREAM.md) maps ARTEX behaviours to free content that has already been tested, graded A–E by test evidence.
 - **Tested against ARTEX:** Splunk Threat Research lab (10 Dec 2026). Two ESCU detections matched.
