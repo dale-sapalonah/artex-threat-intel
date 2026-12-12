@@ -6,6 +6,7 @@
 - 3 new SPL hunts: H17–H19, matching K21, K22 and K24.
 - 4 more SigmaHQ rules (DRL 1.1, unchanged): DCSync from a non-machine account, Impacket secretsdump, Credential Manager access, DPAPI master key access.
 - No IOCs added: the article publishes none.
+- Heading renamed from "ARTEX is not Cobalt Strike" to "ARTEX is not a C2 framework" (README and how-to guide). Cobalt Strike and Sliver stay as examples.
 
 ## 2026-12-12: Tested, free upstream detection content
 - New [detections/TESTED-UPSTREAM.md](detections/TESTED-UPSTREAM.md) maps ARTEX behaviours to free content that has already been tested, graded A–E by test evidence.

@@ -1,8 +1,8 @@
 # How to detect ARTEX: behaviour first, indicators second
 
-## ARTEX is not Cobalt Strike
+## ARTEX is not a C2 framework
 
-Implants such as Cobalt Strike, Sliver or Brute Ratel have their **own** signatures: a beacon with a sleep-and-jitter pattern, malleable C2 profiles, named pipes, reflective loaders and in-memory artifacts. You can write rules for the implant itself.
+C2 frameworks such as Cobalt Strike, Sliver or Brute Ratel have their **own** signatures: a beacon with a sleep-and-jitter pattern, malleable C2 profiles, named pipes, reflective loaders and in-memory artifacts. You can write rules for the implant itself.
 
 **ARTEX has nothing like that.** It is an orchestration layer: an LLM planner that drives **existing, well-known tools** at machine speed. Those tools include nmap, curl, ffuf, nuclei, sqlmap, Playwright, PowerShell, cmd and bash. Sometimes they include a C2 framework the operator brings along, such as AdaptixC2, vshell, WISP, BLOODALCHEMY, Chisel or SoftEther. On the target, ARTEX's activity looks like those tools, because it *is* those tools.
 

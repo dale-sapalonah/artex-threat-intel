@@ -4,9 +4,9 @@
 
 `TLP:CLEAR` · Last update: **2026-12-12** · 2,812 indicators (255 high/medium) · 15 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 55 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
-## Read this first: ARTEX is not Cobalt Strike
+## Read this first: ARTEX is not a C2 framework
 
-**ARTEX has no beacon, jitter, malleable profile or implant of its own to fingerprint.** It is an AI orchestration layer that drives **existing, well-known tools** (nmap, curl, ffuf, nuclei, sqlmap, PowerShell, bash) **at machine speed**, and sometimes C2 frameworks the operator brings along, such as AdaptixC2, vshell or BLOODALCHEMY. It uses no new exploits. It chains known weaknesses faster than people can: Microsoft saw first targeting reach privileged access in under three hours, and ASD saw domain-wide compromise within minutes.
+**Unlike Cobalt Strike or Sliver, ARTEX has no beacon, jitter, malleable profile or implant of its own to fingerprint.** It is an AI orchestration layer that drives **existing, well-known tools** (nmap, curl, ffuf, nuclei, sqlmap, PowerShell, bash) **at machine speed**, and sometimes C2 frameworks the operator brings along, such as AdaptixC2, vshell or BLOODALCHEMY. It uses no new exploits. It chains known weaknesses faster than people can: Microsoft saw first targeting reach privileged access in under three hours, and ASD saw domain-wide compromise within minutes.
 
 So the priority order in this repo is:
 
