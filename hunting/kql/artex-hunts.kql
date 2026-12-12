@@ -1,4 +1,5 @@
 // ARTEX hunting pack: Microsoft Sentinel and Defender XDR (TLP:CLEAR)
+// PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
 // Lookback: from 2026-08-01. Tables noted per query. Run each block separately.
 // The IOC list loads straight from this repo. If the repo is private, paste the values in instead.
 

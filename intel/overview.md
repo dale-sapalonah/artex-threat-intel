@@ -48,6 +48,8 @@ SentinelOne counted at least 2,500 systems that host or have hosted ARTEX panels
 
 ## Detection philosophy
 
+**ARTEX is not a C2 implant.** It has no beacon or jitter to signature. It automates well-known tools at machine speed. Full guide: [How to detect ARTEX](how-to-detect-artex.md).
+
 String IOCs are easy to strip in a fork, and network IOCs churn through proxies and VPNs. The FBI warns that its IPs may be reassigned. Build long-term detection on **behaviour** that every agentic framework shares:
 
 1. Bursts of many distinct actions within seconds, separated by short "thinking" pauses.

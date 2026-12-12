@@ -1,4 +1,5 @@
 ``` ARTEX hunting pack for Splunk (TLP:CLEAR)
+   PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
     Lookback: start at 2026-08-01 (earliest malicious ARTEX use reported by GTIG/FBI).
     Field names follow CIM where possible. Adjust index/sourcetype macros to your environment.
     IOC lookups: upload iocs/blocklists/*.txt as lookups, or use the CSV:

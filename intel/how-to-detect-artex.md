@@ -1,0 +1,49 @@
+# How to detect ARTEX: behaviour first, indicators second
+
+## ARTEX is not Cobalt Strike
+
+Implants such as Cobalt Strike, Sliver or Brute Ratel have their **own** signatures: a beacon with a sleep-and-jitter pattern, malleable C2 profiles, named pipes, reflective loaders and in-memory artifacts. You can write rules for the implant itself.
+
+**ARTEX has nothing like that.** It is an orchestration layer: an LLM planner that drives **existing, well-known tools** at machine speed. Those tools include nmap, curl, ffuf, nuclei, sqlmap, Playwright, PowerShell, cmd and bash. Sometimes they include a C2 framework the operator brings along, such as AdaptixC2, vshell, WISP, BLOODALCHEMY, Chisel or SoftEther. On the target, ARTEX's activity looks like those tools, because it *is* those tools.
+
+That means:
+
+- **No ARTEX beacon exists to fingerprint.** If you see beacon-like C2, you're looking at the operator's implant (AdaptixC2, vshell and so on). Detect it as that implant.
+- **Signature-only defence will miss it.** String IOCs (user agents, `artex-probe-*`, `ArtexProbe`) are defaults that a fork or careful operator can change. ReversingLabs counts 11 fork families, one of which rotates through 23 ordinary browser UAs, and Microsoft reports that actors rotate UAs and IPs.
+- **What gives ARTEX away is how it behaves:** speed, volume, breadth, an error-driven retry loop, and stage-chaining that no human operator matches.
+
+## Tier A: behavioural analytics (build these first)
+
+These hold up against forks, model swaps and IP rotation, because they target how an agent works rather than what it is called.
+
+| Behaviour | What it looks like | Repo content |
+|---|---|---|
+| **Machine-speed bursts** | Dozens of distinct actions within seconds, then a short "thinking" pause, then another burst. GTIG saw 27 AWS permission checks in 23 s. Mizan Chain saw 7,217 commands in about 5 h | SPL H03, H11 · KQL K08, K09 · S1 S11 |
+| **High error rate with mutating payloads** | Long runs of 4xx/5xx or SQL errors where the syntax changes after each failure, plus placeholder probes (`/zzz-nonexistent-xyz123`) | SPL H03, H15 · KQL K09 · Sigma `artex_user_agent` (as a supporting signal) |
+| **Web or DB server spawning shells** | `w3wp`, `sqlservr`, `java`/Tomcat or `php-fpm` launching cmd, PowerShell, curl or whoami | Sigma `artex_webserver_spawns_shell`, `iis_w3wp_creates_aspx` · SPL H04 · KQL K10, K20 · S1 S01, S12 |
+| **Secret sweeps** | One process reading 3 or more kinds of secret files (`.env`, `web.config`, `appsettings.json`, Kubernetes Secrets), or bulk Key Vault / Secrets Manager / CloudWatch log searches | Sigma `powershell_webconfig_parsing` · KQL K07, K19 · SPL H13 · S1 S09 |
+| **Identity fan-out** | One IP spraying many users (Microsoft saw 2,900 a minute), or one source authenticating as many service principals | SPL H08 · KQL K02, K03 |
+| **Credential then role** | The same identity adds an app credential and assigns a privileged role within an hour | KQL K04 |
+| **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18 · SPL H14, H16 · Sigma `azure_runcommand_tier0` |
+| **Server egress to agent infrastructure** | Web or DB tiers calling LLM APIs, webhook.site, OOB DNS (dnslog, interactsh) or geolocation APIs | Sigma `server_egress_webhook_llm_oob` · KQL K14 · SPL H10 · S1 S07 |
+
+**Tune by baselining.** Thresholds in the hunts (for example 60 requests in 30 s at 50 % errors) are starting points. Correlating two or more Tier A signals from the same source within an hour gives far better fidelity than any one alone.
+
+## Tier B: indicators (still worth it)
+
+IPs, domains and hashes still pay off. Many ARTEX operators are sloppy, have poor opsec or are low-skill, or run from disposable or bulletproof servers they don't bother to hide. The same consoles, proxies and C2 hosts turn up again and again across victims (FBI, Microsoft, CrowdStrike, Sophos).
+
+- **Hunt your history first.** Sweep from 2026-08-01 for any contact with `iocs/blocklists/ipv4.txt`, `domains.txt` and `hashes.txt`.
+- **Block high-confidence values. Hunt with medium and low.** Proxies and VPNs get reassigned (FBI). `ipv4-hunt-low.txt` holds about 2,500 exposed consoles and is context only.
+- **Implant IOCs are strong evidence.** BLOODALCHEMY, AdaptixC2 (`msdtc.exe`) and the WISP C2 nodes mean the intrusion has moved past scanning.
+
+## Tier C: ARTEX tool artifacts (tripwires)
+
+Default strings and fingerprints from the ARTEX code and from vendor reports: user agents (`artex-*`, `norma/*`, `ARTEX-Assessment/1.0`), `artex-probe-*` files, `ArtexProbe` accounts, `artx` paths, intent IDs, console title and favicon, and port 8787. **A hit is close to certain. A miss proves nothing.** See [tool-artifacts.md](tool-artifacts.md), the Sigma `artex_*` rules, YARA and Suricata.
+
+## Priority if you have one day
+
+1. Run the Tier A hunts for web/DB servers spawning shells and for credential-then-role over the last 90 days.
+2. Sweep identity and network logs since 2026-08-01 against the high-confidence IOCs.
+3. Deploy the Sigma `artex_*` tripwires and the Suricata rules.
+4. Work through the [hardening guide](../response/hardening.md): no exposed admin panels, no readable secrets, automated containment.

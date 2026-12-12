@@ -7,6 +7,7 @@
 - 3 new Sigma rules (w3wp writes aspx, web.config parsing, Azure Run Command). 4 SPL, 4 KQL and 1 S1 hunts (CloudWatch FilterLogEvents sweeps, Cognito self-signup, placeholder probe paths, Run Command, AD CS ESC1).
 - New `community/` catalogue of 9 open-source ARTEX projects with licence and provenance notes, plus a summary of the ARTEX vs Mizan Chain Azure lab.
 - Overview: forks, AWS behaviour, lab evidence.
+- New behaviour-first guide `intel/how-to-detect-artex.md` (ARTEX is automation over known tools, not a C2 with its own signatures). README now leads with this framing.
 
 ## 2026-12-12: Initial release
 - 236 indicators from FBI (FLASH 261113, PSA 261205), Microsoft (21 Oct, 6 Nov, 25 Nov), CrowdStrike, GTIG/Mandiant, SentinelOne, Sophos CTU, Huntress, Todyl (corroboration) and the ARTEX source code (@7faef393).

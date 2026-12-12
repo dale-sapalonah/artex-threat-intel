@@ -1,4 +1,5 @@
 // ARTEX hunting pack: SentinelOne Singularity Data Lake / Deep Visibility PowerQuery (S1QL v2). TLP:CLEAR.
+// PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
 // Paste one block at a time into Event Search (PowerQuery mode). Set the time range: start 2026-08-01 for retro hunts.
 // Field names follow the S1 OCSF-aligned schema (src.process.*, tgt.process.*, tgt.file.*, event.dns.request, dst.ip.address).
 

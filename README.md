@@ -4,26 +4,36 @@
 
 `TLP:CLEAR` · Last update: **2026-12-12** · 2,807 indicators (253 high/medium) · 15 Sigma · 6 YARA · 15 Suricata · 48 hunts (SPL, KQL, S1 PowerQuery)
 
-> ARTEX uses no new exploits. It chains known weaknesses (exposed admin panels, leaked secrets, over-privileged cloud identities) **at machine speed**. Microsoft saw an actor go from first targeting to privileged access in under three hours. ASD saw domain-wide compromise within minutes. Treat the indicators here as tripwires, and build your durable defences on the behavioural hunts and the hardening guide.
+## Read this first: ARTEX is not Cobalt Strike
+
+**ARTEX has no beacon, jitter, malleable profile or implant of its own to fingerprint.** It is an AI orchestration layer that drives **existing, well-known tools** (nmap, curl, ffuf, nuclei, sqlmap, PowerShell, bash) **at machine speed**, and sometimes C2 frameworks the operator brings along, such as AdaptixC2, vshell or BLOODALCHEMY. It uses no new exploits. It chains known weaknesses faster than people can: Microsoft saw first targeting reach privileged access in under three hours, and ASD saw domain-wide compromise within minutes.
+
+So the priority order in this repo is:
+
+1. **Behavioural analytics.** Look for speed, bursts, high error rates with mutating retries, web or DB servers spawning shells, secret sweeps, identity fan-out, credential-then-role changes, and server egress to LLM APIs or webhook.site. These still work when the operator forks the tool, swaps the model or rotates IPs.
+2. **Indicators.** IPs, domains and hashes still pay off. Many operators are sloppy or low-skill, or run from disposable or bulletproof hosts they don't bother to hide, so infrastructure gets reused across victims.
+3. **ARTEX tool artifacts.** Default user agents, `artex-probe-*` files and console fingerprints make good tripwires. A hit is near-certain, but a miss proves nothing.
+
+**Start with [How to detect ARTEX](intel/how-to-detect-artex.md)**, which maps every behaviour to the hunts and rules in this repo.
 
 ## What's inside
 
 | Folder | Contents |
 |---|---|
-| [`intel/`](intel/) | [Threat overview](intel/overview.md) (actors, campaigns, gaps) · [ATT&CK mapping](intel/attack-mapping.md) · [Tool artifacts from the ARTEX source code](intel/tool-artifacts.md) |
+| [`intel/`](intel/) | **[How to detect ARTEX](intel/how-to-detect-artex.md)** (behaviour-first guide) · [Threat overview](intel/overview.md) (actors, campaigns, gaps) · [ATT&CK mapping](intel/attack-mapping.md) · [Tool artifacts from the ARTEX source code](intel/tool-artifacts.md) |
 | [`iocs/`](iocs/) | [`iocs.csv`](iocs/iocs.csv) (source of truth) · [`IOCS.md`](iocs/IOCS.md) (readable, defanged) · `iocs.json` · `stix2.json` (STIX 2.1) · `misp-event.json` · [`blocklists/`](iocs/blocklists/) · [`sources.csv`](iocs/sources.csv) |
 | [`hunting/splunk/`](hunting/splunk/) | 16 SPL hunts (CIM data models plus raw sourcetypes) |
 | [`hunting/kql/`](hunting/kql/) | 20 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata` |
 | [`hunting/sentinelone/`](hunting/sentinelone/) | 12 SentinelOne PowerQuery (S1QL v2) hunts |
 | [`detections/sigma/`](detections/sigma/) | 15 Sigma rules: user agents, webshells, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent |
 | [`detections/yara/`](detections/yara/) | ARTEX Go binaries, deployment files, JSP probe shells, marker scripts, known campaign hashes |
-| [`detections/suricata/`](detections/suricata/) | Inbound UA/webshell, outbound ARTEX console beacons, C2 DNS/SNI, console TLS cert and page title |
+| [`detections/suricata/`](detections/suricata/) | Inbound UA/webshell, outbound ARTEX console traffic (update checks, search headers), C2 DNS/SNI, console TLS cert and page title |
 | [`community/`](community/) | Catalogue of open-source ARTEX projects (tier 4, reviewed with licence notes) · [Mizan Chain Azure lab summary](community/mizan-chain-lab.md) |
 | [`response/`](response/) | [Incident response playbook](response/incident-response.md) · [Hardening guide](response/hardening.md) |
 
 ## Quick start
 
-- **Hunt now:** run the hunts in `hunting/` over the window from **2026-08-01** to today. Start with web/DB servers spawning shells, sign-ins from IOC IPs, and credentials added to apps.
+- **Hunt now:** run the behavioural hunts first (SPL H03/H04, KQL K04/K10, S1 S01/S11), then sweep IOCs from **2026-08-01** to today.
 - **Feed your tools:** import `iocs/stix2.json` (TIP/TAXII) or `iocs/misp-event.json` (MISP), or point Sentinel `externaldata` at the raw `iocs.csv`.
 - **Block with care:** most IPs are proxies or VPNs that **may be reassigned** (FBI). Blocklists include only high and medium confidence values. `ipv4-hunt-low.txt` holds about 2,500 exposed-console IPs, for hunting only. Dual-use services (webhook.site, LLM APIs) are monitor-only.
 - **Rule out your own pentest first:** ARTEX is dual-use. Legitimate testers may identify themselves as `ARTEX-Assessment/1.0 (engagement=…)`.
