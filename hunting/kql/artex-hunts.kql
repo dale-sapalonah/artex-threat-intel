@@ -227,3 +227,67 @@ SecurityEvent
 | summarize Files=dcount(RelativeTargetName), Sample=make_set(RelativeTargetName, 10) by SubjectUserName, IpAddress, ShareName, Computer, bin(TimeGenerated, 10m)
 | where Files >= 25
 | order by Files desc
+
+// ===== K25 (Sentinel/Defender): Mass account lockouts in a short window (CrowdStrike 10 Dec: one 11-minute spray locked 129 of 135 accounts) =====
+// Entra ResultType 50053 = account locked; AD Event 4740 = account locked out. Tune the threshold to your org size.
+union
+  (SigninLogs | where TimeGenerated > datetime(2026-08-01) and ResultType == "50053"
+    | project TimeGenerated, Account = UserPrincipalName, Src = IPAddress, Source = "Entra"),
+  (SecurityEvent | where TimeGenerated > datetime(2026-08-01) and EventID == 4740
+    | project TimeGenerated, Account = TargetUserName, Src = TargetDomainName, Source = "AD")
+| summarize LockedAccounts = dcount(Account), Sample = make_set(Account, 20), Sources = make_set(Src, 10) by Source, bin(TimeGenerated, 15m)
+| where LockedAccounts >= 10
+| order by LockedAccounts desc
+
+// ===== K26 (Sentinel): Device code flow sign-ins (CrowdStrike 10 Dec: VAPOR PANDA phishing page abuses the M365 device code flow) =====
+// Baseline first. Users or apps that never use device code are the ones to chase.
+SigninLogs
+| where TimeGenerated > datetime(2026-08-01) and AuthenticationProtocol =~ "deviceCode"
+| summarize Count = count(), Apps = make_set(AppDisplayName, 10), IPs = make_set(IPAddress, 10), Countries = make_set(tostring(LocationDetails.countryOrRegion), 10), First = min(TimeGenerated) by UserPrincipalName, ResultType
+| order by First desc
+
+// ===== K27 (Defender XDR): edge.exe (not msedge.exe) talking to Graph or OneDrive (CrowdStrike 10 Dec: Graphode backdoor) =====
+DeviceNetworkEvents
+| where Timestamp > datetime(2026-08-01)
+| where InitiatingProcessFileName =~ "edge.exe"
+| where RemoteUrl has_any ("graph.microsoft.com","onedrive.live.com","api.onedrive.com","1drv.ms","1drv.com","sharepoint.com")
+| summarize Count = count(), Urls = make_set(RemoteUrl, 10), First = min(Timestamp) by DeviceName, InitiatingProcessFolderPath, InitiatingProcessSHA256, InitiatingProcessAccountName
+
+// ===== K28 (Defender XDR): VAPOR PANDA loader DLLs and Pressgang masquerade (CrowdStrike 10 Dec) =====
+union
+  (DeviceImageLoadEvents | where Timestamp > datetime(2026-08-01)
+    | where FileName =~ "acrobat_compat.dll" or (FileName =~ "libcef.dll" and InitiatingProcessFileName =~ "jcef_helper.exe" and InitiatingProcessFolderPath !has "JetBrains")
+    | project Timestamp, DeviceName, Hit = FileName, FolderPath, Process = InitiatingProcessFolderPath, SHA256),
+  (DeviceProcessEvents | where Timestamp > datetime(2026-08-01)
+    | where ProcessCommandLine == "systemd --user" and FolderPath !in ("/usr/lib/systemd/systemd","/lib/systemd/systemd","/usr/bin/systemd","/bin/systemd")
+    | project Timestamp, DeviceName, Hit = ProcessCommandLine, FolderPath, Process = InitiatingProcessFolderPath, SHA256)
+
+// ===== K29 (Defender XDR): Fleet-wide EDR-presence checks pushed through management tools (CrowdStrike 10 Dec: agent used the victim's cloud management system to check every Windows host for the Falcon sensor) =====
+// The same command on many hosts within an hour, from a management agent, looking for a security product. Edit the product list for your own EDR.
+DeviceProcessEvents
+| where Timestamp > datetime(2026-08-01)
+| where InitiatingProcessFileName in~ ("amazon-ssm-agent.exe","ssm-agent-worker.exe","RunCommandExtension.exe","IntuneManagementExtension.exe","CcmExec.exe","AgentExecutor.exe","LTSvc.exe","ScreenConnect.ClientService.exe","TaniumClient.exe")
+    or InitiatingProcessFolderPath has_any (@"\Packages\Plugins\Microsoft.CPlat.Core.RunCommandWindows", @"\Amazon\SSM\")
+| where ProcessCommandLine has_any ("CSFalconService","csagent","CrowdStrike","SentinelAgent","MsSense","WinDefend","cb.exe","Get-Service","sc query","tasklist")
+| summarize Hosts = dcount(DeviceName), SampleHosts = make_set(DeviceName, 10), First = min(Timestamp) by ProcessCommandLine, InitiatingProcessFileName, bin(Timestamp, 1h)
+| where Hosts >= 10
+| order by Hosts desc
+
+// ===== K30 (Sentinel, IIS): Think-then-act request cadence (Unit 42: bursts of 1-14 requests about a second apart, then a 25-31 s pause) =====
+// Finds sources whose gaps between requests are mostly ~1 s, with repeated 25-31 s pauses. Works on any web log with per-request timestamps.
+W3CIISLog
+| where TimeGenerated > ago(7d)
+| project TimeGenerated, cIP
+| order by cIP asc, TimeGenerated asc
+| extend Gap = iff(prev(cIP) == cIP, datetime_diff("millisecond", TimeGenerated, prev(TimeGenerated)) / 1000.0, real(null))
+| where isnotnull(Gap)
+| summarize Requests = count(), FastGaps = countif(Gap <= 2), ThinkPauses = countif(Gap between (25.0 .. 31.0)), First = min(TimeGenerated), Last = max(TimeGenerated) by cIP
+| where Requests >= 50 and ThinkPauses >= 5 and FastGaps * 1.0 / Requests >= 0.6
+| order by ThinkPauses desc
+
+// ===== K31 (any web log): Unit 42 canary inputs (placeholder values ARTEX submits before real ones) =====
+// Low fidelity alone (common test values). Useful together with K30 or the burst hunts.
+W3CIISLog
+| where TimeGenerated > datetime(2026-08-01)
+| where csUriQuery has_any ("deadbeefdeadbeefdeadbeef12","test@example.com","evil.com") or csUriStem has "deadbeefdeadbeefdeadbeef12"
+| summarize Count = count(), Uris = make_set(strcat(csUriStem, "?", csUriQuery), 10), First = min(TimeGenerated) by cIP, sSiteName

@@ -1,0 +1,29 @@
+title: VAPOR PANDA Loader DLLs (acrobat_compat.dll, libcef.dll via jcef_helper.exe Outside JetBrains)
+id: 45ffcc45-147d-4b8e-91fc-16177bab91a8
+status: experimental
+description: Detects the loader DLLs CrowdStrike reports in VAPOR PANDA's ARTEX campaign. acrobat_compat.dll was staged with a renamed Nitro Pro executable. A legitimate JetBrains jcef_helper.exe was staged in an open directory to run loader DLL libcef.dll (Cobalt Strike). The libcef.dll branch only fires when jcef_helper.exe runs outside a JetBrains install.
+references:
+    - https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
+author: artex-threat-intel community
+date: 2026-12-13
+tags:
+    - attack.defense-evasion
+    - attack.t1574.002
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection_acrobat:
+        ImageLoaded|endswith: '\acrobat_compat.dll'
+    selection_jcef:
+        Image|endswith: '\jcef_helper.exe'
+        ImageLoaded|endswith: '\libcef.dll'
+    filter_jetbrains:
+        Image|contains:
+            - '\JetBrains\'
+            - '\Toolbox\apps\'
+    condition: selection_acrobat or (selection_jcef and not filter_jetbrains)
+falsepositives:
+    - JetBrains IDEs installed to a custom path
+    - Any genuine Adobe or Nitro component named acrobat_compat.dll (none known). Check signer
+level: high

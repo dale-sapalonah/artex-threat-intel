@@ -1,0 +1,27 @@
+title: Process Masquerading as "systemd --user" From a Non-systemd Path (Pressgang)
+id: fadc9553-2bdd-481f-b3c7-a1e01e71854f
+status: experimental
+description: Detects a Linux process whose command line is "systemd --user" but whose image is not the real systemd binary. CrowdStrike reports VAPOR PANDA's Pressgang implant (compiled with Zig) masquerades with this command line and mimics WordPress URIs in C2 requests.
+references:
+    - https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
+author: artex-threat-intel community
+date: 2026-12-13
+tags:
+    - attack.defense-evasion
+    - attack.t1036.005
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine: 'systemd --user'
+    filter_systemd:
+        Image:
+            - '/usr/lib/systemd/systemd'
+            - '/lib/systemd/systemd'
+            - '/usr/bin/systemd'
+            - '/bin/systemd'
+    condition: selection and not filter_systemd
+falsepositives:
+    - Distributions that install systemd elsewhere (add the path to the filter)
+level: high

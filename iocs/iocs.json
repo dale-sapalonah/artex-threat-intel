@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12T23:27:31Z",
-  "count": 2812,
+  "generated": "2026-12-13T20:40:08Z",
+  "count": 2820,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -45755,6 +45755,134 @@
         }
       ],
       "first_seen": ""
+    },
+    {
+      "indicator": "acrobat_compat.dll",
+      "type": "filename",
+      "actor": "VAPOR PANDA",
+      "context": "Second loader DLL, staged with a renamed Nitro Pro executable alongside BLOODALCHEMY",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CS-20261210",
+          "publisher": "CrowdStrike Counter Adversary Operations",
+          "date": "2026-12-10",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+        }
+      ],
+      "first_seen": "2026-12-10"
+    },
+    {
+      "indicator": "jcef_helper.exe",
+      "type": "filename",
+      "actor": "VAPOR PANDA",
+      "context": "Legitimate JetBrains executable staged in an open directory to execute loader DLL libcef.dll (Cobalt Strike); deployment not observed. Legitimate name: hunt by path, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "CS-20261210",
+          "publisher": "CrowdStrike Counter Adversary Operations",
+          "date": "2026-12-10",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+        }
+      ],
+      "first_seen": "2026-12-10"
+    },
+    {
+      "indicator": "libcef.dll",
+      "type": "filename",
+      "actor": "VAPOR PANDA",
+      "context": "Loader DLL executed by jcef_helper.exe (Cobalt Strike). Legitimate CEF library name: hunt by path and loader, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "CS-20261210",
+          "publisher": "CrowdStrike Counter Adversary Operations",
+          "date": "2026-12-10",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+        }
+      ],
+      "first_seen": "2026-12-10"
+    },
+    {
+      "indicator": "edge.exe",
+      "type": "filename",
+      "actor": "VAPOR PANDA",
+      "context": "Legitimate executable that runs the Graphode backdoor (OneDrive/Graph API C2). Note: Microsoft Edge ships as msedge.exe",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CS-20261210",
+          "publisher": "CrowdStrike Counter Adversary Operations",
+          "date": "2026-12-10",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+        }
+      ],
+      "first_seen": "2026-12-10"
+    },
+    {
+      "indicator": "systemd --user",
+      "type": "string",
+      "actor": "VAPOR PANDA",
+      "context": "Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "CS-20261210",
+          "publisher": "CrowdStrike Counter Adversary Operations",
+          "date": "2026-12-10",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+        }
+      ],
+      "first_seen": "2026-12-10"
+    },
+    {
+      "indicator": "deadbeefdeadbeefdeadbeef12",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Placeholder canary input ARTEX submits before real values",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "UNIT42-20261111",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-11-11",
+          "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/"
+        }
+      ],
+      "first_seen": "2026-11-11"
+    },
+    {
+      "indicator": "test@example.com",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Placeholder canary input (email) ARTEX submits before real values. Common test value: hunt, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "UNIT42-20261111",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-11-11",
+          "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/"
+        }
+      ],
+      "first_seen": "2026-11-11"
+    },
+    {
+      "indicator": "evil.com",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Placeholder canary input ARTEX submits before real values (a value in requests, not infrastructure). Common test value: hunt, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "UNIT42-20261111",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-11-11",
+          "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/"
+        }
+      ],
+      "first_seen": "2026-11-11"
     }
   ]
 }

@@ -2811,3 +2811,11 @@ artex-exec-*,filename-pattern,ARTEX (tool),Temp directory prefix ARTEX creates f
 harvest_static.py,filename,ARTEX (tool),ARTEX api-recon skill script (skills/api-recon/scripts),low,ARTEX-SRC-7faef39,
 spider_mpa.py,filename,ARTEX (tool),ARTEX api-recon skill script (skills/api-recon/scripts),low,ARTEX-SRC-7faef39,
 runtime_harvest.js,filename,ARTEX (tool),ARTEX api-recon skill script (skills/api-recon/scripts),low,ARTEX-SRC-7faef39,
+acrobat_compat.dll,filename,VAPOR PANDA,"Second loader DLL, staged with a renamed Nitro Pro executable alongside BLOODALCHEMY",medium,CS-20261210,2026-12-10
+jcef_helper.exe,filename,VAPOR PANDA,"Legitimate JetBrains executable staged in an open directory to execute loader DLL libcef.dll (Cobalt Strike); deployment not observed. Legitimate name: hunt by path, don't block",low,CS-20261210,2026-12-10
+libcef.dll,filename,VAPOR PANDA,"Loader DLL executed by jcef_helper.exe (Cobalt Strike). Legitimate CEF library name: hunt by path and loader, don't block",low,CS-20261210,2026-12-10
+edge.exe,filename,VAPOR PANDA,"Legitimate executable that runs the Graphode backdoor (OneDrive/Graph API C2). Note: Microsoft Edge ships as msedge.exe",medium,CS-20261210,2026-12-10
+systemd --user,string,VAPOR PANDA,"Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path",low,CS-20261210,2026-12-10
+deadbeefdeadbeefdeadbeef12,string,ARTEX (generic),Placeholder canary input ARTEX submits before real values,low,UNIT42-20261111,2026-11-11
+test@example.com,string,ARTEX (generic),"Placeholder canary input (email) ARTEX submits before real values. Common test value: hunt, don't block",low,UNIT42-20261111,2026-11-11
+evil.com,string,ARTEX (generic),"Placeholder canary input ARTEX submits before real values (a value in requests, not infrastructure). Common test value: hunt, don't block",low,UNIT42-20261111,2026-11-11

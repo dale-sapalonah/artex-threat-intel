@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-13: CrowdStrike VAPOR PANDA update, Unit 42 and Trellix
+- New tier-2 source [CrowdStrike, 10 Dec 2026](https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): VAPOR PANDA now at about 290 orgs in nearly 60 countries (closes the open "scale" gap). Two new malware families, Pressgang (Linux, Zig) and Graphode (Windows, OneDrive/Graph C2), plus agent mechanics, EDR avoidance, SAML/golden ticket and WebLogic XXE tradecraft. No hashes, IPs or domains published.
+- New tier-2 source [Unit 42, 11 Nov 2026](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/): think-then-act cadence (1–14 requests, then a 25–31 s pause), canary inputs, 609 exposed ARTEX hosts.
+- New tier-2 source [Trellix, 9 Dec 2026](https://www.trellix.com/blogs/research/artex-and-the-rise-of-agentic-ai-exploitation-frameworks/): named ARTEX product signatures. No IOCs.
+- 8 new indicators: `acrobat_compat.dll` and `edge.exe` (medium), `jcef_helper.exe`, `libcef.dll`, `systemd --user` and 3 Unit 42 canary values (low, hunt only).
+- 4 new Sigma rules: Graphode `edge.exe` to Graph/OneDrive, VAPOR PANDA loader DLLs, Pressgang `systemd --user` masquerade, Entra device code sign-ins.
+- 13 new hunts: KQL K25–K31 (lockout bursts, device code, Graphode, loaders/Pressgang, fleet-wide EDR checks, request cadence, canary inputs), SPL H20–H23, S1 S13–S14. SPL H15 now includes the Unit 42 canary value.
+- Overview, ATT&CK mapping (12 rows) and the how-to guide updated.
+- ARTEX source re-checked at `fcfeb8a8` (13 Dec): no new release since v0.7.1, every source-code indicator still present. Mizan Chain Part 2/3 not yet published.
+
 ## 2026-12-12: Mizan Chain Part 1 coverage
 - Re-read Renzon Cruz's [ARTEX vs Mizan Chain, Part 1](https://agenticir.si/research/artex-vs-mizan-chain) (tier 4, CC BY-NC: summarised, credited, nothing copied). The lab summary now maps each attack step to detections in this repo. It also covers the self-hosted model blind spot, the WAF setup, account patterns and three new takeaways.
 - 4 new KQL hunts: K21 WAF login brute force, K22 refused DCSync then ESC1 pivot, K23 Global Admin granted by a synced account, K24 hidden-share bulk reads.

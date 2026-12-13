@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-12T23:27:31Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-13T20:40:08Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**2812 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**2820 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (5)
 
@@ -84,7 +84,7 @@ _Generated 2026-12-12T23:27:31Z from `iocs.csv`. Network values are defanged her
 | `8788/tcp` | ARTEX (tool) | Traffic-recording proxy default port | medium | ARTEX-SRC-7faef39 (T3) |
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC-7faef39 (T3) |
 
-## string (5)
+## string (9)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -93,6 +93,10 @@ _Generated 2026-12-12T23:27:31Z from `iocs.csv`. Network values are defanged her
 | `github.com/Autumn-27/norma` | ARTEX (tool) | Go module path of the norma agent SDK embedded in ARTEX binaries | high | ARTEX-SRC-7faef39 (T3), RL-202611 (T2) |
 | `%ARTEX_PROBE_UNSET%` | ARTEX (generic) | Unset template placeholder leaked in requests | high | RL-202611 (T2) |
 | `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC-7faef39 (T3) |
+| `systemd --user` | VAPOR PANDA | Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path | low | CS-20261210 (T2) |
+| `deadbeefdeadbeefdeadbeef12` | ARTEX (generic) | Placeholder canary input ARTEX submits before real values | low | UNIT42-20261111 (T2) |
+| `test@example.com` | ARTEX (generic) | Placeholder canary input (email) ARTEX submits before real values. Common test value: hunt, don't block | low | UNIT42-20261111 (T2) |
+| `evil.com` | ARTEX (generic) | Placeholder canary input ARTEX submits before real values (a value in requests, not infrastructure). Common test value: hunt, don't block | low | UNIT42-20261111 (T2) |
 
 ## domain (9)
 
@@ -155,7 +159,7 @@ _Generated 2026-12-12T23:27:31Z from `iocs.csv`. Network values are defanged her
 | `24205314-2b89-4e07-a2a4-579e898a5640` | Storm-0940 | ConnectWise MS Teams app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
 | `0de14c77-b9b0-4137-9360-34878a929827` | Storm-0940 | ConnectWise MS Graph app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
 
-## filename (14)
+## filename (18)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -173,6 +177,10 @@ _Generated 2026-12-12T23:27:31Z from `iocs.csv`. Network values are defanged her
 | `harvest_static.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
 | `spider_mpa.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
 | `runtime_harvest.js` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
+| `acrobat_compat.dll` | VAPOR PANDA | Second loader DLL, staged with a renamed Nitro Pro executable alongside BLOODALCHEMY | medium | CS-20261210 (T2) |
+| `jcef_helper.exe` | VAPOR PANDA | Legitimate JetBrains executable staged in an open directory to execute loader DLL libcef.dll (Cobalt Strike); deployment not observed. Legitimate name: hunt by path, don't block | low | CS-20261210 (T2) |
+| `libcef.dll` | VAPOR PANDA | Loader DLL executed by jcef_helper.exe (Cobalt Strike). Legitimate CEF library name: hunt by path and loader, don't block | low | CS-20261210 (T2) |
+| `edge.exe` | VAPOR PANDA | Legitimate executable that runs the Graphode backdoor (OneDrive/Graph API C2). Note: Microsoft Edge ships as msedge.exe | medium | CS-20261210 (T2) |
 
 ## filename-pattern (3)
 

@@ -1,0 +1,30 @@
+title: edge.exe (Not msedge.exe) Talking to OneDrive or Microsoft Graph (Graphode)
+id: 5ebcb43e-df23-4d89-a31c-82f79b64a7bb
+status: experimental
+description: Detects a process named edge.exe connecting to Microsoft Graph or OneDrive. CrowdStrike reports VAPOR PANDA's Graphode backdoor uses OneDrive and the Graph API for C2 and is run by a legitimate executable named edge.exe. Microsoft Edge itself runs as msedge.exe.
+references:
+    - https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
+author: artex-threat-intel community
+date: 2026-12-13
+tags:
+    - attack.command-and-control
+    - attack.t1102.002
+    - attack.defense-evasion
+    - attack.t1036.005
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\edge.exe'
+        DestinationHostname|endswith:
+            - 'graph.microsoft.com'
+            - 'onedrive.live.com'
+            - 'api.onedrive.com'
+            - '1drv.ms'
+            - '1drv.com'
+            - '.sharepoint.com'
+    condition: selection
+falsepositives:
+    - Third-party apps that ship a binary called edge.exe (rare). Check signer and path
+level: high

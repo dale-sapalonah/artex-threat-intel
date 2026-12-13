@@ -82,3 +82,19 @@ event.type = 'Process Creation'
   or ( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('WebConfigurationManager','WebConfigurationFileMap','VirtualDirectoryMapping','ConnectionStrings.ConnectionStrings') )
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.file.path, tgt.process.cmdline
 | sort -event.time
+
+// ===== S13: VAPOR PANDA artifacts (CrowdStrike 10 Dec): acrobat_compat.dll, jcef_helper.exe outside JetBrains, edge.exe to Graph/OneDrive, Pressgang "systemd --user" masquerade =====
+( event.type = 'Module Load' and ( tgt.file.name = 'acrobat_compat.dll' or ( src.process.name = 'jcef_helper.exe' and tgt.file.name = 'libcef.dll' and not ( src.process.image.path contains:anycase 'JetBrains' ) ) ) )
+  or ( event.category = 'dns' and src.process.name = 'edge.exe' and event.dns.request contains:anycase ('graph.microsoft.com','onedrive.live.com','api.onedrive.com','1drv.ms','1drv.com','sharepoint.com') )
+  or ( event.type = 'Process Creation' and tgt.process.cmdline = 'systemd --user' and not ( tgt.process.image.path in ('/usr/lib/systemd/systemd','/lib/systemd/systemd','/usr/bin/systemd','/bin/systemd') ) )
+| columns event.time, endpoint.name, event.type, src.process.name, src.process.image.path, tgt.file.path, event.dns.request, tgt.process.cmdline, tgt.process.image.path
+| sort -event.time
+
+// ===== S14: Fleet-wide EDR-presence checks from management agents (CrowdStrike 10 Dec: agent checked every Windows host for the Falcon sensor) =====
+event.type = 'Process Creation'
+  and src.process.name in:anycase ('amazon-ssm-agent.exe','ssm-agent-worker.exe','RunCommandExtension.exe','IntuneManagementExtension.exe','CcmExec.exe','AgentExecutor.exe','LTSvc.exe','ScreenConnect.ClientService.exe','TaniumClient.exe')
+  and tgt.process.cmdline contains:anycase ('CSFalconService','csagent','CrowdStrike','SentinelAgent','MsSense','WinDefend','Get-Service','sc query','tasklist')
+| let bucket = timebucket(event.time, '1h')
+| group hosts = estimate_distinct(endpoint.name), sample = array_agg_distinct(endpoint.name) by tgt.process.cmdline, src.process.name, bucket
+| filter hosts >= 10
+| sort -hosts
