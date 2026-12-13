@@ -6,7 +6,7 @@ ARTEX finds **known weaknesses faster than people do**. The goal is to leave it 
 
 | # | Control | Why (source) | Blocks |
 |---|---|---|---|
-| 1 | **Know your internet exposure.** Inventory every internet-facing asset, including forgotten staging, partner and legacy systems (EASM). | Agents enumerate exhaustively, using Certificate Transparency and wordlists (NCSC, FBI PSA) | Recon, initial access |
+| 1 | **Know your internet exposure.** Inventory every internet-facing asset, including forgotten staging, partner and legacy systems (EASM). | Agents enumerate exhaustively (NCSC), using Certificate Transparency and wordlists (FBI PSA) | Recon, initial access |
 | 2 | **Take management interfaces off the internet.** Put admin panels, Kudu/SCM, database consoles and CI behind ZTNA, VPN or an identity-aware proxy. Disable basic auth for publishing. | Primary ARTEX entry vector (FBI PSA, ASD, NCSC) | Initial access |
 | 3 | **Phishing-resistant MFA** for every internet-reachable, privileged and service account. Throttle account creation. | Password spraying at 2,900 attempts a minute (Microsoft) | Credential access |
 | 4 | **Workload identity hygiene.** Use short-lived, task-scoped credentials instead of long-lived secrets. Review OAuth apps, multi-tenant app consent and app-role assignments. Alert on credentials added to apps. | Storm-0940 abused vendor OAuth apps and self-assigned Global Admin (Microsoft) | Persistence, privilege escalation |

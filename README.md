@@ -42,13 +42,13 @@ So the priority order in this repo is:
 
 All content traces to government advisories, major security vendors, or the ARTEX source code. See [`iocs/sources.csv`](iocs/sources.csv) and the [sourcing policy](CONTRIBUTING.md#sourcing-policy). Primary references:
 
-- FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · NCSC (24 Nov 2026) · ASD's ACSC
+- FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · CISA (30 Nov 2026) · NCSC (24 Nov 2026) · ASD's ACSC
 - Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026)
 - CrowdStrike (VAPOR PANDA, 29 Oct 2026) · Google Threat Intelligence Group / Mandiant (30 Oct 2026)
 - SentinelOne (13 Nov 2026) · Sophos CTU (Nov 2026) · Sophos X-Ops NemesIIS (9 Dec 2026) · Huntress (7 Dec 2026) · CrowdStrike leadership guidance (9 Dec 2026)
 - Palo Alto Networks Unit 42 (11 Nov 2026; Inception / CL-CRI-1331 brief, 15 Dec 2026)
 - Cisco Talos and ReversingLabs IOC list · ReversingLabs (forks) · Datadog Security Labs · Wiz Research · Arctic Wolf Labs · CrowdStrike (South Korea finance)
-- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `7faef393`, v0.7.2 additions @ `1418228f`
+- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f`
 
 ## Status and caveats
 

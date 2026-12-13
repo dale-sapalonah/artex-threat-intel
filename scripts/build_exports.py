@@ -10,6 +10,7 @@ Outputs (all regenerated, do not hand-edit):
 import csv
 import json
 import os
+import re
 import uuid
 from datetime import datetime, timezone
 
@@ -17,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IOC_DIR = os.path.join(ROOT, "iocs")
 NS = uuid.UUID("6f1d8a52-9a0e-4f52-9b8e-a27e7c0a1e11")  # fixed namespace -> stable STIX ids
 CONF = {"high": 85, "medium": 60, "low": 30}
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def defang(v, t):
@@ -30,10 +32,17 @@ def load():
         iocs = list(csv.DictReader(f))
     with open(os.path.join(IOC_DIR, "sources.csv"), newline="") as f:
         sources = {r["source_id"]: r for r in csv.DictReader(f)}
+    for sid, s in sources.items():
+        if s.get("tier") not in ("1", "2", "3", "4"):
+            raise SystemExit(f"Source {sid}: tier must be 1-4, got {s.get('tier')!r}")
+        if not ISO_DATE.fullmatch(s["date"]):
+            raise SystemExit(f"Source {sid}: date must be YYYY-MM-DD, got {s['date']!r}")
     for r in iocs:
         for s in r["sources"].split(";"):
             if s not in sources:
                 raise SystemExit(f"Unknown source id {s!r} on {r['indicator']}")
+        if r["first_seen"] and not ISO_DATE.fullmatch(r["first_seen"]):
+            raise SystemExit(f"first_seen must be empty or YYYY-MM-DD on {r['indicator']}, got {r['first_seen']!r}")
     return iocs, sources
 
 

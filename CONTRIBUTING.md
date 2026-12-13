@@ -20,6 +20,7 @@ Community projects are catalogued in [`community/`](community/README.md). Use th
 ## Adding IOCs
 
 1. Add rows to `iocs/iocs.csv`. Fill `sources` with one or more `source_id`s from `iocs/sources.csv`, separated by `;`. Add the source first if it's new.
+   Set `first_seen` (YYYY-MM-DD) to the earliest publication date among the row's sources, which is the date the indicator was first publicly reported. Leave it blank when the only sources are undated (such as RL-202611) or are the ARTEX source code, whose commit date is not a report date. The build rejects any other format.
 2. Run `python3 scripts/build_exports.py` to regenerate JSON, STIX 2.1, MISP, blocklists and `IOCS.md`.
 3. Note the change in `CHANGELOG.md`.
 

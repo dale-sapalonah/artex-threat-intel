@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-16 (CrowdStrike leadership guidance, Sophos NemesIIS telemetry). TLP:CLEAR._
+_Last reviewed: 2026-12-17 (CISA alert of 30 Nov added; NCSC and ASD now listed in sources.csv; also CrowdStrike leadership guidance, Sophos NemesIIS telemetry). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -12,11 +12,13 @@ ARTEX ships **without a built-in model**. Operators connect it to Anthropic, Ope
 
 ## Why it matters
 
-The FBI, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no new exploits**. It chains familiar weaknesses at machine speed: exposed admin panels, leaked secrets, over-privileged cloud identities, default credentials, verbose errors and API flaws.
+The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no new exploits**. It chains familiar weaknesses at machine speed: exposed admin panels, leaked secrets, over-privileged cloud identities, default credentials, verbose errors and API flaws.
 
 - Microsoft saw Storm-0940 go **from first targeting to privileged access in under three hours**. One campaign produced more than 151,000 failed sign-ins, peaking at 2,900 a minute. (Microsoft, 25 Nov 2026)
-- ASD reports an Australian intrusion that went **from initial access to domain-wide compromise of two organisations within minutes**. EDR caught it after 20 minutes. (ASD)
+- ASD reports an Australian intrusion that went **from initial access to domain-wide compromise of two organisations within minutes**. EDR caught it after 20 minutes, by which point the actor already held credentials, secrets and privileged access. Most organisations that reported to ASD caught their incidents with existing EDR or XDR. (ASD's ACSC, undated advisory)
 - CrowdStrike (9 Dec 2026) reports AI-assisted intrusions up **91-fold from July to November 2026**, initial access **in under 4 minutes** in some cases and exfiltration **within 12 minutes** of initial access in others. In its own engagements from September to early November, 83% of incidents began at the application layer, 62% ran commands on endpoints or cloud workloads and 95% spanned several security domains. (CrowdStrike, 9 Dec 2026)
+- CISA reports **numerous incidents** involving agentic offensive frameworks across US federal civilian agencies, state and local governments and critical infrastructure as of November 2026. It names ARTEX with Cairn, PentAGI, HexStrike and Cyber Strike AI. Signs it lists: high-volume bursts of activity, disabled security tools and unusual outbound connections to external services. It publishes no IOCs. (CISA, 30 Nov 2026)
+- The NCSC has seen a **marked rise** in agentic attacks since September 2026. Agents rotate through proxies and VPNs, so IP blocking is often ineffective. Rate limits and behavioural analysis work better. It publishes no IOCs. (NCSC, 24 Nov 2026)
 - GTIG documented execution bursts of 2 to 25 seconds, 27 AWS permission checks in 23 seconds, and deep access 2 to 4 hours after the first compromised account, once in 15 minutes. (GTIG, 30 Oct 2026)
 
 ## Confirmed actors and campaigns
@@ -105,7 +107,8 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 - The FBI names vulnerability classes, not CVEs. **Partly resolved:** Microsoft (11 Dec) ties ARTEX to NemesIIS (CVE-2026-142748) exploitation, but names no actor and publishes no IPs or hashes. Infrawatch (11 Dec, smaller vendor, not imported) reports a Chinese-speaking ARTEX operator reaching 81 US government servers through NemesIIS and publishes hashes; those stay out until a tier 1 or 2 source confirms them.
 - Microsoft names four more state actors without victimology.
 - Unit 42 (15 Dec) did not publish the source IP of the exposed Inception console, and it says the CL-CRI-1331 link may be the group itself or "threat actors working with this group".
-- The CISA alert of 30 Nov 2026 could not be retrieved for this release. It will be added when it can be verified.
+- The CISA alert of 30 Nov 2026 was read from CISA's own email bulletin of the alert, because cisa.gov could not be fetched for this review. It gives no IOCs.
+- ASD's advisory carries no publication date. `sources.csv` records 2026-11-25, the date of the Microsoft post it cites, as the earliest possible date.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
 - **VAPOR PANDA scale:** resolved. CrowdStrike's 10 Dec update confirms about 290 orgs in nearly 60 countries.
 - CrowdStrike published no hashes, IPs or domains for Pressgang or Graphode. Only file names and behaviour are available so far.
