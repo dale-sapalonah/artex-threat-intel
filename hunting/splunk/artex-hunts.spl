@@ -115,8 +115,8 @@ index=* sourcetype="aws:cloudtrail" (eventName IN ("SignUp","InitiateAuth","GetI
 | where mvcount(events)>=3
 | convert ctime(first) ctime(last)
 
-``` ===== H15: ARTEX placeholder probe paths and keys (Wiz, Datadog) ===== ```
-index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz" OR "artex-hqheizfk.invalid" OR "%ARTEX_PROBE_UNSET%")
+``` ===== H15: ARTEX placeholder probe paths and keys (Wiz, Datadog, Unit 42) ===== ```
+index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz" OR "artex-hqheizfk.invalid" OR "%ARTEX_PROBE_UNSET%" OR "deadbeefdeadbeefdeadbeef12")
 | stats count min(_time) as first by sourcetype src_ip host
 | convert ctime(first)
 
@@ -145,3 +145,32 @@ index=* sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") EventCo
 | bin _time span=10m
 | stats dc(Relative_Target_Name) as files values(Relative_Target_Name) as sample by Account_Name Source_Address Share_Name host _time
 | where files>=25
+
+``` ===== H20: Mass account lockouts in a short window (CrowdStrike 10 Dec: 129 of 135 accounts locked in 11 min) ===== ```
+index=* ((sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") EventCode=4740) OR (sourcetype="azure:aad:signin" properties.status.errorCode=50053))
+| eval acct=coalesce(TargetUserName, Account_Name, 'properties.userPrincipalName')
+| bin _time span=15m
+| stats dc(acct) as locked values(acct) as sample by sourcetype _time
+| where locked>=10
+
+``` ===== H21: edge.exe (not msedge.exe) talking to Graph or OneDrive, Graphode (CrowdStrike 10 Dec) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (3,22) (Image="*\\edge.exe")
+  (DestinationHostname IN ("*graph.microsoft.com","*onedrive.live.com","*api.onedrive.com","*1drv.ms","*1drv.com","*.sharepoint.com") OR QueryName IN ("*graph.microsoft.com","*onedrive.live.com","*api.onedrive.com","*1drv.ms","*1drv.com","*.sharepoint.com"))
+| stats count min(_time) as first values(DestinationHostname) as dest values(QueryName) as dns by host Image User
+| convert ctime(first)
+
+``` ===== H22: VAPOR PANDA loader DLLs and Pressgang masquerade (CrowdStrike 10 Dec) ===== ```
+index=* ((sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=7 (ImageLoaded="*\\acrobat_compat.dll" OR (Image="*\\jcef_helper.exe" ImageLoaded="*\\libcef.dll" NOT Image="*\\JetBrains\\*")))
+  OR (sourcetype IN ("linux:audit","sysmon:linux","Syslog:Linux-Sysmon/Operational") CommandLine="systemd --user" NOT Image IN ("/usr/lib/systemd/systemd","/lib/systemd/systemd","/usr/bin/systemd","/bin/systemd")))
+| stats count min(_time) as first values(ImageLoaded) as dll values(Image) as image by host sourcetype
+| convert ctime(first)
+
+``` ===== H23: Think-then-act request cadence (Unit 42: 1-14 requests ~1 s apart, then 25-31 s pause) ===== ```
+index=* sourcetype IN ("access_combined","iis","ms:iis:auto","nginx:plus:kv","aws:elb:accesslogs") earliest=-7d
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip)
+| sort 0 src _time
+| streamstats current=f last(_time) as prev_time by src
+| eval gap=_time-prev_time
+| stats count as reqs count(eval(gap<=2)) as fast count(eval(gap>=25 AND gap<=31)) as pauses by src
+| where reqs>=50 AND pauses>=5 AND fast/reqs>=0.6
+| sort - pauses

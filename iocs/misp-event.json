@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -22189,6 +22189,38 @@
         "type": "filename",
         "value": "runtime_harvest.js",
         "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC-7faef39",
+        "to_ids": false
+      },
+      {
+        "uuid": "0e33da4c-cafe-55b3-abbf-671a4e160b7a",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "acrobat_compat.dll",
+        "comment": "VAPOR PANDA | Second loader DLL, staged with a renamed Nitro Pro executable alongside BLOODALCHEMY | CS-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "723e7b27-ff35-5ae3-9123-0925f740377d",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "jcef_helper.exe",
+        "comment": "VAPOR PANDA | Legitimate JetBrains executable staged in an open directory to execute loader DLL libcef.dll (Cobalt Strike); deployment not observed. Legitimate name: hunt by path, don't block | CS-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "a831ae28-71c8-5a68-95e7-b8ba6a95e6cb",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "libcef.dll",
+        "comment": "VAPOR PANDA | Loader DLL executed by jcef_helper.exe (Cobalt Strike). Legitimate CEF library name: hunt by path and loader, don't block | CS-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "c66d9a1c-2289-5f1c-a369-19f11f931b23",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "edge.exe",
+        "comment": "VAPOR PANDA | Legitimate executable that runs the Graphode backdoor (OneDrive/Graph API C2). Note: Microsoft Edge ships as msedge.exe | CS-20261210",
         "to_ids": false
       }
     ]

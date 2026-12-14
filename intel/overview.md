@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-12 (community-source review added). TLP:CLEAR._
+_Last reviewed: 2026-12-13 (CrowdStrike VAPOR PANDA update, Unit 42, Trellix). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -23,11 +23,25 @@ The FBI, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no new expl
 | Actor | Who | ARTEX use | Key sources |
 |---|---|---|---|
 | **Storm-0940** (Microsoft) / overlaps **UNC7228** (GTIG) | China-state aligned | ConnectWise Cloud Backup OAuth supply-chain compromise into downstream Microsoft 365 tenants, password spraying, Graph reconnaissance, app credential addition, self-assigned Global Admin | Microsoft 21 Oct and 25 Nov, FBI FLASH, GTIG |
-| **VAPOR PANDA** (CrowdStrike) | China-nexus espionage | One ARTEX controller steered by Chinese-language prompts. More than 200 orgs in at least 14 countries in an 11-day window from 17 Oct 2026, post-exploitation confirmed at 9. Telecoms in the US, Belgium and the Philippines, plus foreign ministries. BLOODALCHEMY backdoor sideloaded through a renamed GameHook binary | CrowdStrike 29 Oct |
+| **VAPOR PANDA** (CrowdStrike) | China-nexus espionage | One ARTEX controller steered by Chinese-language prompts. First report: more than 200 orgs in at least 14 countries in an 11-day window from 17 Oct 2026. **Update 10 Dec: about 290 orgs in nearly 60 countries**, including roughly 100 US think tanks, FFRDCs and policy groups, US government agencies, critical-minerals and rare-earth miners, foreign ministries, and defence, pharma and semiconductor firms. Telecoms in the US, Belgium and the Philippines. Malware: BLOODALCHEMY (sideloaded via renamed GameHook), Cobalt Strike, and two new families, **Pressgang** (Linux, Zig, masquerades as `systemd --user`, WordPress-like C2 URIs) and **Graphode** (Windows, OneDrive/Graph API C2, run by `edge.exe`) | CrowdStrike 29 Oct and 10 Dec |
 | **Storm-3358** (Microsoft) | Financially motivated, Cambodia-based | Financial sector. Upload and SSRF flaws, exposed secrets, then WISP, vshell and AdaptixC2 RATs | Microsoft 6 Nov, FBI FLASH |
 | Unnamed (South Korea financial campaign) | Unknown | ARTEX console at 38.244.50[.]120 behind a proxy pool | FBI FLASH, SentinelOne |
 | Unnamed (Sophos CTU) | Unknown (three hypotheses) | Exposed ARTEX host, financial targeting from 9 Oct to 11 Nov 2026, AdaptixC2 as `msdtc.exe` | Sophos CTU |
 | Onyx Sleet, Pearl Sleet (DPRK), Crystal Typhoon, Salt Typhoon (PRC) | State-backed | Microsoft says these actors have **integrated ARTEX into their tooling**, but it ties **no campaign or IOCs** to them | Microsoft 25 Nov |
+
+## How the agents work in a real campaign (CrowdStrike, 10 Dec 2026)
+
+CrowdStrike's VAPOR PANDA update is the most detailed public look at ARTEX agent transcripts so far:
+
+- **Tempo:** at least 357,953 LLM calls across 9,068 agent sessions. Planner agents split goals into work orders, and short-lived workers finish each one in about 12 minutes. One task made more than 3 million password attempts. A single 11-minute spray locked 129 of 135 accounts at one organisation.
+- **Self-written tooling:** workers wrote about 5,900 Python scripts in a subset of transcripts, and sqlmap and nuclei were nearly absent. Don't rely on tool-name detections alone.
+- **Live vulnerability research and memory:** workers searched the web, NVD and GitHub mid-intrusion, and read earlier workers' command histories to resume multi-day intrusions.
+- **Refusal workarounds:** the operator wrote standing permissions into task instructions so agents would write web shells without approval. AntSword web shell attempts triggered model refusals.
+- **EDR avoidance:** agents looked for hosts without the Falcon sensor, once by using the victim's cloud management system to check every Windows host. CrowdStrike saw no attempt to tamper with or uninstall the sensor. On covered hosts, agents chose inconspicuous web shell names and drop locations and preferred cloud control-plane routes.
+- **Identity tradecraft:** signed SAML responses harvested from verbose SSO debug logs on two IdP servers, a golden ticket forged from the `krbtgt` hash, and a reverse SSH tunnel to a likely domain controller. At a second telecom, blind XXE through an Oracle WebLogic upload function. Two phishing pages against a North American government entity, one for passwords and one abusing the Microsoft 365 device code flow.
+- **Cost:** about 29 billion input tokens from one host's transcripts, roughly USD 1,400 to 2,800 in model costs.
+
+Unit 42 (11 Nov 2026) adds a measurable cadence: **bursts of 1 to 14 requests about a second apart, then a 25 to 31 second pause** while the model thinks. It also reports pivots within about a minute of a credential download, more than 200 client secrets validated in about three minutes, write-then-delete tests on storage buckets, and placeholder "canary" inputs such as `evil[.]com`, `test@example[.]com` and `deadbeefdeadbeefdeadbeef12` before real values.
 
 ## Forks and related frameworks
 
@@ -44,7 +58,7 @@ Wiz (22 Oct 2026) documents the identity-provider playbook: SSO and OAuth probin
 
 ## Exposure
 
-SentinelOne counted at least 2,500 systems that host or have hosted ARTEX panels, with 1,608 live and public (13 Nov 2026). The console listens on **8787/tcp** by default (source code; SentinelOne also saw panels on 8787 and 878). Find exposed consoles by the page title `ARTEX — Autonomous Penetration Testing Console`, by favicon mmh3 `-576220750`, or by the default TLS certificate SHA-256 `C7A884AF…A60842` with issuer `O=ARTEX`.
+SentinelOne counted at least 2,500 systems that host or have hosted ARTEX panels, with 1,608 live and public (13 Nov 2026). The console listens on **8787/tcp** by default (source code; SentinelOne also saw panels on 8787 and 878). Unit 42 counted 609 internet-facing ARTEX hosts and 1,323 CyberStrikeAI hosts as of October 2026, 21 running both. Find exposed consoles by the page title `ARTEX — Autonomous Penetration Testing Console`, by favicon mmh3 `-576220750`, or by the default TLS certificate SHA-256 `C7A884AF…A60842` with issuer `O=ARTEX`.
 
 ## Detection philosophy
 
@@ -59,16 +73,20 @@ String IOCs are easy to strip in a fork, and network IOCs churn through proxies 
 5. Credential addition and role assignment by the same identity within an hour.
 6. Server-tier egress to LLM APIs, `webhook.site`, OOB DNS (dnslog/interactsh) or geolocation APIs.
 
+Commercial coverage exists too. Trellix (9 Dec 2026) lists named ARTEX signatures in its network, IPS and endpoint products (for example "ARTEX AI SPA Harvester", "ARTEX AI Probe Scan", "ARTEX AI Notifier Exfil" and "ARTEX ACTIVITY DETECTION (METHODOLOGY)"), alongside generic nmap, nuclei, sqlmap, Hydra and Rubeus signatures. If you run those products, check they are enabled.
+
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-12)
+## Intelligence gaps (as of 2026-12-13)
 
 - No public hashes exist yet for WISP, vshell or AdaptixC2 samples tied to Storm-3358. The only AdaptixC2 hash in this repo comes from Sophos's separate, unattributed campaign.
 - The FBI names vulnerability classes, not CVEs. No public source yet ties ARTEX to a specific CVE campaign.
 - Microsoft names four more state actors without victimology.
 - The CISA alert of 30 Nov 2026 could not be retrieved for this release. It will be added when it can be verified.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
-- **VAPOR PANDA scale:** CrowdStrike's 29 Oct post says more than 200 orgs in at least 14 countries. Some secondary reporting cites about 290 orgs in nearly 60 countries. That figure is not confirmed from a primary source here.
+- **VAPOR PANDA scale:** resolved. CrowdStrike's 10 Dec update confirms about 290 orgs in nearly 60 countries.
+- CrowdStrike published no hashes, IPs or domains for Pressgang or Graphode. Only file names and behaviour are available so far.
+- US state unemployment systems (at least 17 states, Dec 2026): press links these AI-assisted attacks to tools like ARTEX, but no government or vendor source attributes them to ARTEX. Not included.
 
 ## Lab evidence
 

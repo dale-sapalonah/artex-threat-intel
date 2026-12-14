@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-12** · 2,812 indicators (255 high/medium) · 15 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 55 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-13** · 2,820 indicators (257 high/medium) · 19 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 68 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 

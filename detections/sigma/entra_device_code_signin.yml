@@ -1,0 +1,23 @@
+title: Entra ID Sign-In Using the Device Code Flow
+id: a0ca43b4-71c2-49bb-9be9-20578b7fe96b
+status: experimental
+description: Detects sign-ins that use the OAuth device code flow. CrowdStrike reports a VAPOR PANDA phishing page abusing the Microsoft 365 device code flow and advises blocking it with Conditional Access where it isn't needed. Baseline first; tune to users and apps that never use device code.
+references:
+    - https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
+author: artex-threat-intel community
+date: 2026-12-13
+tags:
+    - attack.initial-access
+    - attack.t1566.002
+    - attack.credential-access
+    - attack.t1528
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        AuthenticationProtocol: 'deviceCode'
+    condition: selection
+falsepositives:
+    - Legitimate device code use (Teams Rooms, CLI tools such as Azure CLI, shared devices)
+level: medium

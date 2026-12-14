@@ -31,3 +31,15 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Command and Control | T1102 Web Service | Rotating `webhook.site` URLs (491 in one case) | GTIG, FBI FLASH | Sigma/Suricata `webhook_site_from_server` |
 | Exfiltration | T1567 Exfiltration Over Web Service | Structured data over HTTPS to webhook.site | FBI FLASH | same |
 | Impact | T1534 Internal Spearphishing (adjacent) | Email broadcast to more than 1,300 internal users | GTIG | (mail-flow volume detections) |
+| Initial Access | T1566.002 Phishing: Spearphishing Link / T1528 Steal Application Access Token | Phishing page abusing the Microsoft 365 device code flow | CrowdStrike 10 Dec | Sigma `entra_device_code_signin`, KQL K26 |
+| Initial Access | T1190 Exploit Public-Facing Application | Blind XXE through an Oracle WebLogic upload function (server sent hostname and machine ID) | CrowdStrike 10 Dec | (WAF/WebLogic logs; no rule here) |
+| Persistence | T1505.003 Server Software Component: Web Shell | Inconspicuous web shell names and drop locations on EDR-covered hosts; AntSword attempts | CrowdStrike 10 Dec | upstream SigmaHQ webshell rules |
+| Defense Evasion | T1574.002 DLL Side-Loading | `acrobat_compat.dll` with renamed Nitro Pro; `jcef_helper.exe` loading `libcef.dll` (Cobalt Strike) | CrowdStrike 10 Dec | Sigma `vapor_panda_sideload_loaders`, KQL K28 |
+| Defense Evasion | T1036.005 Masquerading: Match Legitimate Name | Pressgang runs as `systemd --user`; Graphode run by `edge.exe` | CrowdStrike 10 Dec | Sigma `vapor_panda_pressgang_systemd_masquerade`, KQL K28 |
+| Discovery | T1518.001 Security Software Discovery | Checked every Windows host for the Falcon sensor through the victim's cloud management system | CrowdStrike 10 Dec | KQL K29, S1 S14 |
+| Credential Access | T1606.002 Forge Web Credentials: SAML Tokens / T1552.001 Credentials in Files | Signed SAML responses harvested from verbose SSO debug logs | CrowdStrike 10 Dec | (disable IdP SAML debug logging) |
+| Credential Access | T1558.001 Golden Ticket | Golden ticket forged from the `krbtgt` hash | CrowdStrike 10 Dec | (use your existing golden ticket detections) |
+| Credential Access | T1110.003 Password Spraying | 11-minute spray locked 129 of 135 accounts; more than 3 million attempts in one task | CrowdStrike 10 Dec | KQL K25, SPL H20 |
+| Command and Control | T1102.002 Web Service: Bidirectional Communication | Graphode uses OneDrive and the Graph API for C2 | CrowdStrike 10 Dec | Sigma `vapor_panda_graphode_edge_exe`, KQL K27, SPL H21 |
+| Command and Control | T1071.001 Web Protocols | Pressgang mimics WordPress URIs in C2 requests | CrowdStrike 10 Dec | (no public URIs yet) |
+| Command and Control | T1572 Protocol Tunneling | Reverse SSH tunnel to adversary infrastructure to reach a likely DC | CrowdStrike 10 Dec | Sigma `tunnel_tools` (partial) |
