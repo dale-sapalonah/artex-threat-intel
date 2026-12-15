@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T20:40:08Z",
-  "count": 2820,
+  "generated": "2026-12-15T16:08:36Z",
+  "count": 2826,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -45883,6 +45883,102 @@
         }
       ],
       "first_seen": "2026-11-11"
+    },
+    {
+      "indicator": "cmd /c echo artex-7421",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Native execution probe ARTEX ran about 1 s after the ASP.NET compiler (vbc.exe) started, CVE-2026-142748 (NemesIIS) exploitation. Microsoft: ARTEX frequently writes its framework name and an intent number into the commands it runs; hunt for 'echo artex-<digits>'",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "MSFT-20261211",
+          "publisher": "Microsoft Security Research",
+          "date": "2026-12-11",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "sh.aspx",
+      "type": "filename",
+      "actor": "ARTEX (generic)",
+      "context": "Web shell ARTEX tried to write under an Office Web Apps web root via srv.exe (NemesIIS, Server C). Generic name: hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261211",
+          "publisher": "Microsoft Security Research",
+          "date": "2026-12-11",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "srv.exe",
+      "type": "filename",
+      "actor": "ARTEX (generic)",
+      "context": "Helper ARTEX used to write sh.aspx (NemesIIS, Server C). Generic name: hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261211",
+          "publisher": "Microsoft Security Research",
+          "date": "2026-12-11",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX_EXEC_TASK",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Environment variable (agent/worker.go ExecTaskEnv) the v0.7.2 planner and worker set on every Bash they start; visible in process environment on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v072",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-14",
+          "url": "https://github.com/BaaRai/ARTEX/tree/1418228fc374b9df6bcb2fa1dded695571bf7ceb"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-w-*",
+      "type": "filename-pattern",
+      "actor": "ARTEX (tool)",
+      "context": "Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v072",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-14",
+          "url": "https://github.com/BaaRai/ARTEX/tree/1418228fc374b9df6bcb2fa1dded695571bf7ceb"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-p-*",
+      "type": "filename-pattern",
+      "actor": "ARTEX (tool)",
+      "context": "Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v072",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-14",
+          "url": "https://github.com/BaaRai/ARTEX/tree/1418228fc374b9df6bcb2fa1dded695571bf7ceb"
+        }
+      ],
+      "first_seen": ""
     }
   ]
 }

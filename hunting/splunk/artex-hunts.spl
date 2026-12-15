@@ -174,3 +174,21 @@ index=* sourcetype IN ("access_combined","iis","ms:iis:auto","nginx:plus:kv","aw
 | stats count as reqs count(eval(gap<=2)) as fast count(eval(gap>=25 AND gap<=31)) as pauses by src
 | where reqs>=50 AND pauses>=5 AND fast/reqs>=0.6
 | sort - pauses
+
+``` ===== H24: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 earliest=-30d
+  (ParentImage="*\\w3wp.exe" OR CommandLine="*echo artex-*")
+| eval hit=case(match(CommandLine,"(?i)echo\s+artex-\d+"),"artex marker",
+    match(CommandLine,"(?i)machineKey|validationKey|decryptionKey"),"machineKey search",
+    match(CommandLine,"(?i)VAULT_ADDR|VAULT_TOKEN|hashicorp"),"Vault reference search",
+    match(CommandLine,"(?i)connectionString"),"connection string search",
+    match(CommandLine,"(?i)(localhost|127\.0\.0\.1):40342|169\.254\.169\.254"),"Azure Arc / IMDS endpoint",
+    match(CommandLine,"(?i)PrintSpoofer|GodPotato"),"potato / spoofer tool",
+    match(CommandLine,"(?i)\\\\(IPC\$|NETLOGON|SYSVOL)"),"DC share access",
+    like(lower(Image),"%\\vbc.exe"),"ASP.NET compile")
+| where isnotnull(hit)
+| stats min(_time) as first values(hit) as hits dc(hit) as kinds values(CommandLine) as cmds by host
+| where kinds>=2 OR mvfind(hits,"artex marker")>=0
+| sort - kinds
+| convert ctime(first)
+

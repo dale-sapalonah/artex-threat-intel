@@ -291,3 +291,39 @@ W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | where csUriQuery has_any ("deadbeefdeadbeefdeadbeef12","test@example.com","evil.com") or csUriStem has "deadbeefdeadbeefdeadbeef12"
 | summarize Count = count(), Uris = make_set(strcat(csUriStem, "?", csUriQuery), 10), First = min(TimeGenerated) by cIP, sSiteName
+
+// ===== K32 (Defender XDR): ARTEX marker after IIS compile, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) =====
+// Microsoft saw `cmd /c echo artex-7421` about 1 s after vbc.exe started under w3wp.exe. ARTEX writes its name and an intent number into commands.
+let Compiles = DeviceProcessEvents
+| where Timestamp > datetime(2026-12-01)
+| where FileName =~ "vbc.exe" and InitiatingProcessFileName =~ "w3wp.exe"
+| project CompileTime = Timestamp, DeviceId, DeviceName;
+let Markers = DeviceProcessEvents
+| where Timestamp > datetime(2026-12-01)
+| where ProcessCommandLine matches regex @"(?i)echo\s+artex-\d+" or (InitiatingProcessFileName =~ "w3wp.exe" and ProcessCommandLine has "artex")
+| project MarkerTime = Timestamp, DeviceId, ProcessCommandLine, InitiatingProcessFileName, AccountName;
+Markers
+| join kind=leftouter Compiles on DeviceId
+| extend SecondsAfterCompile = datetime_diff("second", MarkerTime, CompileTime)
+| where isnull(CompileTime) or SecondsAfterCompile between (0 .. 60)
+| summarize First = min(MarkerTime), Commands = make_set(ProcessCommandLine, 20), MinSecondsAfterCompile = min(SecondsAfterCompile) by DeviceName, AccountName
+
+// ===== K33 (Defender XDR): w3wp.exe children hunting secrets and identity endpoints (Microsoft 11 Dec, NemesIIS Servers A, B and D) =====
+// After NemesIIS entry ARTEX searched config for machineKey, Vault references, tokens and connection strings, probed the local Azure Arc identity endpoint, fetched PrintSpoofer/GodPotato and tried IPC$/NETLOGON/SYSVOL. Patch status does not matter: run this on patched servers too.
+DeviceProcessEvents
+| where Timestamp > datetime(2026-12-01)
+| where InitiatingProcessFileName =~ "w3wp.exe" or InitiatingProcessParentFileName =~ "w3wp.exe"
+| extend Hit = case(
+    ProcessCommandLine has_any ("machineKey","validationKey","decryptionKey"), "machineKey search",
+    ProcessCommandLine has_any ("VAULT_ADDR","VAULT_TOKEN","hashicorp","vault.hcl"), "Vault reference search",
+    ProcessCommandLine has_any ("connectionString","ConnectionStrings"), "connection string search",
+    ProcessCommandLine has_any ("localhost:40342","127.0.0.1:40342","169.254.169.254"), "Azure Arc / IMDS identity endpoint",
+    ProcessCommandLine has_any ("PrintSpoofer","GodPotato","ps64.exe","gp.exe"), "potato / spoofer tool",
+    ProcessCommandLine has_any (@"\IPC$", @"\NETLOGON", @"\SYSVOL"), "DC share access",
+    ProcessCommandLine has_any ("redis-cli","6379"), "Redis probe",
+    "")
+| where isnotempty(Hit)
+| summarize Hits = make_set(Hit), Commands = make_set(ProcessCommandLine, 20), First = min(Timestamp), Last = max(Timestamp) by DeviceName
+| extend Kinds = array_length(Hits)
+| order by Kinds desc
+
