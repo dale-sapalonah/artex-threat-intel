@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-13 (CrowdStrike VAPOR PANDA update, Unit 42, Trellix). TLP:CLEAR._
+_Last reviewed: 2026-12-16 (CrowdStrike leadership guidance, Sophos NemesIIS telemetry). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -16,6 +16,7 @@ The FBI, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no new expl
 
 - Microsoft saw Storm-0940 go **from first targeting to privileged access in under three hours**. One campaign produced more than 151,000 failed sign-ins, peaking at 2,900 a minute. (Microsoft, 25 Nov 2026)
 - ASD reports an Australian intrusion that went **from initial access to domain-wide compromise of two organisations within minutes**. EDR caught it after 20 minutes. (ASD)
+- CrowdStrike (9 Dec 2026) reports AI-assisted intrusions up **91-fold from July to November 2026**, initial access **in under 4 minutes** in some cases and exfiltration **within 12 minutes** of initial access in others. In its own engagements from September to early November, 83% of incidents began at the application layer, 62% ran commands on endpoints or cloud workloads and 95% spanned several security domains. (CrowdStrike, 9 Dec 2026)
 - GTIG documented execution bursts of 2 to 25 seconds, 27 AWS permission checks in 23 seconds, and deep access 2 to 4 hours after the first compromised account, once in 15 minutes. (GTIG, 30 Oct 2026)
 
 ## Confirmed actors and campaigns
@@ -64,6 +65,17 @@ Datadog Security Labs (9 Nov 2026) saw ARTEX:
 - **self-register in public Cognito user pools**, exchange the tokens for AWS credentials (`CognitoIdentityCredentials`) and run discovery such as `ListBuckets`, `ListSecrets` and `DescribeParameters`.
 
 Wiz (22 Oct 2026) documents the identity-provider playbook: SSO and OAuth probing (alg=none JWTs, invalid `state`), password-reset abuse, Cognito `SignUp`/`ForgotPassword`, and the placeholder 404 path `/zzz-nonexistent-xyz123`.
+
+## NemesIIS telemetry (Sophos, 9 and 10 Dec 2026)
+
+Sophos X-Ops confirms that **the ARTEX agentic offensive framework is being used to exploit NemesIIS (CVE-2026-142748)**, and that customer telemetry shows ARTEX orchestrating several attack chains, including activity past initial exploitation. Sophos says the full extent of ARTEX's involvement is still under investigation. Microsoft reports the same link (11 Dec 2026).
+
+- **Scale and speed:** NemesIIS commands were first seen on 9 Dec 2026 at 08:51 UTC on more than 181 hosts in 149 organisations, from probing to post-exploitation across thousands of customer environments.
+- **Machine keys:** injected code looked for explicit `machineKey` elements in the 32-bit and 64-bit .NET Framework 4 config folders, read the app pool account's SID, and queried the registry location where ASP.NET keeps auto-generated keys. With those keys an attacker can forge ViewState payloads and forge or decrypt auth cookies. **Patching does not change the keys**, so rotate them.
+- **Exploit markers:** output files `o_<6 chars>.txt`, `nmx_<8 hex>.txt`, `nem_<8 hex>.txt` and `o` in `C:\Windows\Temp`, and strings such as `NEMESIIS-RCE:`, `NEMESIIS-CMD-BEGIN-`, `__NEMESIIS_DONE__` and `NEMESIIS-END`. These are **NemesIIS tells, not ARTEX tells**: many actors use them.
+- **Payload staging:** `certutil` fetching `finalnimagent.exe` from 132.243.175[.]158:8008, saved as `iis2.exe`; Sophos detects the payload as `Troj/NimAgnt-A`.
+- **Indicators not imported.** Sophos ties none of its values to ARTEX specifically, and its [GitHub IOC list](https://github.com/sophoslabs/IoCs/blob/master/NemesIIS_IOCs_Dec2026.csv) (more than 500 values covering miners, ransomware, reverse proxies and many actors) has no licence. Use it directly for NemesIIS hunting.
+- **Hunts here:** Sigma `nemesiis_exploit_markers`, KQL K34, SPL H25, S1 S16. Then check hits for ARTEX tempo (KQL K04/K10, SPL H04).
 
 ## Exposure
 

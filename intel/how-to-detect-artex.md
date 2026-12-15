@@ -18,9 +18,9 @@ These hold up against forks, model swaps and IP rotation, because they target ho
 
 | Behaviour | What it looks like | Repo content |
 |---|---|---|
-| **Machine-speed bursts** | Dozens of distinct actions within seconds, then a short "thinking" pause, then another burst. GTIG saw 27 AWS permission checks in 23 s. Mizan Chain saw 7,217 commands in about 5 h. Unit 42 measured bursts of 1 to 14 requests about a second apart, then a 25 to 31 s pause | SPL H03, H11, H23 · KQL K08, K09, K30 · S1 S11 |
+| **Machine-speed bursts** | Dozens of distinct actions within seconds, then a short "thinking" pause, then another burst. GTIG saw 27 AWS permission checks in 23 s. Mizan Chain saw 7,217 commands in about 5 h. Unit 42 measured bursts of 1 to 14 requests about a second apart, then a 25 to 31 s pause CrowdStrike (9 Dec) saw initial access in under 4 minutes and exfiltration within 12 minutes in some intrusions. | SPL H03, H11, H23 · KQL K08, K09, K30 · S1 S11 |
 | **High error rate with mutating payloads** | Long runs of 4xx/5xx or SQL errors where the syntax changes after each failure, plus placeholder probes (`/zzz-nonexistent-xyz123`) | SPL H03, H15 · KQL K09 · Sigma `artex_user_agent` (as a supporting signal) |
-| **Web or DB server spawning shells** | `w3wp`, `sqlservr`, `java`/Tomcat or `php-fpm` launching cmd, PowerShell, curl or whoami | Sigma `artex_webserver_spawns_shell`, `iis_w3wp_creates_aspx` · SPL H04 · KQL K10, K20 · S1 S01, S12 |
+| **Web or DB server spawning shells** | `w3wp`, `sqlservr`, `java`/Tomcat or `php-fpm` launching cmd, PowerShell, curl or whoami | Sigma `artex_webserver_spawns_shell`, `iis_w3wp_creates_aspx`, `nemesiis_exploit_markers` · SPL H04, H25 · KQL K10, K20, K34 · S1 S01, S12, S16 |
 | **Secret sweeps** | One process reading 3 or more kinds of secret files (`.env`, `web.config`, `appsettings.json`, Kubernetes Secrets), or bulk Key Vault / Secrets Manager / CloudWatch log searches | Sigma `powershell_webconfig_parsing` · KQL K07, K19 · SPL H13 · S1 S09 |
 | **Identity fan-out** | One IP spraying many users (Microsoft saw 2,900 a minute), or one source authenticating as many service principals | SPL H08 · KQL K02, K03 |
 | **Credential then role** | The same identity adds an app credential and assigns a privileged role within an hour | KQL K04 |

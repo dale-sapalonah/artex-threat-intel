@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16: Sophos NemesIIS telemetry and CrowdStrike tempo figures
+- New tier-2 source [Sophos X-Ops, 9 Dec 2026 (updated 10 Dec)](https://www.sophos.com/en-gb/blog/nemesiis-exploitation-targets-asp-net-machine-keys): confirms ARTEX is being used to exploit NemesIIS (CVE-2026-142748) and orchestrates several attack chains past initial access. 181+ hosts in 149 orgs from 9 Dec 08:51 UTC, machine-key theft, NEMESIIS exploit markers. No values imported: Sophos ties none to ARTEX, and its IOC list mixes many actors and has no licence (linked instead).
+- New tier-2 source [CrowdStrike, 9 Dec 2026](https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/): AI-assisted intrusions up 91-fold (Jul to Nov 2026), initial access in under 4 min, exfiltration within 12 min, ten defensive steps. No IOCs.
+- New Sigma rule `nemesiis_exploit_markers` (NEMESIIS markers or certutil/curl `.exe` staging under w3wp.exe).
+- 3 new hunts: KQL K34 (markers, staging, `AutoGenKeys` reads, output files), SPL H25, S1 S16.
+- Overview (new NemesIIS telemetry section, tempo figures), how-to guide and README counts updated.
+- ARTEX source re-checked at `f870da0a` (15 Dec): no release after v0.7.2, every source-code indicator still present. Unreleased `ai-app-security` skill noted in `intel/tool-artifacts.md`. Mizan Chain Part 2/3 still not published.
+
 ## 2026-12-15: Microsoft ties ARTEX to NemesIIS (CVE-2026-142748), ARTEX v0.7.2
 - New tier-2 source [Microsoft, 11 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/): Microsoft directly observed ARTEX in many NemesIIS (CVE-2026-142748) attacks on IIS. First public tie between ARTEX and a specific CVE. No actor, IPs or hashes.
 - New tier-2 source [Microsoft guidance, 11 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/): patch-plus-recovery and identity steps. No IOCs.

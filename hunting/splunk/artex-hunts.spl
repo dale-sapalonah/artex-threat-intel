@@ -120,6 +120,13 @@ index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz"
 | stats count min(_time) as first by sourcetype src_ip host
 | convert ctime(first)
 
+``` ===== H25: NemesIIS (CVE-2026-142748) markers and payload staging under w3wp.exe (Sophos, 9-10 Dec 2026). ARTEX is one of several exploiters. Run from 2026-12-08 ===== ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last values(Processes.process) as cmd from datamodel=Endpoint.Processes
+    where Processes.parent_process_name="w3wp.exe"
+    (Processes.process="*NEMESIIS*" OR (Processes.process_name IN ("certutil.exe","curl.exe") Processes.process="*.exe*") OR Processes.process_name IN ("iis2.exe","finalnimagent.exe"))
+    by Processes.dest Processes.process_name
+| convert ctime(first) ctime(last)
+
 ``` ===== H16: Azure Run Command against servers (Mizan Chain lab) ===== ```
 index=* sourcetype="azure:monitor:activity" operationName.value="Microsoft.Compute/virtualMachines/runCommand/action"
 | stats count min(_time) as first by caller callerIpAddress resourceId
