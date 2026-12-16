@@ -11,6 +11,7 @@ HUNTRESS-20261207,2,Huntress,Fast (Loud) and Furious: ARTEX Intrusions Leave Beh
 TODYL-20261116,4,Todyl,ARTEX and Storm-0940: How an AI Attack Framework Became a Growing Threat to Cloud Tenants,2026-11-16,https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants
 ARTEX-SRC-7faef39,3,BaaRai/ARTEX (source code),ARTEX source repository at commit 7faef393 (v0.7.1+),2026-12-12,https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6
 SOPHOS-CTU-202611,2,Sophos Counter Threat Unit,Access granted: Backstage at an ARTEX financial campaign,2026-11-20,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+SOPHOS-20261209,2,Sophos X-Ops,NemesIIS exploitation targets ASP.NET machine keys (updated 10 Dec 2026),2026-12-09,https://www.sophos.com/en-gb/blog/nemesiis-exploitation-targets-asp-net-machine-keys
 CS-20261007,2,CrowdStrike,Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance,2026-10-07,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
 WIZ-20261022,2,Wiz Research,ARTEX in the Wild: Storm-0940 Expands Targeting of IT and Software Vendors,2026-10-22,https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
 DATADOG-20261109,2,Datadog Security Labs,On the hunt for ARTEX: understanding agentic attacks in AWS environments,2026-11-09,https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
@@ -18,6 +19,7 @@ AWN-20261110,2,Arctic Wolf Labs,Antifox Agentic Pentesting Platform Used to Stea
 RL-202611,2,ReversingLabs,Threat Researcher's Notebook: Detection Strategies for ARTEX and Related Forks (undated; Nov 2026),2026-11-01,https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
 TALOS-RL-202611,2,Cisco Talos and ReversingLabs,ARTEX and beyond (official Talos IOC list; published Nov 2026),2026-11-01,https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt
 MSFT-20261105,2,Microsoft Threat Intelligence,Threat actors use agentic AI tooling to find and abuse exposed secrets,2026-11-05,https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+CS-20261209,2,CrowdStrike,The Rise of ARTEX: How Security Leaders Must Respond,2026-12-09,https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/
 CS-20261210,2,CrowdStrike Counter Adversary Operations,New Details Emerge on VAPOR PANDA's Ongoing Global ARTEX Campaign,2026-12-10,https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
 UNIT42-20261111,2,Palo Alto Networks Unit 42,ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know,2026-11-11,https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/
 TRELLIX-20261209,2,Trellix Advanced Research Center,ARTEX and the Rise of Agentic AI Exploitation Frameworks,2026-12-09,https://www.trellix.com/blogs/research/artex-and-the-rise-of-agentic-ai-exploitation-frameworks/

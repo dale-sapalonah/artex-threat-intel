@@ -41,6 +41,7 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 
 ## What the code shows about behaviour
 
+- **Unreleased (main, `f870da0a`, 15 Dec 2026): AI application testing.** A new `ai-app-security` skill and passive `traffic_ai_surface` detector point agents at your own AI apps: LLM chat routes (`/v1/chat/completions`, `/v1/messages`, `/api/chat`), RAG ingestion (`/ingest`, `/knowledge`, `/documents`, `/vector`) and MCP endpoints (`/mcp`, `/mcp/sse`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/read`). Indirect prompt injection is proved with a Markdown image to the operator's `dnslog` domain (no default domain is hard-coded). Expect unauthenticated `tools/list` calls on exposed MCP servers and LLM-rendered fetches to OOB DNS hosts once this ships in a release. Not yet in v0.7.2.
 - The **planner, worker and reporter** split and the per-task **intent budget** (`ARTEX_INTENT_BUDGET_TURNS`) explain the leaked `i<digits>` intent IDs and the burst-then-pause cadence defenders see.
 - There is **built-in guardrail logic** (target gate, egress proxy, argv allow/deny rules, an LLM "judge"). The CHANGELOG shows these are often bypassed and then patched. Malicious operators run forks with them removed, so never assume a guardrail limits what an attacker's ARTEX will do.
 - An optional **Telegram chat bridge** (`/api/chat-bridges/telegram`) lets operators steer tasks remotely. Watch for Telegram API egress from unexpected servers.

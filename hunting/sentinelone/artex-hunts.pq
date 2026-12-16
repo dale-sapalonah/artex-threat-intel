@@ -83,6 +83,14 @@ event.type = 'Process Creation'
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.file.path, tgt.process.cmdline
 | sort -event.time
 
+// ===== S16: NemesIIS (CVE-2026-142748) markers and payload staging under w3wp.exe (Sophos, 9-10 Dec 2026). ARTEX is one of several exploiters. Set the time range to start 2026-12-08 =====
+event.type = 'Process Creation' and src.process.name = 'w3wp.exe'
+  and ( tgt.process.cmdline contains:anycase 'NEMESIIS'
+        or ( tgt.process.name in:anycase ('certutil.exe','curl.exe') and tgt.process.cmdline contains:anycase '.exe' )
+        or tgt.process.name in:anycase ('iis2.exe','finalnimagent.exe') )
+| columns event.time, endpoint.name, src.process.name, tgt.process.name, tgt.process.cmdline
+| sort -event.time
+
 // ===== S13: VAPOR PANDA artifacts (CrowdStrike 10 Dec): acrobat_compat.dll, jcef_helper.exe outside JetBrains, edge.exe to Graph/OneDrive, Pressgang "systemd --user" masquerade =====
 ( event.type = 'Module Load' and ( tgt.file.name = 'acrobat_compat.dll' or ( src.process.name = 'jcef_helper.exe' and tgt.file.name = 'libcef.dll' and not ( src.process.image.path contains:anycase 'JetBrains' ) ) ) )
   or ( event.category = 'dns' and src.process.name = 'edge.exe' and event.dns.request contains:anycase ('graph.microsoft.com','onedrive.live.com','api.onedrive.com','1drv.ms','1drv.com','sharepoint.com') )

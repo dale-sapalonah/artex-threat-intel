@@ -174,6 +174,18 @@ union
   (DeviceProcessEvents | where Timestamp > ago(30d) and ProcessCommandLine has_any ("WebConfigurationManager","WebConfigurationFileMap","VirtualDirectoryMapping","ConnectionStrings.ConnectionStrings") | extend Signal="web.config parsing")
 | project Timestamp, DeviceName, Signal, FolderPath, FileName, InitiatingProcessFileName, ProcessCommandLine
 
+// ===== K34 (Defender XDR): NemesIIS (CVE-2026-142748) markers, payload staging and machine-key reads under w3wp.exe (Sophos, 9-10 Dec 2026) =====
+// Sophos confirmed ARTEX among the tools exploiting NemesIIS, but these markers are used by many actors. Triage hits for ARTEX tempo with K04/K10.
+let since = datetime(2026-12-08);
+union
+  (DeviceProcessEvents | where Timestamp > since and InitiatingProcessFileName =~ "w3wp.exe" and ProcessCommandLine has "NEMESIIS" | extend Signal="NEMESIIS marker"),
+  (DeviceProcessEvents | where Timestamp > since and InitiatingProcessFileName =~ "w3wp.exe" and FileName in~ ("certutil.exe","curl.exe") and ProcessCommandLine has ".exe" | extend Signal="payload staging from w3wp"),
+  (DeviceProcessEvents | where Timestamp > since and FileName in~ ("iis2.exe","finalnimagent.exe") | extend Signal="Sophos payload name"),
+  (DeviceRegistryEvents | where Timestamp > since and InitiatingProcessParentFileName =~ "w3wp.exe" and RegistryKey has "AutoGenKeys" | extend Signal="ASP.NET auto-generated key read"),
+  (DeviceFileEvents | where Timestamp > since and InitiatingProcessFileName =~ "w3wp.exe" and FileName matches regex @"(?i)^(o_[a-z0-9]{6}|nmx_[0-9a-f]{8}|nem_[0-9a-f]{8})\.txt$" | extend Signal="NemesIIS output file")
+| project Timestamp, DeviceName, Signal, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by DeviceName asc, Timestamp asc
+
 // ===== K21 (Sentinel, App Gateway WAF): login brute force that a Detection-mode WAF logs but doesn't block (Mizan Chain lab: ~21,000 guesses in 6 min) =====
 // Resource-specific table. If you use legacy AzureDiagnostics: Category == "ApplicationGatewayAccessLog", fields clientIP_s / requestUri_s / httpStatus_d.
 AGWAccessLogs
