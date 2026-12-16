@@ -28,6 +28,7 @@ The FBI, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no new expl
 | **Storm-3358** (Microsoft) | Financially motivated, Cambodia-based | Financial sector. Upload and SSRF flaws, exposed secrets, then WISP, vshell and AdaptixC2 RATs | Microsoft 6 Nov, FBI FLASH |
 | Unnamed (South Korea financial campaign) | Unknown | ARTEX console at 38.244.50[.]120 behind a proxy pool | FBI FLASH, SentinelOne |
 | Unnamed (Sophos CTU) | Unknown (three hypotheses) | Exposed ARTEX host, financial targeting from 9 Oct to 11 Nov 2026, AdaptixC2 as `msdtc.exe` | Sophos CTU |
+| **CL-CRI-1331 / Inception** (Unit 42) | Com-affiliated data-extortion brand, financially motivated | **New 15 Dec 2026.** First public tie between ARTEX and a Com-affiliated extortion actor. In one Inception incident the attacker enumerated infrastructure with ARTEX's `api-recon` skill; the source IP briefly exposed an ARTEX console on 8787/tcp, and the operator left `i####` directories, a throwaway `artex<n>@` email and task files. Wider targeting of healthcare, manufacturing, high-tech and retail. Initial access for such groups is usually vishing and phish kits that copy the victim's login portal, so ARTEX may follow a help-desk or SSO social-engineering compromise. UAs: `Mozilla/5.0 (spa-api-recon)`, `(spa-api-recon spider)`, `(artex-recon)`, `python-requests/2.34.2`. No IPs or hashes published | Unit 42 15 Dec |
 | Onyx Sleet, Pearl Sleet (DPRK), Crystal Typhoon, Salt Typhoon (PRC) | State-backed | Microsoft says these actors have **integrated ARTEX into their tooling**, but it ties **no campaign or IOCs** to them | Microsoft 25 Nov |
 
 ## How the agents work in a real campaign (CrowdStrike, 10 Dec 2026)
@@ -98,11 +99,12 @@ Commercial coverage exists too. Trellix (9 Dec 2026) lists named ARTEX signature
 
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-15)
+## Intelligence gaps (as of 2026-12-17)
 
 - No public hashes exist yet for WISP, vshell or AdaptixC2 samples tied to Storm-3358. The only AdaptixC2 hash in this repo comes from Sophos's separate, unattributed campaign.
 - The FBI names vulnerability classes, not CVEs. **Partly resolved:** Microsoft (11 Dec) ties ARTEX to NemesIIS (CVE-2026-142748) exploitation, but names no actor and publishes no IPs or hashes. Infrawatch (11 Dec, smaller vendor, not imported) reports a Chinese-speaking ARTEX operator reaching 81 US government servers through NemesIIS and publishes hashes; those stay out until a tier 1 or 2 source confirms them.
 - Microsoft names four more state actors without victimology.
+- Unit 42 (15 Dec) did not publish the source IP of the exposed Inception console, and it says the CL-CRI-1331 link may be the group itself or "threat actors working with this group".
 - The CISA alert of 30 Nov 2026 could not be retrieved for this release. It will be added when it can be verified.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
 - **VAPOR PANDA scale:** resolved. CrowdStrike's 10 Dec update confirms about 290 orgs in nearly 60 countries.

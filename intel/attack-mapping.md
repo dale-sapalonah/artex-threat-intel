@@ -49,4 +49,4 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Privilege Escalation | T1134 Access Token Manipulation | PrintSpoofer and GodPotato fetched after NemesIIS entry | Microsoft 11 Dec | KQL K33 |
 | Persistence | T1505.003 Server Software Component: Web Shell | `srv.exe` writing `sh.aspx` under an Office Web Apps web root | Microsoft 11 Dec | upstream SigmaHQ `file_event_win_webshell_creation_detect`; Sigma `iis_w3wp_creates_aspx` if w3wp.exe writes it |
 | Lateral Movement | T1021.002 SMB/Windows Admin Shares | IPC$, NETLOGON and SYSVOL access from a web server | Microsoft 11 Dec | KQL K33 |
-
+| Initial Access | T1566.004 Phishing: Spearphishing Voice / T1566.002 Spearphishing Link | Com-affiliated clusters like CL-CRI-1331 usually get in by vishing and phish kits that copy the victim's login portal, then ARTEX enumerates with `api-recon` | Unit 42 15 Dec | KQL K35, SPL H26 (throwaway `artex<n>@` addresses); Sigma `artex_user_agent` (`spa-api-recon`) |

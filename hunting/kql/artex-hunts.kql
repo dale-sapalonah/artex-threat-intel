@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe") or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon") or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -339,3 +339,11 @@ DeviceProcessEvents
 | extend Kinds = array_length(Hits)
 | order by Kinds desc
 
+// ===== K35 (Sentinel/Defender XDR): "artex<n>@" throwaway email addresses (Unit 42 15 Dec: CL-CRI-1331 / Inception left a temporary email with an artex<n>@ prefix) =====
+// Look where an attacker-controlled address would land: sign-up and contact forms (web logs), mail, and guest invites. Any hit is worth a look; then check that source for api-recon user-agents (K09) and ARTEX tempo (K30).
+let ArtexMail = @"(?i)\bartex\d+(@|%40)";
+union isfuzzy=true
+  (W3CIISLog | where TimeGenerated > datetime(2026-08-01) | where csUriQuery matches regex ArtexMail | project TimeGenerated, Where="IIS", Who=cIP, Value=csUriQuery, Extra=csUserAgent),
+  (EmailEvents | where Timestamp > datetime(2026-08-01) | where SenderFromAddress matches regex ArtexMail or RecipientEmailAddress matches regex ArtexMail | project TimeGenerated=Timestamp, Where="Email", Who=SenderIPv4, Value=strcat(SenderFromAddress, " -> ", RecipientEmailAddress), Extra=Subject),
+  (AuditLogs | where TimeGenerated > datetime(2026-08-01) | where tostring(TargetResources) matches regex ArtexMail or tostring(InitiatedBy) matches regex ArtexMail | project TimeGenerated, Where="EntraAudit", Who=tostring(InitiatedBy.user.userPrincipalName), Value=OperationName, Extra=tostring(TargetResources))
+| order by TimeGenerated asc

@@ -7,8 +7,10 @@ references:
     - https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
     - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
     - https://github.com/BaaRai/ARTEX/blob/7faef393b5661a765e2e12991f40490f65dfa2c6/config/task_user_agents.go
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
 author: artex-threat-intel community
 date: 2026-12-12
+modified: 2026-12-17
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -23,6 +25,7 @@ detection:
             - 'ARTeX'
             - 'artex-enrich/'
             - 'ReconProbe/'
+            - '(spa-api-recon'
     condition: selection
 falsepositives:
     - Authorised penetration tests using ARTEX
