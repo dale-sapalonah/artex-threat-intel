@@ -2819,3 +2819,9 @@ systemd --user,string,VAPOR PANDA,"Command line the Pressgang Linux implant (Zig
 deadbeefdeadbeefdeadbeef12,string,ARTEX (generic),Placeholder canary input ARTEX submits before real values,low,UNIT42-20261111,2026-11-11
 test@example.com,string,ARTEX (generic),"Placeholder canary input (email) ARTEX submits before real values. Common test value: hunt, don't block",low,UNIT42-20261111,2026-11-11
 evil.com,string,ARTEX (generic),"Placeholder canary input ARTEX submits before real values (a value in requests, not infrastructure). Common test value: hunt, don't block",low,UNIT42-20261111,2026-11-11
+cmd /c echo artex-7421,string,ARTEX (generic),"Native execution probe ARTEX ran about 1 s after the ASP.NET compiler (vbc.exe) started, CVE-2026-142748 (NemesIIS) exploitation. Microsoft: ARTEX frequently writes its framework name and an intent number into the commands it runs; hunt for 'echo artex-<digits>'",high,MSFT-20261211,
+sh.aspx,filename,ARTEX (generic),"Web shell ARTEX tried to write under an Office Web Apps web root via srv.exe (NemesIIS, Server C). Generic name: hunt only",low,MSFT-20261211,
+srv.exe,filename,ARTEX (generic),"Helper ARTEX used to write sh.aspx (NemesIIS, Server C). Generic name: hunt only",low,MSFT-20261211,
+ARTEX_EXEC_TASK,string,ARTEX (tool),Environment variable (agent/worker.go ExecTaskEnv) the v0.7.2 planner and worker set on every Bash they start; visible in process environment on an operator host,high,ARTEX-SRC-v072,
+artex-w-*,filename-pattern,ARTEX (tool),Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX,medium,ARTEX-SRC-v072,
+artex-p-*,filename-pattern,ARTEX (tool),Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go),medium,ARTEX-SRC-v072,

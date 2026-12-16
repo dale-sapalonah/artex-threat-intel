@@ -44,3 +44,12 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 - The **planner, worker and reporter** split and the per-task **intent budget** (`ARTEX_INTENT_BUDGET_TURNS`) explain the leaked `i<digits>` intent IDs and the burst-then-pause cadence defenders see.
 - There is **built-in guardrail logic** (target gate, egress proxy, argv allow/deny rules, an LLM "judge"). The CHANGELOG shows these are often bypassed and then patched. Malicious operators run forks with them removed, so never assume a guardrail limits what an attacker's ARTEX will do.
 - An optional **Telegram chat bridge** (`/api/chat-bridges/telegram`) lets operators steer tasks remotely. Watch for Telegram API egress from unexpected servers.
+
+## v0.7.2 additions (release of 14 Dec 2026, tag commit `1418228f`)
+
+Every earlier source-code indicator was re-checked at `00708a2f` (15 Dec) and is still present; the console favicon is unchanged. The release is mostly guardrail hardening. New defaults worth hunting on a host or cluster that runs ARTEX:
+
+- `ARTEX_EXEC_TASK`: environment variable the planner and worker set on every Bash they start (`agent/worker.go`).
+- Kubernetes backend: worker pods `artex-w-<taskhash>-<6 hex>` and a per-task egress proxy `artex-p-<taskhash>` (`sandbox/kube.go`). Sigma `artex_kubernetes_sandbox_pods`.
+- The console now sends a Content-Security-Policy with `img-src 'self' data: blob:` and refuses external Markdown images. That is a hardening change, not an indicator.
+

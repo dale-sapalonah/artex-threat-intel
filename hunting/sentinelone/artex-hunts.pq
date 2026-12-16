@@ -98,3 +98,11 @@ event.type = 'Process Creation'
 | group hosts = estimate_distinct(endpoint.name), sample = array_agg_distinct(endpoint.name) by tgt.process.cmdline, src.process.name, bucket
 | filter hosts >= 10
 | sort -hosts
+
+// ===== S15: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) =====
+event.type = 'Process Creation'
+  and ( tgt.process.cmdline contains:anycase 'echo artex-'
+    or ( src.process.name = 'w3wp.exe' and tgt.process.cmdline contains:anycase ('machineKey','validationKey','VAULT_ADDR','VAULT_TOKEN','hashicorp','connectionString','localhost:40342','127.0.0.1:40342','169.254.169.254','PrintSpoofer','GodPotato','IPC$','NETLOGON','SYSVOL') ) )
+| columns event.time, endpoint.name, src.process.name, src.process.parent.name, tgt.process.cmdline
+| sort -event.time
+

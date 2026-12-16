@@ -1,0 +1,29 @@
+title: ARTEX Sandbox Pods Created in Kubernetes
+id: 103a2400-0bd2-4651-b998-7a4859c3c7a5
+status: experimental
+description: Detects creation of ARTEX v0.7.2 Kubernetes sandbox pods (worker pods artex-w-<taskhash>-<6 hex>, per-task egress proxy artex-p-<taskhash>). Fires on a cluster that runs ARTEX, for example an operator's own cluster or a compromised cluster an operator reuses. Not seen on victim targets.
+references:
+    - https://github.com/BaaRai/ARTEX/blob/1418228fc374b9df6bcb2fa1dded695571bf7ceb/sandbox/kube.go
+author: artex-threat-intel community
+date: 2026-12-15
+tags:
+    - attack.resource-development
+    - attack.t1588.002
+logsource:
+    category: application
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb: 'create'
+        objectRef.resource:
+            - 'pods'
+            - 'services'
+            - 'networkpolicies'
+        objectRef.name|startswith:
+            - 'artex-w-'
+            - 'artex-p-'
+    condition: selection
+falsepositives:
+    - Authorised red team use of ARTEX on your own cluster
+level: high

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15: Microsoft ties ARTEX to NemesIIS (CVE-2026-142748), ARTEX v0.7.2
+- New tier-2 source [Microsoft, 11 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/): Microsoft directly observed ARTEX in many NemesIIS (CVE-2026-142748) attacks on IIS. First public tie between ARTEX and a specific CVE. No actor, IPs or hashes.
+- New tier-2 source [Microsoft guidance, 11 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/): patch-plus-recovery and identity steps. No IOCs.
+- New tier-3 source: ARTEX v0.7.2 (released 14 Dec, tag commit `1418228f`). All earlier source-code indicators still present at `00708a2f`.
+- 6 new indicators: `cmd /c echo artex-7421` (high), `ARTEX_EXEC_TASK` (high), Kubernetes pod prefixes `artex-w-*` and `artex-p-*` (medium), `sh.aspx` and `srv.exe` (low, hunt only).
+- Sigma: `artex_marker_commands` now matches `echo artex-`; new `artex_kubernetes_sandbox_pods`.
+- 4 new hunts: KQL K32 (ARTEX marker after IIS compile), K33 (w3wp.exe children hunting machineKey, Vault, Arc identity endpoint, potato tools, DC shares), SPL H24, S1 S15.
+- Overview (new NemesIIS section, CVE gap partly resolved), ATT&CK mapping (6 rows), tool artifacts (v0.7.2) updated.
+- Excluded: Infrawatch's NemesIIS report (smaller vendor; its hashes and user agent have no tier 1 or 2 confirmation), Huntress NemesIIS IOCs (not tied to ARTEX), Intezer's exposed-console count and Vectra's summary (smaller vendors, no new primary data). Mizan Chain Part 2/3 still not published.
+
 ## 2026-12-13: CrowdStrike VAPOR PANDA update, Unit 42 and Trellix
 - New tier-2 source [CrowdStrike, 10 Dec 2026](https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): VAPOR PANDA now at about 290 orgs in nearly 60 countries (closes the open "scale" gap). Two new malware families, Pressgang (Linux, Zig) and Graphode (Windows, OneDrive/Graph C2), plus agent mechanics, EDR avoidance, SAML/golden ticket and WebLogic XXE tradecraft. No hashes, IPs or domains published.
 - New tier-2 source [Unit 42, 11 Nov 2026](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/): think-then-act cadence (1–14 requests, then a 25–31 s pause), canary inputs, 609 exposed ARTEX hosts.

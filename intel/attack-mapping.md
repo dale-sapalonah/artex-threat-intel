@@ -43,3 +43,10 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Command and Control | T1102.002 Web Service: Bidirectional Communication | Graphode uses OneDrive and the Graph API for C2 | CrowdStrike 10 Dec | Sigma `vapor_panda_graphode_edge_exe`, KQL K27, SPL H21 |
 | Command and Control | T1071.001 Web Protocols | Pressgang mimics WordPress URIs in C2 requests | CrowdStrike 10 Dec | (no public URIs yet) |
 | Command and Control | T1572 Protocol Tunneling | Reverse SSH tunnel to adversary infrastructure to reach a likely DC | CrowdStrike 10 Dec | Sigma `tunnel_tools` (partial) |
+| Initial Access | T1190 Exploit Public-Facing Application | NemesIIS (CVE-2026-142748) in classic ASP.NET under IIS; first ARTEX command ~1 s after `vbc.exe` compile | Microsoft 11 Dec | KQL K32, SPL H24, S1 S15 |
+| Execution | T1059.003 Windows Command Shell | `cmd /c echo artex-7421` marker (framework name plus intent number) | Microsoft 11 Dec | Sigma `artex_marker_commands`, KQL K32 |
+| Credential Access | T1552.001 Credentials in Files / T1552.004 Private Keys | `machineKey`, Vault references, tokens and connection strings searched from the IIS worker | Microsoft 11 Dec | KQL K33, SPL H24, S1 S15 |
+| Privilege Escalation | T1134 Access Token Manipulation | PrintSpoofer and GodPotato fetched after NemesIIS entry | Microsoft 11 Dec | KQL K33 |
+| Persistence | T1505.003 Server Software Component: Web Shell | `srv.exe` writing `sh.aspx` under an Office Web Apps web root | Microsoft 11 Dec | upstream SigmaHQ `file_event_win_webshell_creation_detect`; Sigma `iis_w3wp_creates_aspx` if w3wp.exe writes it |
+| Lateral Movement | T1021.002 SMB/Windows Admin Shares | IPC$, NETLOGON and SYSVOL access from a web server | Microsoft 11 Dec | KQL K33 |
+

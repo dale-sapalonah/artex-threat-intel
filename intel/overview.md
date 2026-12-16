@@ -43,6 +43,15 @@ CrowdStrike's VAPOR PANDA update is the most detailed public look at ARTEX agent
 
 Unit 42 (11 Nov 2026) adds a measurable cadence: **bursts of 1 to 14 requests about a second apart, then a 25 to 31 second pause** while the model thinks. It also reports pivots within about a minute of a credential download, more than 200 client secrets validated in about three minutes, write-then-delete tests on storage buckets, and placeholder "canary" inputs such as `evil[.]com`, `test@example[.]com` and `deadbeefdeadbeefdeadbeef12` before real values.
 
+## NemesIIS (CVE-2026-142748) exploitation with ARTEX (Microsoft, 11 Dec 2026)
+
+Microsoft fixed NemesIIS, an unauthenticated RCE in classic ASP.NET on .NET Framework under IIS (CVSS 9.8), on 8 Dec 2026. Microsoft Threat Intelligence **directly observed ARTEX in many of the exploitation attempts** it reviewed, alongside other frameworks. It names no threat actor. This is the first public tie between ARTEX and a specific CVE.
+
+- **Tell:** ARTEX often writes its framework name and an intent number into its commands. On one server the first command was `cmd /c echo artex-7421`, about one second after the ASP.NET compiler (`vbc.exe`) started under `w3wp.exe`.
+- **What it did next (four servers):** about 21 minutes searching config for `machineKey`, password-hash database queries, a probe of the local Azure Arc identity endpoint and privilege tools (Server A); searches for HashiCorp Vault references, tokens and connection strings, then DNS/domain discovery and IPC$, NETLOGON and SYSVOL access (Server B); `srv.exe` trying to write `sh.aspx` under an Office Web Apps web root (Server C); PrintSpoofer and GodPotato, SMB shares and repeated Redis probes with credential-like arguments (Server D).
+- **Patching is not enough.** Microsoft says to rotate machine keys and application secrets, hunt for web shells, and treat pre-patch exposure as possible compromise. Its companion guidance post also covers a second exploited IIS flaw, CVE-2026-105519, and identity hardening.
+- **Hunts here:** KQL K32 and K33, SPL H24, S1 S15, Sigma `artex_marker_commands` (now matches `echo artex-`). Microsoft's own six Defender XDR hunting queries and its Defender detection names are in the source post.
+
 ## Forks and related frameworks
 
 ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
@@ -77,10 +86,10 @@ Commercial coverage exists too. Trellix (9 Dec 2026) lists named ARTEX signature
 
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-13)
+## Intelligence gaps (as of 2026-12-15)
 
 - No public hashes exist yet for WISP, vshell or AdaptixC2 samples tied to Storm-3358. The only AdaptixC2 hash in this repo comes from Sophos's separate, unattributed campaign.
-- The FBI names vulnerability classes, not CVEs. No public source yet ties ARTEX to a specific CVE campaign.
+- The FBI names vulnerability classes, not CVEs. **Partly resolved:** Microsoft (11 Dec) ties ARTEX to NemesIIS (CVE-2026-142748) exploitation, but names no actor and publishes no IPs or hashes. Infrawatch (11 Dec, smaller vendor, not imported) reports a Chinese-speaking ARTEX operator reaching 81 US government servers through NemesIIS and publishes hashes; those stay out until a tier 1 or 2 source confirms them.
 - Microsoft names four more state actors without victimology.
 - The CISA alert of 30 Nov 2026 could not be retrieved for this release. It will be added when it can be verified.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
