@@ -1636,7 +1636,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTEX-Assessment/1.0",
-        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1644,7 +1644,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-update-check",
-        "comment": "ARTEX (tool) | ARTEX console update check to api.github.com | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | ARTEX console update check to api.github.com | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1652,7 +1652,7 @@
         "category": "Artifacts dropped",
         "type": "text",
         "value": "ghcr.io/baarai/artex",
-        "comment": "ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | ARTEX-SRC",
         "to_ids": false
       },
       {
@@ -1660,7 +1660,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "artex-exec-wrap",
-        "comment": "ARTEX (tool) | Worker command wrapper binary /usr/local/bin/artex-exec-wrap | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Worker command wrapper binary /usr/local/bin/artex-exec-wrap | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1668,7 +1668,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "artex-runner",
-        "comment": "ARTEX (tool) | Sandbox runner binary | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Sandbox runner binary | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1676,7 +1676,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "artex-egress-proxy",
-        "comment": "ARTEX (tool) | Egress proxy binary | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Egress proxy binary | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1684,7 +1684,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "artex-mcp-server",
-        "comment": "ARTEX (tool) | MCP server binary | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | MCP server binary | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1692,7 +1692,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "artex-mcp-bridge",
-        "comment": "ARTEX (tool) | MCP bridge binary | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | MCP bridge binary | ARTEX-SRC",
         "to_ids": true
       },
       {
@@ -1700,7 +1700,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "/opt/artex/",
-        "comment": "ARTEX (tool) | Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos | ARTEX-SRC",
         "to_ids": false
       },
       {
@@ -22172,7 +22172,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "artex-exec-*",
-        "comment": "ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | ARTEX-SRC",
         "to_ids": false
       },
       {
@@ -22180,7 +22180,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "harvest_static.py",
-        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC",
         "to_ids": false
       },
       {
@@ -22188,7 +22188,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "spider_mpa.py",
-        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC",
         "to_ids": false
       },
       {
@@ -22196,7 +22196,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "runtime_harvest.js",
-        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC-7faef39",
+        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC",
         "to_ids": false
       },
       {

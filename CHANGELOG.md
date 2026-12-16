@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-17: Source gaps closed, first_seen filled
+- **CISA alert of 30 Nov 2026** added as tier 1 source `CISA-261130` ("Defending Against Malicious Use of Agentic Offensive Frameworks"). Read from CISA's own email bulletin, since cisa.gov could not be fetched. It names ARTEX among five frameworks, reports numerous incidents across US government and critical infrastructure, and publishes no IOCs. Summary added to the overview, and the "pending" gap removed.
+- **NCSC (24 Nov 2026) and ASD's ACSC** were cited in the README and response guides but missing from `sources.csv`. Both are now tier 1 sources (`NCSC-20261124`, `ASD-ACSC-202611`), each checked at the original. Neither publishes IOCs. ASD's advisory is undated, so its date is recorded as 2026-11-25, the date of the Microsoft post it cites.
+- **ARTEX source pin moved** from `7faef393` to `ad8d12f8` (HEAD of BaaRai/ARTEX main on 13 Dec 2026). All 24 source-code indicators were re-checked there and are unchanged, including both favicon hashes. The source id is now `ARTEX-SRC` with no commit suffix, so future pin moves only touch `sources.csv`. The separate v0.7.2 source `ARTEX-SRC-v072` is unchanged. Older Sigma and YARA references to `7faef393` are permalinks and still resolve.
+- **first_seen filled** on 2,791 of 2,827 rows: the earliest publication date among each row's sources. 36 rows stay blank because their only sources are undated (ReversingLabs, Nov 2026) or the ARTEX source code. The rule is in CONTRIBUTING, and the build now rejects malformed dates and tiers.
+- Talos/ReversingLabs IOC list date corrected from 2026-11-01 to 2026-11-13, the date the file was committed to Cisco-Talos/IOCs. STIX `valid_from` moves with it.
+- Hardening guide row 1: Certificate Transparency enumeration is now credited to the FBI PSA only. The NCSC post does not mention it.
+- No new indicators. Counts unchanged: 2,827 indicators, 262 high/medium.
+
 ## 2026-12-17: Unit 42 ties ARTEX to the Inception extortion brand
 - New tier-2 source [Unit 42 timely threat intel brief, 15 Dec 2026](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt): ARTEX used in an incident by CL-CRI-1331 (Inception), a Com-affiliated extortion brand. `api-recon` skill enumeration, ARTEX console briefly exposed on 8787/tcp, `i####` directories, `artex<n>@` throwaway email. Targets in healthcare, manufacturing, high-tech and retail.
 - 1 new indicator: `Mozilla/5.0 (artex-recon)` (high). `Mozilla/5.0 (spa-api-recon` is re-attributed from AntiFox to ARTEX itself: it is the default UA of the `api-recon` skill in the ARTEX source (`harvest_static.py`, `spider_mpa.py`). Unit 42 added as a source on that row, `python-requests/2.34.2` and `8787/tcp`.

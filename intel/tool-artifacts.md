@@ -1,6 +1,6 @@
 # ARTEX tool artifacts (from source code)
 
-_Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` (v0.7.1+, 12 Dec 2026). The code was read only, never built or run. These are **defaults**: a fork or a careful operator can change any of them. Use them as high-fidelity tripwires, not as your only detection._
+_Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` (v0.7.1+, 12 Dec 2026). Re-checked on 13 Dec 2026 at `ad8d12f8` (v0.7.1-932, the HEAD of main that day): every ARTEX-SRC indicator in `iocs.csv` is still present, and the favicon hashes still match. The code was read only, never built or run. These are **defaults**: a fork or a careful operator can change any of them. Use them as high-fidelity tripwires, not as your only detection._
 
 ## Architecture at a glance
 

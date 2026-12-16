@@ -1,6 +1,6 @@
 # ARTEX IOC table
 
-_Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
 **2827 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
@@ -42,7 +42,7 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `-576220750` | ARTEX (tool) | Console favicon (Shodan http.favicon.hash) | high | ARTEX-SRC-7faef39 (T3), RL-202611 (T2) |
+| `-576220750` | ARTEX (tool) | Console favicon (Shodan http.favicon.hash) | high | ARTEX-SRC (T3), RL-202611 (T2) |
 | `-1356779733` | AntiFox (ARTEX-family fork) | AntiFox raw-PNG icon | high | RL-202611 (T2) |
 | `-397770841` | AntiFox (ARTEX-family fork) | AntiFox raw-PNG icon | high | RL-202611 (T2) |
 
@@ -50,7 +50,7 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b` | ARTEX (tool) | Console favicon.ico SHA-256 | high | ARTEX-SRC-7faef39 (T3), RL-202611 (T2) |
+| `8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b` | ARTEX (tool) | Console favicon.ico SHA-256 | high | ARTEX-SRC (T3), RL-202611 (T2) |
 | `68e261808e123d7f33675acac8ca66132fcbc4e4c70a11c5b76487736b221c68` | ARTEX forks | AntiFox favicon 256px | high | RL-202611 (T2) |
 | `3e8f0d584403e3ce6793f8e6041f8b1ebf8c987663ff83aa189d883c6e475cc6` | ARTEX forks | AntiFox favicon 512px | high | RL-202611 (T2) |
 | `c5f96fe44bb95f24efe844a2c8f492501a28ccedf57c1fd488b707c0e2cc1eaa` | ARTEX forks | ARTEX-titled variant favicon | high | RL-202611 (T2) |
@@ -63,7 +63,7 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `ARTEX — Autonomous Penetration Testing Console` | ARTEX (tool) | Default console page title | high | ARTEX-SRC-7faef39 (T3), DATADOG-20261109 (T2) |
+| `ARTEX — Autonomous Penetration Testing Console` | ARTEX (tool) | Default console page title | high | ARTEX-SRC (T3), DATADOG-20261109 (T2) |
 | `ARTEX — 自主渗透测试控制台` | ARTEX forks | Chinese-language ARTEX console title | high | DATADOG-20261109 (T2) |
 | `ScopeWeaver — Autonomous Penetration Testing Console` | ARTEX forks | ScopeWeaver fork console title | high | DATADOG-20261109 (T2) |
 | `LUCK — 自主资产控制台` | ARTEX forks | LUCK fork console title | high | DATADOG-20261109 (T2) |
@@ -74,25 +74,25 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `X-Keenable-Title: ARTEX` | ARTEX (tool) | Outbound web-search request header to api.keenable.ai | high | ARTEX-SRC-7faef39 (T3) |
+| `X-Keenable-Title: ARTEX` | ARTEX (tool) | Outbound web-search request header to api.keenable.ai | high | ARTEX-SRC (T3) |
 
 ## port (3)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `8787/tcp` | ARTEX (tool) | Console web UI/API default port (also reported by SentinelOne) | medium | ARTEX-SRC-7faef39 (T3), UNIT42-20261215 (T2) |
-| `8788/tcp` | ARTEX (tool) | Traffic-recording proxy default port | medium | ARTEX-SRC-7faef39 (T3) |
-| `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC-7faef39 (T3) |
+| `8787/tcp` | ARTEX (tool) | Console web UI/API default port (also reported by SentinelOne) | medium | ARTEX-SRC (T3), UNIT42-20261215 (T2) |
+| `8788/tcp` | ARTEX (tool) | Traffic-recording proxy default port | medium | ARTEX-SRC (T3) |
+| `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 
 ## string (11)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `artex-probe:open` | ARTEX (tool) | Network-isolation self-test output in worker pods (also artex-probe:blocked/noenv/error) | high | ARTEX-SRC-7faef39 (T3) |
-| `github.com/Autumn-27/artex` | ARTEX (tool) | Go module path embedded in ARTEX binaries (survives -trimpath) | high | ARTEX-SRC-7faef39 (T3) |
-| `github.com/Autumn-27/norma` | ARTEX (tool) | Go module path of the norma agent SDK embedded in ARTEX binaries | high | ARTEX-SRC-7faef39 (T3), RL-202611 (T2) |
+| `artex-probe:open` | ARTEX (tool) | Network-isolation self-test output in worker pods (also artex-probe:blocked/noenv/error) | high | ARTEX-SRC (T3) |
+| `github.com/Autumn-27/artex` | ARTEX (tool) | Go module path embedded in ARTEX binaries (survives -trimpath) | high | ARTEX-SRC (T3) |
+| `github.com/Autumn-27/norma` | ARTEX (tool) | Go module path of the norma agent SDK embedded in ARTEX binaries | high | ARTEX-SRC (T3), RL-202611 (T2) |
 | `%ARTEX_PROBE_UNSET%` | ARTEX (generic) | Unset template placeholder leaked in requests | high | RL-202611 (T2) |
-| `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC-7faef39 (T3) |
+| `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC (T3) |
 | `systemd --user` | VAPOR PANDA | Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path | low | CS-20261210 (T2) |
 | `deadbeefdeadbeefdeadbeef12` | ARTEX (generic) | Placeholder canary input ARTEX submits before real values | low | UNIT42-20261111 (T2) |
 | `test@example.com` | ARTEX (generic) | Placeholder canary input (email) ARTEX submits before real values. Common test value: hunt, don't block | low | UNIT42-20261111 (T2) |
@@ -147,8 +147,8 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 | `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
 | `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
-| `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC-7faef39 (T3) |
-| `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC-7faef39 (T3) |
+| `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3) |
+| `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC (T3) |
 | `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2) |
 | `Mozilla/5.0 (spa-api-recon` | ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | high | RL-202611 (T2), UNIT42-20261215 (T2) |
 | `Mozilla/5.0 (artex-recon)` | CL-CRI-1331 (Inception) | ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set) | high | UNIT42-20261215 (T2) |
@@ -171,15 +171,15 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 | `z1219.jsp` | Unattributed | JSP webshell written via MySQL general_log poisoning | high | GTIG-20261030 (T2), TODYL-20261116 (T4) |
 | `graphics-hook-filter64.dll` | VAPOR PANDA | BLOODALCHEMY loader | high | CS-20261029 (T2) |
 | `graphics-hook_config.bin` | VAPOR PANDA | BLOODALCHEMY payload | high | CS-20261029 (T2) |
-| `artex-exec-wrap` | ARTEX (tool) | Worker command wrapper binary /usr/local/bin/artex-exec-wrap | high | ARTEX-SRC-7faef39 (T3) |
-| `artex-runner` | ARTEX (tool) | Sandbox runner binary | high | ARTEX-SRC-7faef39 (T3) |
-| `artex-egress-proxy` | ARTEX (tool) | Egress proxy binary | high | ARTEX-SRC-7faef39 (T3) |
-| `artex-mcp-server` | ARTEX (tool) | MCP server binary | high | ARTEX-SRC-7faef39 (T3) |
-| `artex-mcp-bridge` | ARTEX (tool) | MCP bridge binary | high | ARTEX-SRC-7faef39 (T3) |
+| `artex-exec-wrap` | ARTEX (tool) | Worker command wrapper binary /usr/local/bin/artex-exec-wrap | high | ARTEX-SRC (T3) |
+| `artex-runner` | ARTEX (tool) | Sandbox runner binary | high | ARTEX-SRC (T3) |
+| `artex-egress-proxy` | ARTEX (tool) | Egress proxy binary | high | ARTEX-SRC (T3) |
+| `artex-mcp-server` | ARTEX (tool) | MCP server binary | high | ARTEX-SRC (T3) |
+| `artex-mcp-bridge` | ARTEX (tool) | MCP bridge binary | high | ARTEX-SRC (T3) |
 | `msdtc.exe` | Unattributed (financial campaign) | AdaptixC2 backdoor name (masquerades as MSDTC; check path/signature) | medium | SOPHOS-CTU-202611 (T2) |
-| `harvest_static.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
-| `spider_mpa.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
-| `runtime_harvest.js` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC-7faef39 (T3) |
+| `harvest_static.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC (T3) |
+| `spider_mpa.py` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC (T3) |
+| `runtime_harvest.js` | ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | low | ARTEX-SRC (T3) |
 | `acrobat_compat.dll` | VAPOR PANDA | Second loader DLL, staged with a renamed Nitro Pro executable alongside BLOODALCHEMY | medium | CS-20261210 (T2) |
 | `jcef_helper.exe` | VAPOR PANDA | Legitimate JetBrains executable staged in an open directory to execute loader DLL libcef.dll (Cobalt Strike); deployment not observed. Legitimate name: hunt by path, don't block | low | CS-20261210 (T2) |
 | `libcef.dll` | VAPOR PANDA | Loader DLL executed by jcef_helper.exe (Cobalt Strike). Legitimate CEF library name: hunt by path and loader, don't block | low | CS-20261210 (T2) |
@@ -193,7 +193,7 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `artex-probe-*` | ARTEX (generic) | Probe files written during upload/capability tests (5-digit incrementing suffix) | high | GTIG-20261030 (T2), TODYL-20261116 (T4), S1-20261113 (T2) |
 | `pwn*.aspx` | AntiFox (ARTEX-family fork) | ASPX webshell in upload dir, created by w3wp.exe (also cfg*.txt, wc*.txt, el*.txt staging) | high | AWN-20261110 (T2) |
-| `artex-exec-*` | ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | medium | ARTEX-SRC-7faef39 (T3) |
+| `artex-exec-*` | ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | medium | ARTEX-SRC (T3) |
 | `artex-w-*` | ARTEX (tool) | Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX | medium | ARTEX-SRC-v072 (T3) |
 | `artex-p-*` | ARTEX (tool) | Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go) | medium | ARTEX-SRC-v072 (T3) |
 
@@ -207,7 +207,7 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 | `/tmp/zz*.jsp` | Unattributed | zz-prefixed JSP files (Tomcat intrusion) | high | HUNTRESS-20261207 (T2) |
 | `/tmp/zzorig.txt` | Unattributed | Staging file deleted by attacker | high | HUNTRESS-20261207 (T2) |
 | `/app/artex` | ARTEX (generic) | ARTEX container binary; parent of sh -c | high | S1-20261113 (T2) |
-| `/opt/artex/` | ARTEX (tool) | Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos | high | ARTEX-SRC-7faef39 (T3) |
+| `/opt/artex/` | ARTEX (tool) | Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos | high | ARTEX-SRC (T3) |
 | `/etc/ispip.clang.cn/all_cn.txt` | Unattributed (financial campaign) | File on ARTEX host | medium | SOPHOS-CTU-202611 (T2) |
 
 ## account-pattern (1)
@@ -234,7 +234,7 @@ _Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `tomicdd/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2) |
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2) |
-| `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC-7faef39 (T3) |
+| `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
 
 ## av-detection (1)
 
