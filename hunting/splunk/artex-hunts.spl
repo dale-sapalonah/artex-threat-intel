@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -199,3 +199,11 @@ index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCo
 | sort - kinds
 | convert ctime(first)
 
+``` ===== H26: "artex<n>@" throwaway email addresses in web, mail or identity logs (Unit 42 15 Dec: CL-CRI-1331 / Inception) ===== ```
+index=* earliest=2026-08-01T00:00:00 ("artex*@*" OR "artex*%40*")
+| regex _raw="(?i)\bartex\d+(@|%40)"
+| rex field=_raw "(?i)(?<artex_addr>\bartex\d+(?:@|%40)[A-Za-z0-9.\-]+)"
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
+| stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes values(src) as src by artex_addr
+| convert ctime(first) ctime(last)
+| sort first

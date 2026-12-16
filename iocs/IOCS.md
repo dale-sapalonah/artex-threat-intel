@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-15T16:08:36Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-16T23:20:09Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**2826 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**2827 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (5)
 
@@ -80,7 +80,7 @@ _Generated 2026-12-15T16:08:36Z from `iocs.csv`. Network values are defanged her
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `8787/tcp` | ARTEX (tool) | Console web UI/API default port (also reported by SentinelOne) | medium | ARTEX-SRC-7faef39 (T3) |
+| `8787/tcp` | ARTEX (tool) | Console web UI/API default port (also reported by SentinelOne) | medium | ARTEX-SRC-7faef39 (T3), UNIT42-20261215 (T2) |
 | `8788/tcp` | ARTEX (tool) | Traffic-recording proxy default port | medium | ARTEX-SRC-7faef39 (T3) |
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC-7faef39 (T3) |
 
@@ -125,7 +125,7 @@ _Generated 2026-12-15T16:08:36Z from `iocs.csv`. Network values are defanged her
 | `open[.]bigmodel[.]cn` | Multiple | LLM API (GLM); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 | `api[.]x[.]ai` | Multiple | LLM API (Grok); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 
-## user-agent (23)
+## user-agent (24)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -143,14 +143,15 @@ _Generated 2026-12-15T16:08:36Z from `iocs.csv`. Network values are defanged her
 | `ARTeX-authorized-pentest` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
 | `ReconProbe/1.0` | Storm-0940 | ARTEX/agent user-agent (substring match) | medium | TODYL-20261116 (T4), WIZ-20261022 (T2) |
 | `azure-toolkit/1.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
-| `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
+| `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), UNIT42-20261215 (T2) |
 | `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
 | `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
 | `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC-7faef39 (T3) |
 | `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC-7faef39 (T3) |
 | `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2) |
-| `Mozilla/5.0 (spa-api-recon` | AntiFox (ARTEX-family fork) | AntiFox API recon spider UA (substring) | high | RL-202611 (T2) |
+| `Mozilla/5.0 (spa-api-recon` | ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | high | RL-202611 (T2), UNIT42-20261215 (T2) |
+| `Mozilla/5.0 (artex-recon)` | CL-CRI-1331 (Inception) | ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set) | high | UNIT42-20261215 (T2) |
 | `Boto3/1.43.125` | AntiFox (ARTEX-family fork) | AWS SDK UA from AntiFox infra (generic) | low | AWN-20261110 (T2) |
 
 ## entra-app-id (3)

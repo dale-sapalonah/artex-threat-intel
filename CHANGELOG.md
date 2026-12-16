@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17: Unit 42 ties ARTEX to the Inception extortion brand
+- New tier-2 source [Unit 42 timely threat intel brief, 15 Dec 2026](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt): ARTEX used in an incident by CL-CRI-1331 (Inception), a Com-affiliated extortion brand. `api-recon` skill enumeration, ARTEX console briefly exposed on 8787/tcp, `i####` directories, `artex<n>@` throwaway email. Targets in healthcare, manufacturing, high-tech and retail.
+- 1 new indicator: `Mozilla/5.0 (artex-recon)` (high). `Mozilla/5.0 (spa-api-recon` is re-attributed from AntiFox to ARTEX itself: it is the default UA of the `api-recon` skill in the ARTEX source (`harvest_static.py`, `spider_mpa.py`). Unit 42 added as a source on that row, `python-requests/2.34.2` and `8787/tcp`.
+- Sigma `artex_user_agent` now matches `(spa-api-recon`. KQL K09 and SPL H02 too.
+- 2 new hunts: KQL K35 and SPL H26 look for `artex<n>@` addresses in web, mail and Entra audit logs.
+- Overview (new actor row, gaps), ATT&CK mapping (vishing/phish-kit initial access row), README.
+- ARTEX source re-checked at `a05a4a73` (16 Dec): no release after v0.7.2, every source-code indicator and the favicon unchanged. Mizan Chain Part 2/3 still "coming soon".
+
 ## 2026-12-16: Sophos NemesIIS telemetry and CrowdStrike tempo figures
 - New tier-2 source [Sophos X-Ops, 9 Dec 2026 (updated 10 Dec)](https://www.sophos.com/en-gb/blog/nemesiis-exploitation-targets-asp-net-machine-keys): confirms ARTEX is being used to exploit NemesIIS (CVE-2026-142748) and orchestrates several attack chains past initial access. 181+ hosts in 149 orgs from 9 Dec 08:51 UTC, machine-key theft, NEMESIIS exploit markers. No values imported: Sophos ties none to ARTEX, and its IOC list mixes many actors and has no licence (linked instead).
 - New tier-2 source [CrowdStrike, 9 Dec 2026](https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/): AI-assisted intrusions up 91-fold (Jul to Nov 2026), initial access in under 4 min, exfiltration within 12 min, ten defensive steps. No IOCs.

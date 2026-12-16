@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -228,7 +228,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "python-requests/2.34.2",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215",
         "to_ids": false
       },
       {
@@ -1788,7 +1788,15 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 (spa-api-recon",
-        "comment": "AntiFox (ARTEX-family fork) | AntiFox API recon spider UA (substring) | RL-202611",
+        "comment": "ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | RL-202611;UNIT42-20261215",
+        "to_ids": true
+      },
+      {
+        "uuid": "264d8f44-8630-5e7d-a9b2-f36897ccaffe",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (artex-recon)",
+        "comment": "CL-CRI-1331 (Inception) | ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set) | UNIT42-20261215",
         "to_ids": true
       },
       {

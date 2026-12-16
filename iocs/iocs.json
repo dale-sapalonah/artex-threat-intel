@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15T16:08:36Z",
-  "count": 2826,
+  "generated": "2026-12-16T23:20:09Z",
+  "count": 2827,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -622,6 +622,12 @@
           "publisher": "Wiz Research",
           "date": "2026-10-22",
           "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors"
+        },
+        {
+          "id": "UNIT42-20261215",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-15",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
         }
       ],
       "first_seen": ""
@@ -4204,6 +4210,12 @@
           "publisher": "BaaRai/ARTEX (source code)",
           "date": "2026-12-12",
           "url": "https://github.com/BaaRai/ARTEX/tree/7faef393b5661a765e2e12991f40490f65dfa2c6"
+        },
+        {
+          "id": "UNIT42-20261215",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-15",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
         }
       ],
       "first_seen": ""
@@ -4911,8 +4923,8 @@
     {
       "indicator": "Mozilla/5.0 (spa-api-recon",
       "type": "user-agent",
-      "actor": "AntiFox (ARTEX-family fork)",
-      "context": "AntiFox API recon spider UA (substring)",
+      "actor": "ARTEX (generic)",
+      "context": "Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion",
       "confidence": "high",
       "sources": [
         {
@@ -4920,9 +4932,31 @@
           "publisher": "ReversingLabs",
           "date": "2026-11-01",
           "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks"
+        },
+        {
+          "id": "UNIT42-20261215",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-15",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
         }
       ],
       "first_seen": ""
+    },
+    {
+      "indicator": "Mozilla/5.0 (artex-recon)",
+      "type": "user-agent",
+      "actor": "CL-CRI-1331 (Inception)",
+      "context": "ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "UNIT42-20261215",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-15",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
+        }
+      ],
+      "first_seen": "2026-12-15"
     },
     {
       "indicator": "47.79.4.33",
