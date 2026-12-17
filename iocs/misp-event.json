@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -84,7 +84,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "xcai.pro",
-        "comment": "Multiple | LLM API reseller used to power ARTEX (South Korea financial campaign) | FBI-FLASH-261113;S1-20261113",
+        "comment": "Multiple | LLM API reseller used to power ARTEX (South Korea financial campaign) | FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
         "to_ids": true
       },
       {
@@ -124,7 +124,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-enrich/",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;ELASTIC-20261113",
         "to_ids": true
       },
       {
@@ -132,7 +132,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "norma/",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116;WIZ-20261022",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113",
         "to_ids": false
       },
       {
@@ -548,7 +548,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.244.50.120",
-        "comment": "Unknown (South Korea financial campaign) | ARTEX console (ports 443, 8090) | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | ARTEX console (ports 443, 8090); Zscaler: jump server and default route to targets | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
         "to_ids": true
       },
       {
@@ -564,7 +564,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "205.214.59.31",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy (Zscaler: upstream SOCKS proxy on :443) | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
         "to_ids": false
       },
       {
@@ -580,7 +580,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.201.79.246",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy (Zscaler: proxy pool API on :443) | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
         "to_ids": false
       },
       {
@@ -780,7 +780,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.226.250",
-        "comment": "ARTEX (generic) | Jump server, open directory :18099, JNDI/LDAP :8001 | S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | SentinelOne: jump server, open directory :18099, JNDI/LDAP :8001. Zscaler: work server (roles differ) | S1-20261113;ZSCALER-20261021",
         "to_ids": false
       },
       {
@@ -1972,7 +1972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.34",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2012,7 +2012,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.29",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2020,7 +2020,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.58",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2220,7 +2220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.102",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2300,7 +2300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.55",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2356,7 +2356,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.11",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2516,7 +2516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.94",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2572,7 +2572,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.99",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2604,7 +2604,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.107",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2900,7 +2900,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.100",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2924,7 +2924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.29",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -2996,7 +2996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.12",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3188,7 +3188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.30",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3340,7 +3340,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "198.200.59.89",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3460,7 +3460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.122",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3500,7 +3500,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.84",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3508,7 +3508,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.32",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3668,7 +3668,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.52",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3676,7 +3676,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.119",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3716,7 +3716,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.78",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3828,7 +3828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.9",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -3996,7 +3996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.72",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4028,7 +4028,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.45",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4060,7 +4060,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.31",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4132,7 +4132,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.15",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4188,7 +4188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.66",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4236,7 +4236,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.71",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4268,7 +4268,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.92",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4292,7 +4292,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.1",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4364,7 +4364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.38",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4516,7 +4516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.97",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4732,7 +4732,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.28",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4828,7 +4828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.13",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -4868,7 +4868,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.36",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5020,7 +5020,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.69",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5084,7 +5084,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "198.200.59.86",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5100,7 +5100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.11",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5124,7 +5124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.119",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5156,7 +5156,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.78",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5220,7 +5220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.23",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5300,7 +5300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.65",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5308,7 +5308,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.68",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5412,7 +5412,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.41",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5476,7 +5476,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.122",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5532,7 +5532,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.32",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5556,7 +5556,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.22",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5772,7 +5772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.75",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5884,7 +5884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.36",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5964,7 +5964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.76",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -5988,7 +5988,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.38",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6052,7 +6052,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.43",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6124,7 +6124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.13",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6212,7 +6212,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.65",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6292,7 +6292,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.83",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6316,7 +6316,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.114",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6460,7 +6460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.168.112.237",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6468,7 +6468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.125",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6564,7 +6564,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.101",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6660,7 +6660,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.30",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6772,7 +6772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.124",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6788,7 +6788,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.41",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6796,7 +6796,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.6",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6852,7 +6852,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.117",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -6924,7 +6924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.123",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7172,7 +7172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.35",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7316,7 +7316,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.51",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7332,7 +7332,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.104",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7380,7 +7380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.95",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7388,7 +7388,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.112",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7492,7 +7492,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "198.200.59.85",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7516,7 +7516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.87",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7556,7 +7556,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.52",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7596,7 +7596,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.115",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7692,7 +7692,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.28",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7772,7 +7772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.81",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7868,7 +7868,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.58",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -7996,7 +7996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.89",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8156,7 +8156,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.75",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8188,7 +8188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.199",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8212,7 +8212,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.113",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8228,7 +8228,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.17",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8244,7 +8244,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.27",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8300,7 +8300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.16",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8308,7 +8308,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.103",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8372,7 +8372,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.55",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8420,7 +8420,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.96",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8444,7 +8444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.20",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8516,7 +8516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.97",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8684,7 +8684,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.84",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8716,7 +8716,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.31",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8812,7 +8812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.111",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8828,7 +8828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.88",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8836,7 +8836,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.47",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8860,7 +8860,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.74",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -8964,7 +8964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.56",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9036,7 +9036,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.106",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9124,7 +9124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.54",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9172,7 +9172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.87",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9300,7 +9300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.57",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9316,7 +9316,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.46",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9468,7 +9468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.91",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9484,7 +9484,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.60",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9500,7 +9500,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.62",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9692,7 +9692,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.10",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9924,7 +9924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.99",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -9996,7 +9996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.5",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10076,7 +10076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.108",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10084,7 +10084,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.73",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10164,7 +10164,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.111",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10316,7 +10316,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.25",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10380,7 +10380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.16",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10428,7 +10428,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.72",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10476,7 +10476,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.120",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10516,7 +10516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.218",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10556,7 +10556,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.125",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10596,7 +10596,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.12",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10700,7 +10700,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.117",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10708,7 +10708,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.56",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10772,7 +10772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.49",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10860,7 +10860,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.44",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -10876,7 +10876,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.77",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11060,7 +11060,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.114",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11092,7 +11092,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.92",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11124,7 +11124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.8",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11236,7 +11236,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.57",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11372,7 +11372,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.23",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11468,7 +11468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.33",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11524,7 +11524,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "198.200.59.87",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11612,7 +11612,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.22",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11764,7 +11764,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.21",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11788,7 +11788,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.67",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11828,7 +11828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.60",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -11932,7 +11932,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.50",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12004,7 +12004,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.17",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12044,7 +12044,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.85",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12052,7 +12052,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.118",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12172,7 +12172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.3",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12364,7 +12364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.48",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12404,7 +12404,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.33",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12436,7 +12436,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.70",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12444,7 +12444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.103",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12540,7 +12540,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.61",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12668,7 +12668,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.90",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12756,7 +12756,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.63",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12780,7 +12780,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.14",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12796,7 +12796,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.37",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -12924,7 +12924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.96",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13100,7 +13100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.123",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13108,7 +13108,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.104",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13124,7 +13124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.4",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13132,7 +13132,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.66",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13140,7 +13140,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.74",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13188,7 +13188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.85",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13268,7 +13268,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.47",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13276,7 +13276,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.109",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13308,7 +13308,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.35",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13324,7 +13324,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.15",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13468,7 +13468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.204",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13588,7 +13588,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.106",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13596,7 +13596,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.83",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13628,7 +13628,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.18",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13812,7 +13812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.109",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13972,7 +13972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.214",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -13996,7 +13996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.73",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14036,7 +14036,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.64",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14124,7 +14124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.107",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14156,7 +14156,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.53",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14252,7 +14252,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.69",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14308,7 +14308,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.14",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14444,7 +14444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.8",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14460,7 +14460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.48",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14484,7 +14484,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.115",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14516,7 +14516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.91",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14604,7 +14604,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.46",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14612,7 +14612,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.9",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14804,7 +14804,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.219",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14844,7 +14844,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.215",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -14924,7 +14924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.98",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15036,7 +15036,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.98",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15108,7 +15108,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.39",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15132,7 +15132,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.93",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15244,7 +15244,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.90",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15260,7 +15260,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.34",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15292,7 +15292,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.5",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15308,7 +15308,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.20",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15364,7 +15364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.116",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15428,7 +15428,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.89",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15548,7 +15548,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.217",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15596,7 +15596,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.116",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15652,7 +15652,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "198.200.59.88",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -15708,7 +15708,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.80",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16012,7 +16012,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.82",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16188,7 +16188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.42",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16300,7 +16300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.26",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16388,7 +16388,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.100",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16540,7 +16540,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.95",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16644,7 +16644,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.110",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16716,7 +16716,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.59",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16748,7 +16748,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.18",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16812,7 +16812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.26",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16828,7 +16828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.54",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16836,7 +16836,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.45",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16860,7 +16860,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.39",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16868,7 +16868,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.113",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -16876,7 +16876,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.40",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17172,7 +17172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.88",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17196,7 +17196,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.21",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17220,7 +17220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.7",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17260,7 +17260,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.79",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17268,7 +17268,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.62",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17356,7 +17356,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.24",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17396,7 +17396,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.19",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17660,7 +17660,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.50",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17676,7 +17676,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.67",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17684,7 +17684,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.64",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17892,7 +17892,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.25",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -17916,7 +17916,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.10",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18116,7 +18116,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.59",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18148,7 +18148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.81",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18236,7 +18236,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.27",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18284,7 +18284,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.121",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18428,7 +18428,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.105",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18644,7 +18644,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.77",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18716,7 +18716,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.101",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18796,7 +18796,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.40",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18852,7 +18852,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.4",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -18964,7 +18964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.216",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19012,7 +19012,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.6",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19028,7 +19028,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.51",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19204,7 +19204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.63",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19428,7 +19428,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.105",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19444,7 +19444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.1",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19500,7 +19500,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.82",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19580,7 +19580,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.194",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19668,7 +19668,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.44",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19684,7 +19684,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.122.245.198",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19692,7 +19692,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.61",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -19956,7 +19956,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.53",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20004,7 +20004,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.79",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20108,7 +20108,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.86",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20244,7 +20244,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.43",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20292,7 +20292,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.76",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20524,7 +20524,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.42",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20564,7 +20564,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.94",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20668,7 +20668,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.2",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20780,7 +20780,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.108",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20828,7 +20828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.49",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20884,7 +20884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.118",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20892,7 +20892,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.121",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20948,7 +20948,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.110",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -20972,7 +20972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "204.44.66.81",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21012,7 +21012,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.86",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21204,7 +21204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.37",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21220,7 +21220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.80",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21372,7 +21372,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.19",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21436,7 +21436,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.124",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21628,7 +21628,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.7",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21700,7 +21700,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.120",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21788,7 +21788,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.70",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21812,7 +21812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.71",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21836,7 +21836,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.3",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21884,7 +21884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.2",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -21996,7 +21996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.102",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -22092,7 +22092,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.68",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -22124,7 +22124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.173.24",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -22140,7 +22140,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.112",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -22148,7 +22148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.11.221.93",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CHECKPOINT-20261105",
         "to_ids": false
       },
       {
@@ -22261,6 +22261,62 @@
         "type": "filename",
         "value": "artex-p-*",
         "comment": "ARTEX (tool) | Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go) | ARTEX-SRC-v072",
+        "to_ids": false
+      },
+      {
+        "uuid": "f1e6a7d6-06ee-52ae-a4f1-9e7d110cfe48",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.248.226.251",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "abfc2d64-cb53-5ff1-9cc1-08e6ea330bef",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.248.226.252",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "f69299a9-de75-5cdd-860e-440642440bf0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.248.226.253",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "eb754ace-ac20-5676-b146-a9088dda6007",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.248.226.254",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "752e046a-91af-5187-98c7-fe7fcb8a6f49",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "161.8.161.140",
+        "comment": "Unknown (South Korea financial campaign) | Upstream SOCKS proxy on :11005 (Zscaler) | ZSCALER-20261021",
+        "to_ids": false
+      },
+      {
+        "uuid": "07f0a9f5-4f79-5d68-a764-33a1cd36c4a2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.236.172.197",
+        "comment": "ARTEX (generic) | ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse | CHECKPOINT-20261105",
+        "to_ids": false
+      },
+      {
+        "uuid": "f9d5e0d5-6d1c-5b66-b42d-77140c0c0e64",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "198.44.123.66",
+        "comment": "ARTEX (generic) | ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse | CHECKPOINT-20261105",
         "to_ids": false
       }
     ]
