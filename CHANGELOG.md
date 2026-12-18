@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19: Community catalogue, no new tier 1 or 2 reporting
+- No new government or major-vendor ARTEX reporting since the 17 Dec entries. Checked: Microsoft, CrowdStrike, GTIG, Unit 42 blog and timely-threat-intel briefs to 18 Dec (none mention ARTEX), Elastic (17 Dec post doesn't name ARTEX), CISA, FBI IC3, NCSC, ASD.
+- 4 community projects (tier 4) added to [community/README.md](community/README.md) with licence notes: `ferlosec/haveibeenartexed` (MIT), `noodlemctwoodle/harbourlight-artex-lab` (no licence, link only), `canh0chua/artex-waf` (no licence, link only), `rockerroblox/artexpot-merged` (PolyForm Noncommercial). A fifth, a field-research repo that hosts victim data, is noted but not linked. No values imported from any of them.
+- ARTEX source re-checked: HEAD of BaaRai/ARTEX main is `9c5069c6` (17 Dec), latest release still v0.7.2. Mizan Chain Part 2/3 (dataset v1.1.0 and v1.2.0) still "coming soon".
+- No new indicators. Counts unchanged.
+
 ## 2026-12-17: Source gaps closed, first_seen filled
 - **CISA alert of 30 Nov 2026** added as tier 1 source `CISA-261130` ("Defending Against Malicious Use of Agentic Offensive Frameworks"). Read from CISA's own email bulletin, since cisa.gov could not be fetched. It names ARTEX among five frameworks, reports numerous incidents across US government and critical infrastructure, and publishes no IOCs. Summary added to the overview, and the "pending" gap removed.
 - **NCSC (24 Nov 2026) and ASD's ACSC** were cited in the README and response guides but missing from `sources.csv`. Both are now tier 1 sources (`NCSC-20261124`, `ASD-ACSC-202611`), each checked at the original. Neither publishes IOCs. ASD's advisory is undated, so its date is recorded as 2026-11-25, the date of the Microsoft post it cites.
