@@ -17,15 +17,15 @@ u6ud2s.dnslog.cn,domain,Unattributed,OOB DNS callback domain,medium,S1-20261113,
 artex-auth-pentest,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,FBI-PSA-261205,2026-12-05
 artex-enrich/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,MSFT-20261125,2026-11-25
 norma/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),medium,MSFT-20261125;TODYL-20261116;WIZ-20261022,2026-10-22
-artex-readonly/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-artex-pentest/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-artex-audit/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-artex-spawn/1,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-artex-verify/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-ARTEX-worker/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
+artex-readonly/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
+artex-pentest/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
+artex-audit/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
+artex-spawn/1,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
+artex-verify/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
+ARTEX-worker/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
 artex-i21861-canary,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-Mozilla/5.0 ARTeX,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
-ARTeX-authorized-pentest,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113,2026-11-09
+Mozilla/5.0 ARTeX,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
+ARTeX-authorized-pentest,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
 ReconProbe/1.0,user-agent,Storm-0940,ARTEX/agent user-agent (substring match),medium,TODYL-20261116;WIZ-20261022,2026-10-22
 azure-toolkit/1.0,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021,2026-10-21
 python-requests/2.34.2,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215,2026-10-21
@@ -39,7 +39,7 @@ z1219.jsp,filename,Unattributed,JSP webshell written via MySQL general_log poiso
 graphics-hook-filter64.dll,filename,VAPOR PANDA,BLOODALCHEMY loader,high,CS-20261029,2026-10-29
 graphics-hook_config.bin,filename,VAPOR PANDA,BLOODALCHEMY payload,high,CS-20261029,2026-10-29
 C:\ProgramData\artx5v\,path,VAPOR PANDA,ARTEX working directory,high,CS-20261029;S1-20261113,2026-10-29
-C:\Windows\Temp\artx_*,path,Unattributed,artx_ prefixed files,high,HUNTRESS-20261207,2026-12-07
+C:\Windows\Temp\artx_*,path,Unattributed,artx_ prefixed files,high,HUNTRESS-20261207;SOPHOS-XOPS-ARTEX,2026-12-07
 C:\Users\Public\artx*.ps1,path,Unattributed,artx prefixed PowerShell scripts,high,HUNTRESS-20261207,2026-12-07
 /tmp/zz*.jsp,path,Unattributed,zz-prefixed JSP files (Tomcat intrusion),high,HUNTRESS-20261207,2026-12-07
 /tmp/zzorig.txt,path,Unattributed,Staging file deleted by attacker,high,HUNTRESS-20261207,2026-12-07
@@ -50,6 +50,32 @@ i<digits> (e.g. i34211),intent-id,ARTEX (generic),Leaked ARTEX planner intent ID
 tomicdd/artex,docker-image,ARTEX (generic),Docker image of ARTEX; treat internal pulls as suspicious,high,S1-20261113,2026-11-13
 congdonglinux/artex,docker-image,ARTEX (generic),Docker image of ARTEX; treat internal pulls as suspicious,high,S1-20261113,2026-11-13
 Behavior:Win64/ArtexAI,av-detection,ARTEX (generic),Microsoft Defender Antivirus behavioural detection,high,MSFT-20261125,2026-11-25
+artex/1.0,user-agent,ARTEX (generic),ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0),high,AWS-20261218,2026-12-18
+artx/1.0,user-agent,ARTEX (generic),ARTEX agent user-agent in HTTP requests to customer applications,high,AWS-20261218,2026-12-18
+artx-<N>probe,user-agent-pattern,ARTEX (generic),"ARTEX agent user-agent with intent number, e.g. regex (?i)artx-[0-9]+probe",high,AWS-20261218,2026-12-18
+artex-i<N>-canary,user-agent-pattern,ARTEX (generic),"ARTEX canary user-agent with intent number, e.g. regex (?i)artex-i[0-9]+-canary (artex-i21861-canary is one instance)",high,AWS-20261218,2026-12-18
+artx,aws-session-name,ARTEX (generic),AssumeRole session name set by ARTEX agents (CloudTrail userIdentity.arn .../assumed-role/<role>/artx),high,AWS-20261218,2026-12-18
+artx-readonly,aws-session-name,ARTEX (generic),AssumeRole session name set by ARTEX agents,high,AWS-20261218,2026-12-18
+artx-pii,aws-session-name,ARTEX (generic),AssumeRole session name set by ARTEX agents,high,AWS-20261218,2026-12-18
+"artex* / artx* (IAM roles and users, EC2, Lambda, SQS, MWAA, EKS)",cloud-resource-name-pattern,ARTEX (generic),"AWS resources created by ARTEX agents are often named with an artex or artx prefix, usually with the intent number (AWS regex on CloudTrail requestParameters: '"":""/?art(e)?x')",medium,AWS-20261218,2026-12-18
+artx864-durable-admin,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artex-i8831-verify,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artx-8478-check,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artex-i8357-root,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artx-i8716-inspect,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artex_i7774_apiprobe,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artex_i4324_proxy,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artx11420k-pod,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+artex-45861-helm-beacon,cloud-resource-name,ARTEX (generic),Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only),low,AWS-20261218,2026-12-18
+ARTX123,string,ARTEX (generic),Execution-verification marker in agent commands,high,SOPHOS-XOPS-ARTEX,
+MARKER123,string,ARTEX (generic),Execution-verification marker in agent commands (generic word; check context),medium,SOPHOS-XOPS-ARTEX,
+i<intentID>[variant]_<purpose>.<ext> (e.g. i12345_b2.ps1),filename-pattern,ARTEX (generic),Temporary tooling and output files named after the planner intent ID,medium,SOPHOS-XOPS-ARTEX,
+ATK/Artex-A,av-detection,ARTEX (generic),Sophos anti-malware detection for ARTEX tooling,high,SOPHOS-XOPS-ARTEX,
+ATK/Artex-B,av-detection,ARTEX (generic),Sophos anti-malware detection for ARTEX tooling,high,SOPHOS-XOPS-ARTEX,
+ATK/Artex-C,av-detection,ARTEX (generic),Sophos anti-malware detection for ARTEX tooling,high,SOPHOS-XOPS-ARTEX,
+Troj/Bckdr-SDA,av-detection,Unattributed,Sophos detection listed for malware in ARTEX-driven intrusions,medium,SOPHOS-XOPS-ARTEX,
+Troj/Loader-TU,av-detection,Unattributed,Sophos detection listed for malware in ARTEX-driven intrusions,medium,SOPHOS-XOPS-ARTEX,
+Linux/Agent-KD,av-detection,Unattributed,Sophos detection listed for malware in ARTEX-driven intrusions,medium,SOPHOS-XOPS-ARTEX,
 webhook.site,domain-dualuse,Multiple,Exfil/OOB callbacks via rotating URLs (491 in one GTIG case); legit service,low,FBI-FLASH-261113;GTIG-20261030;TODYL-20261116,2026-10-30
 api.db-ip.com,domain-dualuse,Multiple,Victim geolocation lookup; legit service,low,FBI-FLASH-261113,2026-11-13
 api.anthropic.com,domain-dualuse,Multiple,LLM API; anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13

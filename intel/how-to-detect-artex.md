@@ -41,7 +41,7 @@ IPs, domains and hashes still pay off. Many ARTEX operators are sloppy, have poo
 
 ## Tier C: ARTEX tool artifacts (tripwires)
 
-Default strings and fingerprints from the ARTEX code and from vendor reports: user agents (`artex-*`, `norma/*`, `ARTEX-Assessment/1.0`), `artex-probe-*` files, `ArtexProbe` accounts, `artx` paths, intent IDs, console title and favicon, and port 8787. **A hit is close to certain. A miss proves nothing.** See [tool-artifacts.md](tool-artifacts.md), the Sigma `artex_*` rules, YARA and Suricata.
+Default strings and fingerprints from the ARTEX code and from vendor reports: user agents (`artex-*`, `artex/1.0`, `artx/1.0`, `norma/*`, `ARTEX-Assessment/1.0`), `artex-probe-*` files, `ArtexProbe` accounts, `artx` paths, intent IDs and `i<intentID>_*` tooling files, `ARTX123`/`MARKER123` markers, AWS resources and role sessions named `artex*`/`artx*` (AWS, 18 Dec), console title and favicon, and port 8787. **A hit is close to certain. A miss proves nothing.** See [tool-artifacts.md](tool-artifacts.md), the Sigma `artex_*` rules, YARA and Suricata.
 
 ## Don't start from zero: tested upstream content
 

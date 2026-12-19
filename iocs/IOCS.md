@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-19T20:41:27Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**2827 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**2853 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (5)
 
@@ -84,10 +84,12 @@ _Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged her
 | `8788/tcp` | ARTEX (tool) | Traffic-recording proxy default port | medium | ARTEX-SRC (T3) |
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 
-## string (11)
+## string (13)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
+| `ARTX123` | ARTEX (generic) | Execution-verification marker in agent commands | high | SOPHOS-XOPS-ARTEX (T2) |
+| `MARKER123` | ARTEX (generic) | Execution-verification marker in agent commands (generic word; check context) | medium | SOPHOS-XOPS-ARTEX (T2) |
 | `artex-probe:open` | ARTEX (tool) | Network-isolation self-test output in worker pods (also artex-probe:blocked/noenv/error) | high | ARTEX-SRC (T3) |
 | `github.com/Autumn-27/artex` | ARTEX (tool) | Go module path embedded in ARTEX binaries (survives -trimpath) | high | ARTEX-SRC (T3) |
 | `github.com/Autumn-27/norma` | ARTEX (tool) | Go module path of the norma agent SDK embedded in ARTEX binaries | high | ARTEX-SRC (T3), RL-202611 (T2) |
@@ -125,34 +127,71 @@ _Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged her
 | `open[.]bigmodel[.]cn` | Multiple | LLM API (GLM); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 | `api[.]x[.]ai` | Multiple | LLM API (Grok); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 
-## user-agent (24)
+## user-agent (26)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `artex-auth-pentest` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | FBI-PSA-261205 (T1) |
 | `artex-enrich/` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | MSFT-20261125 (T2) |
 | `norma/` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | medium | MSFT-20261125 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
-| `artex-readonly/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `artex-pentest/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `artex-audit/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `artex-spawn/1` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `artex-verify/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `ARTEX-worker/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
+| `artex-readonly/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
+| `artex-pentest/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
+| `artex-audit/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
+| `artex-spawn/1` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
+| `artex-verify/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
+| `ARTEX-worker/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
 | `artex-i21861-canary` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `Mozilla/5.0 ARTeX` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
-| `ARTeX-authorized-pentest` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2) |
+| `Mozilla/5.0 ARTeX` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
+| `ARTeX-authorized-pentest` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
 | `ReconProbe/1.0` | Storm-0940 | ARTEX/agent user-agent (substring match) | medium | TODYL-20261116 (T4), WIZ-20261022 (T2) |
 | `azure-toolkit/1.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), UNIT42-20261215 (T2) |
 | `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
 | `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
+| `artex/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0) | high | AWS-20261218 (T2) |
+| `artx/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications | high | AWS-20261218 (T2) |
 | `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3) |
 | `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC (T3) |
 | `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2) |
 | `Mozilla/5.0 (spa-api-recon` | ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | high | RL-202611 (T2), UNIT42-20261215 (T2) |
 | `Mozilla/5.0 (artex-recon)` | CL-CRI-1331 (Inception) | ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set) | high | UNIT42-20261215 (T2) |
 | `Boto3/1.43.125` | AntiFox (ARTEX-family fork) | AWS SDK UA from AntiFox infra (generic) | low | AWN-20261110 (T2) |
+
+## user-agent-pattern (2)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `artx-<N>probe` | ARTEX (generic) | ARTEX agent user-agent with intent number, e.g. regex (?i)artx-[0-9]+probe | high | AWS-20261218 (T2) |
+| `artex-i<N>-canary` | ARTEX (generic) | ARTEX canary user-agent with intent number, e.g. regex (?i)artex-i[0-9]+-canary (artex-i21861-canary is one instance) | high | AWS-20261218 (T2) |
+
+## aws-session-name (3)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `artx` | ARTEX (generic) | AssumeRole session name set by ARTEX agents (CloudTrail userIdentity.arn .../assumed-role/<role>/artx) | high | AWS-20261218 (T2) |
+| `artx-readonly` | ARTEX (generic) | AssumeRole session name set by ARTEX agents | high | AWS-20261218 (T2) |
+| `artx-pii` | ARTEX (generic) | AssumeRole session name set by ARTEX agents | high | AWS-20261218 (T2) |
+
+## cloud-resource-name-pattern (1)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `artex* / artx* (IAM roles and users, EC2, Lambda, SQS, MWAA, EKS)` | ARTEX (generic) | AWS resources created by ARTEX agents are often named with an artex or artx prefix, usually with the intent number (AWS regex on CloudTrail requestParameters: '":"/?art(e)?x') | medium | AWS-20261218 (T2) |
+
+## cloud-resource-name (9)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `artx864-durable-admin` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artex-i8831-verify` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artx-8478-check` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artex-i8357-root` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artx-i8716-inspect` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artex_i7774_apiprobe` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artex_i4324_proxy` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artx11420k-pod` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
+| `artex-45861-helm-beacon` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
 
 ## entra-app-id (3)
 
@@ -187,11 +226,12 @@ _Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged her
 | `sh.aspx` | ARTEX (generic) | Web shell ARTEX tried to write under an Office Web Apps web root via srv.exe (NemesIIS, Server C). Generic name: hunt only | low | MSFT-20261211 (T2) |
 | `srv.exe` | ARTEX (generic) | Helper ARTEX used to write sh.aspx (NemesIIS, Server C). Generic name: hunt only | low | MSFT-20261211 (T2) |
 
-## filename-pattern (5)
+## filename-pattern (6)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `artex-probe-*` | ARTEX (generic) | Probe files written during upload/capability tests (5-digit incrementing suffix) | high | GTIG-20261030 (T2), TODYL-20261116 (T4), S1-20261113 (T2) |
+| `i<intentID>[variant]_<purpose>.<ext> (e.g. i12345_b2.ps1)` | ARTEX (generic) | Temporary tooling and output files named after the planner intent ID | medium | SOPHOS-XOPS-ARTEX (T2) |
 | `pwn*.aspx` | AntiFox (ARTEX-family fork) | ASPX webshell in upload dir, created by w3wp.exe (also cfg*.txt, wc*.txt, el*.txt staging) | high | AWN-20261110 (T2) |
 | `artex-exec-*` | ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | medium | ARTEX-SRC (T3) |
 | `artex-w-*` | ARTEX (tool) | Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX | medium | ARTEX-SRC-v072 (T3) |
@@ -202,7 +242,7 @@ _Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged her
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `C:\ProgramData\artx5v\` | VAPOR PANDA | ARTEX working directory | high | CS-20261029 (T2), S1-20261113 (T2) |
-| `C:\Windows\Temp\artx_*` | Unattributed | artx_ prefixed files | high | HUNTRESS-20261207 (T2) |
+| `C:\Windows\Temp\artx_*` | Unattributed | artx_ prefixed files | high | HUNTRESS-20261207 (T2), SOPHOS-XOPS-ARTEX (T2) |
 | `C:\Users\Public\artx*.ps1` | Unattributed | artx prefixed PowerShell scripts | high | HUNTRESS-20261207 (T2) |
 | `/tmp/zz*.jsp` | Unattributed | zz-prefixed JSP files (Tomcat intrusion) | high | HUNTRESS-20261207 (T2) |
 | `/tmp/zzorig.txt` | Unattributed | Staging file deleted by attacker | high | HUNTRESS-20261207 (T2) |
@@ -236,11 +276,17 @@ _Generated 2026-12-16T23:22:00Z from `iocs.csv`. Network values are defanged her
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2) |
 | `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
 
-## av-detection (1)
+## av-detection (7)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `Behavior:Win64/ArtexAI` | ARTEX (generic) | Microsoft Defender Antivirus behavioural detection | high | MSFT-20261125 (T2) |
+| `ATK/Artex-A` | ARTEX (generic) | Sophos anti-malware detection for ARTEX tooling | high | SOPHOS-XOPS-ARTEX (T2) |
+| `ATK/Artex-B` | ARTEX (generic) | Sophos anti-malware detection for ARTEX tooling | high | SOPHOS-XOPS-ARTEX (T2) |
+| `ATK/Artex-C` | ARTEX (generic) | Sophos anti-malware detection for ARTEX tooling | high | SOPHOS-XOPS-ARTEX (T2) |
+| `Troj/Bckdr-SDA` | Unattributed | Sophos detection listed for malware in ARTEX-driven intrusions | medium | SOPHOS-XOPS-ARTEX (T2) |
+| `Troj/Loader-TU` | Unattributed | Sophos detection listed for malware in ARTEX-driven intrusions | medium | SOPHOS-XOPS-ARTEX (T2) |
+| `Linux/Agent-KD` | Unattributed | Sophos detection listed for malware in ARTEX-driven intrusions | medium | SOPHOS-XOPS-ARTEX (T2) |
 
 ## uri-path (3)
 

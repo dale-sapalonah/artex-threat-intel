@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon") or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -347,3 +347,29 @@ union isfuzzy=true
   (EmailEvents | where Timestamp > datetime(2026-08-01) | where SenderFromAddress matches regex ArtexMail or RecipientEmailAddress matches regex ArtexMail | project TimeGenerated=Timestamp, Where="Email", Who=SenderIPv4, Value=strcat(SenderFromAddress, " -> ", RecipientEmailAddress), Extra=Subject),
   (AuditLogs | where TimeGenerated > datetime(2026-08-01) | where tostring(TargetResources) matches regex ArtexMail or tostring(InitiatedBy) matches regex ArtexMail | project TimeGenerated, Where="EntraAudit", Who=tostring(InitiatedBy.user.userPrincipalName), Value=OperationName, Extra=tostring(TargetResources))
 | order by TimeGenerated asc
+
+// ===== K36 (Sentinel/AWS connector): ARTEX names in CloudTrail: resources, AssumeRole session names and user-agents (AWS, 18 Dec 2026) =====
+// AWS CIRT saw agents name what they create artex*/artx* (e.g. artx864-durable-admin, artex-i8831-verify), use session names artx, artx-readonly, artx-pii,
+// and send user-agents like artex/1.0, artx/1.0, artx-<N>probe. The three regexes are AWS's own. Baseline any legitimate "artex"/"artx" names first.
+AWSCloudTrail
+| where TimeGenerated > datetime(2026-08-01)
+| extend Rp = tolower(RequestParameters), Arn = tolower(UserIdentityArn), Ua = tolower(UserAgent)
+| extend Hit = case(
+    Rp matches regex @'":"/?art(e)?x', "artex/artx resource name",
+    Arn matches regex @":assumed-role/[^/]+/art(e)?x", "artex/artx role session name",
+    Ua matches regex @"(^|[ /(])art(e)?x", "artex/artx user-agent",
+    "")
+| where isnotempty(Hit)
+| summarize Hits = make_set(Hit), Events = make_set(EventName, 50), Count = count(), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by RecipientAccountId, UserIdentityArn, SourceIpAddress, UserAgent
+| order by First asc
+
+// ===== K37 (Defender XDR): Sophos X-Ops host artifacts: ARTX123 / MARKER123 markers and i<intentID>[variant]_<purpose>.<ext> tooling files =====
+// MARKER123 and the file pattern are generic on their own; a hit next to K03/K10 activity, or under a web or SQL server process, is what matters.
+union
+  (DeviceProcessEvents | where Timestamp > ago(30d) and ProcessCommandLine has_any ("ARTX123","MARKER123") | extend Signal="verification marker", Detail=ProcessCommandLine),
+  (DeviceFileEvents | where Timestamp > ago(30d) and FileName matches regex @"(?i)^i\d{3,6}[a-z0-9]{0,4}_[a-z0-9_\-]+\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$"
+      and FolderPath has_any (@"\Windows\Temp\", @"\ProgramData\", @"\Users\Public\", @"\AppData\Local\Temp\", "/tmp/", "/var/tmp/", "/dev/shm/")
+      | extend Signal="intent-ID file name", Detail=FolderPath)
+| project Timestamp, DeviceName, Signal, Detail, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp asc

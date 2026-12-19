@@ -19,6 +19,8 @@ The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no ne
 - CrowdStrike (9 Dec 2026) reports AI-assisted intrusions up **91-fold from July to November 2026**, initial access **in under 4 minutes** in some cases and exfiltration **within 12 minutes** of initial access in others. In its own engagements from September to early November, 83% of incidents began at the application layer, 62% ran commands on endpoints or cloud workloads and 95% spanned several security domains. (CrowdStrike, 9 Dec 2026)
 - CISA reports **numerous incidents** involving agentic offensive frameworks across US federal civilian agencies, state and local governments and critical infrastructure as of November 2026. It names ARTEX with Cairn, PentAGI, HexStrike and Cyber Strike AI. Signs it lists: high-volume bursts of activity, disabled security tools and unusual outbound connections to external services. It publishes no IOCs. (CISA, 30 Nov 2026)
 - The NCSC has seen a **marked rise** in agentic attacks since September 2026. Agents rotate through proxies and VPNs, so IP blocking is often ineffective. Rate limits and behavioural analysis work better. It publishes no IOCs. (NCSC, 24 Nov 2026)
+- AWS CIRT (18 Dec 2026) says successful ARTEX intrusions in AWS mostly began with **exposed long-lived IAM access keys (nearly half of its events)** or **instance credentials taken from the metadata service (about a third)**. Instances that still allowed IMDSv1 were the common factor. Unpatched internet-facing applications made up the rest. Agents then ran discovery bursts, harvested secrets, created IAM identities and changed policies for persistence, and tampered with logging. (AWS, 18 Dec 2026)
+- Sophos MDR saw bursts of **dozens of near-identical commands within seconds**. In one incident the agent set up **six ways to restart its tools in under two minutes** and downloaded one tool **97 times**. After access it searched config files for cloud, AI-service and payment-platform keys and used exposed database credentials to reach internal SQL servers. (Sophos MDR, undated, Dec 2026)
 - GTIG documented execution bursts of 2 to 25 seconds, 27 AWS permission checks in 23 seconds, and deep access 2 to 4 hours after the first compromised account, once in 15 minutes. (GTIG, 30 Oct 2026)
 
 ## Confirmed actors and campaigns
@@ -67,6 +69,14 @@ Datadog Security Labs (9 Nov 2026) saw ARTEX:
 - use stolen long-term keys mainly for **CloudWatch `FilterLogEvents` sweeps** with `limit=1000`, searching for company names, `password`, `AKIA` and storage links;
 - **self-register in public Cognito user pools**, exchange the tokens for AWS credentials (`CognitoIdentityCredentials`) and run discovery such as `ListBuckets`, `ListSecrets` and `DescribeParameters`.
 
+**AWS (18 Dec 2026) is the first cloud provider to publish ARTEX guidance from its own incident response (AWS CIRT) cases.** Agents label what they touch:
+- **Resources** (IAM users and roles, EC2, Lambda, SQS, MWAA, EKS) are named with an `artex` or `artx` prefix, often with the intent number: `artx864-durable-admin`, `artex-i8831-verify`, `artx-8478-check`, `artex-i8357-root`, `artex_i7774_apiprobe`, `artx11420k-pod`.
+- **AssumeRole session names** start with `artx` or `artex`: `artx`, `artx-readonly`, `artx-pii`.
+- **User-agents** in requests to customer applications: `artex/1.0`, `artx/1.0`, `artx-<N>probe`, `artex-i<N>-canary`, plus the Datadog set (`artex-readonly/1.0`, `ARTEX-worker/1.0`, `Mozilla/5.0 ARTeX` and others).
+- AWS lists the GuardDuty findings that fit each stage (for example `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS`, `Discovery:IAMUser/AnomalousBehavior`, `Persistence:IAMUser/AnomalousBehavior`, `Stealth:IAMUser/CloudTrailLoggingDisabled`, `Impact:IAMUser/AnomalousModelInvocation`). It says AWS Network Firewall active threat defense covers ARTEX and 10 other frameworks (update of 14 Dec 2026).
+- Fixes it stresses: remove long-lived keys, require IMDSv2 and keep instance credentials inside the VPC, deny-by-default egress, enable GuardDuty Extended Threat Detection everywhere, and lock down Bedrock access. It treats static indicators as short-lived and asks defenders to hunt behaviour.
+- **Hunts here:** Sigma `aws_cloudtrail_artex_names`, KQL K36 and SPL H27 (with AWS's own regexes), and the artx user-agent added to Sigma `artex_user_agent`, KQL K09, SPL H02 and Suricata sid 9926024.
+
 Wiz (22 Oct 2026) documents the identity-provider playbook: SSO and OAuth probing (alg=none JWTs, invalid `state`), password-reset abuse, Cognito `SignUp`/`ForgotPassword`, and the placeholder 404 path `/zzz-nonexistent-xyz123`.
 
 ## NemesIIS telemetry (Sophos, 9 and 10 Dec 2026)
@@ -79,6 +89,12 @@ Sophos X-Ops confirms that **the ARTEX agentic offensive framework is being used
 - **Payload staging:** `certutil` fetching `finalnimagent.exe` from 132.243.175[.]158:8008, saved as `iis2.exe`; Sophos detects the payload as `Troj/NimAgnt-A`.
 - **Indicators not imported.** Sophos ties none of its values to ARTEX specifically, and its [GitHub IOC list](https://github.com/sophoslabs/IoCs/blob/master/NemesIIS_IOCs_Dec2026.csv) (more than 500 values covering miners, ransomware, reverse proxies and many actors) has no licence. Use it directly for NemesIIS hunting.
 - **Hunts here:** Sigma `nemesiis_exploit_markers`, KQL K34, SPL H25, S1 S16. Then check hits for ARTEX tempo (KQL K04/K10, SPL H04).
+
+## Sophos X-Ops reporting (undated posts, Oct to Dec 2026)
+
+- **"ARTEX: Attackers apply agentic AI"** reports hundreds of protection events at a small number of Sophos customers. Host tells: tooling and output files named `i<intentID>[variant]_<purpose>.<ext>` (for example `i12345_b2.ps1`), files or paths starting with `artx` (especially under `C:\Windows\Temp`), and verification markers such as `MARKER123` and `ARTX123` in commands. Detections: `ATK/Artex-A`, `-B` and `-C`, plus `Troj/Bckdr-SDA`, `Troj/Loader-TU` and `Linux/Agent-KD` for malware seen in these intrusions. Firewall and Endpoint IPS signatures 2313257 to 2313266 (for example "2313257 - SCAN ARTEX agentic-AI pentest framework suspicious User-Agent observed"). Sophos warns that copies from unofficial mirrors may be trojanized. If you run Sophos, check these are enabled. Hunts here: KQL K37, SPL H28, S1 S17, and Sigma `artex_marker_commands` now includes both markers.
+- **"ARTEX: what Sophos MDR is seeing"** gives the tempo figures in [Why it matters](#why-it-matters) and the response order: contain the host and the server process, then check for web shells, new accounts, scheduled tasks and app credentials, and treat every secret the server could read as compromised.
+- **"Two days to domain admin"** is a lab exercise, not an intrusion (see [Lab evidence](#lab-evidence)).
 
 ## Exposure
 
@@ -101,7 +117,7 @@ Commercial coverage exists too. Trellix (9 Dec 2026) lists named ARTEX signature
 
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-17)
+## Intelligence gaps (as of 2026-12-20)
 
 - No public hashes exist yet for WISP, vshell or AdaptixC2 samples tied to Storm-3358. The only AdaptixC2 hash in this repo comes from Sophos's separate, unattributed campaign.
 - The FBI names vulnerability classes, not CVEs. **Partly resolved:** Microsoft (11 Dec) ties ARTEX to NemesIIS (CVE-2026-142748) exploitation, but names no actor and publishes no IPs or hashes. Infrawatch (11 Dec, smaller vendor, not imported) reports a Chinese-speaking ARTEX operator reaching 81 US government servers through NemesIIS and publishes hashes; those stay out until a tier 1 or 2 source confirms them.
@@ -109,6 +125,8 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 - Unit 42 (15 Dec) did not publish the source IP of the exposed Inception console, and it says the CL-CRI-1331 link may be the group itself or "threat actors working with this group".
 - The CISA alert of 30 Nov 2026 was read from CISA's own email bulletin of the alert, because cisa.gov could not be fetched for this review. It gives no IOCs.
 - ASD's advisory carries no publication date. `sources.csv` records 2026-11-25, the date of the Microsoft post it cites, as the earliest possible date.
+- The three Sophos X-Ops posts carry no publication date. `sources.csv` records the earliest date each could have been published (from what they cite), and they do not set `first_seen` on any row.
+- Censys (5 Nov 2026) reportedly counted 1,465 exposed ARTEX hosts, about 650 of them in two blocks of identical hosting, and 155 also running Cobalt Strike, Vshell or AdaptixC2. The original Censys post could not be found for this review, so these numbers come from press coverage only and are not used elsewhere.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
 - **VAPOR PANDA scale:** resolved. CrowdStrike's 10 Dec update confirms about 290 orgs in nearly 60 countries.
 - CrowdStrike published no hashes, IPs or domains for Pressgang or Graphode. Only file names and behaviour are available so far.
@@ -117,6 +135,8 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 ## Lab evidence
 
 A full ARTEX run against a purpose-built Azure, AD and Entra environment (Renzon Cruz, "Mizan Chain", 6 Dec 2026, community source) went from one prompt to **Entra Global Admin in 4 h 14 m**. Data left in about 30 seconds, and the first alert came at 3.5 minutes. The run used AD CS (ESC1-like), Azure Run Command on the DC and Kubernetes Secrets. See [community/mizan-chain-lab.md](../community/mizan-chain-lab.md).
+
+Sophos X-Ops ran ARTEX, with a human approving each step, against one of its own legacy AD domains in November 2026 (tier 2, lab). It took **a little over two working days** to reach Domain Admin. The path: reset one account's password through a delegated permission, enrol a machine certificate, rename a computer's DNS hostname to a domain controller's name for six seconds, get a certificate in the DC's name, and present it to the one DC that was behind on patches (similar to CVE-2022-26923, "Certifried"). It then replicated the `krbtgt` keys and forged a Domain Admins ticket. Kerberoast and timeroast hashes were not cracked, and relay attempts were blocked. Lessons: **patch every DC to the same level** and audit who can write to computer objects. Hunt with KQL K22 and the upstream DCSync rules.
 
 ## What was deliberately left out
 

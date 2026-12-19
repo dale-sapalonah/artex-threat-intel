@@ -114,3 +114,9 @@ event.type = 'Process Creation'
 | columns event.time, endpoint.name, src.process.name, src.process.parent.name, tgt.process.cmdline
 | sort -event.time
 
+// ===== S17: Sophos X-Ops host artifacts: ARTX123 / MARKER123 markers and i<intentID>[variant]_<purpose>.<ext> tooling files =====
+( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('ARTX123','MARKER123') )
+  or ( event.category = 'file' and tgt.file.path contains:anycase ('\\Windows\\Temp\\','\\ProgramData\\','\\Users\\Public\\','/tmp/','/dev/shm/')
+       and tgt.file.name matches '(?i)^i[0-9]{3,6}[a-z0-9]{0,4}_[a-z0-9_-]+\\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$' )
+| columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.process.cmdline, tgt.file.path
+| sort +event.time
