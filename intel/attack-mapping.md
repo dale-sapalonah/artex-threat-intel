@@ -14,6 +14,12 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Execution | T1053 Scheduled Task/Job (SQL Agent) | Failed SQL Agent jobs named `zz201_*` (Event ID 208) | Huntress | SPL/KQL `sql-agent-zz-jobs` |
 | Persistence | T1505.003 Server Software Component: Web Shell | `cl1217.jsp`, `f1219a.jsp`, `z1219.jsp`, `/tmp/zz*.jsp`, `artex-probe-*` uploads | GTIG, Huntress | Sigma `artex_webshell_names`, YARA `ARTEX_JSP_Probe_Webshell` |
 | Persistence | T1136 Create Account | `ArtexProbe` accounts with plaintext passwords; accounts created within seconds | GTIG, FBI PSA | KQL/SPL `artexprobe-accounts` |
+| Initial Access | T1195.002 Compromise Software Supply Chain | Breached vendor update host pushed payloads through the DEUTZ SerDia updater (AOF potentially ARTEX-derived) | Microsoft 14 Dec | Sigma `deutz_updater_zz9911_supply_chain`, KQL K38, SPL H29, S1 S18 |
+| Persistence | T1547.001 Registry Run Keys / Startup Folder | `zz9911*.vbs`, `zz9911.exe`, `zz9911.lnk` in the all-users Startup folder; `zz9911gpo.vbs` in the GPO Startup scripts folder | Microsoft 14 Dec | Sigma `deutz_updater_zz9911_supply_chain`, KQL K38 |
+| Credential Access | T1555.003 / T1555.004 Credentials from Web Browsers / Windows Credential Manager | VBScript, PowerShell and `zzd32/zzd64.dll` DPAPI key recovery, Credential Manager and browser stores | Microsoft 14 Dec | KQL K38, YARA `ARTEX_AOF_DEUTZ_Updater_zz9911_Scripts` |
+| Exfiltration | T1048.002 Exfiltration Over Asymmetric Encrypted Non-C2 Protocol | Text and Base64 file chunks POSTed to `/zz9911b/c.php` | Microsoft 14 Dec | Suricata 9926027, KQL K38 |
+| Discovery | T1087 / T1110 Account Discovery, Brute Force | Canary login as a nonexistent `zz...` user, then `admin` one second later; OAuth authorize requests with unregistered redirect URIs across many client IDs | Unit 42 30 Oct | KQL K39, SPL H30 |
+| Persistence | T1543.002 Systemd Service / T1036.005 Masquerading | ZQAgent runs with dbus-daemon-like arguments but `--noform` | CISA Sigma 261455 | Sigma `zqagent_dbus_noform_masquerade` |
 | Persistence | T1098.001 Additional Cloud Credentials | Agent adds secrets or certs to OAuth apps | Microsoft 21 Oct | KQL `app-cred-then-role` |
 | Privilege Escalation | T1098.003 Additional Cloud Roles | App assigns itself Global Administrator | Microsoft 21 Oct and 25 Nov | KQL `app-cred-then-role` |
 | Defense Evasion | T1574.002 DLL Side-Loading | GameHook renamed `svchost.exe` loads `graphics-hook-filter64.dll` (BLOODALCHEMY) | CrowdStrike | Sigma `bloodalchemy_gamehook_sideload` |

@@ -30,6 +30,7 @@ The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no ne
 | **Storm-3358** (Microsoft) | Financially motivated, Cambodia-based | Financial sector. Upload and SSRF flaws, exposed secrets, then WISP, vshell and AdaptixC2 RATs | Microsoft 6 Nov, FBI FLASH |
 | Unnamed (South Korea financial campaign) | Unknown | ARTEX console at 38.244.50[.]120 behind a proxy pool | FBI FLASH, SentinelOne |
 | Unnamed (Sophos CTU) | Unknown (three hypotheses) | Exposed ARTEX host, financial targeting from 9 Oct to 11 Nov 2026, AdaptixC2 as `msdtc.exe` | Sophos CTU |
+| Unnamed (DEUTZ updater supply chain, Microsoft) | Unknown | **New 14 Dec 2026.** Breached the vendor host behind the DEUTZ SerDia diagnostic updater and pushed credential-stealing VBScript, PowerShell and DLL payloads to over a thousand devices in hundreds of enterprises from 2 Dec 2026. Microsoft assesses an agentic offensive framework, **potentially ARTEX-derived** (lower confidence on the exact framework), from intent-numbered names (`zz9911probe`, `zz9911v8.vbs` to `zz9911v14.vbs`) and seven script revisions in under two hours | Microsoft 14 Dec |
 | **CL-CRI-1331 / Inception** (Unit 42) | Com-affiliated data-extortion brand, financially motivated | **New 15 Dec 2026.** First public tie between ARTEX and a Com-affiliated extortion actor. In one Inception incident the attacker enumerated infrastructure with ARTEX's `api-recon` skill; the source IP briefly exposed an ARTEX console on 8787/tcp, and the operator left `i####` directories, a throwaway `artex<n>@` email and task files. Wider targeting of healthcare, manufacturing, high-tech and retail. Initial access for such groups is usually vishing and phish kits that copy the victim's login portal, so ARTEX may follow a help-desk or SSO social-engineering compromise. UAs: `Mozilla/5.0 (spa-api-recon)`, `(spa-api-recon spider)`, `(artex-recon)`, `python-requests/2.34.2`. No IPs or hashes published | Unit 42 15 Dec |
 | Onyx Sleet, Pearl Sleet (DPRK), Crystal Typhoon, Salt Typhoon (PRC) | State-backed | Microsoft says these actors have **integrated ARTEX into their tooling**, but it ties **no campaign or IOCs** to them | Microsoft 25 Nov |
 
@@ -55,6 +56,28 @@ Microsoft fixed NemesIIS, an unauthenticated RCE in classic ASP.NET on .NET Fram
 - **What it did next (four servers):** about 21 minutes searching config for `machineKey`, password-hash database queries, a probe of the local Azure Arc identity endpoint and privilege tools (Server A); searches for HashiCorp Vault references, tokens and connection strings, then DNS/domain discovery and IPC$, NETLOGON and SYSVOL access (Server B); `srv.exe` trying to write `sh.aspx` under an Office Web Apps web root (Server C); PrintSpoofer and GodPotato, SMB shares and repeated Redis probes with credential-like arguments (Server D).
 - **Patching is not enough.** Microsoft says to rotate machine keys and application secrets, hunt for web shells, and treat pre-patch exposure as possible compromise. Its companion guidance post also covers a second exploited IIS flaw, CVE-2026-105519, and identity hardening.
 - **Hunts here:** KQL K32 and K33, SPL H24, S1 S15, Sigma `artex_marker_commands` (now matches `echo artex-`). Microsoft's own six Defender XDR hunting queries and its Defender detection names are in the source post.
+
+## Software supply chain through a vendor updater (Microsoft, 14 Dec 2026)
+
+Microsoft saw the official DEUTZ SerDia updater (`DeutzUpdateTool.exe`) start installing beacons on 2 Dec 2026 at 19:00 UTC, with wide distribution from 3 Dec 01:00 UTC. The updater pulls content from `deutz-diagnose[.]de`, which the attackers breached to host payloads and to collect stolen data at `/zz9911b/c.php`. The legitimate update service runs on the same domain, so a domain match alone needs context.
+
+- **Why Microsoft thinks an AOF ran it:** an intent-ID-like number (9911) in folders, scripts and URL paths, later seen incremented to 9977 in passive DNS; task words in names (`probe`, `beacon`); and versioned scripts `zz9911v8.vbs` to `zz9911v14.vbs`, revised and re-delivered seven times in under two hours, the last three about 9 minutes apart.
+- **Wider pattern:** Microsoft says ARTEX has been linked with high confidence to several recent attacks that use the same `zz<number>` naming (for example `zz11965_cfg`, `zz11965_perm`, `zz11694probe`). It is unclear whether the `zz` comes from the operator or an unidentified fork. Earlier zz-prefixed artifacts in this repo (`zz201_*` SQL Agent jobs, `/tmp/zz*.jsp`) fit the same habit.
+- **What it stole:** browser logins, cookies and keys, Credential Manager and DPAPI files, SSH keys, AWS, Git, Vault, Kubernetes, Docker and npm config, remote-access and VPN settings, Thunderbird and Outlook data. Removing the payload does not revoke stolen credentials: rotate from a clean device.
+- **Hunt:** KQL K38, SPL H29, S1 S18, Sigma `deutz_updater_zz9911_supply_chain` and `artex_zz_intent_naming`, YARA `ARTEX_AOF_DEUTZ_Updater_*`, Suricata 9926027 and 9926028. 19 SHA-256 hashes are in the IOC set.
+
+## Exposed APIs and identity-provider probing (Unit 42, 30 Oct 2026)
+
+Unit 42 tracked ARTEX or ARTEX-derived intrusion attempts from 24 Sep to 27 Oct 2026 that followed one playbook: harvest JavaScript source maps, bundles, runtime config and OpenAPI specs, probe identity providers and OAuth flows, then fall back to exposed APIs. Outcomes included self-registered accounts reading about 50 MB of API data and unauthenticated writes to a development document store.
+
+- **LLM tells:** bursts of 1 to 14 requests at about one per second with regular 25 to 31 second pauses, spec-driven calls starting two seconds after download, self-correction from HTTP 422 errors, a read-back within one to two seconds of every write.
+- **Canary values reused across organisations:** `zz_no_such_user_9f3a`, `zzq.nonexistent9x7`, `precheck.not-a-user@example[.]invalid`, `/zzzrandom12345`, S3 keys `nonexistent-i3185` and `zz-no-such-key-1a2b3c.html`.
+- **Infrastructure:** `31.40.205[.]155` answers with `WWW-Authenticate: Basic realm="ARTEX"` and runs a Sub2API LLM gateway on 8080/tcp, as does `173.254.220[.]78`. Unit 42 assesses Sub2API likely supplies the planner's LLM access from resold subscriptions. Unit 42 says these IPs are indicators, not block targets.
+- **Hunt:** KQL K39, SPL H30, Sigma `artex_self_describing_user_agents`, Suricata 9926025 and 9926026.
+
+## CISA ARTEX Sigma rule (25 Nov 2026, modified 2 Dec 2026)
+
+CISA's Detection_Rules repository carries rule 261455 ("Detects ARTEX Framework IOCs and TTPs", TLP:CLEAR). It compiles 65 SHA-256 and 21 MD5 hashes, about 210 IPs, 12 domains, console strings, user agents, probe account names and JA4 fingerprints from many public reports, plus behaviour keywords: ARTEX planner tool names (`record_fact`, `add_intent`, `prove_goal`, `steer_work`, `shell_open` and others) next to `UNTRUSTED_OUTPUT`, and a ZQAgent persistence command line that copies dbus-daemon but spells `--nofork` as `--noform`. CISA gives no per-value context and warns that some entries are historical, research-console or low-confidence correlation addresses. This repo adds CISA as a source on the 114 values it already held, imports the new ones (hashes and domains medium, IPs and probe names low), and adds Sigma `zqagent_dbus_noform_masquerade`. Use CISA's own rule for the keyword sweep; it targets a generic `product: cisa` log source.
 
 ## Forks and related frameworks
 
@@ -110,6 +133,8 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 - The CISA alert of 30 Nov 2026 was read from CISA's own email bulletin of the alert, because cisa.gov could not be fetched for this review. It gives no IOCs.
 - ASD's advisory carries no publication date. `sources.csv` records 2026-11-25, the date of the Microsoft post it cites, as the earliest possible date.
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
+- The DEUTZ updater attack (Microsoft 14 Dec) names no actor, and Microsoft has lower confidence that the framework is ARTEX rather than another AOF. The `zz9977b` path is from passive DNS and not confirmed by Microsoft's own data.
+- CISA's Sigma rule 261455 lists values without saying which report each came from, so imported CISA-only values carry generic context. Several of its references are smaller vendors or community projects; where a tier 2 report behind a value is found, the row will be updated.
 - **VAPOR PANDA scale:** resolved. CrowdStrike's 10 Dec update confirms about 290 orgs in nearly 60 countries.
 - CrowdStrike published no hashes, IPs or domains for Pressgang or Graphode. Only file names and behaviour are available so far.
 - US state unemployment systems (at least 17 states, Dec 2026): press links these AI-assisted attacks to tools like ARTEX, but no government or vendor source attributes them to ARTEX. Not included.

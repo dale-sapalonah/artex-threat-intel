@@ -1,0 +1,28 @@
+title: ARTEX Self-Describing Agent User-Agents (Unit 42 and CISA)
+id: 9b939ca4-1ca4-420b-96ad-56d6d68497f1
+status: experimental
+description: Detects user agents that ARTEX agents used to describe themselves in intrusions Unit 42 tracked from 24 Sep to 27 Oct 2026, and strings CISA lists in its ARTEX Sigma rule 261455. FBI also warns that spoofed agent user agents use words such as authorized and security-scan.
+references:
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt
+    - https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR
+    - https://www.ic3.gov/PSA/2026/PSA261205
+author: artex-threat-intel community
+date: 2026-12-21
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|contains:
+            - 'security-testing; authorized'
+            - ') recon-audit'
+            - 'ArtExVerify'
+            - 'norma/0.4'
+            - '(spa-api-recon spider)'
+    condition: selection
+falsepositives:
+    - Authorised penetration tests that use ARTEX or copy its user agents
+level: high

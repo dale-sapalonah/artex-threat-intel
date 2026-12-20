@@ -1,0 +1,28 @@
+title: Fake dbus-daemon Command Line With --noform (ZQAgent Persistence in CISA ARTEX Rule)
+id: 7359e729-9457-4d3d-a676-e8cf80d5f52f
+status: experimental
+description: Detects a Linux process whose command line copies the dbus-daemon session arguments but spells --nofork as --noform. CISA lists this argument set (session, --noform, --nopidfile, --systemd-activation, --syslog-only) as ZQAgent persistence in its ARTEX Sigma rule 261455. A genuine dbus-daemon uses --nofork.
+references:
+    - https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR
+author: artex-threat-intel community
+date: 2026-12-21
+tags:
+    - attack.persistence
+    - attack.defense-evasion
+    - attack.t1036.005
+    - attack.t1543.002
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|contains|all:
+            - 'session'
+            - '--noform'
+            - '--nopidfile'
+            - '--systemd-activation'
+            - '--syslog-only'
+    condition: selection
+falsepositives:
+    - None known. The legitimate argument is --nofork.
+level: high

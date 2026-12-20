@@ -1,11 +1,18 @@
-# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-16T23:22:00Z.
+# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-20T20:45:56Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 artex-hqheizfk.invalid
+bloonspace.com
+ddduuuppp.com
 direct.xcai.pro
+down.zhzy999.net
+fldubai.com
 fofoapi.com
+jiancai008.com
 nginxmysql.com
 sqlserver-sqlite.com
 u6ud2s.dnslog.cn
+vietnam852.com
 www.ddduuuppp.com
 xcai.pro
 zeofast.cn
+zhzy999.net
