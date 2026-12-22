@@ -10,6 +10,11 @@
 - Not imported: Okta's gated customer IOCs and the ASNs it mentions (no IPs given), Microsoft Perception's IP and UA counts (values not published, product post), SpyCloud's `msedge.dll` and `artex` SSH user (too generic without more context), Sophos's lab experiment "Two days to domain admin" (lab, undated), and press or small-vendor items found during the sweep. Nothing newer than 17 Dec from government sources turned up.
 - Counts: 2,848 indicators, 274 high/medium (was 2,836 and 267).
 
+## 2026-12-22: Seven community Sentinel and Defender XDR rules
+- **7 KQL rules** copied unchanged from `noodlemctwoodle/artex-beta-detections` @ `4eb619f` (Apache-2.0, tier 4) into [`hunting/kql/upstream-artex-beta-detections/`](hunting/kql/upstream-artex-beta-detections/): agent-driven web attack scoring, three web traps, managed identity token theft and reuse, and lateral movement from an IIS web shell. Queries were syntax-checked, not run on data.
+- Community catalogue: this project is the renamed `harbourlight-artex-lab` listed on 19 Dec as having no licence. The row now has the new name, licence and content.
+- No new indicators. Counts unchanged.
+
 ## 2026-12-22: Microsoft names Hounded, a rebranded ARTEX
 - New tier-2 source `MSFT-20261221` ([Microsoft Security Research, 21 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)). An operator replaced a CyberStrikeAI console with **Hounded**, a modified, rebranded ARTEX, on the same infrastructure. Microsoft says this does not link it to other ARTEX operations.
 - The ISP intrusion tied to that infrastructure: public custom PHP app, database credentials within about 7 minutes, PHP web shells on three peer servers within 13 minutes. Microsoft can't say which actions ran through the framework.
