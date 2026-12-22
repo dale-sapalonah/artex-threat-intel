@@ -1,4 +1,4 @@
-# ARTEX-related IPs at LOW confidence (mostly exposed ARTEX consoles from Talos/ReversingLabs scans). Generated 2026-12-16T23:22:00Z.
+# ARTEX-related IPs at LOW confidence (mostly exposed ARTEX consoles from Talos/ReversingLabs scans). Generated 2026-12-22T01:22:36Z.
 # HUNT ONLY: match against logs for context. Do not block; exposure is not proof of misuse.
 1.117.76.217
 1.12.231.91
@@ -1043,6 +1043,7 @@
 192.236.151.249
 192.236.152.155
 192.236.166.73
+192.236.172.197
 192.236.184.29
 192.236.223.12
 192.238.234.72
@@ -1097,6 +1098,7 @@
 198.200.59.88
 198.200.59.89
 198.23.169.152
+198.44.123.66
 198.44.181.140
 198.44.182.209
 198.44.51.43

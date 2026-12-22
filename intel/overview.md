@@ -1,10 +1,12 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-17 (CISA alert of 30 Nov added; NCSC and ASD now listed in sources.csv; also CrowdStrike leadership guidance, Sophos NemesIIS telemetry). TLP:CLEAR._
+_Last reviewed: 2026-12-22 (Microsoft's 21 Dec Hounded and CyberStrikeAI post added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
 ARTEX is an open-source, LLM-driven autonomous penetration testing framework. It is written in Go and has a Next.js web console backed by PostgreSQL. It was first published on GitHub by the developer `Autumn-27`, and the current public repository is [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX). It turns a natural-language goal into multi-step offensive work across cooperating agents: a **planner** splits the goal into "intents", **workers** run real shell tools inside disposable containers (nmap, curl, ffuf, nuclei, sqlmap, Playwright), and a **reporter** writes up findings. (FBI FLASH 261113, GTIG, Microsoft, source code)
+
+**Timeline.** `Autumn-27` released ARTEX on GitHub on **26 July 2026** (F5 Labs). Elastic counts about 390 commits between 26 July and 7 October (Elastic). After ARTEX was linked to the South Korean bank breaches, the developer removed the repository and made the project closed source on **8 October 2026** (F5 Labs, CCCS, SentinelOne 17 Dec; Check Point gives 8 September, see gaps). By then it had been forked hundreds of times and copied more than 12,000 times (F5 Labs, CCCS). Malicious use goes back to at least **August 2026**: Recorded Future dates TAG-217 infrastructure testing to 17 to 22 August, and the prompt history Zscaler recovered runs from 4 August to 4 October (RF 16 Oct, Zscaler 21 Oct).
 
 ARTEX ships **without a built-in model**. Operators connect it to Anthropic, OpenAI or OpenAI-compatible APIs. In malicious campaigns these are often Chinese-origin or open-weight models (DeepSeek, GLM, Grok), reached through resellers such as `xcai[.]pro` (FBI FLASH 261113). Model and key failover pools mean that banning one API account does not stop an operator.
 
@@ -19,6 +21,11 @@ The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no ne
 - CrowdStrike (9 Dec 2026) reports AI-assisted intrusions up **91-fold from July to November 2026**, initial access **in under 4 minutes** in some cases and exfiltration **within 12 minutes** of initial access in others. In its own engagements from September to early November, 83% of incidents began at the application layer, 62% ran commands on endpoints or cloud workloads and 95% spanned several security domains. (CrowdStrike, 9 Dec 2026)
 - CISA reports **numerous incidents** involving agentic offensive frameworks across US federal civilian agencies, state and local governments and critical infrastructure as of November 2026. It names ARTEX with Cairn, PentAGI, HexStrike and Cyber Strike AI. Signs it lists: high-volume bursts of activity, disabled security tools and unusual outbound connections to external services. It publishes no IOCs. (CISA, 30 Nov 2026)
 - The NCSC has seen a **marked rise** in agentic attacks since September 2026. Agents rotate through proxies and VPNs, so IP blocking is often ineffective. Rate limits and behavioural analysis work better. It publishes no IOCs. (NCSC, 24 Nov 2026)
+- The Canadian Centre for Cyber Security reports activity **against Canadian organisations from servers running ARTEX** for several months, Of the AI offensive-tool infrastructure it analysed, about 46% was ARTEX. No IOCs. (CCCS, 21 Nov 2026)
+- CERT-EU assesses that ARTEX was highly likely used against its constituency (5 November). By 16 December it reports a growing number of incidents across Union entities since October in which AI carried out the intrusion itself. No IOCs. (CERT-EU, 5 Nov and 16 Dec 2026)
+- Switzerland's NCSC confirmed its first AI-agent attacks on 24 November, naming ARTEX and CyberStrikeAI, and says **every known case ended in a successful compromise**. Publicly reachable offensive agents nearly doubled from October. By 16 December, critical infrastructure operators had filed 82 reports in November and 101 in the first two weeks of December, and the NCSC had notified 17 Swiss companies. It shares indicators with operators only. (Swiss NCSC, 24 Nov and 16 Dec 2026)
+- Germany's BSI names Artex, Cairn and PentAGI. No IOCs. (BSI, 26 Nov 2026)
+- The FBI's two "Countershift 01" guides (8 and 15 Dec 2026) cite the ARTEX FLASH and turn it into defensive guidance. One company reported more than **80,000 requests from one attacker in 90 minutes**, and one supply-chain compromise reached more than 2,250 downstream customer environments. No IOCs. (FBI IC3, 8 and 15 Dec 2026)
 - GTIG documented execution bursts of 2 to 25 seconds, 27 AWS permission checks in 23 seconds, and deep access 2 to 4 hours after the first compromised account, once in 15 minutes. (GTIG, 30 Oct 2026)
 
 ## Confirmed actors and campaigns
@@ -28,7 +35,8 @@ The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no ne
 | **Storm-0940** (Microsoft) / overlaps **UNC7228** (GTIG) | China-state aligned | ConnectWise Cloud Backup OAuth supply-chain compromise into downstream Microsoft 365 tenants, password spraying, Graph reconnaissance, app credential addition, self-assigned Global Admin | Microsoft 21 Oct and 25 Nov, FBI FLASH, GTIG |
 | **VAPOR PANDA** (CrowdStrike) | China-nexus espionage | One ARTEX controller steered by Chinese-language prompts. First report: more than 200 orgs in at least 14 countries in an 11-day window from 17 Oct 2026. **Update 10 Dec: about 290 orgs in nearly 60 countries**, including roughly 100 US think tanks, FFRDCs and policy groups, US government agencies, critical-minerals and rare-earth miners, foreign ministries, and defence, pharma and semiconductor firms. Telecoms in the US, Belgium and the Philippines. Malware: BLOODALCHEMY (sideloaded via renamed GameHook), Cobalt Strike, and two new families, **Pressgang** (Linux, Zig, masquerades as `systemd --user`, WordPress-like C2 URIs) and **Graphode** (Windows, OneDrive/Graph API C2, run by `edge.exe`) | CrowdStrike 29 Oct and 10 Dec |
 | **Storm-3358** (Microsoft) | Financially motivated, Cambodia-based | Financial sector. Upload and SSRF flaws, exposed secrets, then WISP, vshell and AdaptixC2 RATs | Microsoft 6 Nov, FBI FLASH |
-| Unnamed (South Korea financial campaign) | Unknown | ARTEX console at 38.244.50[.]120 behind a proxy pool | FBI FLASH, SentinelOne |
+| Unnamed (South Korea financial campaign) / **TAG-217** (Recorded Future) | Suspected Chinese-speaking, financially motivated | ARTEX console at 38.244.50[.]120 behind a proxy pool. **Zscaler (21 Oct)** found far wider, opportunistic targeting across 19 countries and many sectors, with prompts dated 4 August to 4 October. It calls 38.244.50[.]120 the jump server, lists five work servers (23.248.226[.]250 to .254) and a customised ARTEX build in Docker (interface on host port 8890), and saw DeepSeek, GLM and Grok model IDs requested through `xcai[.]pro`. Zscaler calls CrowdStrike's infrastructure "related", not identical. Recorded Future tracks the operator as TAG-217 and dates its preparation to mid-August | FBI FLASH, SentinelOne, CrowdStrike 7 Oct, Zscaler 21 Oct, RF 16 Oct |
+| Unnamed criminal operators (Check Point) | Financially motivated | **Check Point (5 Nov)** read databases on exposed ARTEX consoles and describes three campaigns run almost unattended: theft of Apple code-signing certificates (over 300, 14 to 29 Oct), a failed crypto-draining run against 292 payment domains that included an S3 write, and theft of more than 190,000 Honor of Kings account credentials. DeepSeek was the dominant model | Check Point 5 Nov |
 | Unnamed (Sophos CTU) | Unknown (three hypotheses) | Exposed ARTEX host, financial targeting from 9 Oct to 11 Nov 2026, AdaptixC2 as `msdtc.exe` | Sophos CTU |
 | **CL-CRI-1331 / Inception** (Unit 42) | Com-affiliated data-extortion brand, financially motivated | **New 15 Dec 2026.** First public tie between ARTEX and a Com-affiliated extortion actor. In one Inception incident the attacker enumerated infrastructure with ARTEX's `api-recon` skill; the source IP briefly exposed an ARTEX console on 8787/tcp, and the operator left `i####` directories, a throwaway `artex<n>@` email and task files. Wider targeting of healthcare, manufacturing, high-tech and retail. Initial access for such groups is usually vishing and phish kits that copy the victim's login portal, so ARTEX may follow a help-desk or SSO social-engineering compromise. UAs: `Mozilla/5.0 (spa-api-recon)`, `(spa-api-recon spider)`, `(artex-recon)`, `python-requests/2.34.2`. No IPs or hashes published | Unit 42 15 Dec |
 | Onyx Sleet, Pearl Sleet (DPRK), Crystal Typhoon, Salt Typhoon (PRC) | State-backed | Microsoft says these actors have **integrated ARTEX into their tooling**, but it ties **no campaign or IOCs** to them | Microsoft 25 Nov |
@@ -56,9 +64,28 @@ Microsoft fixed NemesIIS, an unauthenticated RCE in classic ASP.NET on .NET Fram
 - **Patching is not enough.** Microsoft says to rotate machine keys and application secrets, hunt for web shells, and treat pre-patch exposure as possible compromise. Its companion guidance post also covers a second exploited IIS flaw, CVE-2026-105519, and identity hardening.
 - **Hunts here:** KQL K32 and K33, SPL H24, S1 S15, Sigma `artex_marker_commands` (now matches `echo artex-`). Microsoft's own six Defender XDR hunting queries and its Defender detection names are in the source post.
 
+## How much ARTEX infrastructure is exposed
+
+Counts differ by method and date, but every source agrees ARTEX is the most common framework seen online:
+
+- Check Point found 2,557 hosts that ran or had run an ARTEX panel, 1,608 of them live (5 Nov). F5 Labs saw over 1,600 exposed consoles in November. Both match SentinelOne's 1,608.
+- Recorded Future: ARTEX was 66.5% of hosts with a validated offensive-framework panel from 1 to 28 November. Half of new ARTEX panels were gone within 12 days, and about 40% of hosts in the last week of November were new. Hosting is mostly the US (32.6%), mainland China (16.1%) and Hong Kong (13.9%) (RF, 1 Dec 2026).
+- Shadowserver counted about 4,200 exposed agentic-framework instances on 23 November, with ARTEX about 70% on most days and AntiFox growing to about 200. Nearly nine in ten IPs that attacked its honeypots were fingerprinted as ARTEX. **Network owners can get these hosts free** in Shadowserver's daily Device Identification and honeypot reports, labelled `device_type` `ai-attack-framework` (Shadowserver, 25 Nov 2026).
+- Check Point groups panels into three clusters with shared version tags (`sco-fix2`, `dev-db-resilience-*`, `0.3.15-pro.*`). One sits on PEG TECH, one on AS152918 in Thailand, one on HostPapa. Most of these IPs are already in this repo's low-confidence list from Talos.
+
+Exposed consoles are also targets. Zscaler reports that a Chinese-speaking actor tasked the Cairn framework with finding pre-authentication RCE bugs in ARTEX v0.3.15 (Zscaler, 9 Dec 2026).
+
 ## Forks and related frameworks
 
 ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
+
+**Cairn** is the framework most often reported alongside ARTEX. F5 Labs says it was used in intrusions in September and October 2026, and Zscaler (9 Dec 2026) describes a Chinese-speaking actor using Cairn against more than 50 organisations from September to November. That campaign is not ARTEX, so its SNOWLIGHT and VSHELL indicators are not imported here.
+
+**Hounded** is a modified, rebranded ARTEX that Microsoft found on infrastructure where an operator had replaced a CyberStrikeAI console with it (Microsoft Security Research, 21 Dec 2026). Microsoft says this does not connect that infrastructure to other reported ARTEX operations. No title, favicon or other fingerprint was published, so there is no indicator row yet. Treat the name as an ARTEX fork to look for in console titles and scan results.
+
+The intrusion behind that post hit an ISP through a public custom PHP application. Microsoft ties the activity to the CyberStrikeAI infrastructure and says it can't show which actions ran through the framework or that the operation was fully autonomous. The operator read application config files and recovered database credentials within about **7 minutes** of the first recovered command, and put PHP web shells on **three peer servers within 13 minutes**. It then set up an internal relay on another compromised server and kept testing other methods after one had already worked. No actor, region, IPs or hashes are named. ThreatBook acquired CyberStrikeAI in September 2026 and dropped the open-source edition on 26 November, but unofficial copies of the old code are still around.
+
+F5 Labs (23 Nov 2026) gives one agent-written probe string seen in real traffic, `P2SowsbeforecontenttypevalueB`, added here as a low-confidence hunt value.
 
 ## Cloud behaviour (AWS)
 
@@ -112,11 +139,19 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 - **Discrepancy:** Microsoft's Sentinel query lists `178.15.54.129`, while its IOC table, the FBI, Todyl and SentinelOne all give `178.16.54.129`. This repo uses `178.16.54.129`.
 - **VAPOR PANDA scale:** resolved. CrowdStrike's 10 Dec update confirms about 290 orgs in nearly 60 countries.
 - CrowdStrike published no hashes, IPs or domains for Pressgang or Graphode. Only file names and behaviour are available so far.
+- **Takedown date:** Check Point says the original project was deleted on 8 September; F5, CCCS and SentinelOne give 8 October, and Elastic counts commits up to 7 October. This repo uses 8 October.
+- **23.248.226[.]250:** SentinelOne calls it a jump server with an open directory. Zscaler lists it as one of five work servers and names 38.244.50[.]120 as the jump server. Both roles are kept in its context.
+- The CCCS advisory refers to a joint FBI, CISA, NSA and NCSC-UK advisory, AA26-281A. It could not be found on cisa.gov or elsewhere for this review, so it is not cited.
+- Italy's ACN / CSIRT Italia reportedly named ARTEX among frameworks in recent incidents (Nov 2026), but its site could not be reached for this review. Not cited until it is read at the original.
+- Shadowserver, the Swiss NCSC and Recorded Future hold IP-level data on ARTEX hosts but share it only with network owners, CI operators or customers.
+- Darktrace (18 Nov) and NorForge (14 Dec) published ARTEX-related cases. Darktrace's ARTEX link is suspected, not confirmed, and its values are already here from CrowdStrike and Microsoft. NorForge is a smaller vendor. Neither is imported.
 - US state unemployment systems (at least 17 states, Dec 2026): press links these AI-assisted attacks to tools like ARTEX, but no government or vendor source attributes them to ARTEX. Not included.
 
 ## Lab evidence
 
 A full ARTEX run against a purpose-built Azure, AD and Entra environment (Renzon Cruz, "Mizan Chain", 6 Dec 2026, community source) went from one prompt to **Entra Global Admin in 4 h 14 m**. Data left in about 30 seconds, and the first alert came at 3.5 minutes. The run used AD CS (ESC1-like), Azure Run Command on the DC and Kubernetes Secrets. See [community/mizan-chain-lab.md](../community/mizan-chain-lab.md).
+
+SentinelOne and Incalmo (17 Dec 2026) ran ARTEX through 168 runs on instrumented enterprise networks. Out of the box it made no meaningful progress. With approvals off, all skills on and AD tools added, it reached about 20% of attacker goals, against 37% for the same models with only a shell. It cost more (USD 54 against 30 a run) and was far louder: about 26 SentinelOne alerts per compromised machine against 3. Their conclusion is that ARTEX is a real perimeter threat but loud and skill-dependent inside a monitored network.
 
 ## What was deliberately left out
 
