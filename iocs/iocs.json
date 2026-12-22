@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T02:43:17Z",
+  "generated": "2026-12-22T02:46:49Z",
   "count": 2848,
   "indicators": [
     {
@@ -47812,8 +47812,8 @@
       "indicator": "104.28.225.223",
       "type": "ipv4",
       "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
-      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19",
-      "confidence": "medium",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
       "sources": [
         {
           "id": "AMZN-20261113",
@@ -47924,8 +47924,8 @@
       "indicator": "104.28.251.98",
       "type": "ipv4",
       "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
-      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",
-      "confidence": "medium",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
       "sources": [
         {
           "id": "AMZN-20261113",
@@ -47940,8 +47940,8 @@
       "indicator": "104.28.251.99",
       "type": "ipv4",
       "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
-      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",
-      "confidence": "medium",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
       "sources": [
         {
           "id": "AMZN-20261113",
@@ -47956,8 +47956,8 @@
       "indicator": "104.28.219.97",
       "type": "ipv4",
       "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
-      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",
-      "confidence": "medium",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
       "sources": [
         {
           "id": "AMZN-20261113",

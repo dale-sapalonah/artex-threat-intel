@@ -22324,7 +22324,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.28.225.223",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19 | AMZN-20261113",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress suc",
         "to_ids": false
       },
       {
@@ -22380,7 +22380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.28.251.98",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 | AMZN-20261113",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
         "to_ids": false
       },
       {
@@ -22388,7 +22388,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.28.251.99",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 | AMZN-20261113",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
         "to_ids": false
       },
       {
@@ -22396,7 +22396,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.28.219.97",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 | AMZN-20261113",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
         "to_ids": false
       },
       {
