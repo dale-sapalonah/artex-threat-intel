@@ -132,7 +132,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "norma/",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -228,7 +228,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "python-requests/2.34.2",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215;AWN-20261203",
         "to_ids": false
       },
       {
@@ -244,7 +244,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Python-urllib/3.12",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203",
         "to_ids": false
       },
       {
@@ -252,7 +252,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "curl/7.88.1",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203",
         "to_ids": false
       },
       {
@@ -532,7 +532,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "31.77.229.35",
-        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;NYDFS-20261121",
         "to_ids": true
       },
       {
@@ -732,7 +732,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "157.22.126.128",
-        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113;MSFT-20261105",
+        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113;MSFT-20261105;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -756,7 +756,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.77.84",
-        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113;MSFT-20261105",
+        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113;MSFT-20261105;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -1180,7 +1180,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "149.255.35.138",
-        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -1636,7 +1636,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTEX-Assessment/1.0",
-        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC",
+        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC;AWN-20261202",
         "to_ids": true
       },
       {
@@ -1780,7 +1780,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 (ARTEX)",
-        "comment": "ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | RL-202611",
+        "comment": "ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | RL-202611;AWN-20261202",
         "to_ids": true
       },
       {
@@ -1788,7 +1788,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 (spa-api-recon",
-        "comment": "ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | RL-202611;UNIT42-20261215",
+        "comment": "ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | RL-202611;UNIT42-20261215;AWN-20261202",
         "to_ids": true
       },
       {
@@ -1812,7 +1812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "8.208.101.210",
-        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110",
+        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -2140,7 +2140,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "1.14.104.208",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran PentAGI, Cobalt Strike (50050) and Adaptix C2 (4321) | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -2364,7 +2364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.207.150.173",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz) | TALOS-RL-202611;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -3300,7 +3300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.6",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -4044,7 +4044,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.163.240",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | TALOS-RL-202611;WIZ-20",
         "to_ids": false
       },
       {
@@ -4172,7 +4172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.4",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -4684,7 +4684,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "101.42.4.91",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell (18080) | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -4844,7 +4844,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "181.41.194.136",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with HTA droppers and a MITM root CA key | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -5036,7 +5036,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.212",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -7644,7 +7644,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "108.165.147.226",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with Linux beacons and reverse shells; also FRP and CyberStrikeAI | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -7812,7 +7812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "203.195.243.103",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with fscan and payloads, next to Vshell | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -8404,7 +8404,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.211",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -9516,7 +9516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.12.86.207",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory exposing the operator's home folder | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -10100,7 +10100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "204.194.51.54",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab) | TALOS-RL-202611;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -10148,7 +10148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.210",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -10540,7 +10540,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "15.235.160.67",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -10956,7 +10956,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.3",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -11348,7 +11348,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.210.193.156",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell and FRP | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -12060,7 +12060,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "206.187.215.173",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -13956,7 +13956,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.213",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -14316,7 +14316,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "211.154.22.69",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -15436,7 +15436,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.10",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -15796,7 +15796,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.14",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -17452,7 +17452,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "1.14.193.53",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell, NPS and Gophish | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -17604,7 +17604,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "110.42.215.163",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a Windows lateral-movement kit (GodPotato, pass-the-hash, MSSQL UDF) | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -19148,7 +19148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.68.4.13",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a sudo exploit, heap dumps and brute-force scripts | TALOS-RL-202611;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -20276,7 +20276,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "102.220.162.119",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -22317,6 +22317,1206 @@
         "type": "ip-dst",
         "value": "198.44.123.66",
         "comment": "ARTEX (generic) | ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse | CHECKPOINT-20261105",
+        "to_ids": false
+      },
+      {
+        "uuid": "591de642-5c53-5447-8c2f-f7defd51ab8f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.61.137.16",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "3cd13fa9-4daa-5901-9b9b-a6e1f79a1446",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.77.53.44",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "44564187-5f8e-50f2-89f8-4f98f2791f81",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.77.53.45",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "e59fb544-850c-53e4-af63-8a730f421479",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.77.53.54",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "3b62295c-3935-5c39-9dd6-de6b0bf142fc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "58.213.79.138",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "a76ea413-1d04-5637-ac1b-4617f0a5e55f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.33.238.141",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "ac68eefd-e1ae-503f-bef4-912bf14f4386",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "114.132.157.121",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "260e159e-45cc-5994-adb2-c2fcacefcf45",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.24.21.191",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "55c8ab44-6ead-5ea3-a8ec-1afc1973a83d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "183.206.17.252",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "b8b9137c-1d5e-5180-b94a-331ecae4af77",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.236.187.90",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "8b9c677c-ddae-59b6-adf9-2c6f1608063e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.223.50.72",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e2bfa37e-51cd-5d29-b0f8-ff7e8c53a144",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "107.172.5.167",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "23fafd3c-b993-57c1-b301-f6714c1b193c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "107.173.104.66",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "3c4da59c-2004-56d8-9913-3a1a2b7497b0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.102.111",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e69991a1-bd2f-59d3-9fba-5507220efb02",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.103.64",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "b89562eb-97ab-5dc0-a203-082d4761cd84",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.109.218",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "60defaed-0b31-5706-8486-31e8f3576c8f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "38.60.171.222",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "6111df9f-d554-53b2-a3b2-3c889357b1e7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.80.80",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "5c457f78-05b1-5dd8-8d27-c99ace7a0de6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.159",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "c956ddfa-df9e-576d-9f42-316dae729477",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.160",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "79a2a8f5-96ec-5acd-b1ec-80fde229e507",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.161",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "bf67a789-66d0-5baf-b315-7a08d089254a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.163",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "8cb06240-0a16-55f2-8fde-261c39f7ef9d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.164",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "9ca5d55e-4162-597d-b2f1-9942babe0faa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.178",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "9d299ea4-e53e-520c-b17b-16f482f8a3d9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.82.179",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e6e6826a-46de-524b-9190-697bfaf7e270",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "118.107.19.99",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "51e97c83-53db-5730-b2d3-7657b9a2275c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "137.220.202.200",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "165d2a5a-3909-5e7e-ad46-fb3de3c1b929",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "134.122.173.40",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "f46cf2da-ca38-5720-a1da-715fa9e8b4c8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "143.92.37.131",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "fc0e34d9-e0d4-5f9e-bcb1-096ef37b58e0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "68.166.169.20",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "74ff89b0-8f91-5a20-aa2a-272f6b7ad576",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "134.222.209.136",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "9c53c912-4dcd-5bd4-b38c-19b6df930202",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "129.80.215.35",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "63861f6a-c042-5587-aa80-2af48f61547e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "129.121.162.36",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "6ce68650-5115-5c1f-86a0-f7456004e45d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.172.40.251",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e1f23c40-c8fb-5123-85cf-437a4e0d3bfe",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "129.226.56.74",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "0737b618-117e-5bde-bb39-f2c470c6fd45",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "142.86.89.21",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "952bac98-0157-51de-bf92-161c1abd045c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "168.143.104.44",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "b042e743-042e-57fe-9b4d-72d9e968c544",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.27.80.145",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "ac84eb06-08de-58ee-955f-49922ebfbeb4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.203.20.186",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "ce1e3f77-3a84-5976-84c4-d9eae12713d8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "66.179.31.32",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "2f1ee751-d4cb-542d-850c-fb2d4c4a1871",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.222.148.117",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e4022899-370b-5ee1-bb39-7971fb001476",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.40.236",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "819246dc-b7fd-5c1e-a2aa-5d8ce90a15c8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.84.82.39",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e465ecf1-4124-50a1-8129-abc97c4bddb2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.89.122",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "1b5d519d-6ca4-553a-84d1-17515f1a71d7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "58.243.42.153",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "a606f956-3c0f-51c6-b028-785e7d2dc8b5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "123.116.51.114",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "ecf588b7-153f-56ee-b083-481792640b0d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "5.181.181.168",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "2dabca1c-a10b-55cf-90a3-c754b057862a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "37.77.150.119",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "651f38b1-3f77-5f29-8f48-0dffe314cd2e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.76.225.196",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e8d15a57-916d-5ae9-b910-7104338f681d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "72.57.131.24",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "72146793-8e31-5088-aff5-1ff345bd78b8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.86.0.28",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "f305f670-98a7-5e50-9ca8-b5e53d01d43b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "162.251.248.190",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "f87b94cf-573a-54a0-a9f1-49e7d608b28a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "166.0.23.89",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "cd1184b0-d1b9-5efa-9c11-9d3f53641e29",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "180.178.51.150",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "bcf41df3-ac0c-51cf-9ff9-cdd8db676a06",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.77.250.192",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "0cc41191-58ed-5ed1-8882-c4f9bc086907",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "194.59.30.231",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "6c7cadbf-f3d4-5e7d-adae-7c5f83dede19",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.199.130.250",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "f19b16a3-44fc-53dd-9774-69089d05196a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "111.223.247.165",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "369f4a4c-ea34-596a-8a82-509bd47c69e8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.38.20.153",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "3aa620ed-f071-52fd-8c59-4b21db04ec72",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.193.69.250",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "43eaed71-0385-5e52-9fc6-e1d2164b6cd4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "82.29.53.185",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hosteons, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "e3ebf887-ac22-5329-91da-cfb93c8a56cf",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "68.68.250.114",
+        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "7b84695a-8c87-58a7-9967-68cf7896c2c7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.238.246.157",
+        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "1abb4091-99a3-566b-b702-f6a5e5c4b01b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.26.225.135",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "9a1bf5e0-7d0b-54de-b8bb-46ab376b614f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "109.238.87.4",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); B2 Net Solutions, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "526908c1-2d95-55d5-acd6-d880a23ae940",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "111.223.247.202",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); BGP Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "f0d338fd-a873-5832-90fa-878495ffd5c2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.108.151",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "c04596c8-37a0-5dd9-94ca-2a4f953ee558",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "161.77.116.139",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); RingSquared, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "a82a3784-86cc-5605-ae08-811b6d31a62f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.87.121.140",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); MDN Technology, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "af04d929-30d2-5bec-a463-663c03f1198a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.199.130.245",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Zillion Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz). Listed in the NYDFS ARTEX alert, no per-v",
+        "to_ids": false
+      },
+      {
+        "uuid": "be9e2ae5-f1c8-5b02-8a2f-2e07f3c10f55",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.26.226.17",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "910cd502-e02e-5df5-8c6c-6de37ae16fd2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.26.225.235",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "b4414a41-b8ad-548f-977d-ad262b97be41",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "134.122.173.60",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); CTG Server, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "86ecad3c-9a44-57c4-ab27-4e1917177d0c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.103.197",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "3b9be7f8-1881-5ac2-b034-a37c2951c912",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "76.13.169.197",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hostinger, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "a37f6f70-5b56-5ad6-ab42-4cd33c1da594",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "82.29.131.60",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hosteons, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "854b31e3-a741-5e97-ae6e-acb221f88205",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.35.151",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "d3ca3d53-7abb-5376-923c-d4e5edc7ab86",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "13.206.0.162",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "27f82bc4-7306-578d-84f3-b40260386b47",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.218.86.26",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "c3f59d20-7e30-5e54-885d-f0e2d5bfe062",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.218.86.27",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "000699cb-9faf-596c-8642-2183284c0030",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.224.92.49",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "d786f75d-caa6-502e-8d52-a77d0f745fb8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.95.42.53",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "24862f46-3f71-5e50-82ab-08b127df4a3a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "93.123.109.117",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "73f3f79d-4e82-5992-8187-e5609f8d73e1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.228.157.90",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "1f94bf09-5d4d-5eb2-b572-69449aeae2c5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.173.160.193",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7629f65-b0d0-5a9c-bd4e-22b974fa1d4d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "108.61.192.36",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "92eca589-a84f-54a9-89a7-1dfaf069f25a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.207.73.202",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "73c4639d-4755-51ff-9d23-92939d88026c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.148.10.95",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "84b63e96-e0ae-5420-a83a-ce5aeb5daf48",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.176",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "b481f048-aef1-5850-9057-0141117bbb77",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.178",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "89e727f2-ccd8-5b93-937f-1c4b5d258357",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.180",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "0f552c7c-bf87-5164-97aa-cda80e9558e2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.181",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "060670ac-c524-5a68-9e91-c9655f5b1eeb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2a09:bac1:76c0:118::4fa:67",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range, likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "9486fd08-4a13-5bef-95b7-cc66c497e617",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.138.12.0/24",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; whole /24, so not in the blocklists: hunt first | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "11885ed9-4b87-53c0-9a32-4cf2f71024f0",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "roomsranked.com",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0a102ff-825b-58a5-b7fc-469fadbcdf1e",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "euploading.com",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "6783223f-f655-5a45-a1b6-7deadf553329",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "134.122.137.132",
+        "comment": "ARTEX (generic) | ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab) | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "eb15997a-ec79-546b-ab77-eb10c3bdb58f",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "085f53a1ce8c634ac7b0d63e42b56b15",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "a8663b1c-6f29-5bc0-9091-35d3b79a989e",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "0c501aca4fc29efe47f122ddc9c1af85",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "0b7f5d2e-2818-5bdc-9c58-96dba32198ea",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "0eb259067e565221109a3ee988e1faa3",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "08c1b033-f133-5dc3-81b2-6079e0c95f9b",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "220a1465b2c5ee3ec86861ee17a91e2f",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "b4c9fb97-02b0-5f1f-9ba6-ec87dee45e03",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "2d13374c14bcaaa99ab00f16cc18b300",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "27e088e8-1c2c-5db0-8907-213555f7ea18",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "326bb512422930f723e8434d219bea15",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "7351da86-4587-52bb-a9bc-a8107834aca4",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "4fff3a0e67210deea726a3bd8c0b625f",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "06d62987-b64c-5433-9fd9-03b6ea322dfa",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "5881f74d3bb167e48f6e61c8d9c220e7",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "37b36a99-9d7c-5592-aaae-b1fca3625b9f",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "5a38c92fcf2772f65517485f3a23810e",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "5e087a01-0041-5d52-bdf3-a254af19b843",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "5d151bb4512fc48932a83d3bc24ea806",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "d4a35f21-80b2-59e5-a287-123826798b94",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "6593d2601f967566ae1efe521ec7b470",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "2c259029-c0d9-5977-b421-55058f1c887b",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "773dc8997a50425fb4146161d747c10f",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "621d4180-a590-59f9-9ffc-ad215f954ef3",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "78c3efc26c8db056933da58032361706",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "700dc6bb-8f58-5723-b341-3ba949f88272",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "8858508e75ac58ce586631101be87973",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "05f2e787-ac2f-52c9-bd18-436dde525754",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "912e8bb04a86f34c76d7d9bad8b67685",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "ba79412b-9156-55af-ab7a-cb59b16b3868",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "baddd4d75a6980e0df8d47333d9472c3",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "7827065a-49e6-5f34-8d4b-8c20a957b9c6",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "be4033d98dd65437516a94048adc8ac5",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "f75e15ce-397a-529b-b1ac-4c434bef534d",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "fec5d7eb6cf4ed6cfbcd2c588bb761af",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "ad60c104-e54b-5bc7-a3f4-07f9a09d78e9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-selfupdate",
+        "comment": "ARTEX (generic) | ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs | AHNLAB-20261014",
+        "to_ids": true
+      },
+      {
+        "uuid": "df421cee-565f-5763-8aee-97a28a7a4621",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "pivot_relay.ps1",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: relays external connections to internal RDP | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "e114d311-173b-5de5-95b8-3e5f50f3a8d2",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "extract_hprof.py",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "5ed6e1fb-3cfc-5d86-9d58-29b1bbc63dd1",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "LocaleMgr.exe",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: has command execution, file handling and tunnelling strings | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "f315b9a4-7402-5d21-b57f-7b7519558a85",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-sni-scan",
+        "comment": "ARTEX (generic) | SNI scanning client | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "c0ec777b-e7f7-55ef-b742-e75a9e826721",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "PterodactylScan/2.0",
+        "comment": "ARTEX (generic) | Custom scanner UA seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "dcfdf4ce-2001-5139-b77a-1457a93e46fc",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "c211-readonly-fp",
+        "comment": "ARTEX (generic) | Task-specific fingerprinting marker from ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "15dfe654-2b65-5b69-b093-ccbfef7bfe11",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "c211-gitprobe/1.0",
+        "comment": "ARTEX (generic) | Git exposure probe from ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "0f3d1970-53c3-571c-8d07-02d199ef6af3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "c211-sweep",
+        "comment": "ARTEX (generic) | Recon sweep marker from ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "e8e382d5-4972-52c3-aeff-f520c5f2edf6",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "EdgeFinger/1.0",
+        "comment": "ARTEX (generic) | Service inventory client seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "79173294-0529-50f1-b13d-8db38b7c5de3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "HTTPS-Evidence-Collector/1.0",
+        "comment": "ARTEX (generic) | Evidence collection client seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "7e35be52-ab5a-5ae4-95b3-1d184e17f767",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "origin-probe-80/2.0",
+        "comment": "ARTEX (generic) | Origin-server probe seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "b66004bd-7a22-5cba-a685-848ba8e530d5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "cloud-bucket-osint/1.0",
+        "comment": "ARTEX (generic) | Cloud storage recon client seen in ARTEX activity (213.199.49.235) | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "9038e64f-a228-5f36-9ad8-354e797bf6f3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "admin-probe/1.0",
+        "comment": "ARTEX (generic) | Admin surface probe seen in ARTEX activity; generic name, hunt only | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "29bdb2cc-18da-5cf2-9846-78fcd21c9853",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "nginx-ssl early hints",
+        "comment": "ARTEX (generic) | UA from an ARTEX server-capability test; generic words, hunt only | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7d8111d-bd35-5dca-b78e-2aac62215dc9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.148.10.183",
+        "comment": "ARTEX (generic) | Highest-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "92c32d93-8596-527c-b324-59a0463548d8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.57.122.207",
+        "comment": "ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "d128d1ae-cb4e-5425-8281-cb40f67f759e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.12.32.118",
+        "comment": "ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "9c007f99-55f1-5482-a8a2-2ea8521d55b4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.82.65.22",
+        "comment": "ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "7c320951-3be0-58bf-8fe6-550c747b446a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "213.199.49.235",
+        "comment": "ARTEX (generic) | Cloud bucket scanning with the cloud-bucket-osint/1.0 UA | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "9c3d431f-d382-5829-948d-bcd39e01270f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_p2.aspx",
+        "comment": "ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "04142f47-20d3-5d87-bbad-9f09f2df390a",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_sh.aspx",
+        "comment": "ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "e3956d5e-8ec9-5b77-9577-15bc775c7044",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_t.aspx",
+        "comment": "ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "3175017a-7c84-5fb3-a071-a1c6dd37bb21",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "%TEMP%\\artex_*.b64",
+        "comment": "ARTEX (generic) | Temporary Base64 command output written during database and privilege discovery | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "cf118ce7-ff49-59c0-b179-5374b4502672",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "dnslog.cn",
+        "comment": "ARTEX (generic) | Public out-of-band DNS service; callbacks on its subdomains embedded in ARTEX user agents | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "20e69f06-0d4d-52e8-a269-942070ee3a7f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "oast.online",
+        "comment": "ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "98a4ec7b-d5d7-551a-8bc6-dc4f572393e9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.166.214.43",
+        "comment": "AntiFox operator (Arctic Wolf) | AntiFox panel on 80/tcp (Tencent, AS132203); source of the Microsoft 365 sign-ins, MFA enrolment and SharePoint collection | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "654b7e05-ce29-57af-8128-ee5cf31e55ef",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "python-requests/2.33.0",
+        "comment": "ARTEX (generic) | Generic tool UA, only meaningful with burst behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "e43f8c62-980b-5b32-add3-522547ed8af1",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###probe.aspx",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "8f08d935-485c-544c-8df6-d893168a1a4f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###_probe.txt",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "fa1f3328-189d-55c1-a3b3-33a80cbead8f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###plain.aspx",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "3077f154-d059-5d03-b651-80b0a5c2553c",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###page.aspx",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "050fe361-b5a6-5d4b-96cf-93eb5b225596",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "82.47.0.124",
+        "comment": "Unattributed (vendor credential abuse, Arctic Wolf) | RedSwitches VPS signing in with stolen vendor service principals and AWS keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one | AWN-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "9de4242f-8c7b-5d20-9f51-8726cfbbde60",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "84.75.40.31",
+        "comment": "Unattributed (vendor credential abuse, Arctic Wolf) | RedSwitches VPS signing in with stolen vendor service principals. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one | AWN-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "c6399c36-3fdc-50ce-9dd6-16dc415b1299",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "32.197.127.15",
+        "comment": "Unattributed (vendor credential abuse, Arctic Wolf) | AWS EC2 IP making API calls with stolen vendor keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one | AWN-20261216",
         "to_ids": false
       },
       {

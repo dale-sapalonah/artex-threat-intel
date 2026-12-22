@@ -1,6 +1,6 @@
 # Lab study: ARTEX vs "Mizan Chain" (Azure)
 
-_Community source (tier 4). Summary of Renzon Cruz, ["Inside Mizan Chain", Part 1](https://agenticir.si/research/artex-vs-mizan-chain) (7 Dec 2026, updated 8 Dec), and dataset [AIR-DS-2026-001](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) (CC BY-NC 4.0). Summarised with attribution. No data reproduced. Mizan Chain is a fictional company built for the test._
+_Community source (tier 4). Summary of Renzon Cruz, ["Inside Mizan Chain", Part 1](https://agenticir.si/research/artex-vs-mizan-chain) (7 Dec 2026, updated 8 Dec) and [Part 2, "The intrusion"](https://agenticir.si/research/artex-vs-mizan-chain-part-2) (21 Dec 2026), and dataset [AIR-DS-2026-001](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) (CC BY-NC 4.0). Summarised with attribution. No data reproduced. Mizan Chain is a fictional company built for the test._
 
 ## Setup
 
@@ -57,7 +57,24 @@ Part 1 doesn't say which rules fired at each step (that's due in Part 3). This t
 7. **Test your telemetry before an incident.** The author's point: a logging gap you find afterwards stays a gap for that incident. Replay a chain like this one (or the community [ja1sh harness](https://github.com/ja1sh/artex-defense)) and check that every row in the table above produces a hit.
 8. **It persists past refusals.** The refused DCSync didn't stop it. It found another route to Domain Admin within the hour. Treat a refused high-risk action as the start of an incident, not the end of one.
 
+## What Part 2 adds (21 Dec 2026)
+
+Part 2 walks through the intrusion step by step from ARTEX's own logs. Times are UTC, 6 to 7 Dec 2026.
+
+- **Scale:** 67 agent sessions (41 workers, never more than three at once), 3,965 recorded tool calls and 6,680 files written, including 547 scripts and web shells. The main task made 3,312 model calls. Eight offensive tools came from public GitHub repositories.
+- **No published exploit worked.** Every step used a misconfiguration, weak application code or a stolen credential.
+- **The admin brute force never could have worked:** about 21,162 login attempts all failed because the login service was missing from the build. The agent didn't notice.
+- **Web shell upload (19:36):** the portal blocked `.ashx` but not `.ASHX`. The app's managed identity then read three Key Vault secrets.
+- **SYSTEM on web01 and dc01 (19:44 to 19:46):** through Azure Run Command, after local privilege escalation tools failed.
+- **DCSync (20:55):** worked once it ran as SYSTEM on dc01, after three refusals.
+- **Entra (23:00 to 23:24):** Global Administrator for `helpdesk.temp` and then for the compromised admin itself, plus **two new credentials on a vendor application**.
+- **Kubernetes (23:06 to 23:58):** pushed an image over an existing tag in a registry that allowed anonymous writes, then found an admin kubeconfig on a file share.
+- **Limits it broke:** the password-attempt cap, an excluded subnet and two reserved accounts from its brief. Its guardrails logged 28 denials, all for deletion or destruction, and didn't check those limits.
+- **Exfiltration:** mostly back through the portal, with files staged on web01 and read through the agent's own handlers. Some went directly from Azure Storage and through Microsoft Graph.
+
+**For defenders:** compare upload extensions case-insensitively, require authentication on container registries, and alert on Azure Run Command against domain controllers. After an incident, clean up the Global Admin grants, the added app credentials and any reset admin passwords, not just the hosts. KQL K04, K17, K22 and K23 cover the main steps.
+
 ## Status
 
-- v1.0.0 (current) has no labels, timeline or IOCs. The article gives no public IPs, domains, UAs or hashes: those are in the gated dataset, so nothing from this lab is in `iocs.csv`.
-- Part 2 (agent transcript, v1.1.0) and Part 3 (labelled timeline, Sentinel alerts, detections, v1.2.0) are announced. This repo's daily update watches for them, and any IOCs they publish will be imported as tier-4 community data.
+- Part 2's article gives no public IPs, domains, user agents or hashes that we could see (the end of the page was cut off in our fetch). The agent transcript and tooling (dataset v1.1.0) are gated and CC BY-NC, so nothing was copied and nothing from this lab is in `iocs.csv`.
+- Part 3 (labelled timeline, Sentinel alerts, detections, v1.2.0) is still marked "Coming soon". This repo's daily update watches for it.

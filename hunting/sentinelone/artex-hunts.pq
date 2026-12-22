@@ -107,6 +107,12 @@ event.type = 'Process Creation'
 | filter hosts >= 10
 | sort -hosts
 
+// ===== S19: ARTEX-prefixed ASPX web shells, artex_*.b64 output and ARTEX_PROBE_UNSET (Arctic Wolf 2 Dec) =====
+( event.category = 'file' and tgt.file.path matches '(?i)[\\\\/]artex_[^\\\\/]*\\.(aspx|b64)$' )
+  or ( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('ARTEX_PROBE_UNSET','artex_p2.aspx','artex_sh.aspx','artex_t.aspx') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path
+| sort -event.time
+
 // ===== S15: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) =====
 event.type = 'Process Creation'
   and ( tgt.process.cmdline contains:anycase 'echo artex-'
