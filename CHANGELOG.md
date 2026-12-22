@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22: Microsoft names Hounded, a rebranded ARTEX
+- New tier-2 source `MSFT-20261221` ([Microsoft Security Research, 21 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)). An operator replaced a CyberStrikeAI console with **Hounded**, a modified, rebranded ARTEX, on the same infrastructure. Microsoft says this does not link it to other ARTEX operations.
+- The ISP intrusion tied to that infrastructure: public custom PHP app, database credentials within about 7 minutes, PHP web shells on three peer servers within 13 minutes. Microsoft can't say which actions ran through the framework.
+- Overview: Hounded and the ISP timeline added to the forks section, with one sentence on CyberStrikeAI's history (ThreatBook acquisition, open-source edition dropped 26 Nov 2026).
+- No new indicators: the post publishes no IPs, domains, hashes, strings or queries. Counts unchanged: 2,836 indicators, 267 high/medium.
+
 ## 2026-12-17: Research sweep: Zscaler widens the South Korea campaign, Check Point, F5 and five government sources
 - **18 new sources.** Tier 1: Canadian Centre for Cyber Security (21 Nov), CERT-EU (5 Nov, 16 Dec), Swiss NCSC (24 Nov, 16 Dec), BSI press release (26 Nov), FBI IC3 Countershift 01 guides (8 and 15 Dec). Tier 2: Zscaler ThreatLabz (21 Oct; Cairn, 9 Dec), Check Point Research (5 Nov), Elastic Security Labs (13 Nov, already linked from TESTED-UPSTREAM but missing from `sources.csv`), Recorded Future Insikt Group (16 Oct, 1 Dec), F5 Labs (23 Nov), SentinelOne with Incalmo (17 Dec), Trend Micro (2 Dec, German only), Shadowserver (25 Nov). The government sources publish no IOCs. Every source was read at its original URL.
 - **9 new indicators** (5 medium, 4 low). From Zscaler: work servers `23.248.226.251` to `.254` and upstream SOCKS proxy `161.8.161.140` (medium), and host port `8890/tcp` (low). From Check Point cluster 3: `192.236.172.197`, `198.44.123.66` (low). From F5: probe string `P2SowsbeforecontenttypevalueB` (low).

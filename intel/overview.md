@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-17 (second review that day: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
+_Last reviewed: 2026-12-22 (Microsoft's 21 Dec Hounded and CyberStrikeAI post added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -80,6 +80,10 @@ Exposed consoles are also targets. Zscaler reports that a Chinese-speaking actor
 ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
 
 **Cairn** is the framework most often reported alongside ARTEX. F5 Labs says it was used in intrusions in September and October 2026, and Zscaler (9 Dec 2026) describes a Chinese-speaking actor using Cairn against more than 50 organisations from September to November. That campaign is not ARTEX, so its SNOWLIGHT and VSHELL indicators are not imported here.
+
+**Hounded** is a modified, rebranded ARTEX that Microsoft found on infrastructure where an operator had replaced a CyberStrikeAI console with it (Microsoft Security Research, 21 Dec 2026). Microsoft says this does not connect that infrastructure to other reported ARTEX operations. No title, favicon or other fingerprint was published, so there is no indicator row yet. Treat the name as an ARTEX fork to look for in console titles and scan results.
+
+The intrusion behind that post hit an ISP through a public custom PHP application. Microsoft ties the activity to the CyberStrikeAI infrastructure and says it can't show which actions ran through the framework or that the operation was fully autonomous. The operator read application config files and recovered database credentials within about **7 minutes** of the first recovered command, and put PHP web shells on **three peer servers within 13 minutes**. It then set up an internal relay on another compromised server and kept testing other methods after one had already worked. No actor, region, IPs or hashes are named. ThreatBook acquired CyberStrikeAI in September 2026 and dropped the open-source edition on 26 November, but unofficial copies of the old code are still around.
 
 F5 Labs (23 Nov 2026) gives one agent-written probe string seen in real traffic, `P2SowsbeforecontenttypevalueB`, added here as a low-confidence hunt value.
 

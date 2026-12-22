@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-17** · 2,836 indicators (267 high/medium) · 21 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 77 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-22** · 2,836 indicators (267 high/medium) · 21 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 77 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -44,7 +44,7 @@ All content traces to government advisories, major security vendors, or the ARTE
 
 - FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · FBI Countershift 01 guides (8 and 15 Dec 2026) · CISA (30 Nov 2026) · NCSC (24 Nov 2026) · ASD's ACSC
 - Canadian Centre for Cyber Security (21 Nov 2026) · CERT-EU (5 Nov and 16 Dec 2026) · Swiss NCSC (24 Nov and 16 Dec 2026) · BSI (26 Nov 2026)
-- Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026)
+- Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026) · Microsoft Security Research (21 Dec 2026, Hounded)
 - CrowdStrike (VAPOR PANDA, 29 Oct 2026) · Google Threat Intelligence Group / Mandiant (30 Oct 2026)
 - SentinelOne (13 Nov 2026) · Sophos CTU (Nov 2026) · Sophos X-Ops NemesIIS (9 Dec 2026) · Huntress (7 Dec 2026) · CrowdStrike leadership guidance (9 Dec 2026)
 - Palo Alto Networks Unit 42 (11 Nov 2026; Inception / CL-CRI-1331 brief, 15 Dec 2026)
