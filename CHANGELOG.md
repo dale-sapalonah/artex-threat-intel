@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22: Automated feed check
+- Talos IOC list: 2546 IPv4 values upstream, 0 new rows added (low confidence, hunt only).
+- ARTEX source: upstream HEAD `868fba6c` (2026-12-22), latest tag `v0.7.2`. Pinned `ad8d12f8` (2026-12-12, 10 days old).
+- ARTEX source: 24 of 24 ARTEX-SRC indicators found at HEAD.
+- ARTEX source: pin moved to `868fba6c`.
+
 ## 2026-12-17: Source gaps closed, first_seen filled
 - **CISA alert of 30 Nov 2026** added as tier 1 source `CISA-261130` ("Defending Against Malicious Use of Agentic Offensive Frameworks"). Read from CISA's own email bulletin, since cisa.gov could not be fetched. It names ARTEX among five frameworks, reports numerous incidents across US government and critical infrastructure, and publishes no IOCs. Summary added to the overview, and the "pending" gap removed.
 - **NCSC (24 Nov 2026) and ASD's ACSC** were cited in the README and response guides but missing from `sources.csv`. Both are now tier 1 sources (`NCSC-20261124`, `ASD-ACSC-202611`), each checked at the original. Neither publishes IOCs. ASD's advisory is undated, so its date is recorded as 2026-11-25, the date of the Microsoft post it cites.

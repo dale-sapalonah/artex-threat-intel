@@ -9,7 +9,7 @@ GTIG-20261030,2,Google Threat Intelligence Group,ARTEX and Friends: Enter Agenti
 S1-20261113,2,SentinelOne,ARTEX Unmasked: The Rise of AI-Powered ARTEX in Cybercrime & Espionage,2026-11-13,https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
 HUNTRESS-20261207,2,Huntress,Fast (Loud) and Furious: ARTEX Intrusions Leave Behind a Noisy Trail,2026-12-07,https://www.huntress.com/blog/detecting-artex-intrusions
 TODYL-20261116,4,Todyl,ARTEX and Storm-0940: How an AI Attack Framework Became a Growing Threat to Cloud Tenants,2026-11-16,https://www.todyl.com/blog/artex-and-storm-0940-how-an-ai-attack-framework-became-a-growing-threat-to-cloud-tenants
-ARTEX-SRC,3,BaaRai/ARTEX (source code),ARTEX source repository at commit ad8d12f8 (v0.7.1-932); artifacts re-verified 2026-12-13,2026-12-12,https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85
+ARTEX-SRC,3,BaaRai/ARTEX (source code),ARTEX source repository at commit 868fba6c (main; latest tag v0.7.2); artifacts re-verified 2026-12-22,2026-12-22,https://github.com/BaaRai/ARTEX/tree/868fba6c7ef36cf687cbbf7170776b4a7fbc7b5b
 SOPHOS-CTU-202611,2,Sophos Counter Threat Unit,Access granted: Backstage at an ARTEX financial campaign,2026-11-20,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
 SOPHOS-20261209,2,Sophos X-Ops,NemesIIS exploitation targets ASP.NET machine keys (updated 10 Dec 2026),2026-12-09,https://www.sophos.com/en-gb/blog/nemesiis-exploitation-targets-asp-net-machine-keys
 CS-20261007,2,CrowdStrike,Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance,2026-10-07,https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/

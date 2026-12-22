@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-17** · 2,827 indicators (262 high/medium) · 21 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 77 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-22** · 2,827 indicators (262 high/medium) · 21 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 77 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -48,7 +48,7 @@ All content traces to government advisories, major security vendors, or the ARTE
 - SentinelOne (13 Nov 2026) · Sophos CTU (Nov 2026) · Sophos X-Ops NemesIIS (9 Dec 2026) · Huntress (7 Dec 2026) · CrowdStrike leadership guidance (9 Dec 2026)
 - Palo Alto Networks Unit 42 (11 Nov 2026; Inception / CL-CRI-1331 brief, 15 Dec 2026)
 - Cisco Talos and ReversingLabs IOC list · ReversingLabs (forks) · Datadog Security Labs · Wiz Research · Arctic Wolf Labs · CrowdStrike (South Korea finance)
-- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f`
+- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `868fba6c` (artifacts re-verified 2026-12-22), v0.7.2 additions @ `868fba6c` (artifacts re-verified 2026-12-22)
 
 ## Status and caveats
 
