@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T01:22:36Z",
-  "count": 2836,
+  "generated": "2026-12-22T02:43:17Z",
+  "count": 2848,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -1070,6 +1070,12 @@
           "publisher": "Google Threat Intelligence Group",
           "date": "2026-10-30",
           "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        },
+        {
+          "id": "MSFT-20261125",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-11-25",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
         },
         {
           "id": "TODYL-20261116",
@@ -47801,6 +47807,198 @@
         }
       ],
       "first_seen": "2026-11-05"
+    },
+    {
+      "indicator": "104.28.225.223",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "31.22.91.156",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-14 to 2026-10-19",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "150.136.38.110",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "128.242.115.131",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "216.176.239.231",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-11-02",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "212.107.28.51",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-14",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "103.142.140.158",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-17",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "104.28.251.98",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "104.28.251.99",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "104.28.219.97",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "125.103.213.41",
+      "type": "ipv4",
+      "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
+      "context": "ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AMZN-20261113",
+          "publisher": "Amazon Threat Intelligence",
+          "date": "2026-11-13",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "mail.tm",
+      "type": "domain-dualuse",
+      "actor": "O-UNC-103 (Okta)",
+      "context": "Disposable email service used to register fraudulent test accounts; legit service",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "OKTA-20261217",
+          "publisher": "Okta Threat Intelligence",
+          "date": "2026-12-17",
+          "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"
+        }
+      ],
+      "first_seen": "2026-12-17"
     }
   ]
 }

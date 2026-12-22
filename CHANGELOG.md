@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22: Microsoft DART containment guidance, and a source sweep (Okta, Amazon, AWS, Dutch NCSC, SpyCloud, GMO)
+- **Microsoft DART (14 Dec 2026)** added as tier 2 source `MSFT-DART-20261214`. It names ARTEX, AntiFox, Hexstrike and CAIRN as abused frameworks, reports a China state-aligned actor using an agentic framework against hundreds of organisations, and several cases reaching privileged access in under three hours. No IOCs or KQL.
+- **Hardening guide:** new "Containment and recovery in Entra and Azure" section summarising DART's steps: disable and deactivate a compromised app, rotate its secrets, keep it off for 90 minutes so issued tokens expire, block attacker Named Locations and risky workload identities, emergency Conditional Access set, what to review, and how to reconnect. The IR playbook's service principal row now points to it.
+- **Microsoft 25 Nov post** re-checked against the repo (page modified 15 Dec). Its only network values already here were `artex-enrich/`, `norma/` and `webhook.site`; `MSFT-20261125` added to the `webhook.site` row. Its alert names and query titles are not indicators and were not imported.
+- **Sweep, 6 new sources.** Tier 1: Dutch NCSC (27 Nov). Tier 2: Okta Threat Intelligence (O-UNC-103, 17 Dec), AWS WAF (17 Dec), Amazon Threat Intelligence MadPot post (13 Nov, missed by earlier sweeps), SpyCloud Labs exposed-operator research (3 Dec), GMO Cybersecurity Japan campaign (19 Oct). Each read at the original URL.
+- **12 new indicators:** 11 IPs from Amazon's MadPot table, medium (single source; five sit in `104.28.0.0/16`, see gaps), and `mail.tm` from Okta, low (legitimate disposable mail service).
+- Overview: two new actor rows (Amazon's Chinese-nexus groups, Okta's O-UNC-103), Dutch NCSC and GMO bullets, SpyCloud exposure note, AWS WAF coverage note, gaps updated.
+- Not imported: Okta's gated customer IOCs and the ASNs it mentions (no IPs given), Microsoft Perception's IP and UA counts (values not published, product post), SpyCloud's `msedge.dll` and `artex` SSH user (too generic without more context), Sophos's lab experiment "Two days to domain admin" (lab, undated), and press or small-vendor items found during the sweep. Nothing newer than 17 Dec from government sources turned up.
+- Counts: 2,848 indicators, 278 high/medium (was 2,836 and 267).
+
 ## 2026-12-22: Microsoft names Hounded, a rebranded ARTEX
 - New tier-2 source `MSFT-20261221` ([Microsoft Security Research, 21 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)). An operator replaced a CyberStrikeAI console with **Hounded**, a modified, rebranded ARTEX, on the same infrastructure. Microsoft says this does not link it to other ARTEX operations.
 - The ISP intrusion tied to that infrastructure: public custom PHP app, database credentials within about 7 minutes, PHP web shells on three peer servers within 13 minutes. Microsoft can't say which actions ran through the framework.

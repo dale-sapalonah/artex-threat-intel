@@ -50,7 +50,7 @@ i<digits> (e.g. i34211),intent-id,ARTEX (generic),Leaked ARTEX planner intent ID
 tomicdd/artex,docker-image,ARTEX (generic),Docker image of ARTEX; treat internal pulls as suspicious,high,S1-20261113,2026-11-13
 congdonglinux/artex,docker-image,ARTEX (generic),Docker image of ARTEX; treat internal pulls as suspicious,high,S1-20261113,2026-11-13
 Behavior:Win64/ArtexAI,av-detection,ARTEX (generic),Microsoft Defender Antivirus behavioural detection,high,MSFT-20261125,2026-11-25
-webhook.site,domain-dualuse,Multiple,Exfil/OOB callbacks via rotating URLs (491 in one GTIG case); legit service,low,FBI-FLASH-261113;GTIG-20261030;TODYL-20261116,2026-10-30
+webhook.site,domain-dualuse,Multiple,Exfil/OOB callbacks via rotating URLs (491 in one GTIG case); legit service,low,FBI-FLASH-261113;GTIG-20261030;MSFT-20261125;TODYL-20261116,2026-10-30
 api.db-ip.com,domain-dualuse,Multiple,Victim geolocation lookup; legit service,low,FBI-FLASH-261113,2026-11-13
 api.anthropic.com,domain-dualuse,Multiple,LLM API; anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
 api.deepseek.com,domain-dualuse,Multiple,LLM API; anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
@@ -2835,3 +2835,15 @@ P2SowsbeforecontenttypevalueB,string,ARTEX (generic),Agent-generated probe name 
 8890/tcp,port,Unknown (South Korea financial campaign),ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only,low,ZSCALER-20261021,2026-10-21
 192.236.172.197,ipv4,ARTEX (generic),"ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse",low,CHECKPOINT-20261105,2026-11-05
 198.44.123.66,ipv4,ARTEX (generic),"ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse",low,CHECKPOINT-20261105,2026-11-05
+104.28.225.223,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19",medium,AMZN-20261113,2026-11-13
+31.22.91.156,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-14 to 2026-10-19",medium,AMZN-20261113,2026-11-13
+150.136.38.110,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31",medium,AMZN-20261113,2026-11-13
+128.242.115.131,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31",medium,AMZN-20261113,2026-11-13
+216.176.239.231,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-11-02",medium,AMZN-20261113,2026-11-13
+212.107.28.51,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-14",medium,AMZN-20261113,2026-11-13
+103.142.140.158,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-17",medium,AMZN-20261113,2026-11-13
+104.28.251.98,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",medium,AMZN-20261113,2026-11-13
+104.28.251.99,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",medium,AMZN-20261113,2026-11-13
+104.28.219.97,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18",medium,AMZN-20261113,2026-11-13
+125.103.213.41,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19",medium,AMZN-20261113,2026-11-13
+mail.tm,domain-dualuse,O-UNC-103 (Okta),Disposable email service used to register fraudulent test accounts; legit service,low,OKTA-20261217,2026-12-17
