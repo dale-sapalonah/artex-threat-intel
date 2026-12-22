@@ -11,9 +11,9 @@ xcai.pro,domain,Multiple,LLM API reseller used to power ARTEX (South Korea finan
 direct.xcai.pro,domain,Multiple,LLM API reseller endpoint,high,S1-20261113,2026-11-13
 fofoapi.com,domain,Unattributed,Listed as ARTEX-related infrastructure,medium,S1-20261113,2026-11-13
 u6ud2s.dnslog.cn,domain,Unattributed,OOB DNS callback domain,medium,S1-20261113,2026-11-13
-506e08f9-6e9a-4da4-942b-a099a03644ae,entra-app-id,Storm-0940,"ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113,2026-10-21
-24205314-2b89-4e07-a2a4-579e898a5640,entra-app-id,Storm-0940,"ConnectWise MS Teams app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113,2026-10-21
-0de14c77-b9b0-4137-9360-34878a929827,entra-app-id,Storm-0940,"ConnectWise MS Graph app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113,2026-10-21
+506e08f9-6e9a-4da4-942b-a099a03644ae,entra-app-id,Storm-0940,"ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113;HUNTRESS-20261016,2026-10-16
+24205314-2b89-4e07-a2a4-579e898a5640,entra-app-id,Storm-0940,"ConnectWise MS Teams app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113;HUNTRESS-20261016,2026-10-16
+0de14c77-b9b0-4137-9360-34878a929827,entra-app-id,Storm-0940,"ConnectWise MS Graph app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113;HUNTRESS-20261016,2026-10-16
 artex-auth-pentest,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,FBI-PSA-261205,2026-12-05
 artex-enrich/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,MSFT-20261125;ELASTIC-20261113,2026-11-13
 norma/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),medium,MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113,2026-10-22
@@ -30,8 +30,8 @@ ReconProbe/1.0,user-agent,Storm-0940,ARTEX/agent user-agent (substring match),me
 azure-toolkit/1.0,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021,2026-10-21
 python-requests/2.34.2,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215,2026-10-21
 python-requests/2.31.0,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021,2026-10-21
-Python-urllib/3.12,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022,2026-10-21
-curl/7.88.1,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022,2026-10-21
+Python-urllib/3.12,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;HUNTRESS-20261016,2026-10-16
+curl/7.88.1,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;HUNTRESS-20261016,2026-10-16
 artex-probe-*,filename-pattern,ARTEX (generic),Probe files written during upload/capability tests (5-digit incrementing suffix),high,GTIG-20261030;TODYL-20261116;S1-20261113,2026-10-30
 cl1217.jsp,filename,Unattributed,JSP webshell,high,GTIG-20261030;TODYL-20261116,2026-10-30
 f1219a.jsp,filename,Unattributed,JSP webshell,high,GTIG-20261030;TODYL-20261116,2026-10-30
@@ -56,9 +56,9 @@ api.anthropic.com,domain-dualuse,Multiple,LLM API; anomalous only from servers w
 api.deepseek.com,domain-dualuse,Multiple,LLM API; anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
 open.bigmodel.cn,domain-dualuse,Multiple,LLM API (GLM); anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
 api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
-144.172.64.60,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022,2026-10-21
-144.172.64.99,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022,2026-10-21
-144.172.64.128,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022,2026-10-21
+144.172.64.60,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;HUNTRESS-20261016,2026-10-16
+144.172.64.99,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;HUNTRESS-20261016,2026-10-16
+144.172.64.128,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;HUNTRESS-20261016,2026-10-16
 187.15.88.186,ipv4,Storm-0940,"Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",medium,MSFT-20261021;FBI-FLASH-261113;S1-20261113,2026-10-21
 187.15.89.186,ipv4,Storm-0940,"Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",medium,MSFT-20261021;FBI-FLASH-261113;S1-20261113,2026-10-21
 187.15.90.217,ipv4,Storm-0940,"Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",medium,MSFT-20261021;FBI-FLASH-261113;S1-20261113,2026-10-21
@@ -256,11 +256,11 @@ c5f96fe44bb95f24efe844a2c8f492501a28ccedf57c1fd488b707c0e2cc1eaa,favicon-sha256,
 90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907,favicon-sha256,ARTEX forks,ARTEX-titled variant favicon,high,RL-202611,
 -1356779733,favicon-mmh3,AntiFox (ARTEX-family fork),AntiFox raw-PNG icon,high,RL-202611,
 -397770841,favicon-mmh3,AntiFox (ARTEX-family fork),AntiFox raw-PNG icon,high,RL-202611,
-Mozilla/5.0 (ARTEX),user-agent,ARTEX (generic),Seen with placeholder %ARTEX_PROBE_UNSET%,high,RL-202611,
+Mozilla/5.0 (ARTEX),user-agent,ARTEX (generic),Seen with placeholder %ARTEX_PROBE_UNSET%,high,RL-202611;PROOFPOINT-20261221,2026-12-21
 %ARTEX_PROBE_UNSET%,string,ARTEX (generic),Unset template placeholder leaked in requests,high,RL-202611,
 Mozilla/5.0 (spa-api-recon,user-agent,ARTEX (generic),"Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion",high,RL-202611;UNIT42-20261215,2026-12-15
 Mozilla/5.0 (artex-recon),user-agent,CL-CRI-1331 (Inception),ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set),high,UNIT42-20261215,2026-12-15
-47.79.4.33,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110,2026-11-10
+47.79.4.33,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110;ESENTIRE-20261201,2026-11-10
 8.208.101.210,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110,2026-11-10
 c370d03542ed2ec696f7337940b14652e98e9bab,banner-sha1,AntiFox (ARTEX-family fork),AntiFox web banner hash,high,AWN-20261110,2026-11-10
 pwn*.aspx,filename-pattern,AntiFox (ARTEX-family fork),"ASPX webshell in upload dir, created by w3wp.exe (also cfg*.txt, wc*.txt, el*.txt staging)",high,AWN-20261110,2026-11-10
@@ -1342,7 +1342,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 38.11.173.72,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.38.175.207,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 91.92.33.249,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-103.246.247.116,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+103.246.247.116,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;ESENTIRE-20261201,2026-11-13
 38.12.72.91,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 40.81.203.59,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.120,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
@@ -2493,7 +2493,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 162.14.65.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 51.158.154.152,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 124.81.137.137,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-156.238.235.191,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+156.238.235.191,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;GROUPIB-20261210,2026-11-13
 38.11.221.44,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 199.47.242.208,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 103.122.245.198,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
@@ -2847,3 +2847,88 @@ P2SowsbeforecontenttypevalueB,string,ARTEX (generic),Agent-generated probe name 
 104.28.219.97,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",low,AMZN-20261113,2026-11-13
 125.103.213.41,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19",medium,AMZN-20261113,2026-11-13
 mail.tm,domain-dualuse,O-UNC-103 (Okta),Disposable email service used to register fraudulent test accounts; legit service,low,OKTA-20261217,2026-12-17
+144.172.94.243,ipv4,Storm-0940 (suspected),Broad failed login spray from the same provider range as the ConnectWise campaign; Huntress does not tie it to the app sign-ins,low,HUNTRESS-20261016,2026-10-16
+b78f6a77-d4e5-46fb-87e5-d1648bd02519,entra-app-id,Storm-0940,"ConnectWise Cloud Management - Exchange Online app, abused; review, do not blindly block (legit vendor app)",medium,HUNTRESS-20261016,2026-10-16
+b2b55f5b-7758-4719-8d8f-88ae172e6bdb,entra-app-id,Storm-0940,"ConnectWise Cloud Management - SharePoint Online app, abused; review, do not blindly block (legit vendor app)",medium,HUNTRESS-20261016,2026-10-16
+2399d300-6fca-4e6a-a686-399fefe75b83,entra-app-id,Storm-0940,"ConnectWise Cloud Management app, listed to check (abuse not stated); review, do not blindly block (legit vendor app)",low,HUNTRESS-20261016,2026-10-16
+412dcf96-176d-4b3a-a1b0-4981ad66971e,entra-app-id,Storm-0940,"ConnectWise Cloud Management - Partner Center app, listed to check (abuse not stated); review, do not blindly block (legit vendor app)",low,HUNTRESS-20261016,2026-10-16
+179.43.140.215,ipv4,"Unattributed (NemesIIS, ARTEX panel)",ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two,high,ESENTIRE-20261210,2026-12-10
+179.43.175.22,ipv4,"Unattributed (NemesIIS, ARTEX panel)",FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS,high,ESENTIRE-20261210,2026-12-10
+179.43.175.22.nip.io,domain,"Unattributed (NemesIIS, ARTEX panel)",Hostname the PowerShell stager used on 443 to fetch the FleetAgent kit,high,ESENTIRE-20261210,2026-12-10
+958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e,sha256,"Unattributed (NemesIIS, ARTEX panel)","winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited",high,ESENTIRE-20261210,2026-12-10
+64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb,sha256,"Unattributed (NemesIIS, ARTEX panel)","Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS",high,ESENTIRE-20261210,2026-12-10
+artex-panel,x509-cn,"Unattributed (NemesIIS, ARTEX panel)",Self-signed TLS certificate CN on the ARTEX panel (issued 2 Dec 2026),high,ESENTIRE-20261210,2026-12-10
+ARTEX-P5,string,"Unattributed (NemesIIS, ARTEX panel)",Status marker in the PowerShell stager output,high,ESENTIRE-20261210,2026-12-10
+C:\ProgramData\winsvc.exe,path,"Unattributed (NemesIIS, ARTEX panel)","FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog",medium,ESENTIRE-20261210,2026-12-10
+WinWatchdog,scheduled-task,"Unattributed (NemesIIS, ARTEX panel)",Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes,medium,ESENTIRE-20261210,2026-12-10
+43.167.124.136,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.157.134.62,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+187.77.97.20,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+93.123.109.163,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+162.62.117.222,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+142.86.8.121,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.172.51.187,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.131.63.93,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.166.17.172,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+140.150.227.186,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+186.240.202.69,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+185.177.72.50,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+2.29.159.16,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+154.198.52.12,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+192.163.172.90,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+45.204.71.168,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+64.83.41.91,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+64.83.42.68,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+45.204.71.197,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+207.57.190.183,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+207.57.190.202,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+34.61.246.29,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.216.61.173,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.102.33,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.85.229,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.250.178.17,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.216.16.224,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.100.41,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.38.84,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.215.36.79,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.253.150.248,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.236.141.169,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.211.189.226,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.211.51.136,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.81.152,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.23.225,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.215.61.200,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.250.125.197,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.250.213.142,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.88.19,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.82.2.163,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.122.157,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.219.175.149,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+45.61.137.16,ipv4,ARTEX (generic),"Listed as an eSentire observation, no further context",medium,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0),user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; artex-fp/1.0),user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+artex-security-test/1.0,user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+artex-ro-probe/1.0,user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+ARTEX-Nuclei-Fingerprint/1.0,user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+artex-ctrl-,user-agent,ARTEX (generic),User agent observed by eSentire (substring match),high,ESENTIRE-20261201,2026-12-01
+artex-pt-,user-agent,ARTEX (generic),User agent observed by eSentire (substring match),high,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; a-verify-i4786),user-agent,ARTEX (generic),User agent observed by eSentire; carries an intent number (i4786),medium,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; pathscan/1.0),user-agent,ARTEX (generic),"User agent observed by eSentire; generic scanner name, hunt only",low,ESENTIRE-20261201,2026-12-01
+156.233.235.221,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX"" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+182.16.82.194,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX Console"" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+148.66.59.46,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX Console"" on 8787/tcp, seen 15 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+148.66.13.106,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX Console"" on 8787/tcp, first recorded 28 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+23.132.132.30,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp",medium,GROUPIB-20261210,2026-12-10
+154.36.161.241,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp; also exposed a /leak exfiltration endpoint",medium,GROUPIB-20261210,2026-12-10
+23.132.132.70,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp, recorded 16 to 24 Nov 2026",medium,GROUPIB-20261210,2026-12-10
+186.244.247.196,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp, recorded 21 Nov 2026",medium,GROUPIB-20261210,2026-12-10
+airsuperMAN — 自主渗透测试控制台,http-title,CyberSuperMan (Group-IB),"Stock ARTEX console title with the brand changed, seen on 19000/tcp",high,GROUPIB-20261210,2026-12-10
+x-artex,http-header,ARTEX (generic),Custom response header matched by Proofpoint ET rules; may also be authorised testing,medium,PROOFPOINT-20261221,2026-12-21
+x-origin-served: artex,http-header,ARTEX (generic),Custom response header matched by Proofpoint ET rules; may also be authorised testing,medium,PROOFPOINT-20261221,2026-12-21
+x-marker: artex,http-header,ARTEX (generic),Custom response header matched by Proofpoint ET rules; may also be authorised testing,medium,PROOFPOINT-20261221,2026-12-21
+artex_gate,http-cookie,ARTEX (generic),"Cookie set by a server, matched by Proofpoint ET rules; may also be authorised testing",medium,PROOFPOINT-20261221,2026-12-21
+artexverify/,user-agent,ARTEX (generic),"User agent matched by Proofpoint ET rules (substring match, page gives it in lowercase)",high,PROOFPOINT-20261221,2026-12-21
+artex.lol,domain,ARTEX (generic),Domain and subdomains matched by Proofpoint ET DNS and TLS rules as ARTEX infrastructure; page does not say who runs it,medium,PROOFPOINT-20261221,2026-12-21
+ARTEX_PG_DSN,string,ARTEX (tool),"Environment variable the ARTEX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,ARTEX-SRC,
+ARTEX_JWT_KEY_DIR,string,ARTEX (tool),"Environment variable the ARTEX server reads (JWT and secret key directory); visible in process environment, compose files or shell history on an operator host",high,ARTEX-SRC,
+ARTEX_CONFIG,string,ARTEX (tool),"Environment variable the ARTEX server reads (config file path); visible in process environment, compose files or shell history on an operator host",high,ARTEX-SRC,

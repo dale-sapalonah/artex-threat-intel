@@ -1,10 +1,10 @@
 # ARTEX IOC table
 
-_Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-22T20:41:43Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**2848 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**2933 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
-## sha256 (5)
+## sha256 (7)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -13,6 +13,8 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab` | VAPOR PANDA | BLOODALCHEMY encrypted payload graphics-hook_config.bin | high | CS-20261029 (T2), S1-20261113 (T2) |
 | `d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573` | Unattributed | Backdoored ARTEX component | medium | S1-20261113 (T2) |
 | `527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5` | Unattributed (financial campaign) | AdaptixC2 backdoor msdtc.exe | high | SOPHOS-CTU-202611 (T2) |
+| `958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e` | Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited | high | ESENTIRE-20261210 (T2) |
+| `64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb` | Unattributed (NemesIIS, ARTEX panel) | Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS | high | ESENTIRE-20261210 (T2) |
 
 ## sha1 (1)
 
@@ -32,11 +34,12 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `C7A884AFCD7F91408921890D9617BEF6BFAC3DAE992BC25BB9C48C0395A60842` | ARTEX (generic) | Default ARTEX console TLS certificate, issuer O=ARTEX | high | S1-20261113 (T2) |
 
-## x509-cn (1)
+## x509-cn (2)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `dc-https-443` | Unattributed (financial campaign) | Self-signed TLS certificate CN on ARTEX/C2 host | high | SOPHOS-CTU-202611 (T2) |
+| `artex-panel` | Unattributed (NemesIIS, ARTEX panel) | Self-signed TLS certificate CN on the ARTEX panel (issued 2 Dec 2026) | high | ESENTIRE-20261210 (T2) |
 
 ## favicon-mmh3 (3)
 
@@ -59,7 +62,7 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `63a35d14f74313299a1f79a5caea4b74f88ba77734234aace15b512db79ff808` | ARTEX forks | 'artex' variant favicon | high | RL-202611 (T2) |
 | `90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907` | ARTEX forks | ARTEX-titled variant favicon | high | RL-202611 (T2) |
 
-## http-title (6)
+## http-title (7)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -69,12 +72,16 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `LUCK — 自主资产控制台` | ARTEX forks | LUCK fork console title | high | DATADOG-20261109 (T2) |
 | `观澜SEC渗透测试平台` | ARTEX forks | Guanlan SEC fork console title | high | DATADOG-20261109 (T2) |
 | `AntiFox — 自主渗透测试控制台` | AntiFox (ARTEX-family fork) | AntiFox console title | high | AWN-20261110 (T2) |
+| `airsuperMAN — 自主渗透测试控制台` | CyberSuperMan (Group-IB) | Stock ARTEX console title with the brand changed, seen on 19000/tcp | high | GROUPIB-20261210 (T2) |
 
-## http-header (1)
+## http-header (4)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `X-Keenable-Title: ARTEX` | ARTEX (tool) | Outbound web-search request header to api.keenable.ai | high | ARTEX-SRC (T3) |
+| `x-artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
+| `x-origin-served: artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
+| `x-marker: artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
 
 ## port (4)
 
@@ -85,7 +92,7 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (12)
+## string (16)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -101,8 +108,12 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `cmd /c echo artex-7421` | ARTEX (generic) | Native execution probe ARTEX ran about 1 s after the ASP.NET compiler (vbc.exe) started, CVE-2026-142748 (NemesIIS) exploitation. Microsoft: ARTEX frequently writes its framework name and an intent number into the commands it runs; hunt for 'echo artex-<digits>' | high | MSFT-20261211 (T2) |
 | `ARTEX_EXEC_TASK` | ARTEX (tool) | Environment variable (agent/worker.go ExecTaskEnv) the v0.7.2 planner and worker set on every Bash they start; visible in process environment on an operator host | high | ARTEX-SRC-v072 (T3) |
 | `P2SowsbeforecontenttypevalueB` | ARTEX (generic) | Agent-generated probe name F5 observed in real traffic (single sighting; hunt only) | low | F5-20261123 (T2) |
+| `ARTEX-P5` | Unattributed (NemesIIS, ARTEX panel) | Status marker in the PowerShell stager output | high | ESENTIRE-20261210 (T2) |
+| `ARTEX_PG_DSN` | ARTEX (tool) | Environment variable the ARTEX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | ARTEX-SRC (T3) |
+| `ARTEX_JWT_KEY_DIR` | ARTEX (tool) | Environment variable the ARTEX server reads (JWT and secret key directory); visible in process environment, compose files or shell history on an operator host | high | ARTEX-SRC (T3) |
+| `ARTEX_CONFIG` | ARTEX (tool) | Environment variable the ARTEX server reads (config file path); visible in process environment, compose files or shell history on an operator host | high | ARTEX-SRC (T3) |
 
-## domain (9)
+## domain (11)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -115,6 +126,8 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `u6ud2s[.]dnslog[.]cn` | Unattributed | OOB DNS callback domain | medium | S1-20261113 (T2) |
 | `artex-hqheizfk[.]invalid` | ARTEX (generic) | Placeholder host in Cognito error artifact (never resolves; string match in logs) | medium | DATADOG-20261109 (T2) |
 | `zeofast[.]cn` | ARTEX (generic) | Domain linked to ARTEX hosting (Zeofast Network) | medium | DATADOG-20261109 (T2) |
+| `179[.]43[.]175[.]22[.]nip[.]io` | Unattributed (NemesIIS, ARTEX panel) | Hostname the PowerShell stager used on 443 to fetch the FleetAgent kit | high | ESENTIRE-20261210 (T2) |
+| `artex[.]lol` | ARTEX (generic) | Domain and subdomains matched by Proofpoint ET DNS and TLS rules as ARTEX infrastructure; page does not say who runs it | medium | PROOFPOINT-20261221 (T2) |
 
 ## domain-dualuse (7)
 
@@ -128,7 +141,7 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `api[.]x[.]ai` | Multiple | LLM API (Grok); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (24)
+## user-agent (34)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -148,22 +161,36 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `azure-toolkit/1.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), UNIT42-20261215 (T2) |
 | `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
-| `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
-| `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
+| `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), HUNTRESS-20261016 (T2) |
+| `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), HUNTRESS-20261016 (T2) |
 | `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3) |
 | `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC (T3) |
-| `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2) |
+| `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2), PROOFPOINT-20261221 (T2) |
 | `Mozilla/5.0 (spa-api-recon` | ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | high | RL-202611 (T2), UNIT42-20261215 (T2) |
 | `Mozilla/5.0 (artex-recon)` | CL-CRI-1331 (Inception) | ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set) | high | UNIT42-20261215 (T2) |
 | `Boto3/1.43.125` | AntiFox (ARTEX-family fork) | AWS SDK UA from AntiFox infra (generic) | low | AWN-20261110 (T2) |
+| `Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
+| `Mozilla/5.0 (compatible; artex-fp/1.0)` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
+| `artex-security-test/1.0` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
+| `artex-ro-probe/1.0` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
+| `ARTEX-Nuclei-Fingerprint/1.0` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
+| `artex-ctrl-` | ARTEX (generic) | User agent observed by eSentire (substring match) | high | ESENTIRE-20261201 (T2) |
+| `artex-pt-` | ARTEX (generic) | User agent observed by eSentire (substring match) | high | ESENTIRE-20261201 (T2) |
+| `Mozilla/5.0 (compatible; a-verify-i4786)` | ARTEX (generic) | User agent observed by eSentire; carries an intent number (i4786) | medium | ESENTIRE-20261201 (T2) |
+| `Mozilla/5.0 (compatible; pathscan/1.0)` | ARTEX (generic) | User agent observed by eSentire; generic scanner name, hunt only | low | ESENTIRE-20261201 (T2) |
+| `artexverify/` | ARTEX (generic) | User agent matched by Proofpoint ET rules (substring match, page gives it in lowercase) | high | PROOFPOINT-20261221 (T2) |
 
-## entra-app-id (3)
+## entra-app-id (7)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `506e08f9-6e9a-4da4-942b-a099a03644ae` | Storm-0940 | ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
-| `24205314-2b89-4e07-a2a4-579e898a5640` | Storm-0940 | ConnectWise MS Teams app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
-| `0de14c77-b9b0-4137-9360-34878a929827` | Storm-0940 | ConnectWise MS Graph app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
+| `506e08f9-6e9a-4da4-942b-a099a03644ae` | Storm-0940 | ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2), HUNTRESS-20261016 (T2) |
+| `24205314-2b89-4e07-a2a4-579e898a5640` | Storm-0940 | ConnectWise MS Teams app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2), HUNTRESS-20261016 (T2) |
+| `0de14c77-b9b0-4137-9360-34878a929827` | Storm-0940 | ConnectWise MS Graph app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2), HUNTRESS-20261016 (T2) |
+| `b78f6a77-d4e5-46fb-87e5-d1648bd02519` | Storm-0940 | ConnectWise Cloud Management - Exchange Online app, abused; review, do not blindly block (legit vendor app) | medium | HUNTRESS-20261016 (T2) |
+| `b2b55f5b-7758-4719-8d8f-88ae172e6bdb` | Storm-0940 | ConnectWise Cloud Management - SharePoint Online app, abused; review, do not blindly block (legit vendor app) | medium | HUNTRESS-20261016 (T2) |
+| `2399d300-6fca-4e6a-a686-399fefe75b83` | Storm-0940 | ConnectWise Cloud Management app, listed to check (abuse not stated); review, do not blindly block (legit vendor app) | low | HUNTRESS-20261016 (T2) |
+| `412dcf96-176d-4b3a-a1b0-4981ad66971e` | Storm-0940 | ConnectWise Cloud Management - Partner Center app, listed to check (abuse not stated); review, do not blindly block (legit vendor app) | low | HUNTRESS-20261016 (T2) |
 
 ## filename (20)
 
@@ -200,7 +227,7 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `artex-w-*` | ARTEX (tool) | Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX | medium | ARTEX-SRC-v072 (T3) |
 | `artex-p-*` | ARTEX (tool) | Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go) | medium | ARTEX-SRC-v072 (T3) |
 
-## path (8)
+## path (9)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -212,6 +239,7 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 | `/app/artex` | ARTEX (generic) | ARTEX container binary; parent of sh -c | high | S1-20261113 (T2) |
 | `/opt/artex/` | ARTEX (tool) | Install/data directory (/opt/artex/keys, /opt/artex/data/tasks); also seen by Sophos | high | ARTEX-SRC (T3) |
 | `/etc/ispip.clang.cn/all_cn.txt` | Unattributed (financial campaign) | File on ARTEX host | medium | SOPHOS-CTU-202611 (T2) |
+| `C:\ProgramData\winsvc.exe` | Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | medium | ESENTIRE-20261210 (T2) |
 
 ## account-pattern (1)
 
@@ -266,15 +294,15 @@ _Generated 2026-12-22T02:46:49Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `c370d03542ed2ec696f7337940b14652e98e9bab` | AntiFox (ARTEX-family fork) | AntiFox web banner hash | high | AWN-20261110 (T2) |
 
-## ipv4 (2716)
+## ipv4 (2771)
 
-_2548 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
+_2596 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `144[.]172[.]64[.]60` | Storm-0940 | ConnectWise campaign infrastructure / password spray | high | FBI-FLASH-261113 (T1), MSFT-20261021 (T2), S1-20261113 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
-| `144[.]172[.]64[.]99` | Storm-0940 | ConnectWise campaign infrastructure / password spray | high | FBI-FLASH-261113 (T1), MSFT-20261021 (T2), S1-20261113 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
-| `144[.]172[.]64[.]128` | Storm-0940 | ConnectWise campaign infrastructure / password spray | high | FBI-FLASH-261113 (T1), MSFT-20261021 (T2), S1-20261113 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
+| `144[.]172[.]64[.]60` | Storm-0940 | ConnectWise campaign infrastructure / password spray | high | FBI-FLASH-261113 (T1), MSFT-20261021 (T2), S1-20261113 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), HUNTRESS-20261016 (T2) |
+| `144[.]172[.]64[.]99` | Storm-0940 | ConnectWise campaign infrastructure / password spray | high | FBI-FLASH-261113 (T1), MSFT-20261021 (T2), S1-20261113 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), HUNTRESS-20261016 (T2) |
+| `144[.]172[.]64[.]128` | Storm-0940 | ConnectWise campaign infrastructure / password spray | high | FBI-FLASH-261113 (T1), MSFT-20261021 (T2), S1-20261113 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), HUNTRESS-20261016 (T2) |
 | `187[.]15[.]88[.]186` | Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | medium | MSFT-20261021 (T2), FBI-FLASH-261113 (T1), S1-20261113 (T2) |
 | `187[.]15[.]89[.]186` | Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | medium | MSFT-20261021 (T2), FBI-FLASH-261113 (T1), S1-20261113 (T2) |
 | `187[.]15[.]90[.]217` | Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | medium | MSFT-20261021 (T2), FBI-FLASH-261113 (T1), S1-20261113 (T2) |
@@ -426,7 +454,7 @@ _2548 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `80[.]253[.]237[.]154` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
 | `85[.]202[.]161[.]25` | Unattributed (financial campaign) | Primary ARTEX host | high | SOPHOS-CTU-202611 (T2) |
 | `45[.]249[.]89[.]172` | Unattributed (financial campaign) | Second ARTEX host, AdaptixC2 listeners, malformed SSH banner :54444 | high | SOPHOS-CTU-202611 (T2) |
-| `47[.]79[.]4[.]33` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2) |
+| `47[.]79[.]4[.]33` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2), ESENTIRE-20261201 (T2) |
 | `8[.]208[.]101[.]210` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2) |
 | `23[.]248[.]226[.]251` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
 | `23[.]248[.]226[.]252` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
@@ -440,3 +468,22 @@ _2548 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `212[.]107[.]28[.]51` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-14 | medium | AMZN-20261113 (T2) |
 | `103[.]142[.]140[.]158` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-17 | medium | AMZN-20261113 (T2) |
 | `125[.]103[.]213[.]41` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19 | medium | AMZN-20261113 (T2) |
+| `179[.]43[.]140[.]215` | Unattributed (NemesIIS, ARTEX panel) | ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two | high | ESENTIRE-20261210 (T2) |
+| `179[.]43[.]175[.]22` | Unattributed (NemesIIS, ARTEX panel) | FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS | high | ESENTIRE-20261210 (T2) |
+| `45[.]61[.]137[.]16` | ARTEX (generic) | Listed as an eSentire observation, no further context | medium | ESENTIRE-20261201 (T2) |
+| `23[.]132[.]132[.]30` | CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page "airsuperMAN" on 19000/tcp | medium | GROUPIB-20261210 (T2) |
+| `154[.]36[.]161[.]241` | CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page "airsuperMAN" on 19000/tcp; also exposed a /leak exfiltration endpoint | medium | GROUPIB-20261210 (T2) |
+| `23[.]132[.]132[.]70` | CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page "airsuperMAN" on 19000/tcp, recorded 16 to 24 Nov 2026 | medium | GROUPIB-20261210 (T2) |
+| `186[.]244[.]247[.]196` | CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page "airsuperMAN" on 19000/tcp, recorded 21 Nov 2026 | medium | GROUPIB-20261210 (T2) |
+
+## http-cookie (1)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `artex_gate` | ARTEX (generic) | Cookie set by a server, matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
+
+## scheduled-task (1)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `WinWatchdog` | Unattributed (NemesIIS, ARTEX panel) | Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes | medium | ESENTIRE-20261210 (T2) |
