@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-23T11:11:28Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3215 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3282 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (76)
 
@@ -96,24 +96,24 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `46e6d7b5ed6f14b6d8d4de59d449e8d6` | Unattributed (financial campaign) | AdaptixC2 backdoor msdtc.exe | high | SOPHOS-CTU-202611 (T2) |
-| `085f53a1ce8c634ac7b0d63e42b56b15` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `0c501aca4fc29efe47f122ddc9c1af85` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `0eb259067e565221109a3ee988e1faa3` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `220a1465b2c5ee3ec86861ee17a91e2f` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `2d13374c14bcaaa99ab00f16cc18b300` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `326bb512422930f723e8434d219bea15` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `4fff3a0e67210deea726a3bd8c0b625f` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `5881f74d3bb167e48f6e61c8d9c220e7` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `5a38c92fcf2772f65517485f3a23810e` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `5d151bb4512fc48932a83d3bc24ea806` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `6593d2601f967566ae1efe521ec7b470` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `773dc8997a50425fb4146161d747c10f` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `78c3efc26c8db056933da58032361706` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `8858508e75ac58ce586631101be87973` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `912e8bb04a86f34c76d7d9bad8b67685` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `baddd4d75a6980e0df8d47333d9472c3` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `be4033d98dd65437516a94048adc8ac5` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `fec5d7eb6cf4ed6cfbcd2c588bb761af` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
+| `085f53a1ce8c634ac7b0d63e42b56b15` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `0c501aca4fc29efe47f122ddc9c1af85` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `0eb259067e565221109a3ee988e1faa3` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `220a1465b2c5ee3ec86861ee17a91e2f` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `2d13374c14bcaaa99ab00f16cc18b300` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `326bb512422930f723e8434d219bea15` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `4fff3a0e67210deea726a3bd8c0b625f` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `5881f74d3bb167e48f6e61c8d9c220e7` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `5a38c92fcf2772f65517485f3a23810e` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `5d151bb4512fc48932a83d3bc24ea806` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `6593d2601f967566ae1efe521ec7b470` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `773dc8997a50425fb4146161d747c10f` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `78c3efc26c8db056933da58032361706` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `8858508e75ac58ce586631101be87973` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `912e8bb04a86f34c76d7d9bad8b67685` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `baddd4d75a6980e0df8d47333d9472c3` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `be4033d98dd65437516a94048adc8ac5` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `fec5d7eb6cf4ed6cfbcd2c588bb761af` | ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
 | `8211127a7bc385bc784822d22f69c426` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `e9a03f331f3d737a2dcf479a54b94fd7` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `97669d76529bc5efd4fa6506de13fb71` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
@@ -151,7 +151,7 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `63a35d14f74313299a1f79a5caea4b74f88ba77734234aace15b512db79ff808` | ARTEX forks | 'artex' variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 | `90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907` | ARTEX forks | ARTEX-titled variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 
-## http-title (7)
+## http-title (9)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -162,6 +162,8 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `观澜SEC渗透测试平台` | ARTEX forks | Guanlan SEC fork console title | high | DATADOG-20261109 (T2) |
 | `AntiFox — 自主渗透测试控制台` | AntiFox (ARTEX-family fork) | AntiFox console title | high | AWN-20261110 (T2) |
 | `ARTEX - Autonomous Penetration Testing Console` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
+| `ARTEX v2 · Agent Security Workbench` | ARTEX (generic) | Renamed ARTEX console title | medium | CENSYS-20261105 (T2) |
+| `ARTEX MX` | ARTEX (generic) | Renamed ARTEX console title (104.250.149.210 to .213) | medium | CENSYS-20261105 (T2) |
 
 ## http-header (3)
 
@@ -180,7 +182,7 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (89)
+## string (90)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -193,7 +195,7 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `zz_no_such_user_9f3a` | ARTEX (generic) | Generated canary username used to baseline IdP errors, reused across organisations | high | UNIT42-20261030 (T2) |
 | `zzq.nonexistent9x7` | ARTEX (generic) | Generated canary username used to baseline IdP errors, reused across organisations | high | UNIT42-20261030 (T2) |
 | `precheck.not-a-user@example.invalid` | ARTEX (generic) | Generated canary username used to baseline IdP errors, reused across organisations | high | UNIT42-20261030 (T2) |
-| `%ARTEX_PROBE_UNSET%` | ARTEX (generic) | Unset template placeholder leaked in requests | high | RL-202611 (T2) |
+| `%ARTEX_PROBE_UNSET%` | ARTEX (generic) | Unset template placeholder leaked in requests | high | RL-202611 (T2), AWN-20261202 (T2) |
 | `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC (T3) |
 | `systemd --user` | VAPOR PANDA | Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path | low | CS-20261210 (T2) |
 | `deadbeefdeadbeefdeadbeef12` | ARTEX (generic) | Placeholder canary input ARTEX submits before real values | low | UNIT42-20261111 (T2) |
@@ -202,6 +204,7 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `cmd /c echo artex-7421` | ARTEX (generic) | Native execution probe ARTEX ran about 1 s after the ASP.NET compiler (vbc.exe) started, CVE-2026-142748 (NemesIIS) exploitation. Microsoft: ARTEX frequently writes its framework name and an intent number into the commands it runs; hunt for 'echo artex-<digits>' | high | MSFT-20261211 (T2) |
 | `ARTEX_EXEC_TASK` | ARTEX (tool) | Environment variable (agent/worker.go ExecTaskEnv) the v0.7.2 planner and worker set on every Bash they start; visible in process environment on an operator host | high | ARTEX-SRC-v072 (T3) |
 | `P2SowsbeforecontenttypevalueB` | ARTEX (generic) | Agent-generated probe name F5 observed in real traffic (single sighting; hunt only) | low | F5-20261123 (T2) |
+| `ARTEX_UA` | ARTEX (generic) | Variable name in ARTEX agent prompts sent to LLM backends (Unit 42). Look in Ollama or LLM gateway request logs | high | UNIT42-20261221 (T2) |
 | `artex-pentest` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `artex-agent` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ArtExVerify` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
@@ -274,7 +277,7 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `authorized-security-research` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `artex-exec-drop` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 
-## domain (18)
+## domain (20)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -289,6 +292,8 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `lanmao666[.]xyz` | ARTEX (generic) | Multi-tenant AI/LLM gateway surface; pivot only (operator link not determined) | low | UNIT42-20261030 (T2) |
 | `artex-hqheizfk[.]invalid` | ARTEX (generic) | Placeholder host in Cognito error artifact (never resolves; string match in logs) | medium | DATADOG-20261109 (T2) |
 | `zeofast[.]cn` | ARTEX (generic) | Domain linked to ARTEX hosting (Zeofast Network) | medium | DATADOG-20261109 (T2) |
+| `roomsranked[.]com` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `euploading[.]com` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
 | `jiancai008[.]com` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ddduuuppp[.]com` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `bloonspace[.]com` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
@@ -297,7 +302,7 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `zhzy999[.]net` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `down[.]zhzy999[.]net` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 
-## domain-dualuse (8)
+## domain-dualuse (10)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -308,15 +313,17 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `open[.]bigmodel[.]cn` | Multiple | LLM API (GLM); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 | `api[.]x[.]ai` | Multiple | LLM API (Grok); anomalous only from servers with no AI use | low | FBI-FLASH-261113 (T1) |
 | `deutz-diagnose[.]de` | Unattributed (DEUTZ updater supply chain) | Breached vendor update host used as payload source and collector; also serves the legitimate update service. Match with path or script-host initiator | medium | MSFT-20261214 (T2) |
+| `dnslog[.]cn` | ARTEX (generic) | Public out-of-band DNS service; callbacks on its subdomains embedded in ARTEX user agents | low | AWN-20261202 (T2) |
+| `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (30)
+## user-agent (43)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `artex-auth-pentest` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | FBI-PSA-261205 (T1) |
 | `artex-enrich/` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | MSFT-20261125 (T2), ELASTIC-20261113 (T2) |
-| `norma/` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | medium | MSFT-20261125 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), ELASTIC-20261113 (T2) |
+| `norma/` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | medium | MSFT-20261125 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), ELASTIC-20261113 (T2), AHNLAB-20261014 (T2) |
 | `artex-readonly/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
 | `artex-pentest/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
 | `artex-audit/1.0` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
@@ -328,22 +335,35 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `ARTeX-authorized-pentest` | ARTEX (generic) | ARTEX/agent user-agent (substring match) | high | DATADOG-20261109 (T2), S1-20261113 (T2), AWS-20261218 (T2) |
 | `ReconProbe/1.0` | Storm-0940 | ARTEX/agent user-agent (substring match) | medium | TODYL-20261116 (T4), WIZ-20261022 (T2), CISA-SIGMA-261455 (T1) |
 | `azure-toolkit/1.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
-| `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), UNIT42-20261215 (T2) |
+| `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), UNIT42-20261215 (T2), AWN-20261203 (T2) |
 | `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
-| `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
-| `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2) |
+| `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2) |
+| `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2) |
 | `artex/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0) | high | AWS-20261218 (T2) |
 | `artx/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications | high | AWS-20261218 (T2) |
-| `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3) |
+| `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3), AWN-20261202 (T2) |
 | `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC (T3), CISA-SIGMA-261455 (T1) |
 | `Mozilla/5.0 (security-testing; authorized)` | ARTEX (generic) | Self-describing agent UA | medium | UNIT42-20261030 (T2) |
 | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit` | ARTEX (generic) | Self-describing agent UA | medium | UNIT42-20261030 (T2) |
-| `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2) |
-| `Mozilla/5.0 (spa-api-recon` | ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | high | RL-202611 (T2), UNIT42-20261215 (T2) |
+| `artex-selfupdate` | ARTEX (generic) | ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs | high | AHNLAB-20261014 (T2) |
+| `Mozilla/5.0 (ARTEX)` | ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | high | RL-202611 (T2), AWN-20261202 (T2) |
+| `Mozilla/5.0 (spa-api-recon` | ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | high | RL-202611 (T2), UNIT42-20261215 (T2), AWN-20261202 (T2) |
 | `Mozilla/5.0 (artex-recon)` | CL-CRI-1331 (Inception) | ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set) | high | UNIT42-20261215 (T2) |
 | `Boto3/1.43.125` | AntiFox (ARTEX-family fork) | AWS SDK UA from AntiFox infra (generic) | low | AWN-20261110 (T2) |
 | `norma/0.4` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `Mozilla/5.0 (spa-api-recon spider)` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | high | CISA-SIGMA-261455 (T1) |
+| `artex-sni-scan` | ARTEX (generic) | SNI scanning client | high | AWN-20261202 (T2) |
+| `PterodactylScan/2.0` | ARTEX (generic) | Custom scanner UA seen in ARTEX activity | medium | AWN-20261202 (T2) |
+| `c211-readonly-fp` | ARTEX (generic) | Task-specific fingerprinting marker from ARTEX activity | medium | AWN-20261202 (T2) |
+| `c211-gitprobe/1.0` | ARTEX (generic) | Git exposure probe from ARTEX activity | medium | AWN-20261202 (T2) |
+| `c211-sweep` | ARTEX (generic) | Recon sweep marker from ARTEX activity | medium | AWN-20261202 (T2) |
+| `EdgeFinger/1.0` | ARTEX (generic) | Service inventory client seen in ARTEX activity | medium | AWN-20261202 (T2) |
+| `HTTPS-Evidence-Collector/1.0` | ARTEX (generic) | Evidence collection client seen in ARTEX activity | medium | AWN-20261202 (T2) |
+| `origin-probe-80/2.0` | ARTEX (generic) | Origin-server probe seen in ARTEX activity | medium | AWN-20261202 (T2) |
+| `cloud-bucket-osint/1.0` | ARTEX (generic) | Cloud storage recon client seen in ARTEX activity (213.199.49.235) | medium | AWN-20261202 (T2) |
+| `admin-probe/1.0` | ARTEX (generic) | Admin surface probe seen in ARTEX activity; generic name, hunt only | low | AWN-20261202 (T2) |
+| `nginx-ssl early hints` | ARTEX (generic) | UA from an ARTEX server-capability test; generic words, hunt only | low | AWN-20261202 (T2) |
+| `python-requests/2.33.0` | ARTEX (generic) | Generic tool UA, only meaningful with burst behaviour | low | AWN-20261203 (T2) |
 
 ## user-agent-pattern (2)
 
@@ -380,15 +400,16 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `artx11420k-pod` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
 | `artex-45861-helm-beacon` | ARTEX (generic) | Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only) | low | AWS-20261218 (T2) |
 
-## entra-app-id (3)
+## entra-app-id (4)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `506e08f9-6e9a-4da4-942b-a099a03644ae` | Storm-0940 | ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
 | `24205314-2b89-4e07-a2a4-579e898a5640` | Storm-0940 | ConnectWise MS Teams app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
 | `0de14c77-b9b0-4137-9360-34878a929827` | Storm-0940 | ConnectWise MS Graph app; review, do not blindly block (legit vendor app) | medium | MSFT-20261021 (T2), S1-20261113 (T2) |
+| `d9db5009-4f54-4db7-8b18-03a17d07a2fa` | AntiFox operator (Arctic Wolf) | PnP PowerShell public client, used as the compromised user to reach SharePoint; legitimate app, review its use | low | AWN-20261203 (T2) |
 
-## filename (30)
+## filename (34)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -415,15 +436,19 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `edge.exe` | VAPOR PANDA | Legitimate executable that runs the Graphode backdoor (OneDrive/Graph API C2). Note: Microsoft Edge ships as msedge.exe | medium | CS-20261210 (T2) |
 | `sh.aspx` | ARTEX (generic) | Web shell ARTEX tried to write under an Office Web Apps web root via srv.exe (NemesIIS, Server C). Generic name: hunt only | low | MSFT-20261211 (T2) |
 | `srv.exe` | ARTEX (generic) | Helper ARTEX used to write sh.aspx (NemesIIS, Server C). Generic name: hunt only | low | MSFT-20261211 (T2) |
-| `pivot_relay.ps1` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `extract_hprof.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
+| `pivot_relay.ps1` | ARTEX (generic) | From an open attack directory on an ARTEX host: relays external connections to internal RDP | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `extract_hprof.py` | ARTEX (generic) | From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `LocaleMgr.exe` | ARTEX (generic) | From an open attack directory on an ARTEX host: has command execution, file handling and tunnelling strings | medium | AHNLAB-20261014 (T2) |
+| `artex_p2.aspx` | ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | high | AWN-20261202 (T2) |
+| `artex_sh.aspx` | ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | high | AWN-20261202 (T2) |
+| `artex_t.aspx` | ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | high | AWN-20261202 (T2) |
 | `proxypool_enum.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `tunnel-watchdog.sh` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `sync-memory.sh` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `fofa2.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `proxypool.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 
-## filename-pattern (9)
+## filename-pattern (14)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -436,6 +461,11 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 | `artex-exec-*` | ARTEX (tool) | Temp directory prefix ARTEX creates for each privileged exec (server/execpriv_unix.go os.MkdirTemp) | medium | ARTEX-SRC (T3) |
 | `artex-w-*` | ARTEX (tool) | Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX | medium | ARTEX-SRC-v072 (T3) |
 | `artex-p-*` | ARTEX (tool) | Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go) | medium | ARTEX-SRC-v072 (T3) |
+| `%TEMP%\artex_*.b64` | ARTEX (generic) | Temporary Base64 command output written during database and privilege discovery | high | AWN-20261202 (T2) |
+| `i###probe.aspx` | AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | low | AWN-20261203 (T2) |
+| `i###_probe.txt` | AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | low | AWN-20261203 (T2) |
+| `i###plain.aspx` | AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | low | AWN-20261203 (T2) |
+| `i###page.aspx` | AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | low | AWN-20261203 (T2) |
 
 ## path (14)
 
@@ -523,9 +553,9 @@ _Generated 2026-12-23T10:42:33Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `c370d03542ed2ec696f7337940b14652e98e9bab` | AntiFox (ARTEX-family fork) | AntiFox web banner hash | high | AWN-20261110 (T2) |
 
-## ipv4 (2830)
+## ipv4 (2865)
 
-_2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
+_2607 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -543,7 +573,7 @@ _2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `91[.]92[.]240[.]238` | Storm-3358 | ARTEX servers | high | MSFT-20261106 (T2), FBI-FLASH-261113 (T1), TODYL-20261116 (T4), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `85[.]11[.]168[.]45` | Storm-3358 | ARTEX servers | high | MSFT-20261106 (T2), FBI-FLASH-261113 (T1), TODYL-20261116 (T4), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `178[.]16[.]54[.]129` | Storm-3358 | ARTEX servers | high | MSFT-20261106 (T2), FBI-FLASH-261113 (T1), TODYL-20261116 (T4), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
-| `31[.]77[.]229[.]35` | Storm-3358 | ARTEX servers | high | MSFT-20261106 (T2), FBI-FLASH-261113 (T1), TODYL-20261116 (T4), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
+| `31[.]77[.]229[.]35` | Storm-3358 | ARTEX servers | high | MSFT-20261106 (T2), FBI-FLASH-261113 (T1), TODYL-20261116 (T4), S1-20261113 (T2), CISA-SIGMA-261455 (T1), NYDFS-20261121 (T1) |
 | `85[.]11[.]167[.]52` | Storm-3358 | C2 server | high | MSFT-20261106 (T2), FBI-FLASH-261113 (T1), TODYL-20261116 (T4), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `38[.]244[.]50[.]120` | Unknown (South Korea financial campaign) | ARTEX console (ports 443, 8090); Zscaler: jump server and default route to targets | high | CS-20261007 (T2), FBI-FLASH-261113 (T1), S1-20261113 (T2), ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
 | `101[.]53[.]80[.]20` | Unknown (South Korea financial campaign) | Proxy | medium | CS-20261007 (T2), FBI-FLASH-261113 (T1), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
@@ -568,10 +598,10 @@ _2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `154[.]36[.]136[.]23` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `154[.]64[.]252[.]77` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `156[.]251[.]11[.]39` | ARTEX (generic) | ARTEX panel :8787, SMB toolkit | medium | S1-20261113 (T2) |
-| `157[.]22[.]126[.]128` | ARTEX (generic) | Recon against Azure AI workloads | medium | S1-20261113 (T2), MSFT-20261105 (T2), CISA-SIGMA-261455 (T1) |
+| `157[.]22[.]126[.]128` | ARTEX (generic) | Recon against Azure AI workloads | medium | S1-20261113 (T2), MSFT-20261105 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
 | `169[.]128[.]55[.]214` | ARTEX (generic) | ARTEX in AWS | medium | DATADOG-20261109 (T2), S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `199[.]19[.]77[.]18` | ARTEX (generic) | Tor exit node | medium | S1-20261113 (T2), MSFT-20261105 (T2), CISA-SIGMA-261455 (T1) |
-| `199[.]19[.]77[.]84` | ARTEX (generic) | Suspected ARTEX use | medium | S1-20261113 (T2), MSFT-20261105 (T2), CISA-SIGMA-261455 (T1) |
+| `199[.]19[.]77[.]84` | ARTEX (generic) | Suspected ARTEX use | medium | S1-20261113 (T2), MSFT-20261105 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
 | `202[.]95[.]14[.]60` | ARTEX (generic) | Open directory :18090 | medium | S1-20261113 (T2) |
 | `212[.]129[.]221[.]26` | ARTEX (generic) | Open directory :8080 | medium | S1-20261113 (T2), TALOS-RL-202611 (T2) |
 | `23[.]248[.]226[.]250` | Unknown (South Korea financial campaign) | SentinelOne: jump server, open directory :18099, JNDI/LDAP :8001. Zscaler: work server (roles differ) | medium | S1-20261113 (T2), ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
@@ -624,7 +654,7 @@ _2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `211[.]73[.]189[.]140` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
 | `45[.]172[.]90[.]130` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
 | `91[.]205[.]93[.]210` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
-| `149[.]255[.]35[.]138` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1), CISA-SIGMA-261455 (T1) |
+| `149[.]255[.]35[.]138` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
 | `185[.]93[.]93[.]158` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
 | `211[.]75[.]35[.]49` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
 | `45[.]5[.]45[.]97` | ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | medium | FBI-PSA-261205 (T1) |
@@ -685,13 +715,29 @@ _2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `45[.]249[.]89[.]172` | Unattributed (financial campaign) | Second ARTEX host, AdaptixC2 listeners, malformed SSH banner :54444 | high | SOPHOS-CTU-202611 (T2) |
 | `31[.]40[.]205[.]155` | ARTEX (generic) | Serves WWW-Authenticate: Basic realm="ARTEX" and a Sub2API LLM gateway on 8080/tcp; self-registration, API reads, source-map harvesting and IdP probing. Unit 42: indicator, no need to block | medium | UNIT42-20261030 (T2) |
 | `173[.]254[.]220[.]78` | ARTEX (generic) | Same Sub2API gateway; consumer-site recon, config harvesting, account-recovery probing, denied IAP requests | medium | UNIT42-20261030 (T2) |
+| `134[.]122[.]137[.]132` | ARTEX (generic) | ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab) | medium | CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
 | `47[.]79[.]4[.]33` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2) |
-| `8[.]208[.]101[.]210` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2), CISA-SIGMA-261455 (T1) |
+| `8[.]208[.]101[.]210` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `104[.]207[.]150[.]173` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz) | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `134[.]122[.]163[.]240` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `204[.]194[.]51[.]54` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab) | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
+| `15[.]235[.]160[.]67` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), NYDFS-20261121 (T1) |
+| `211[.]154[.]22[.]69` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |
+| `102[.]220[.]162[.]119` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |
 | `23[.]248[.]226[.]251` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
 | `23[.]248[.]226[.]252` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
 | `23[.]248[.]226[.]253` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
 | `23[.]248[.]226[.]254` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
 | `161[.]8[.]161[.]140` | Unknown (South Korea financial campaign) | Upstream SOCKS proxy on :11005 (Zscaler) | medium | ZSCALER-20261021 (T2) |
+| `45[.]61[.]137[.]16` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `49[.]77[.]53[.]44` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `49[.]77[.]53[.]45` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `49[.]77[.]53[.]54` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `58[.]213[.]79[.]138` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `101[.]33[.]238[.]141` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `114[.]132[.]157[.]121` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `144[.]24[.]21[.]191` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
+| `183[.]206[.]17[.]252` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | medium | UNIT42-20261221 (T2) |
 | `31[.]22[.]91[.]156` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-14 to 2026-10-19 | medium | AMZN-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `150[.]136[.]38[.]110` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31 | medium | AMZN-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `128[.]242[.]115[.]131` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31 | medium | AMZN-20261113 (T2), CISA-SIGMA-261455 (T1) |
@@ -699,6 +745,78 @@ _2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `212[.]107[.]28[.]51` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-14 | medium | AMZN-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `103[.]142[.]140[.]158` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-17 | medium | AMZN-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `125[.]103[.]213[.]41` | Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19 | medium | AMZN-20261113 (T2), CISA-SIGMA-261455 (T1) |
+| `192[.]236[.]187[.]90` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `104[.]223[.]50[.]72` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `107[.]172[.]5[.]167` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `107[.]173[.]104[.]66` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `130[.]94[.]102[.]111` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `130[.]94[.]103[.]64` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `130[.]94[.]109[.]218` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `38[.]60[.]171[.]222` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]80[.]80` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]159` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]160` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]161` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]163` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]164` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]178` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `172[.]86[.]82[.]179` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `118[.]107[.]19[.]99` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `137[.]220[.]202[.]200` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `134[.]122[.]173[.]40` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `143[.]92[.]37[.]131` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `68[.]166[.]169[.]20` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `134[.]222[.]209[.]136` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `129[.]80[.]215[.]35` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `129[.]121[.]162[.]36` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `43[.]172[.]40[.]251` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `129[.]226[.]56[.]74` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `142[.]86[.]89[.]21` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `168[.]143[.]104[.]44` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `103[.]27[.]80[.]145` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `216[.]203[.]20[.]186` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `66[.]179[.]31[.]32` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `8[.]222[.]148[.]117` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `47[.]79[.]40[.]236` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `47[.]84[.]82[.]39` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `47[.]79[.]89[.]122` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `58[.]243[.]42[.]153` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `123[.]116[.]51[.]114` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `5[.]181[.]181[.]168` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `37[.]77[.]150[.]119` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `45[.]76[.]225[.]196` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `72[.]57[.]131[.]24` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `154[.]86[.]0[.]28` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `162[.]251[.]248[.]190` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `166[.]0[.]23[.]89` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `180[.]178[.]51[.]150` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `187[.]77[.]250[.]192` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `194[.]59[.]30[.]231` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `45[.]199[.]130[.]250` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `111[.]223[.]247[.]165` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `45[.]38[.]20[.]153` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `85[.]193[.]69[.]250` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `82[.]29[.]53[.]185` | Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hosteons, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | medium | WIZ-20261123 (T2) |
+| `68[.]68[.]250[.]114` | Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `192[.]238[.]246[.]157` | Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `45[.]199[.]130[.]245` | Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Zillion Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz). Listed in the NYDFS ARTEX alert, no per-value context | medium | CISA-SIGMA-261455 (T1), WIZ-20261123 (T2), NYDFS-20261121 (T1) |
+| `13[.]206[.]0[.]162` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `185[.]218[.]86[.]26` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `185[.]218[.]86[.]27` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `91[.]224[.]92[.]49` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `45[.]95[.]42[.]53` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `93[.]123[.]109[.]117` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `43[.]228[.]157[.]90` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `43[.]173[.]160[.]193` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `108[.]61[.]192[.]36` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `104[.]207[.]73[.]202` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `45[.]148[.]10[.]95` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | medium | NYDFS-20261121 (T1) |
+| `45[.]148[.]10[.]183` | ARTEX (generic) | Highest-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | medium | AWN-20261202 (T2) |
+| `2[.]57[.]122[.]207` | ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | medium | AWN-20261202 (T2) |
+| `154[.]12[.]32[.]118` | ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | medium | AWN-20261202 (T2) |
+| `80[.]82[.]65[.]22` | ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | medium | AWN-20261202 (T2) |
+| `213[.]199[.]49[.]235` | ARTEX (generic) | Cloud bucket scanning with the cloud-bucket-osint/1.0 UA | medium | AWN-20261202 (T2) |
+| `43[.]166[.]214[.]43` | AntiFox operator (Arctic Wolf) | AntiFox panel on 80/tcp (Tencent, AS132203); source of the Microsoft 365 sign-ins, MFA enrolment and SharePoint collection | medium | AWN-20261203 (T2) |
 
 ## email (9)
 
@@ -714,12 +832,19 @@ _2660 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `bsc69064bfb3@maxxspace.com` | ARTEX (generic) | Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `u04tjp6@gmail.com` | ARTEX (generic) | Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 
-## ipv6 (2)
+## ipv4-cidr (1)
+
+| Indicator | Actor | Context | Confidence | Sources (tier) |
+|---|---|---|---|---|
+| `45[.]138[.]12[.]0/24` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; whole /24, so not in the blocklists: hunt first | medium | NYDFS-20261121 (T1) |
+
+## ipv6 (3)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `240e[:]3b2[:]1959[:]e4b0[:]b282[:]e2ff[:]fe48[:]d1ca` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | low | CISA-SIGMA-261455 (T1) |
 | `240e[:]3b2[:]195a[:]8b20[:]b282[:]e2ff[:]fe48[:]d1ca` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | low | CISA-SIGMA-261455 (T1) |
+| `2a09[:]bac1[:]76c0[:]118[:][:]4fa[:]67` | ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range, likely shared egress such as WARP: hunt only, don't block | low | NYDFS-20261121 (T1) |
 
 ## ja4 (5)
 

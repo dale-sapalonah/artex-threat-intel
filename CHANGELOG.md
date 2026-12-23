@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-22 (daily update): Unit 42 reads ARTEX agent prompts, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys indicators
+- **9 new sources.** Tier 1: NYDFS industry letter (21 Nov). Tier 2: Unit 42 brief (21 Dec), Microsoft Perception post (21 Dec, no IOCs), Arctic Wolf (2, 3 and 16 Dec), Wiz (23 Nov), Censys (5 Nov), AhnLab ASEC (14 Oct). The older ones were missed by earlier sweeps because web search didn't surface them. Each was read at the original.
+- **154 new indicators:** 68 from Wiz, 23 AhnLab, 22 Arctic Wolf 2 Dec, 19 NYDFS, 10 Unit 42, 7 Arctic Wolf 3 Dec (AntiFox), 3 Arctic Wolf 16 Dec, 2 Censys console titles. 39 existing rows gained a source. Five IPs moved from low to medium on new vendor or regulator evidence (Wiz: 134.122.163.240, 104.207.150.173; NYDFS: 15.235.160.67, 211.154.22.69, 102.220.162.119) and one on AhnLab's (204.194.51.54).
+- **Confidence calls:** Wiz IPs used with stolen credentials are medium, its 14 "may be a failed attempt" IPs are low (one, 45.199.130.245, is medium because NYDFS lists it too). NYDFS's Cloudflare addresses are low, and its /24 is kept out of the blocklists. The three Arctic Wolf 16 Dec IPs are low because the ARTEX link is indirect.
+- **Detections:** Sigma `artex_task_specific_user_agents` and `artex_prefixed_aspx_and_b64_output`; Suricata 9926029 and 9926030 (agent prompts reaching an exposed LLM server); KQL K40 (SharePoint search burst), K41 (sign-in, MFA method and device from one IP), K42; SPL H31, H32; S1 S19. IDs K36 to K39, H27 to H30, S17, S18 and 9926024 to 9926028 are used by open PRs 12 and 13.
+- **Fixed:** Suricata rule 9926023 (ARTEX console page title) had a `within` value shorter than its match text, so Suricata 7 rejected it and it could never fire. All 17 rules now load in Suricata 7.0.3.
+- **Mizan Chain Part 2** (21 Dec, community lab) summarised in `community/mizan-chain-lab.md`. Part 3 is not out.
+- **Build script:** supports `ipv6` and `ipv4-cidr`, lists new types instead of dropping them, and now stops on duplicate indicators.
+- ARTEX source checked at `202f4a3` (22 Dec): still v0.7.2, no release that changes default artifacts.
+- Not imported: Arctic Wolf's PentAGI, CAIRN and CyberStrikeAI indicators and its residential proxy IPs (not ARTEX or shared), AhnLab's generic `ws.sh` and `P.class`, SharePoint search words, and Darktrace's 18 Nov cases (ARTEX only suspected).
+- Counts: 3,002 indicators, 403 high/medium (was 2,848 and 274).
+
 ## 2026-12-22: Microsoft DART containment guidance, and a source sweep (Okta, Amazon, AWS, Dutch NCSC, SpyCloud, GMO)
 - **Microsoft DART (14 Dec 2026)** added as tier 2 source `MSFT-DART-20261214`. It names ARTEX, AntiFox, Hexstrike and CAIRN as abused frameworks, reports a China state-aligned actor using an agentic framework against hundreds of organisations, and several cases reaching privileged access in under three hours. No IOCs or KQL.
 - **Hardening guide:** new "Containment and recovery in Entra and Azure" section summarising DART's steps: disable and deactivate a compromised app, rotate its secrets, keep it off for 90 minutes so issued tokens expire, block attacker Named Locations and risky workload identities, emergency Conditional Access set, what to review, and how to reconnect. The IR playbook's service principal row now points to it.

@@ -49,6 +49,12 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Command and Control | T1102.002 Web Service: Bidirectional Communication | Graphode uses OneDrive and the Graph API for C2 | CrowdStrike 10 Dec | Sigma `vapor_panda_graphode_edge_exe`, KQL K27, SPL H21 |
 | Command and Control | T1071.001 Web Protocols | Pressgang mimics WordPress URIs in C2 requests | CrowdStrike 10 Dec | (no public URIs yet) |
 | Command and Control | T1572 Protocol Tunneling | Reverse SSH tunnel to adversary infrastructure to reach a likely DC | CrowdStrike 10 Dec | Sigma `tunnel_tools` (partial) |
+| Persistence | T1556.006 Modify Authentication Process: Multi-Factor Authentication / T1098.005 Device Registration | New Authenticator app about 3 min after first sign-in, then a registered device | Arctic Wolf 3 Dec | KQL K41 |
+| Collection | T1213.002 Data from Information Repositories: SharePoint | 1,000+ SharePoint searches in under an hour for secrets and payment terms, then file downloads | Arctic Wolf 3 Dec | KQL K40 |
+| Persistence | T1505.003 Server Software Component: Web Shell | `artex_p2.aspx`, `artex_sh.aspx`, `artex_t.aspx` on IIS | Arctic Wolf 2 Dec | Sigma `artex_prefixed_aspx_and_b64_output`, KQL K42, S1 S19 |
+| Collection | T1074.001 Local Data Staging | Command output written to `%TEMP%\artex_*.b64` | Arctic Wolf 2 Dec | Sigma `artex_prefixed_aspx_and_b64_output`, KQL K42 |
+| Reconnaissance | T1595 Active Scanning | Made-up per-task user agents such as `PterodactylScan/2.0` and `c211-sweep` | Arctic Wolf 2 Dec | Sigma `artex_task_specific_user_agents`, Suricata 9926029, SPL H32 |
+| Resource Development | T1584.004 Compromise Infrastructure: Server | Other people's exposed LLM servers added to the operator's model pool | Unit 42 21 Dec | SPL H31, Suricata 9926030 |
 | Initial Access | T1190 Exploit Public-Facing Application | NemesIIS (CVE-2026-142748) in classic ASP.NET under IIS; first ARTEX command ~1 s after `vbc.exe` compile | Microsoft 11 Dec | KQL K32, SPL H24, S1 S15 |
 | Execution | T1059.003 Windows Command Shell | `cmd /c echo artex-7421` marker (framework name plus intent number) | Microsoft 11 Dec | Sigma `artex_marker_commands`, KQL K32 |
 | Credential Access | T1552.001 Credentials in Files / T1552.004 Private Keys | `machineKey`, Vault references, tokens and connection strings searched from the IIS worker | Microsoft 11 Dec | KQL K33, SPL H24, S1 S15 |

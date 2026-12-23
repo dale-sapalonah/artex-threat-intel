@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T10:42:33Z",
-  "count": 3215,
+  "generated": "2026-12-23T11:11:28Z",
+  "count": 3282,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -436,9 +436,15 @@
           "publisher": "Elastic Security Labs",
           "date": "2026-11-13",
           "url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-10-22"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "artex-readonly/1.0",
@@ -760,6 +766,12 @@
           "publisher": "Palo Alto Networks Unit 42",
           "date": "2026-12-15",
           "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
+        },
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
         }
       ],
       "first_seen": "2026-10-21"
@@ -804,6 +816,12 @@
           "publisher": "Wiz Research",
           "date": "2026-10-22",
           "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors"
+        },
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
         }
       ],
       "first_seen": "2026-10-21"
@@ -832,6 +850,12 @@
           "publisher": "Wiz Research",
           "date": "2026-10-22",
           "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors"
+        },
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
         }
       ],
       "first_seen": "2026-10-21"
@@ -2304,6 +2328,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
         }
       ],
       "first_seen": "2026-11-06"
@@ -3052,6 +3082,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
       "first_seen": "2026-11-05"
@@ -3136,6 +3172,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
       "first_seen": "2026-11-05"
@@ -4068,9 +4110,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "185.93.93.158",
@@ -4980,9 +5028,15 @@
           "publisher": "BaaRai/ARTEX (source code)",
           "date": "2026-12-12",
           "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+        },
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
         }
       ],
-      "first_seen": ""
+      "first_seen": "2026-12-02"
     },
     {
       "indicator": "artex-update-check",
@@ -7176,7 +7230,7 @@
       "indicator": "085f53a1ce8c634ac7b0d63e42b56b15",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7184,15 +7238,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "0c501aca4fc29efe47f122ddc9c1af85",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7200,15 +7260,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "0eb259067e565221109a3ee988e1faa3",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7216,15 +7282,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "220a1465b2c5ee3ec86861ee17a91e2f",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7232,15 +7304,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "2d13374c14bcaaa99ab00f16cc18b300",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7248,15 +7326,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "326bb512422930f723e8434d219bea15",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7264,15 +7348,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "4fff3a0e67210deea726a3bd8c0b625f",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7280,15 +7370,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "5881f74d3bb167e48f6e61c8d9c220e7",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7296,15 +7392,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "5a38c92fcf2772f65517485f3a23810e",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7312,15 +7414,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "5d151bb4512fc48932a83d3bc24ea806",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7328,15 +7436,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "6593d2601f967566ae1efe521ec7b470",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7344,15 +7458,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "773dc8997a50425fb4146161d747c10f",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7360,15 +7480,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "78c3efc26c8db056933da58032361706",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7376,15 +7502,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "8858508e75ac58ce586631101be87973",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7392,15 +7524,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "912e8bb04a86f34c76d7d9bad8b67685",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7408,15 +7546,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "baddd4d75a6980e0df8d47333d9472c3",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7424,15 +7568,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "be4033d98dd65437516a94048adc8ac5",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7440,15 +7590,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "fec5d7eb6cf4ed6cfbcd2c588bb761af",
       "type": "md5",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file",
       "confidence": "medium",
       "sources": [
         {
@@ -7456,9 +7612,31 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
+    },
+    {
+      "indicator": "artex-selfupdate",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
+        }
+      ],
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "8211127a7bc385bc784822d22f69c426",
@@ -7512,17 +7690,23 @@
       "indicator": "134.122.137.132",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "context": "ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "Notexist-xyz",
@@ -7868,9 +8052,15 @@
           "publisher": "ReversingLabs",
           "date": "2026-11-01",
           "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks"
+        },
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
         }
       ],
-      "first_seen": ""
+      "first_seen": "2026-12-02"
     },
     {
       "indicator": "%ARTEX_PROBE_UNSET%",
@@ -7884,9 +8074,15 @@
           "publisher": "ReversingLabs",
           "date": "2026-11-01",
           "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks"
+        },
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
         }
       ],
-      "first_seen": ""
+      "first_seen": "2026-12-02"
     },
     {
       "indicator": "Mozilla/5.0 (spa-api-recon",
@@ -7906,9 +8102,15 @@
           "publisher": "Palo Alto Networks Unit 42",
           "date": "2026-12-15",
           "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
+        },
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
         }
       ],
-      "first_seen": "2026-12-15"
+      "first_seen": "2026-12-02"
     },
     {
       "indicator": "Mozilla/5.0 (artex-recon)",
@@ -7960,6 +8162,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
       "first_seen": "2026-11-10"
@@ -8642,7 +8850,7 @@
       "indicator": "1.14.104.208",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran PentAGI, Cobalt Strike (50050) and Adaptix C2 (4321)",
       "confidence": "low",
       "sources": [
         {
@@ -8656,9 +8864,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "91.224.92.111",
@@ -9114,8 +9328,8 @@
       "indicator": "104.207.150.173",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
@@ -9128,6 +9342,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
       "first_seen": "2026-11-13"
@@ -11034,7 +11254,7 @@
       "indicator": "45.87.53.6",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",
       "confidence": "low",
       "sources": [
         {
@@ -11048,9 +11268,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "5.104.85.237",
@@ -12594,8 +12820,8 @@
       "indicator": "134.122.163.240",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
@@ -12608,6 +12834,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
       "first_seen": "2026-11-13"
@@ -12868,7 +13100,7 @@
       "indicator": "45.87.53.4",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",
       "confidence": "low",
       "sources": [
         {
@@ -12882,9 +13114,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "156.234.85.213",
@@ -13934,7 +14172,7 @@
       "indicator": "101.42.4.91",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell (18080)",
       "confidence": "low",
       "sources": [
         {
@@ -13948,9 +14186,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "27.50.63.50",
@@ -14272,7 +14516,7 @@
       "indicator": "181.41.194.136",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with HTA droppers and a MITM root CA key",
       "confidence": "low",
       "sources": [
         {
@@ -14286,9 +14530,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "156.234.22.25",
@@ -14674,7 +14924,7 @@
       "indicator": "104.250.149.212",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",
       "confidence": "low",
       "sources": [
         {
@@ -14688,9 +14938,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "207.148.115.197",
@@ -20148,7 +20404,7 @@
       "indicator": "108.165.147.226",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with Linux beacons and reverse shells; also FRP and CyberStrikeAI",
       "confidence": "low",
       "sources": [
         {
@@ -20162,9 +20418,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "152.89.170.151",
@@ -20502,7 +20764,7 @@
       "indicator": "203.195.243.103",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with fscan and payloads, next to Vshell",
       "confidence": "low",
       "sources": [
         {
@@ -20516,9 +20778,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "168.93.199.230",
@@ -21752,7 +22020,7 @@
       "indicator": "104.250.149.211",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",
       "confidence": "low",
       "sources": [
         {
@@ -21766,9 +22034,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "156.234.15.42",
@@ -24096,7 +24370,7 @@
       "indicator": "154.12.86.207",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory exposing the operator's home folder",
       "confidence": "low",
       "sources": [
         {
@@ -24110,9 +24384,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "108.187.14.249",
@@ -25300,8 +25580,8 @@
       "indicator": "204.194.51.54",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
@@ -25314,9 +25594,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "92.255.57.52",
@@ -25402,7 +25688,7 @@
       "indicator": "104.250.149.210",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",
       "confidence": "low",
       "sources": [
         {
@@ -25416,9 +25702,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "91.224.92.88",
@@ -26228,8 +26520,8 @@
       "indicator": "15.235.160.67",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
@@ -26242,6 +26534,12 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
         }
       ],
       "first_seen": "2026-11-13"
@@ -27114,7 +27412,7 @@
       "indicator": "45.87.53.3",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",
       "confidence": "low",
       "sources": [
         {
@@ -27128,9 +27426,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "92.255.57.63",
@@ -27928,7 +28232,7 @@
       "indicator": "192.210.193.156",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell and FRP",
       "confidence": "low",
       "sources": [
         {
@@ -27942,9 +28246,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "43.142.22.253",
@@ -29430,7 +29740,7 @@
       "indicator": "206.187.215.173",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager",
       "confidence": "low",
       "sources": [
         {
@@ -29444,9 +29754,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "38.76.167.242",
@@ -33384,7 +33700,7 @@
       "indicator": "104.250.149.213",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",
       "confidence": "low",
       "sources": [
         {
@@ -33398,9 +33714,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "82.22.31.84",
@@ -34158,14 +34480,20 @@
       "indicator": "211.154.22.69",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
           "publisher": "Cisco Talos and ReversingLabs",
           "date": "2026-11-13",
           "url": "https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt"
+        },
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
         }
       ],
       "first_seen": "2026-11-13"
@@ -36512,7 +36840,7 @@
       "indicator": "45.87.53.10",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",
       "confidence": "low",
       "sources": [
         {
@@ -36526,9 +36854,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "38.38.175.209",
@@ -37268,7 +37602,7 @@
       "indicator": "45.87.53.14",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",
       "confidence": "low",
       "sources": [
         {
@@ -37282,9 +37616,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "82.158.89.168",
@@ -40712,7 +41052,7 @@
       "indicator": "1.14.193.53",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell, NPS and Gophish",
       "confidence": "low",
       "sources": [
         {
@@ -40726,9 +41066,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "82.158.89.227",
@@ -41022,7 +41368,7 @@
       "indicator": "110.42.215.163",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a Windows lateral-movement kit (GodPotato, pass-the-hash, MSSQL UDF)",
       "confidence": "low",
       "sources": [
         {
@@ -41036,9 +41382,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "139.224.40.24",
@@ -44218,7 +44570,7 @@
       "indicator": "111.68.4.13",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a sudo exploit, heap dumps and brute-force scripts",
       "confidence": "low",
       "sources": [
         {
@@ -44232,9 +44584,15 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
         }
       ],
-      "first_seen": "2026-11-13"
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "140.238.214.81",
@@ -46558,14 +46916,20 @@
       "indicator": "102.220.162.119",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
           "publisher": "Cisco Talos and ReversingLabs",
           "date": "2026-11-13",
           "url": "https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt"
+        },
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
         }
       ],
       "first_seen": "2026-11-13"
@@ -50963,6 +51327,166 @@
       "first_seen": "2026-11-05"
     },
     {
+      "indicator": "45.61.137.16",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "49.77.53.44",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "49.77.53.45",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "49.77.53.54",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "58.213.79.138",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "101.33.238.141",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "114.132.157.121",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "144.24.21.191",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "183.206.17.252",
+      "type": "ipv4",
+      "actor": "Unnamed (Unit 42 AI-decoy operation)",
+      "context": "Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "indicator": "ARTEX_UA",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Variable name in ARTEX agent prompts sent to LLM backends (Unit 42). Look in Ollama or LLM gateway request logs",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "UNIT42-20261221",
+          "publisher": "Palo Alto Networks Unit 42",
+          "date": "2026-12-21",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt"
+        }
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
       "indicator": "104.28.225.223",
       "type": "ipv4",
       "actor": "Chinese-nexus groups (Amazon, moderate confidence)",
@@ -51847,856 +52371,1190 @@
     {
       "indicator": "192.236.187.90",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "104.223.50.72",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "107.172.5.167",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "107.173.104.66",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "130.94.102.111",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "130.94.103.64",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "130.94.109.218",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "38.60.171.222",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.80.80",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.159",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.160",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.161",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.163",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.164",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.178",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "172.86.82.179",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "118.107.19.99",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "137.220.202.200",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "134.122.173.40",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "143.92.37.131",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "68.166.169.20",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "134.222.209.136",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "129.80.215.35",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "129.121.162.36",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "43.172.40.251",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "129.226.56.74",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "142.86.89.21",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "168.143.104.44",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "103.27.80.145",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "216.203.20.186",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "66.179.31.32",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "8.222.148.117",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "47.79.40.236",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "47.84.82.39",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "47.79.89.122",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "58.243.42.153",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "123.116.51.114",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "5.181.181.168",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "37.77.150.119",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "45.76.225.196",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "72.57.131.24",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "154.86.0.28",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "162.251.248.190",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "166.0.23.89",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "180.178.51.150",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "187.77.250.192",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "194.59.30.231",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "45.199.130.250",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "111.223.247.165",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "45.38.20.153",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "85.193.69.250",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
+    },
+    {
+      "indicator": "82.29.53.185",
+      "type": "ipv4",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; Hosteons, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
+        }
+      ],
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "68.68.250.114",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "ARTEX operator host, Late Oct-Nov 1 2026 (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "192.238.246.157",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "ARTEX operator host, Late Oct-Nov 1 2026 (Wiz)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "2.26.225.135",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52704,15 +53562,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "109.238.87.4",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); B2 Net Solutions, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52720,15 +53584,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "111.223.247.202",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); BGP Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52736,15 +53606,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "130.94.108.151",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52752,15 +53628,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "161.77.116.139",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); RingSquared, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52768,15 +53650,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "185.87.121.140",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); MDN Technology, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52784,31 +53672,49 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "45.199.130.245",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Zillion Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz). Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
+        },
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-21"
     },
     {
       "indicator": "2.26.226.17",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52816,15 +53722,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "2.26.225.235",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52832,15 +53744,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "134.122.173.60",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); CTG Server, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52848,15 +53766,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "130.94.103.197",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52864,15 +53788,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "76.13.169.197",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hostinger, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52880,15 +53810,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
     },
     {
       "indicator": "82.29.131.60",
       "type": "ipv4",
-      "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hosteons, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
       "confidence": "low",
       "sources": [
         {
@@ -52896,9 +53832,335 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-23"
+    },
+    {
+      "indicator": "130.94.35.151",
+      "type": "ipv4",
+      "actor": "Multiple unrelated operators (Wiz)",
+      "context": "Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261123",
+          "publisher": "Wiz Research",
+          "date": "2026-11-23",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
+        }
+      ],
+      "first_seen": "2026-11-23"
+    },
+    {
+      "indicator": "13.206.0.162",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "185.218.86.26",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "185.218.86.27",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "91.224.92.49",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "45.95.42.53",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "93.123.109.117",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "43.228.157.90",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "43.173.160.193",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "108.61.192.36",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "104.207.73.202",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "45.148.10.95",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "104.28.204.176",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "104.28.204.178",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "104.28.204.180",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "104.28.204.181",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "2a09:bac1:76c0:118::4fa:67",
+      "type": "ipv6",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range, likely shared egress such as WARP: hunt only, don't block",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "45.138.12.0/24",
+      "type": "ipv4-cidr",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context; whole /24, so not in the blocklists: hunt first",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "roomsranked.com",
+      "type": "domain",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
+    },
+    {
+      "indicator": "euploading.com",
+      "type": "domain",
+      "actor": "ARTEX (generic)",
+      "context": "Listed in the NYDFS ARTEX alert, no per-value context",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "NYDFS-20261121",
+          "publisher": "New York State Department of Financial Services",
+          "date": "2026-11-21",
+          "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"
+        }
+      ],
+      "first_seen": "2026-11-21"
     },
     {
       "indicator": "185.209.178.153",
@@ -53384,7 +54646,7 @@
       "indicator": "pivot_relay.ps1",
       "type": "filename",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "From an open attack directory on an ARTEX host: relays external connections to internal RDP",
       "confidence": "medium",
       "sources": [
         {
@@ -53392,15 +54654,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
     },
     {
       "indicator": "extract_hprof.py",
       "type": "filename",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials",
       "confidence": "medium",
       "sources": [
         {
@@ -53408,9 +54676,575 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-10-14"
+    },
+    {
+      "indicator": "LocaleMgr.exe",
+      "type": "filename",
+      "actor": "ARTEX (generic)",
+      "context": "From an open attack directory on an ARTEX host: has command execution, file handling and tunnelling strings",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AHNLAB-20261014",
+          "publisher": "AhnLab ASEC",
+          "date": "2026-10-14",
+          "url": "https://asec.ahnlab.com/en/95845/"
+        }
+      ],
+      "first_seen": "2026-10-14"
+    },
+    {
+      "indicator": "artex-sni-scan",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "SNI scanning client",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "PterodactylScan/2.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Custom scanner UA seen in ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "c211-readonly-fp",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Task-specific fingerprinting marker from ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "c211-gitprobe/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Git exposure probe from ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "c211-sweep",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Recon sweep marker from ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "EdgeFinger/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Service inventory client seen in ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "HTTPS-Evidence-Collector/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Evidence collection client seen in ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "origin-probe-80/2.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Origin-server probe seen in ARTEX activity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "cloud-bucket-osint/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Cloud storage recon client seen in ARTEX activity (213.199.49.235)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "admin-probe/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Admin surface probe seen in ARTEX activity; generic name, hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "nginx-ssl early hints",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "UA from an ARTEX server-capability test; generic words, hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "45.148.10.183",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Highest-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "2.57.122.207",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "154.12.32.118",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "80.82.65.22",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "213.199.49.235",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Cloud bucket scanning with the cloud-bucket-osint/1.0 UA",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "artex_p2.aspx",
+      "type": "filename",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "artex_sh.aspx",
+      "type": "filename",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "artex_t.aspx",
+      "type": "filename",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "%TEMP%\\artex_*.b64",
+      "type": "filename-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "Temporary Base64 command output written during database and privilege discovery",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "dnslog.cn",
+      "type": "domain-dualuse",
+      "actor": "ARTEX (generic)",
+      "context": "Public out-of-band DNS service; callbacks on its subdomains embedded in ARTEX user agents",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "oast.online",
+      "type": "domain-dualuse",
+      "actor": "ARTEX (generic)",
+      "context": "Public interactsh callback domain seen during command execution; only useful with the process and command pattern",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261202",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-02",
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
+        }
+      ],
+      "first_seen": "2026-12-02"
+    },
+    {
+      "indicator": "43.166.214.43",
+      "type": "ipv4",
+      "actor": "AntiFox operator (Arctic Wolf)",
+      "context": "AntiFox panel on 80/tcp (Tencent, AS132203); source of the Microsoft 365 sign-ins, MFA enrolment and SharePoint collection",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "d9db5009-4f54-4db7-8b18-03a17d07a2fa",
+      "type": "entra-app-id",
+      "actor": "AntiFox operator (Arctic Wolf)",
+      "context": "PnP PowerShell public client, used as the compromised user to reach SharePoint; legitimate app, review its use",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "python-requests/2.33.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "Generic tool UA, only meaningful with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "i###probe.aspx",
+      "type": "filename-pattern",
+      "actor": "AntiFox operator (Arctic Wolf)",
+      "context": "SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "i###_probe.txt",
+      "type": "filename-pattern",
+      "actor": "AntiFox operator (Arctic Wolf)",
+      "context": "SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "i###plain.aspx",
+      "type": "filename-pattern",
+      "actor": "AntiFox operator (Arctic Wolf)",
+      "context": "SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "i###page.aspx",
+      "type": "filename-pattern",
+      "actor": "AntiFox operator (Arctic Wolf)",
+      "context": "SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261203",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-03",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint/README.md"
+        }
+      ],
+      "first_seen": "2026-12-03"
+    },
+    {
+      "indicator": "82.47.0.124",
+      "type": "ipv4",
+      "actor": "Unattributed (vendor credential abuse, Arctic Wolf)",
+      "context": "RedSwitches VPS signing in with stolen vendor service principals and AWS keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261216",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-16",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-threat-actors-abuse-vendor-service-principals-and-aws-keys/README.md"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "84.75.40.31",
+      "type": "ipv4",
+      "actor": "Unattributed (vendor credential abuse, Arctic Wolf)",
+      "context": "RedSwitches VPS signing in with stolen vendor service principals. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261216",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-16",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-threat-actors-abuse-vendor-service-principals-and-aws-keys/README.md"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "32.197.127.15",
+      "type": "ipv4",
+      "actor": "Unattributed (vendor credential abuse, Arctic Wolf)",
+      "context": "AWS EC2 IP making API calls with stolen vendor keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWN-20261216",
+          "publisher": "Arctic Wolf Labs",
+          "date": "2026-12-16",
+          "url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202612-threat-actors-abuse-vendor-service-principals-and-aws-keys/README.md"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "ARTEX v2 \u00b7 Agent Security Workbench",
+      "type": "http-title",
+      "actor": "ARTEX (generic)",
+      "context": "Renamed ARTEX console title",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
+        }
+      ],
+      "first_seen": "2026-11-05"
+    },
+    {
+      "indicator": "ARTEX MX",
+      "type": "http-title",
+      "actor": "ARTEX (generic)",
+      "context": "Renamed ARTEX console title (104.250.149.210 to .213)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CENSYS-20261105",
+          "publisher": "Censys",
+          "date": "2026-11-05",
+          "url": "https://censys.com/blog/artex-agentic-asbestos/"
+        }
+      ],
+      "first_seen": "2026-11-05"
     },
     {
       "indicator": "proxypool_enum.py",
