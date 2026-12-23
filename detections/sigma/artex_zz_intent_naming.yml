@@ -1,0 +1,22 @@
+title: ARTEX-Style zz<intent number> Artifact Names in Command Lines
+id: 7ea334cb-057f-4365-a473-42b7983318a0
+status: experimental
+description: Detects command lines that reference files, folders or URL paths named zz followed by a long intent number and a task word (for example zz9911probe, zz9911_beacon.vbs, zz11965_cfg, zz11694probe). Microsoft reports this naming in several ARTEX-confirmed breaches in December 2026 and in the DEUTZ updater supply chain attack. The planner gives each sub-goal an incrementing intent ID, and the agent labels artifacts with the job.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+author: artex-threat-intel community
+date: 2026-12-21
+tags:
+    - attack.execution
+    - attack.t1059
+    - detection.emerging-threats
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|re: '(?i)\bzz\d{3,6}(_?(probe|beacon|cfg|perm|gpo|b)\b|v\d{1,3}\.(vbs|ps1)|\.(vbs|ps1|exe|lnk))'
+    condition: selection
+falsepositives:
+    - Rare. Some test or temporary files start with zz; the intent number and task word make this narrow.
+level: medium
