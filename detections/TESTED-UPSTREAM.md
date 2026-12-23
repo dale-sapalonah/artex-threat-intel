@@ -113,6 +113,7 @@ These people ran ARTEX themselves. Their results are useful for tuning, but they
 - [silexi/ai-pentest-agent-detection](https://github.com/silexi/ai-pentest-agent-detection) (MIT): Sigma and Suricata with lab-run results.
 - [jsik22/anti-artex](https://github.com/jsik22/anti-artex) (no licence, link only): ARTEX run against Juice Shop, testing public rules for hits and false positives.
 - [ja1sh/artex-defense](https://github.com/ja1sh/artex-defense) (MIT): offline replay harness with fixtures. Useful to regression-test your own rules.
+- [noodlemctwoodle/artex-beta-detections](https://github.com/noodlemctwoodle/artex-beta-detections) (Apache-2.0): Sentinel and Defender XDR rules written against the author's ARTEX runs. **Seven are copied** into [`upstream-artex-beta-detections/`](../hunting/kql/upstream-artex-beta-detections/), with setup notes and limits: source scoring, web traps, managed identity token theft and reuse, and lateral movement from an IIS web shell.
 - [Renzon Cruz, ARTEX vs Mizan Chain](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) (CC BY-NC): see our [summary](../community/mizan-chain-lab.md).
 
 ## Not found (checked 12 Dec 2026)

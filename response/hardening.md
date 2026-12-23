@@ -18,7 +18,7 @@ ARTEX finds **known weaknesses faster than people do**. The goal is to leave it 
 | 10 | **Segmentation and least privilege.** No flat networks, and keep web and DB service accounts non-admin. | Rapid domain-wide compromise after a foothold (ASD) | Lateral movement |
 | 11 | **EDR or XDR everywhere, with 24/7 monitoring and centralised logs.** Turn on Entra non-interactive, service principal and Graph activity logs, Key Vault diagnostics and CloudTrail data events. | Most ASD-reported incidents were caught by existing EDR or XDR (ASD) | Detection |
 | 12 | **Pre-approved, reversible automated containment**: session revocation, host isolation, SP disable. | Humans can't keep up with machine-speed intrusions (ASD, FBI PSA) | All later stages |
-| 13 | **Deception.** Use honeytokens, decoy endpoints and tarpits. | Agents take bait and waste effort (NCSC) | Recon, credential access |
+| 13 | **Deception.** Use honeytokens, decoy endpoints and tarpits. Community Sentinel rules to watch them: [web-trap rules](../hunting/kql/upstream-artex-beta-detections/). | Agents take bait and waste effort (NCSC) | Recon, credential access |
 | 14 | **Govern internal AI pentest tools.** Approve ARTEX use, pin official images, and block unofficial images. | Backdoored unofficial ARTEX images exist (SentinelOne `d5070f52…`) | Supply chain |
 
 ## Containment and recovery in Entra and Azure

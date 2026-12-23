@@ -28,7 +28,7 @@ So the priority order in this repo is:
 | [`detections/sigma/`](detections/sigma/) | 26 Sigma rules: user agents, AWS CloudTrail artex/artx names, zz<intent> artifact names, DEUTZ updater supply chain, ZQAgent dbus masquerade, webshells, NemesIIS exploit markers, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent. Plus 25 SigmaHQ rules (DRL 1.1) in [`upstream-sigmahq/`](detections/sigma/upstream-sigmahq/). **[Tested, free upstream content](detections/TESTED-UPSTREAM.md)**: Splunk lab-matched and unit-tested detections, SigmaHQ, Elastic, Microsoft |
 | [`detections/yara/`](detections/yara/) | ARTEX Go binaries, deployment files, JSP probe shells, marker scripts, known campaign hashes |
 | [`detections/suricata/`](detections/suricata/) | Inbound UA/webshell, outbound ARTEX console traffic (update checks, search headers), C2 DNS/SNI, console TLS cert and page title |
-| [`community/`](community/) | Catalogue of open-source ARTEX projects (tier 4, reviewed with licence notes) · [Mizan Chain Azure lab summary](community/mizan-chain-lab.md) |
+| [`community/`](community/) | Catalogue of open-source ARTEX projects (tier 4, reviewed with licence notes) · [7 copied Sentinel and Defender XDR rules](hunting/kql/upstream-artex-beta-detections/) · [Mizan Chain Azure lab summary](community/mizan-chain-lab.md) |
 | [`response/`](response/) | [Incident response playbook](response/incident-response.md) · [Hardening guide](response/hardening.md) |
 
 ## Quick start
