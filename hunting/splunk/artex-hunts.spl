@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -118,6 +118,20 @@ index=* sourcetype="aws:cloudtrail" (eventName IN ("SignUp","InitiateAuth","GetI
 ``` ===== H15: ARTEX placeholder probe paths and keys (Wiz, Datadog, Unit 42) ===== ```
 index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz" OR "artex-hqheizfk.invalid" OR "%ARTEX_PROBE_UNSET%" OR "deadbeefdeadbeefdeadbeef12")
 | stats count min(_time) as first by sourcetype src_ip host
+| convert ctime(first)
+
+``` ===== H29: DEUTZ SerDia updater supply chain, zz9911 payloads and collector (Microsoft 14 Dec 2026; AOF potentially ARTEX-derived) ===== ```
+index=* (TERM(zz9911probe) OR "zz9911_beacon.vbs" OR "zz9911.ps1" OR "zz9911gpo.vbs" OR "zzd32.dll" OR "zzd64.dll" OR "/zz9911b/" OR "/zz9977b/" OR "zz_$COMPUTERNAME_$USERNAME" OR "zzd_ran.txt"
+    OR "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb" OR "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470" OR "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715" OR "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38")
+    earliest="12/01/2026:00:00:00"
+| stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes by host
+| convert ctime(first) ctime(last)
+``` Full hash list: iocs/blocklists/hashes.txt. deutz-diagnose.de alone is not malicious (legitimate update service): look for POSTs to /zz9911b/c.php in proxy logs. ```
+
+``` ===== H30: ARTEX canary values and self-describing user agents (Unit 42 30 Oct 2026) ===== ```
+index=* ("zz_no_such_user_9f3a" OR "zzq.nonexistent9x7" OR "precheck.not-a-user@example.invalid" OR "zzzrandom12345" OR "nonexistent-i3185" OR "zz-no-such-key-1a2b3c.html" OR "security-testing; authorized" OR "recon-audit" OR "illegal_redirect_uri_enhanced" OR "Basic realm=\"ARTEX\"")
+    earliest="09/01/2026:00:00:00"
+| stats count min(_time) as first values(sourcetype) as sourcetypes by src_ip host
 | convert ctime(first)
 
 ``` ===== H25: NemesIIS (CVE-2026-142748) markers and payload staging under w3wp.exe (Sophos, 9-10 Dec 2026). ARTEX is one of several exploiters. Run from 2026-12-08 ===== ```
@@ -221,4 +235,28 @@ index=* earliest=2026-08-01T00:00:00 ("artex*@*" OR "artex*%40*")
 | eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
 | stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes values(src) as src by artex_addr
 | convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H27: ARTEX names in AWS CloudTrail: resources, AssumeRole session names and user-agents (AWS, 18 Dec 2026) ===== ```
+index=* sourcetype="aws:cloudtrail" earliest=2026-08-01T00:00:00
+| eval rp=lower(coalesce('requestParameters', "")), arn=lower(coalesce('userIdentity.arn', "")), ua=lower(coalesce(userAgent, ""))
+| eval hit=case(match(rp, "\":\"/?art(e)?x"), "artex/artx resource name",
+                match(arn, ":assumed-role/[^/]+/art(e)?x"), "artex/artx role session name",
+                match(ua, "(^|[ /(])art(e)?x"), "artex/artx user-agent")
+| where isnotnull(hit)
+| stats count min(_time) as first max(_time) as last values(hit) as hits values(eventName) as events by recipientAccountId userIdentity.arn sourceIPAddress userAgent
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H28: Sophos X-Ops host artifacts: ARTX123 / MARKER123 markers and i<intentID>[variant]_<purpose>.<ext> tooling files ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.parent_process_name) as parents
+    from datamodel=Endpoint.Processes where (Processes.process="*ARTX123*" OR Processes.process="*MARKER123*") by Processes.dest Processes.process
+| rename Processes.* as *
+| eval signal="verification marker"
+| append [| tstats summariesonly=false count min(_time) as first values(Filesystem.process_name) as parents
+    from datamodel=Endpoint.Filesystem where (Filesystem.file_path="*\\Windows\\Temp\\i*" OR Filesystem.file_path="*\\ProgramData\\i*" OR Filesystem.file_path="*\\Users\\Public\\i*" OR Filesystem.file_path="/tmp/i*") by Filesystem.dest Filesystem.file_name Filesystem.file_path
+    | rename Filesystem.* as *
+    | regex file_name="(?i)^i\d{3,6}[a-z0-9]{0,4}_[a-z0-9_\-]+\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$"
+    | eval signal="intent-ID file name"]
+| convert ctime(first)
 | sort first

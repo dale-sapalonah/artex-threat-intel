@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -20,7 +20,7 @@
         "category": "Payload delivery",
         "type": "sha256",
         "value": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
-        "comment": "VAPOR PANDA | GameHook binary renamed svchost.exe, sideloads BLOODALCHEMY | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | GameHook binary renamed svchost.exe, sideloads BLOODALCHEMY | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -28,7 +28,7 @@
         "category": "Payload delivery",
         "type": "sha256",
         "value": "3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4",
-        "comment": "VAPOR PANDA | BLOODALCHEMY loader DLL graphics-hook-filter64.dll | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | BLOODALCHEMY loader DLL graphics-hook-filter64.dll | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -36,7 +36,7 @@
         "category": "Payload delivery",
         "type": "sha256",
         "value": "364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab",
-        "comment": "VAPOR PANDA | BLOODALCHEMY encrypted payload graphics-hook_config.bin | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | BLOODALCHEMY encrypted payload graphics-hook_config.bin | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -44,7 +44,7 @@
         "category": "Payload delivery",
         "type": "sha256",
         "value": "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
-        "comment": "Unattributed | Backdoored ARTEX component | S1-20261113",
+        "comment": "Unattributed | Backdoored ARTEX component | S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -52,7 +52,7 @@
         "category": "Network activity",
         "type": "x509-fingerprint-sha256",
         "value": "C7A884AFCD7F91408921890D9617BEF6BFAC3DAE992BC25BB9C48C0395A60842",
-        "comment": "ARTEX (generic) | Default ARTEX console TLS certificate, issuer O=ARTEX | S1-20261113",
+        "comment": "ARTEX (generic) | Default ARTEX console TLS certificate, issuer O=ARTEX | S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -60,7 +60,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "nginxmysql.com",
-        "comment": "VAPOR PANDA | BLOODALCHEMY C2 | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -84,7 +84,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "xcai.pro",
-        "comment": "Multiple | LLM API reseller used to power ARTEX (South Korea financial campaign) | FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
+        "comment": "Multiple | LLM API reseller used to power ARTEX (South Korea financial campaign) | FBI-FLASH-261113;S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -92,7 +92,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "direct.xcai.pro",
-        "comment": "Multiple | LLM API reseller endpoint | S1-20261113",
+        "comment": "Multiple | LLM API reseller endpoint | S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -100,7 +100,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "fofoapi.com",
-        "comment": "Unattributed | Listed as ARTEX-related infrastructure | S1-20261113",
+        "comment": "Unattributed | Listed as ARTEX-related infrastructure | S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -108,7 +108,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "u6ud2s.dnslog.cn",
-        "comment": "Unattributed | OOB DNS callback domain | S1-20261113",
+        "comment": "Unattributed | OOB DNS callback domain | S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -140,7 +140,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-readonly/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -148,7 +148,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-pentest/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -156,7 +156,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-audit/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -164,7 +164,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-spawn/1",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -172,7 +172,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-verify/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -180,7 +180,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTEX-worker/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -196,7 +196,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 ARTeX",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -204,7 +204,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTeX-authorized-pentest",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -212,7 +212,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ReconProbe/1.0",
-        "comment": "Storm-0940 | ARTEX/agent user-agent (substring match) | TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | ARTEX/agent user-agent (substring match) | TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -268,7 +268,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "cl1217.jsp",
-        "comment": "Unattributed | JSP webshell | GTIG-20261030;TODYL-20261116",
+        "comment": "Unattributed | JSP webshell | GTIG-20261030;TODYL-20261116;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -276,7 +276,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "f1219a.jsp",
-        "comment": "Unattributed | JSP webshell | GTIG-20261030;TODYL-20261116",
+        "comment": "Unattributed | JSP webshell | GTIG-20261030;TODYL-20261116;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -284,7 +284,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "z1219.jsp",
-        "comment": "Unattributed | JSP webshell written via MySQL general_log poisoning | GTIG-20261030;TODYL-20261116",
+        "comment": "Unattributed | JSP webshell written via MySQL general_log poisoning | GTIG-20261030;TODYL-20261116;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -316,7 +316,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "C:\\Windows\\Temp\\artx_*",
-        "comment": "Unattributed | artx_ prefixed files | HUNTRESS-20261207",
+        "comment": "Unattributed | artx_ prefixed files | HUNTRESS-20261207;SOPHOS-XOPS-ARTEX",
         "to_ids": false
       },
       {
@@ -356,7 +356,7 @@
         "category": "Artifacts dropped",
         "type": "text",
         "value": "tomicdd/artex",
-        "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113",
+        "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -364,7 +364,31 @@
         "category": "Artifacts dropped",
         "type": "text",
         "value": "congdonglinux/artex",
-        "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113",
+        "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "9e920de9-0b77-5ce3-82ed-753e1599bcf9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex/1.0",
+        "comment": "ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0) | AWS-20261218",
+        "to_ids": true
+      },
+      {
+        "uuid": "27d41367-b5a0-5afd-b21b-fd4078a7425f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artx/1.0",
+        "comment": "ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications | AWS-20261218",
+        "to_ids": true
+      },
+      {
+        "uuid": "a40b8eeb-b77d-5a5c-9218-ee45a3a2bc73",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i<intentID>[variant]_<purpose>.<ext> (e.g. i12345_b2.ps1)",
+        "comment": "ARTEX (generic) | Temporary tooling and output files named after the planner intent ID | SOPHOS-XOPS-ARTEX",
         "to_ids": false
       },
       {
@@ -420,7 +444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.60",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -428,7 +452,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.99",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -436,7 +460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.128",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -444,7 +468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "187.15.88.186",
-        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113",
+        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -452,7 +476,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "187.15.89.186",
-        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113",
+        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -460,7 +484,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "187.15.90.217",
-        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113",
+        "comment": "Storm-0940 | Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026) | MSFT-20261021;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -468,7 +492,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.194.150.21",
-        "comment": "Storm-0940 | Per Wiz (via Todyl) | TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Per Wiz (via Todyl) | TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -476,7 +500,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "167.88.172.97",
-        "comment": "Storm-0940 | Per Wiz (via Todyl) | TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Per Wiz (via Todyl) | TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -484,7 +508,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.95.66",
-        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -492,7 +516,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.95.67",
-        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -500,7 +524,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.95.68",
-        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | WISP C2 nodes | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -508,7 +532,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "91.92.240.238",
-        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -516,7 +540,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "85.11.168.45",
-        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -524,7 +548,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "178.16.54.129",
-        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -532,7 +556,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "31.77.229.35",
-        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;NYDFS-20261121",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455;NYDFS-20261121",
         "to_ids": true
       },
       {
@@ -540,7 +564,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "85.11.167.52",
-        "comment": "Storm-3358 | C2 server | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113",
+        "comment": "Storm-3358 | C2 server | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -548,7 +572,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.244.50.120",
-        "comment": "Unknown (South Korea financial campaign) | ARTEX console (ports 443, 8090); Zscaler: jump server and default route to targets | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | ARTEX console (ports 443, 8090); Zscaler: jump server and default route to targets | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -556,7 +580,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "101.53.80.20",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -564,7 +588,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "205.214.59.31",
-        "comment": "Unknown (South Korea financial campaign) | Proxy (Zscaler: upstream SOCKS proxy on :443) | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Proxy (Zscaler: upstream SOCKS proxy on :443) | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -572,7 +596,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "124.155.252.63",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -580,7 +604,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.201.79.246",
-        "comment": "Unknown (South Korea financial campaign) | Proxy (Zscaler: proxy pool API on :443) | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Proxy (Zscaler: proxy pool API on :443) | CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -588,7 +612,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.249.90",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -596,7 +620,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.158.220.98",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -604,7 +628,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.248.148.84",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -612,7 +636,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "203.160.133.172",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -620,7 +644,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "209.209.85.38",
-        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113",
+        "comment": "Unknown (South Korea financial campaign) | Proxy | CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -628,7 +652,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.153.126.223",
-        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -636,7 +660,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "89.46.234.50",
-        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -644,7 +668,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.121.47.20",
-        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113",
+        "comment": "VAPOR PANDA | BLOODALCHEMY C2 resolution | CS-20261029;S1-20261113;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -652,7 +676,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "102.216.154.102",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -660,7 +684,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.54.154.32",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -668,7 +692,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.54.154.40",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -700,7 +724,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.36.136.197",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -708,7 +732,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.36.136.23",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -716,7 +740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.64.252.77",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -732,7 +756,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "157.22.126.128",
-        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113;MSFT-20261105;WIZ-20261123",
+        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113;MSFT-20261105;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -740,7 +764,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "169.128.55.214",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -748,7 +772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.77.18",
-        "comment": "ARTEX (generic) | Tor exit node | S1-20261113;MSFT-20261105",
+        "comment": "ARTEX (generic) | Tor exit node | S1-20261113;MSFT-20261105;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -756,7 +780,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.77.84",
-        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113;MSFT-20261105;WIZ-20261123",
+        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113;MSFT-20261105;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -780,7 +804,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.226.250",
-        "comment": "Unknown (South Korea financial campaign) | SentinelOne: jump server, open directory :18099, JNDI/LDAP :8001. Zscaler: work server (roles differ) | S1-20261113;ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | SentinelOne: jump server, open directory :18099, JNDI/LDAP :8001. Zscaler: work server (roles differ) | S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -788,7 +812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.145.228.25",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -796,7 +820,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "65.87.223.26",
-        "comment": "ARTEX (generic) | Shell commands in user agents | S1-20261113;MSFT-20261105",
+        "comment": "ARTEX (generic) | Shell commands in user agents | S1-20261113;MSFT-20261105;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -804,7 +828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "82.158.88.233",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -812,7 +836,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "88.229.22.232",
-        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX in AWS | DATADOG-20261109;S1-20261113;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -1180,7 +1204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "149.255.35.138",
-        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205;WIZ-20261123",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -1644,7 +1668,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-update-check",
-        "comment": "ARTEX (tool) | ARTEX console update check to api.github.com | ARTEX-SRC",
+        "comment": "ARTEX (tool) | ARTEX console update check to api.github.com | ARTEX-SRC;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -1760,6 +1784,910 @@
         "to_ids": false
       },
       {
+        "uuid": "e27239d3-99f6-56ba-8155-a49ed350e496",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zzd32.dll: x86 browser-key recovery DLL | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "22d31c5d-0623-5342-b877-d87e387c6fa4",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zzd64.dll: x64 browser-key recovery DLL | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "c58aa3c4-1f12-5e94-ad10-93fee27e2695",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911_beacon.vbs: Local collector and existing-PS1 launcher | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "7ec6d7d3-0662-53e0-a42e-cacda0b869c6",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v9.vbs: v9 reconnaissance and file uploader | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "bb150088-f5a9-510b-b24a-be6575cf83ae",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v8.vbs: v8 text collector and uploader | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "5a93f67d-d459-5938-84b0-4ef1c9301085",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v10.vbs: v10 credential-file collector and uploader | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "7073a9f7-4a99-5d4d-a6ee-025e43ef2020",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v11.vbs: v11 credential and diagnostic-config collector | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "161cccef-eafa-52eb-81d3-9d50199ae3c1",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v13.vbs: v13 browser and DPAPI-file collector | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "c82a84ec-d1ff-5348-b777-12da07e97dbb",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v12.vbs: v12 developer/cloud and remote-access collector | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "878acbd9-8b9a-5329-9391-2024fcc57df6",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v14.vbs: v14 VPN and network-config collector | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "31c3c50c-f2df-5e7e-897b-706f885d24ca",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911.ps1: Local PowerShell DPAPI collector | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "95d91661-edc3-5c9c-83de-45f233ba933d",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911.exe: Startup launcher for sibling zz9911.ps1 | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "a58bb0c0-ba59-553a-a9d4-a14c4e8bf05c",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911.lnk: Startup shortcut targeting zz9911.exe | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "4ca2118a-7b37-5164-aea2-8d190c56425c",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911v9.vbs: Earlier v9 VBScript variant | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "1e92e298-3941-5a33-a47b-1c08bc8112f0",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911gpo.vbs: GPO-path hive and credential-store collector | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "e5c19db9-4259-50e8-a15a-4f89ca023d25",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911.ps1: Earlier PowerShell payload variant | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "4434ddfa-570c-50d8-962c-05ccd6ba1812",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911gpo.vbs: VBScript placed in the Group Policy Startup scripts directory | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "ef3a4f56-ac28-5e25-904d-ea6f374ada3f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911_beacon.vbs: Downloader requesting /zz9911b/g.php | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "f8798fbe-ba4f-50cd-b023-4a5318741d38",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478",
+        "comment": "Unattributed (DEUTZ updater supply chain) | zz9911_beacon.vbs: Earlier zz9911_beacon.vbs variant | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "734dd370-01c0-5de3-a7af-9faa980e9985",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "zzd32.dll",
+        "comment": "Unattributed (DEUTZ updater supply chain) | x86 browser-key recovery DLL run via rundll32 (DPAPI) | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "fbb054d5-5208-5fd5-be7d-35fe72ba61ea",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "zzd64.dll",
+        "comment": "Unattributed (DEUTZ updater supply chain) | x64 browser-key recovery DLL run via rundll32 from C:\\ProgramData\\zz9911probe\\ | MSFT-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "a78a64ae-2886-5ca0-80d9-c0fa2494f032",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "deutz-diagnose.de",
+        "comment": "Unattributed (DEUTZ updater supply chain) | Breached vendor update host used as payload source and collector; also serves the legitimate update service. Match with path or script-host initiator | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "16629e0d-8dfc-5650-b274-9a84db39501d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.209.49.57",
+        "comment": "Unattributed (DEUTZ updater supply chain) | Historical serving IP of deutz-diagnose.de; hosting context, not a standalone malicious indicator | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "bc645e16-6d5b-5277-a6eb-6cf83717f59f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\ProgramData\\zz9911probe\\",
+        "comment": "Unattributed (DEUTZ updater supply chain) | Staging and component directory (host and user subfolders) | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "bf619fdb-f4d2-5e5f-af9f-0fed03947ccb",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\zz9911*",
+        "comment": "Unattributed (DEUTZ updater supply chain) | All-users Startup persistence (zz9911.exe, zz9911.lnk, zz9911*.vbs) | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "362cd05f-3702-5437-b88f-ed5177634fac",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\Windows\\SysWOW64\\GroupPolicy\\Machine\\Scripts\\Startup\\zz9911gpo.vbs",
+        "comment": "Unattributed (DEUTZ updater supply chain) | GPO Startup script placed by the compromised updater | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "0dfe8f2a-7b46-51a9-af90-692fa297ebc4",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "zzd_ran.txt",
+        "comment": "Unattributed (DEUTZ updater supply chain) | Marker file written by the DLL helpers | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "d8b29359-6872-51d6-9f4f-7b0ab3536eb6",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "done<N>.txt (e.g. done10.txt)",
+        "comment": "Unattributed (DEUTZ updater supply chain) | Version-stamped completion marker; not evidence of data loss | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "3e976275-72e5-50fb-891c-41e476ee5360",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "bk_<USERNAME>.txt",
+        "comment": "Unattributed (DEUTZ updater supply chain) | Recovered browser keys written by zzd32/zzd64.dll | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "d1cdf794-8b14-5208-b14f-6dbde3a4c8f8",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "zz<intent number>[descriptor] (e.g. zz9911probe, zz11965_cfg, zz11694probe)",
+        "comment": "ARTEX (generic) | Intent-ID naming seen in several ARTEX-confirmed breaches (files, folders, URL paths). The zz prefix may come from the operator or an unidentified fork | MSFT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "8a633189-e313-5e8c-b9ca-e5ff714b4b8b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "31.40.205.155",
+        "comment": "ARTEX (generic) | Serves WWW-Authenticate: Basic realm=\"ARTEX\" and a Sub2API LLM gateway on 8080/tcp; self-registration, API reads, source-map harvesting and IdP probing. Unit 42: indicator, no need to block | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "256e81b4-f871-58c7-9cca-b7a190448da8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "173.254.220.78",
+        "comment": "ARTEX (generic) | Same Sub2API gateway; consumer-site recon, config harvesting, account-recovery probing, denied IAP requests | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "dafc1524-6fa4-5952-b95b-51bae1abbf26",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.100.158.103",
+        "comment": "ARTEX (generic) | Monitor only: shares UAs and OAuth client IDs with 31.40.205.155; has hosted a lanmao666.com subdomain | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "dbde8e30-275b-590b-9021-aa1f8dc07c07",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "152.233.51.12",
+        "comment": "ARTEX (generic) | Monitor only: probing and unauthenticated API writes | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "57652b36-9462-57d2-868c-b7c62342b5b6",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "lanmao666.com",
+        "comment": "ARTEX (generic) | Multi-tenant AI/LLM gateway surface; pivot only (operator link not determined) | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "18bbaaf3-61bf-5d4d-93ce-ec468a17b068",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "lanmao666.xyz",
+        "comment": "ARTEX (generic) | Multi-tenant AI/LLM gateway surface; pivot only (operator link not determined) | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "492f63b1-7684-5d6d-b7b4-fee8c500fb78",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (security-testing; authorized)",
+        "comment": "ARTEX (generic) | Self-describing agent UA | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "69f8d2a7-cbba-549c-9cbe-61e6cfccaba2",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit",
+        "comment": "ARTEX (generic) | Self-describing agent UA | UNIT42-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "4e167b15-bfd8-5590-adc7-1c7f2aeb1202",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "3f64b0146b323c5716043360e84384a5a197a897f46088df93a910470a29e1a0",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "943baedd-426b-511f-a652-cc167283e2cd",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2a23e10bfc097e98295cbff8124bd403c4cb677e709b48ccc53d6aca216c3061",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "1cb43a57-a425-55ff-b3e3-867a727d6f5d",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "da4128aa5d006e05c58f0d240c2d8e5fb02774b6acf314f1230059c7a3498724",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "fff6548d-3dc8-57f7-b4ac-584c1046fbd4",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "7836c216bebc774fa86de522a00b78c8b80f8e2da3141fe79d1d454289f98a84",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "462cf87e-f368-505d-b106-0b86c4f461fb",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "3826c1dbff1f58007c2bc5b2991692605cf3b2b6c70f9e62051e71407853a7e9",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "6b87c85c-fd3f-5298-a7a7-e04749c1cba7",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "001eb437c20805fb94e8e7014c019318f0f3186bc0cd2ea3508245aafbf0c248",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c65a73ed-c60f-5705-9efb-72bf10abf168",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "014154af33662f55901a20902b9deae23a63fe3817fad44a2718f6e30e7a9cb1",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "2c9196bd-5057-5e5f-9337-c14eee9ca197",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "01edf9d0f41a7f527c935bb95974402cf1667635e32111b063eecf8b19f0e322",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "116ad196-642d-536e-81a9-472c2850f27f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "047da1e769cc583b2f697e9d6c5043b8aa004a7bff4870718850900cd64836b5",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "5b215be0-6b17-5627-bbb9-ac5e979fcdca",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "04f1f1c54918c16db83d82362a8bd14a2ad9441b5654627889d96a8b7a2d33dd",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "34772d1a-d41c-5fa0-9d23-53e7da1206d7",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0640d39ec254fffea1c2aefe3d44659ba31dc9dd62db75d0b0ab480592ddd619",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "da8c944d-bf8f-5fa5-98fa-1f7354498ff3",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "080a0c302f4ed5499ad9cbedfd8dfd1e10d813351774b35884d8c088ba705410",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "103aed9f-4215-5d4f-afd0-db4d06afa790",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0a43907be0bec39e8e17da86eeb681eaee68e4d3d2dc527e58f4d7590833ecfd",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "91b95230-e607-5b11-b532-de963c853b0b",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0c7f958f59af463d81a158400e254a87a68855ba8c30d9939d299dfb82ec59b2",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7b21190-8fb5-5d50-a5be-478fe01c187f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0c84527c81534d06f31acd35a498e7f7df71110034dae34b3171f57b169780ce",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "189d96aa-5a20-5ace-8a5b-13de1cf2f9a3",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0ced4f0ae55582381d810f07cb21101d3e25cfbc915e9890547e728c5cbc19fc",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "2e16cb7e-1d50-5df0-aa8c-a170b630c6a1",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0ec720ed1f51fa8522a5f0cfecfa71e449141baaaad194ecf9bb907aa291079f",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "4205656b-a7aa-5132-8ebd-4f5d4da28729",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0f8b606b7532d04d4aa36a6339777b9cbf6f320cc700d90a67f580f75b3c9843",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "7400b55a-b209-537f-b6fe-6a956346d198",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0fd9bd3adcaccd65e7dae5e37dbbdb352c37a753298458065ac11f4f6e548c0e",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "ddd19321-3294-55ef-940c-3e67373c5bc7",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0ff7ebc88eaf10679d67498ca0a4fe3f682a6abf6158a2c53e0ac0a54085d097",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "226803ee-bac7-581b-a83f-cb3d64eb0a88",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "10318e642fdbf39e46800621bc27e0b7fdd2e23c562cdc5473998bc212dab034",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "411f03aa-8402-51e6-90be-b59125d6d3af",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "14e8d3f73d03b745bd29b0a397aab157a37089f65f64519f836889e5c9219a49",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0a2ff19-0336-511c-897f-930144167975",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "15f2c050d974edc60298dc3555a3f6887a80d10853b611d1355cb2674844dee0",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "3d6506ab-1130-5803-b2ac-e9f849d73a6f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "16f12d805d44cb6f0559451ec4a692069c37f0d118bdf7feabda6b9c32535a3e",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "37b80929-e901-5f09-960b-7aa148c26ee5",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "18de42e9541c741aba1efef1885beaab359065e7139632dfbec151c7b7fe1093",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "89688641-8ae5-5800-93b1-7e875164bbc2",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "1af499b6a896b591d0ced4d37f08f7e38a672b50fefce30dd0b74e39803a8ca6",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "1a135bb8-46a7-5322-894e-4ffac59f12f1",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "217d03398123ca50ce0109f438897ebaaaeb207f6cda4a7bed0f63bbb15321c4",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "0639af6a-9f7d-5d8d-ae25-f12d1d1a82a4",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2345276e7d0fc9e5215c70a56b752d2f743d6171084ca2088065499788bc94ca",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "bf3b1569-6890-527a-8320-126e4a989160",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "26c9c3a17dfe5a4882384492e9ecc6cd28646c159e8116d258a621cccee6b3de",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "03a4f802-ebfd-595c-b1fd-24e69a5ba945",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2968118ecddff20b947466531a8079fd77686f57b41601993e17f62344fad353",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "acdf3193-a757-5728-b92e-2a4b27d8a0d6",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2a0980fd128f21710f2dd43ccb5c6c48742741e9bb642a5ab32ce46aa6995362",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "09e2efed-7f81-5222-8d6b-632a481ff09a",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2b2140cd6e30e2263963db48808ed0341108f067cdb725cd109215b1b54fa321",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "2d8a282a-d867-5a3b-ba97-983f4fef5ddc",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2be8e1a61aaa40092c92a91612fe8b9aacb0213aee20b97e67b14f863d83b77c",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c7c1ffaa-13d8-574e-9e9b-7ebfe73cb264",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2c2a98f29116c2fe99dad2af20e0ba8f2e1c8ac0fe2fb29c20f9addada18adfe",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "4ab94a10-95d1-573d-8807-a7293b916b97",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2ca4d627ec984033938ff45dd70e31e7b8ccd6ef190f9a5a39c84d9fe913ae37",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "4510ff06-48fa-58f5-9580-4d4905a0eabd",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2d2b32c115c606e33cabd48e0b132e5515fd7bb33827ad17191fb37356a121b9",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "86f93211-700d-53f1-9e83-da8b66f538da",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2dea5549a9765c1b9d8da5e5590af6bf631bdf05f7074365510c72b6ff11ec8c",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "0e20b66e-bd7c-5677-9e83-85b05847a778",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2fcccfc4cb1e58a974bad00f148f2c057d8f4062633c9ee873612cbc6dfaf07a",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "7ba36f05-6284-5e13-ab7d-eeabb52996b8",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "337b310ea48d2d686e4ba1e4f2bfce4e04788e7db16be5b04f533950b4664728",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "72d835df-300a-5371-8bd5-14c661644c72",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "341696595b5ff430b9b09c2d688a814062e50d4dee56cd823052a3a3426da605",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "77c2fc4e-4cb0-5e33-aef0-ad841adf0535",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "34696f6a26b97fd056e717095c462117299c7affdcd58d514c9bf9419472c612",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "3472ed41-0414-5815-8067-9f76a5a0a35f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "3604a12e4e13a3e6d8166dd999b9b1e0d981f0dafd2d3f6faa04f686d0f6fbf5",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "15114fe7-e3d5-5cab-b218-e0141d7b9196",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "364acf32a9e5557efbe6c9b360f41c010f3450388bc8cc73c20c799697f8e92d",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "b1ad8758-fca3-5673-8fcf-4b5b10f3e080",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "372b1611564b54d0e35b1c6e58d2ef94bca896fbf223dcbe9fd13c1bbc230938",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "bb640fcd-4441-521f-9158-b340d6bbbfff",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "37c6f69f8ab92d3fc2abc94f5205fa163576420d8fcd819adab8edc38722dadc",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "de22168d-e5a0-576b-97d8-3385f84a57fd",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "3906ce6f6662c12b72d61228a4d19ac9a55d922e8d90b339c8ae266e7ed02c04",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "1ea8ea7a-9826-5de9-b950-e612325d8532",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "3bc0bf20e659f2bc4d1b27c9b0b3e6eac77435b56caaf374dba8b90ee3f01793",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "2f19f218-b9e3-5883-9f39-47d1d447bd97",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "c5d1358ece7dff7834507a29f59fdc35a1a2afa3045ae8d754fb497f6f999296",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "9b1764ba-682a-5751-b71c-6a4682d73980",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0319739869e1aadb2d598152a0290215c057c8364257f3a84a42164cf863019f",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "25012b90-8728-56de-80bf-a3d909d4a7a1",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "a49f43d0ae373cb35df2cb7a5542bc58234764dad15a628d28a5c67fc6834357",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "1d1d771a-6419-51be-8877-c83b0ae0158f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "cb85a7206290dc1813e3203e044741054b26c7a7c557c7d9d6d91af20aeb232b",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "15d00e44-9891-526a-8219-8b6b35ba0494",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "ce85d8369ccc1a85423f1f75d2f3afaa2fab759e580da37a6891af2f7392745e",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "eb15997a-ec79-546b-ab77-eb10c3bdb58f",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "085f53a1ce8c634ac7b0d63e42b56b15",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "a8663b1c-6f29-5bc0-9091-35d3b79a989e",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "0c501aca4fc29efe47f122ddc9c1af85",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "0b7f5d2e-2818-5bdc-9c58-96dba32198ea",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "0eb259067e565221109a3ee988e1faa3",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "08c1b033-f133-5dc3-81b2-6079e0c95f9b",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "220a1465b2c5ee3ec86861ee17a91e2f",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "b4c9fb97-02b0-5f1f-9ba6-ec87dee45e03",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "2d13374c14bcaaa99ab00f16cc18b300",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "27e088e8-1c2c-5db0-8907-213555f7ea18",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "326bb512422930f723e8434d219bea15",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "7351da86-4587-52bb-a9bc-a8107834aca4",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "4fff3a0e67210deea726a3bd8c0b625f",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "06d62987-b64c-5433-9fd9-03b6ea322dfa",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "5881f74d3bb167e48f6e61c8d9c220e7",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "37b36a99-9d7c-5592-aaae-b1fca3625b9f",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "5a38c92fcf2772f65517485f3a23810e",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "5e087a01-0041-5d52-bdf3-a254af19b843",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "5d151bb4512fc48932a83d3bc24ea806",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "d4a35f21-80b2-59e5-a287-123826798b94",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "6593d2601f967566ae1efe521ec7b470",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "2c259029-c0d9-5977-b421-55058f1c887b",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "773dc8997a50425fb4146161d747c10f",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "621d4180-a590-59f9-9ffc-ad215f954ef3",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "78c3efc26c8db056933da58032361706",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "700dc6bb-8f58-5723-b341-3ba949f88272",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "8858508e75ac58ce586631101be87973",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "05f2e787-ac2f-52c9-bd18-436dde525754",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "912e8bb04a86f34c76d7d9bad8b67685",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "ba79412b-9156-55af-ab7a-cb59b16b3868",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "baddd4d75a6980e0df8d47333d9472c3",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "7827065a-49e6-5f34-8d4b-8c20a957b9c6",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "be4033d98dd65437516a94048adc8ac5",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "f75e15ce-397a-529b-b1ac-4c434bef534d",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "fec5d7eb6cf4ed6cfbcd2c588bb761af",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "ad60c104-e54b-5bc7-a3f4-07f9a09d78e9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-selfupdate",
+        "comment": "ARTEX (generic) | ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs | AHNLAB-20261014",
+        "to_ids": true
+      },
+      {
+        "uuid": "f813f7d7-683b-5780-b621-cb5ea10ca08d",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "8211127a7bc385bc784822d22f69c426",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "82e1ab01-18a0-5b5d-992f-3cf5002c8bae",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "e9a03f331f3d737a2dcf479a54b94fd7",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c076b25b-ccb2-5869-ae0a-219f4a42b604",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "97669d76529bc5efd4fa6506de13fb71",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "6783223f-f655-5a45-a1b6-7deadf553329",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "134.122.137.132",
+        "comment": "ARTEX (generic) | ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab) | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
         "uuid": "1125b690-3d94-57c5-aead-0ec139873079",
         "category": "Network activity",
         "type": "domain",
@@ -1812,7 +2740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "8.208.101.210",
-        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;WIZ-20261123",
+        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -2140,7 +3068,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "1.14.104.208",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran PentAGI, Cobalt Strike (50050) and Adaptix C2 (4321) | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran PentAGI, Cobalt Strike (50050) and Adaptix C2 (4321) | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -2364,7 +3292,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.207.150.173",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz) | TALOS-RL-202611;WIZ-20261123",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz) | TALOS-RL-202611;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -3300,7 +4228,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.6",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -3916,7 +4844,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "158.220.83.23",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -4044,7 +4972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.163.240",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | TALOS-RL-202611;WIZ-20",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | TALOS-RL-202611;CISA-S",
         "to_ids": false
       },
       {
@@ -4172,7 +5100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.4",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -4684,7 +5612,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "101.42.4.91",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell (18080) | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell (18080) | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -4844,7 +5772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "181.41.194.136",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with HTA droppers and a MITM root CA key | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with HTA droppers and a MITM root CA key | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -5036,7 +5964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.212",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -5812,7 +6740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "8.217.226.218",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -6044,7 +6972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "209.38.44.23",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -7132,7 +8060,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.72.98.156",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -7580,7 +8508,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "217.76.54.42",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -7644,7 +8572,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "108.165.147.226",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with Linux beacons and reverse shells; also FRP and CyberStrikeAI | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with Linux beacons and reverse shells; also FRP and CyberStrikeAI | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-2",
         "to_ids": false
       },
       {
@@ -7812,7 +8740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "203.195.243.103",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with fscan and payloads, next to Vshell | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with fscan and payloads, next to Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -8404,7 +9332,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.211",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -8532,7 +9460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "132.243.238.34",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -9516,7 +10444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.12.86.207",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory exposing the operator's home folder | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory exposing the operator's home folder | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -10100,7 +11028,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "204.194.51.54",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab) | TALOS-RL-202611;AHNLAB-20261014",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab) | TALOS-RL-202611;CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -10148,7 +11076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.210",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -10540,7 +11468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "15.235.160.67",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;NYDFS-20261121",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;CISA-SIGMA-261455;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -10796,7 +11724,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "141.147.178.203",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -10956,7 +11884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.3",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -11348,7 +12276,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.210.193.156",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell and FRP | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell and FRP | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -11820,7 +12748,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "109.123.250.22",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -12060,7 +12988,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "206.187.215.173",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -13956,7 +14884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.213",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -14284,7 +15212,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.56.127.146",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -14700,7 +15628,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "83.229.121.12",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -15436,7 +16364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.10",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -15556,7 +16484,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "77.42.39.177",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -15796,7 +16724,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.14",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -17452,7 +18380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "1.14.193.53",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell, NPS and Gophish | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell, NPS and Gophish | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -17604,7 +18532,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "110.42.215.163",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a Windows lateral-movement kit (GodPotato, pass-the-hash, MSSQL UDF) | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a Windows lateral-movement kit (GodPotato, pass-the-hash, MSSQL UDF) | TALOS-RL-202611;CISA-SIGMA-261455;",
         "to_ids": false
       },
       {
@@ -19148,7 +20076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.68.4.13",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a sudo exploit, heap dumps and brute-force scripts | TALOS-RL-202611;CENSYS-20261105",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a sudo exploit, heap dumps and brute-force scripts | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -19948,7 +20876,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.241.102.190",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -22180,7 +23108,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "harvest_static.py",
-        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC",
+        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -22188,7 +23116,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "spider_mpa.py",
-        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC",
+        "comment": "ARTEX (tool) | ARTEX api-recon skill script (skills/api-recon/scripts) | ARTEX-SRC;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -22392,11 +23320,419 @@
         "to_ids": false
       },
       {
+        "uuid": "f6a3a884-2147-5a1d-aa97-93328d0b9756",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.225.223",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress suc",
+        "to_ids": false
+      },
+      {
+        "uuid": "f2a05aa6-1da0-5a01-9829-688cfd3b98b8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "31.22.91.156",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-14 to 2026-10-19 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "e7517855-44a1-5349-a982-74504d2ebfd0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "150.136.38.110",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "32d80ee9-5c3e-5e77-bf38-28db86e896fe",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "128.242.115.131",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "4f3286bf-4d44-52ee-a739-32130d9a7387",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.176.239.231",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-11-02 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "ef2845cc-d058-5e7e-82da-06f68d741347",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "212.107.28.51",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-14 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "72659619-b400-52f3-94cd-70e6a4ed55f3",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.142.140.158",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-17 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "bb2ad746-6d92-5b55-8ffe-c80d53132e71",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.251.98",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
+        "to_ids": false
+      },
+      {
+        "uuid": "8e90fa5c-90b3-5698-95c7-d183d863c9ba",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.251.99",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
+        "to_ids": false
+      },
+      {
+        "uuid": "9fb74302-f27d-5731-84f6-db1af613e80a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.219.97",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
+        "to_ids": false
+      },
+      {
+        "uuid": "627bcb9f-9fa2-564f-9f47-e28dd3e444d4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "125.103.213.41",
+        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19 | AMZN-20261113;CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "e1b22ec5-cb89-5444-8ff2-8b5f940143e9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "102.220.160.54",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "36bbcd44-52b2-5cf5-baea-d95a56143877",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "102.220.160.56",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "15a732a9-eacd-5965-b6bf-10ff897ffc9b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "102.220.160.65",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "43c5e413-8910-50d2-822d-48cba2233bad",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.27.108.213",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "9c5f6940-ae9e-5b9d-8133-2e80c1150156",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.12.61.65",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "e1499e01-d470-5e72-8314-0630d7b943c7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.26.214.22",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "5f6a2bec-2d81-5da7-b08c-9d271d38c905",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.26.214.75",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c2aeeb08-a762-51ec-b18d-736b668c7c6f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "156.240.236.18",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "bc112ec5-e4cd-5402-843f-e7fdecb21ab6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "162.217.248.165",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "da5358c2-5128-508e-9fe4-a0b95983a11e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "168.138.192.210",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "f59d04b9-c39f-5128-a3b3-5eea5c2ffffb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "177.74.185.216",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "741a9d58-a079-5c04-8a66-699669d0d629",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.19.40.39",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "4cb6d719-d607-5c53-b71e-2bb776233ad9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.38.142.63",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "fb7048bf-e47f-56d0-80cb-aeefb31240b7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "202.61.160.141",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "01fbdd3c-bed0-5074-8ae3-03e4e42ec1c4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "202.61.160.143",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "ab73a303-8678-5215-b635-dd200b66ce1e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "202.61.160.146",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "3913c803-6418-5a7a-bd44-eb3ac09ffde2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "207.180.249.248",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "286a72a4-4b92-550b-a70d-68754effe969",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "31.56.209.81",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "82fce155-71cc-51c3-b1f7-598d61c6ae63",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "64.90.7.157",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c3231cb7-3af9-5224-8110-8cd74560c811",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.189.58.207",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "abc10bc7-f746-5b9e-ac8d-9dd1fef8f64e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "89.117.145.158",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0ec3d86-2f18-53af-8547-ab082f8b1c1f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "50.236.159.26",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "89c8951a-3970-5ed7-978d-92b29c7371c0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "203.160.86.12",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "d130864a-cfff-5d24-9350-c82a49f61067",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.192.80.202",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "b8f9b139-4df8-553d-a69a-c594255b32a1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "204.194.50.136",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "f4f0b331-5f37-5318-9994-88815d1ab19a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "204.194.54.78",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "cc69e144-01ff-545e-a345-b75b722b1789",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "36.50.135.20",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "10ca197c-7ff5-5ce2-a7c4-7f4debb167b1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "95.133.168.226",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "532df37e-2d49-5541-81ae-a1aba3124f53",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "177.104.169.18",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "eb1c100f-cf90-5db8-be70-c18538bba31c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "103.229.52.185",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "53ad945f-8722-53cf-9236-c937ffa3ab95",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "172.86.84.225",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "64a672ba-7763-5fdc-8708-7997565a73d8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "37.122.150.15",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "8ad0f59e-882d-5c72-ad1c-8a7c7199d726",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "74.211.97.67",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "e7f50601-a87d-5c74-a2a4-bbc5f9b1d73e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "118.100.234.120",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "2c746208-d8fe-5cbd-af2c-446922eb8e08",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "95.40.73.129",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "d9a2b222-b940-5b32-be66-95ff4dedd0a8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "183.1.65.106",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "26ef49c8-6430-5fee-b701-3d91c958b367",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "95.169.20.166",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "f2d6e9f0-7afe-58aa-b33d-778c079be2b8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "203.190.1.60",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "7c6fdc22-fcc5-55c4-9047-5e5ae2bebf5d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "240e:3b2:1959:e4b0:b282:e2ff:fe48:d1ca",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "95ffa783-861c-50d1-a9f8-6cc7607c0d01",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "240e:3b2:195a:8b20:b282:e2ff:fe48:d1ca",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
         "uuid": "b8b9137c-1d5e-5180-b94a-331ecae4af77",
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.236.187.90",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22404,7 +23740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.223.50.72",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22412,7 +23748,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "107.172.5.167",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22420,7 +23756,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "107.173.104.66",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22428,7 +23764,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.102.111",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22436,7 +23772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.103.64",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22444,7 +23780,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.109.218",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22452,7 +23788,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.60.171.222",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22460,7 +23796,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.80.80",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22468,7 +23804,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.159",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22476,7 +23812,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.160",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22484,7 +23820,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.161",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22492,7 +23828,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.163",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22500,7 +23836,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.164",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22508,7 +23844,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.178",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22516,7 +23852,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.179",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22524,7 +23860,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "118.107.19.99",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22532,7 +23868,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "137.220.202.200",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22540,7 +23876,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.173.40",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22548,7 +23884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "143.92.37.131",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22556,7 +23892,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "68.166.169.20",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22564,7 +23900,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.222.209.136",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22572,7 +23908,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "129.80.215.35",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22580,7 +23916,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "129.121.162.36",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22588,7 +23924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "43.172.40.251",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22596,7 +23932,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "129.226.56.74",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22604,7 +23940,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "142.86.89.21",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22612,7 +23948,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "168.143.104.44",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22620,7 +23956,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.27.80.145",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22628,7 +23964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "216.203.20.186",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22636,7 +23972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "66.179.31.32",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22644,7 +23980,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "8.222.148.117",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22652,7 +23988,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.79.40.236",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22660,7 +23996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.84.82.39",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22668,7 +24004,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.79.89.122",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22676,7 +24012,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "58.243.42.153",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22684,7 +24020,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "123.116.51.114",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22692,7 +24028,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "5.181.181.168",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22700,7 +24036,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "37.77.150.119",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22708,7 +24044,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.76.225.196",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22716,7 +24052,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "72.57.131.24",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22724,7 +24060,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.86.0.28",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22732,7 +24068,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "162.251.248.190",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22740,7 +24076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "166.0.23.89",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22748,7 +24084,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "180.178.51.150",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22756,7 +24092,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "187.77.250.192",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22764,7 +24100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "194.59.30.231",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22772,7 +24108,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.199.130.250",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22780,7 +24116,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.223.247.165",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22788,7 +24124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.38.20.153",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22796,7 +24132,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "85.193.69.250",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22812,7 +24148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "68.68.250.114",
-        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22820,7 +24156,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.238.246.157",
-        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22828,7 +24164,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.26.225.135",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22836,7 +24172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "109.238.87.4",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); B2 Net Solutions, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); B2 Net Solutions, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22844,7 +24180,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.223.247.202",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); BGP Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); BGP Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22852,7 +24188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.108.151",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22860,7 +24196,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "161.77.116.139",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); RingSquared, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); RingSquared, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22868,7 +24204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "185.87.121.140",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); MDN Technology, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); MDN Technology, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22884,7 +24220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.26.226.17",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22892,7 +24228,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.26.225.235",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22900,7 +24236,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.173.60",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); CTG Server, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); CTG Server, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22908,7 +24244,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.103.197",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22916,7 +24252,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "76.13.169.197",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hostinger, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hostinger, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -22924,7 +24260,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "82.29.131.60",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hosteons, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hosteons, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23088,171 +24424,139 @@
         "to_ids": false
       },
       {
-        "uuid": "6783223f-f655-5a45-a1b6-7deadf553329",
+        "uuid": "acd08097-5f70-5039-a65c-7bb1ff1a4acf",
         "category": "Network activity",
         "type": "ip-dst",
-        "value": "134.122.137.132",
-        "comment": "ARTEX (generic) | ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab) | AHNLAB-20261014",
+        "value": "185.209.178.153",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "eb15997a-ec79-546b-ab77-eb10c3bdb58f",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "085f53a1ce8c634ac7b0d63e42b56b15",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "9c20c653-d136-52d4-b700-23080bfb89b6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "56.10.188.158",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "a8663b1c-6f29-5bc0-9091-35d3b79a989e",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "0c501aca4fc29efe47f122ddc9c1af85",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "48c057d8-8a98-5013-a496-b917172a2784",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "74.82.199.230",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "0b7f5d2e-2818-5bdc-9c58-96dba32198ea",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "0eb259067e565221109a3ee988e1faa3",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "d2151dd5-dfc0-53d2-b315-620967f54f17",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.197.251.16",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "08c1b033-f133-5dc3-81b2-6079e0c95f9b",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "220a1465b2c5ee3ec86861ee17a91e2f",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "b711426d-958d-50a8-9afa-bcda09a93f75",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "jiancai008.com",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "b4c9fb97-02b0-5f1f-9ba6-ec87dee45e03",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "2d13374c14bcaaa99ab00f16cc18b300",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "06d7d82d-ffc4-5956-80c9-87cdbd1d74a2",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "ddduuuppp.com",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "27e088e8-1c2c-5db0-8907-213555f7ea18",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "326bb512422930f723e8434d219bea15",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "c39cf2b4-f2af-5a20-ad39-8353741d84c8",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "bloonspace.com",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "7351da86-4587-52bb-a9bc-a8107834aca4",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "4fff3a0e67210deea726a3bd8c0b625f",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "6e614507-3f88-5b42-8b31-884d5db8d765",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "fldubai.com",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "06d62987-b64c-5433-9fd9-03b6ea322dfa",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "5881f74d3bb167e48f6e61c8d9c220e7",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "c3b2e44c-2d35-5832-9421-9fa12d277d34",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "vietnam852.com",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "37b36a99-9d7c-5592-aaae-b1fca3625b9f",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "5a38c92fcf2772f65517485f3a23810e",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "b55fd216-c945-5b13-809a-ddd1f1d6b35b",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "zhzy999.net",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "5e087a01-0041-5d52-bdf3-a254af19b843",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "5d151bb4512fc48932a83d3bc24ea806",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
+        "uuid": "412e72c7-d129-57d4-80c1-41a1adfb3727",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "down.zhzy999.net",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "d4a35f21-80b2-59e5-a287-123826798b94",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "6593d2601f967566ae1efe521ec7b470",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "2c259029-c0d9-5977-b421-55058f1c887b",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "773dc8997a50425fb4146161d747c10f",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "621d4180-a590-59f9-9ffc-ad215f954ef3",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "78c3efc26c8db056933da58032361706",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "700dc6bb-8f58-5723-b341-3ba949f88272",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "8858508e75ac58ce586631101be87973",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "05f2e787-ac2f-52c9-bd18-436dde525754",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "912e8bb04a86f34c76d7d9bad8b67685",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "ba79412b-9156-55af-ab7a-cb59b16b3868",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "baddd4d75a6980e0df8d47333d9472c3",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "7827065a-49e6-5f34-8d4b-8c20a957b9c6",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "be4033d98dd65437516a94048adc8ac5",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "f75e15ce-397a-529b-b1ac-4c434bef534d",
-        "category": "Payload delivery",
-        "type": "md5",
-        "value": "fec5d7eb6cf4ed6cfbcd2c588bb761af",
-        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | AHNLAB-20261014",
-        "to_ids": false
-      },
-      {
-        "uuid": "ad60c104-e54b-5bc7-a3f4-07f9a09d78e9",
+        "uuid": "8a322f1d-383a-5562-8caa-6c5366de52eb",
         "category": "Network activity",
         "type": "user-agent",
-        "value": "artex-selfupdate",
-        "comment": "ARTEX (generic) | ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs | AHNLAB-20261014",
+        "value": "norma/0.4",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "88d7908f-339a-5d1e-b3dc-cd115843ff26",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (spa-api-recon spider)",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": true
+      },
+      {
+        "uuid": "16dd5205-9a07-529a-979e-edc788f7e792",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": ":\\Windows\\Temp\\artx",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "69a8db1d-ad23-59a7-8e62-60eeb619d57b",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": ":\\ProgramData\\artx",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
+      },
+      {
+        "uuid": "53b7d4b4-60b4-5e4f-8754-32a27a277a0a",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": ":\\ProjectX\\Merman_New\\",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "to_ids": false
       },
       {
         "uuid": "df421cee-565f-5763-8aee-97a28a7a4621",
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "pivot_relay.ps1",
-        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: relays external connections to internal RDP | AHNLAB-20261014",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: relays external connections to internal RDP | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -23260,7 +24564,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "extract_hprof.py",
-        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials | AHNLAB-20261014",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -23520,91 +24824,43 @@
         "to_ids": false
       },
       {
-        "uuid": "f6a3a884-2147-5a1d-aa97-93328d0b9756",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "104.28.225.223",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress suc",
+        "uuid": "2d94df4b-ea59-5870-8507-75384d44fe04",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "proxypool_enum.py",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "f2a05aa6-1da0-5a01-9829-688cfd3b98b8",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "31.22.91.156",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-14 to 2026-10-19 | AMZN-20261113",
+        "uuid": "1f2872b1-d155-58ed-998d-1626aafee755",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "tunnel-watchdog.sh",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "e7517855-44a1-5349-a982-74504d2ebfd0",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "150.136.38.110",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31 | AMZN-20261113",
+        "uuid": "81356b0f-8370-5cf1-8b3c-24d3e84a641f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "sync-memory.sh",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "32d80ee9-5c3e-5e77-bf38-28db86e896fe",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "128.242.115.131",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31 | AMZN-20261113",
+        "uuid": "03aeaa17-2d9c-5056-9309-fa98ad6e490c",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "fofa2.py",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {
-        "uuid": "4f3286bf-4d44-52ee-a739-32130d9a7387",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "216.176.239.231",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-11-02 | AMZN-20261113",
-        "to_ids": false
-      },
-      {
-        "uuid": "ef2845cc-d058-5e7e-82da-06f68d741347",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "212.107.28.51",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-14 | AMZN-20261113",
-        "to_ids": false
-      },
-      {
-        "uuid": "72659619-b400-52f3-94cd-70e6a4ed55f3",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "103.142.140.158",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-17 | AMZN-20261113",
-        "to_ids": false
-      },
-      {
-        "uuid": "bb2ad746-6d92-5b55-8ffe-c80d53132e71",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "104.28.251.98",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
-        "to_ids": false
-      },
-      {
-        "uuid": "8e90fa5c-90b3-5698-95c7-d183d863c9ba",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "104.28.251.99",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
-        "to_ids": false
-      },
-      {
-        "uuid": "9fb74302-f27d-5731-84f6-db1af613e80a",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "104.28.219.97",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP:",
-        "to_ids": false
-      },
-      {
-        "uuid": "627bcb9f-9fa2-564f-9f47-e28dd3e444d4",
-        "category": "Network activity",
-        "type": "ip-dst",
-        "value": "125.103.213.41",
-        "comment": "Chinese-nexus groups (Amazon, moderate confidence) | ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 2 (crypto exchange KYC bypass with deepfakes), seen 2026-10-18 to 2026-10-19 | AMZN-20261113",
+        "uuid": "aa041063-a5b3-51d0-88fc-3ea9550a9cae",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "proxypool.py",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
         "to_ids": false
       },
       {

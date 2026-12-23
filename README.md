@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-22** · 3,002 indicators (403 high/medium) · 23 Sigma (+25 upstream SigmaHQ) · 6 YARA · 17 Suricata · 83 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-22** · 3,282 indicators (548 high/medium) · 28 Sigma (+25 upstream SigmaHQ) · 8 YARA · 22 Suricata · 93 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -22,13 +22,13 @@ So the priority order in this repo is:
 |---|---|
 | [`intel/`](intel/) | **[How to detect ARTEX](intel/how-to-detect-artex.md)** (behaviour-first guide) · [Threat overview](intel/overview.md) (actors, campaigns, gaps) · [ATT&CK mapping](intel/attack-mapping.md) · [Tool artifacts from the ARTEX source code](intel/tool-artifacts.md) |
 | [`iocs/`](iocs/) | [`iocs.csv`](iocs/iocs.csv) (source of truth) · [`IOCS.md`](iocs/IOCS.md) (readable, defanged) · `iocs.json` · `stix2.json` (STIX 2.1) · `misp-event.json` · [`blocklists/`](iocs/blocklists/) · [`sources.csv`](iocs/sources.csv) |
-| [`hunting/splunk/`](hunting/splunk/) | 28 SPL hunts (CIM data models plus raw sourcetypes) |
-| [`hunting/kql/`](hunting/kql/) | 38 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata`. Plus 6 MIT Sentinel community hunts in [`upstream-microsoft-sentinel/`](hunting/kql/upstream-microsoft-sentinel/) |
-| [`hunting/sentinelone/`](hunting/sentinelone/) | 17 SentinelOne PowerQuery (S1QL v2) hunts |
-| [`detections/sigma/`](detections/sigma/) | 23 Sigma rules: user agents, ARTEX-prefixed ASPX files, webshells, NemesIIS exploit markers, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent. Plus 25 SigmaHQ rules (DRL 1.1) in [`upstream-sigmahq/`](detections/sigma/upstream-sigmahq/). **[Tested, free upstream content](detections/TESTED-UPSTREAM.md)**: Splunk lab-matched and unit-tested detections, SigmaHQ, Elastic, Microsoft |
+| [`hunting/splunk/`](hunting/splunk/) | 32 SPL hunts (CIM data models plus raw sourcetypes) |
+| [`hunting/kql/`](hunting/kql/) | 42 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata`. Plus 6 MIT Sentinel community hunts in [`upstream-microsoft-sentinel/`](hunting/kql/upstream-microsoft-sentinel/) |
+| [`hunting/sentinelone/`](hunting/sentinelone/) | 19 SentinelOne PowerQuery (S1QL v2) hunts |
+| [`detections/sigma/`](detections/sigma/) | 28 Sigma rules: user agents, ARTEX-prefixed ASPX files, AWS CloudTrail artex/artx names, zz<intent> artifact names, DEUTZ updater supply chain, ZQAgent dbus masquerade, webshells, NemesIIS exploit markers, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent. Plus 25 SigmaHQ rules (DRL 1.1) in [`upstream-sigmahq/`](detections/sigma/upstream-sigmahq/). **[Tested, free upstream content](detections/TESTED-UPSTREAM.md)**: Splunk lab-matched and unit-tested detections, SigmaHQ, Elastic, Microsoft |
 | [`detections/yara/`](detections/yara/) | ARTEX Go binaries, deployment files, JSP probe shells, marker scripts, known campaign hashes |
 | [`detections/suricata/`](detections/suricata/) | Inbound UA/webshell, outbound ARTEX console traffic (update checks, search headers), C2 DNS/SNI, console TLS cert and page title |
-| [`community/`](community/) | Catalogue of open-source ARTEX projects (tier 4, reviewed with licence notes) · [Mizan Chain Azure lab summary](community/mizan-chain-lab.md) |
+| [`community/`](community/) | Catalogue of open-source ARTEX projects (tier 4, reviewed with licence notes) · [7 copied Sentinel and Defender XDR rules](hunting/kql/upstream-artex-beta-detections/) · [Mizan Chain Azure lab summary](community/mizan-chain-lab.md) |
 | [`response/`](response/) | [Incident response playbook](response/incident-response.md) · [Hardening guide](response/hardening.md) |
 
 ## Quick start
@@ -42,12 +42,12 @@ So the priority order in this repo is:
 
 All content traces to government advisories, major security vendors, or the ARTEX source code. See [`iocs/sources.csv`](iocs/sources.csv) and the [sourcing policy](CONTRIBUTING.md#sourcing-policy). Primary references:
 
-- FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · FBI Countershift 01 guides (8 and 15 Dec 2026) · CISA (30 Nov 2026) · NCSC (24 Nov 2026) · ASD's ACSC
+- FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · FBI Countershift 01 guides (8 and 15 Dec 2026) · CISA (30 Nov 2026) · [CISA ARTEX Sigma rule 261455](https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR) (25 Nov, modified 2 Dec 2026) · NCSC (24 Nov 2026) · ASD's ACSC
 - Canadian Centre for Cyber Security (21 Nov 2026) · CERT-EU (5 Nov and 16 Dec 2026) · Swiss NCSC (24 Nov and 16 Dec 2026) · BSI (26 Nov 2026) · Dutch NCSC (27 Nov 2026) · NYDFS (21 Nov 2026)
-- Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026) · Microsoft Security Research (21 Dec 2026, Hounded) · Microsoft DART containment guidance (14 Dec 2026)
+- Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026) · Microsoft Security Research (DEUTZ updater supply chain, 14 Dec 2026; Hounded, 21 Dec 2026) · Microsoft DART containment guidance (14 Dec 2026)
 - CrowdStrike (VAPOR PANDA, 29 Oct 2026) · Google Threat Intelligence Group / Mandiant (30 Oct 2026)
 - SentinelOne (13 Nov 2026) · Sophos CTU (Nov 2026) · Sophos X-Ops NemesIIS (9 Dec 2026) · Huntress (7 Dec 2026) · CrowdStrike leadership guidance (9 Dec 2026)
-- Palo Alto Networks Unit 42 (11 Nov 2026; Inception / CL-CRI-1331 brief, 15 Dec 2026; agent prompts brief, 21 Dec 2026)
+- Palo Alto Networks Unit 42 (11 Nov 2026; timely briefs: exposed APIs and IdP probing, 30 Oct 2026; Inception / CL-CRI-1331 brief, 15 Dec 2026; agent prompts brief, 21 Dec 2026)
 - Zscaler ThreatLabz (21 Oct 2026; Cairn, 9 Dec 2026) · Check Point Research (5 Nov 2026) · Recorded Future Insikt Group (16 Oct, 1 Dec 2026) · F5 Labs (23 Nov 2026) · Elastic Security Labs (13 Nov 2026) · SentinelOne lab study (17 Dec 2026) · Trend Micro (2 Dec 2026) · Shadowserver (25 Nov 2026)
 - Amazon Threat Intelligence (MadPot, 13 Nov 2026) · AWS WAF (17 Dec 2026) · Okta Threat Intelligence (17 Dec 2026) · SpyCloud Labs (3 Dec 2026) · GMO Cybersecurity (19 Oct 2026)
 - Cisco Talos and ReversingLabs IOC list · ReversingLabs (forks) · Datadog Security Labs · Wiz Research (22 Oct, 23 Nov 2026) · Arctic Wolf Labs (Nov to 16 Dec 2026) · AhnLab ASEC (14 Oct 2026) · Censys (5 Nov 2026) · CrowdStrike (South Korea finance)
