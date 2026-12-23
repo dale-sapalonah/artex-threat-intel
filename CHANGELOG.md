@@ -16,6 +16,11 @@
 - Overview: Hounded and the ISP timeline added to the forks section, with one sentence on CyberStrikeAI's history (ThreatBook acquisition, open-source edition dropped 26 Nov 2026).
 - No new indicators: the post publishes no IPs, domains, hashes, strings or queries. Counts unchanged: 2,836 indicators, 267 high/medium.
 
+## 2026-12-19: Community catalogue, no new tier 1 or 2 reporting
+- No new government or major-vendor ARTEX reporting since the 17 Dec entries. Checked: Microsoft, CrowdStrike, GTIG, Unit 42 blog and timely-threat-intel briefs to 18 Dec (none mention ARTEX), Elastic (17 Dec post doesn't name ARTEX), CISA, FBI IC3, NCSC, ASD.
+- 4 community projects (tier 4) added to [community/README.md](community/README.md) with licence notes: `ferlosec/haveibeenartexed` (MIT), `noodlemctwoodle/harbourlight-artex-lab` (no licence, link only), `canh0chua/artex-waf` (no licence, link only), `rockerroblox/artexpot-merged` (PolyForm Noncommercial). A fifth, a field-research repo that hosts victim data, is noted but not linked. No values imported from any of them.
+- ARTEX source re-checked: HEAD of BaaRai/ARTEX main is `9c5069c6` (17 Dec), latest release still v0.7.2. Mizan Chain Part 2/3 (dataset v1.1.0 and v1.2.0) still "coming soon".
+- No new indicators. Counts unchanged.
 ## 2026-12-17: Research sweep: Zscaler widens the South Korea campaign, Check Point, F5 and five government sources
 - **18 new sources.** Tier 1: Canadian Centre for Cyber Security (21 Nov), CERT-EU (5 Nov, 16 Dec), Swiss NCSC (24 Nov, 16 Dec), BSI press release (26 Nov), FBI IC3 Countershift 01 guides (8 and 15 Dec). Tier 2: Zscaler ThreatLabz (21 Oct; Cairn, 9 Dec), Check Point Research (5 Nov), Elastic Security Labs (13 Nov, already linked from TESTED-UPSTREAM but missing from `sources.csv`), Recorded Future Insikt Group (16 Oct, 1 Dec), F5 Labs (23 Nov), SentinelOne with Incalmo (17 Dec), Trend Micro (2 Dec, German only), Shadowserver (25 Nov). The government sources publish no IOCs. Every source was read at its original URL.
 - **9 new indicators** (5 medium, 4 low). From Zscaler: work servers `23.248.226.251` to `.254` and upstream SOCKS proxy `161.8.161.140` (medium), and host port `8890/tcp` (low). From Check Point cluster 3: `192.236.172.197`, `198.44.123.66` (low). From F5: probe string `P2SowsbeforecontenttypevalueB` (low).
