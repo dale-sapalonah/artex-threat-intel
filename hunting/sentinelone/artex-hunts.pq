@@ -83,6 +83,15 @@ event.type = 'Process Creation'
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.file.path, tgt.process.cmdline
 | sort -event.time
 
+// ===== S18: DEUTZ SerDia updater supply chain, zz9911 payloads (Microsoft 14 Dec 2026; AOF potentially ARTEX-derived). Set the time range to start 2026-12-01 =====
+( event.type = 'Process Creation' and ( ( tgt.process.name in:anycase ('wscript.exe','cscript.exe','powershell.exe') and tgt.process.cmdline contains:anycase 'zz9911' )
+      or ( tgt.process.name = 'rundll32.exe' and tgt.process.cmdline contains:anycase ('zzd32.dll','zzd64.dll') )
+      or src.process.name = 'DeutzUpdateTool.exe' ) )
+  or ( event.category = 'file' and ( tgt.file.path contains:anycase ('\\ProgramData\\zz9911probe','\\Startup\\zz9911') or tgt.file.name contains:anycase ('zzd32.dll','zzd64.dll','zzd_ran.txt') ) )
+  or ( event.category in ('dns','url') and ( event.dns.request contains:anycase 'deutz-diagnose.de' or url.address contains:anycase '/zz9911b/' ) and src.process.name in:anycase ('wscript.exe','cscript.exe','rundll32.exe','powershell.exe') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path, event.dns.request, url.address
+| sort -event.time
+
 // ===== S16: NemesIIS (CVE-2026-142748) markers and payload staging under w3wp.exe (Sophos, 9-10 Dec 2026). ARTEX is one of several exploiters. Set the time range to start 2026-12-08 =====
 event.type = 'Process Creation' and src.process.name = 'w3wp.exe'
   and ( tgt.process.cmdline contains:anycase 'NEMESIIS'
