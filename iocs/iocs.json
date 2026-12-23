@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T02:46:49Z",
-  "count": 2848,
+  "generated": "2026-12-23T10:39:56Z",
+  "count": 2874,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -398,6 +398,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -420,6 +426,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -442,6 +454,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -464,6 +482,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -486,6 +510,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -508,6 +538,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -552,6 +588,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -574,6 +616,12 @@
           "publisher": "SentinelOne",
           "date": "2026-11-13",
           "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/"
+        },
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
         }
       ],
       "first_seen": "2026-11-09"
@@ -882,6 +930,12 @@
           "publisher": "Huntress",
           "date": "2026-12-07",
           "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        },
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
         }
       ],
       "first_seen": "2026-12-07"
@@ -1051,6 +1105,422 @@
         }
       ],
       "first_seen": "2026-11-25"
+    },
+    {
+      "indicator": "artex/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX agent user-agent in HTTP requests to customer applications",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx-<N>probe",
+      "type": "user-agent-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX agent user-agent with intent number, e.g. regex (?i)artx-[0-9]+probe",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex-i<N>-canary",
+      "type": "user-agent-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "ARTEX canary user-agent with intent number, e.g. regex (?i)artex-i[0-9]+-canary (artex-i21861-canary is one instance)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx",
+      "type": "aws-session-name",
+      "actor": "ARTEX (generic)",
+      "context": "AssumeRole session name set by ARTEX agents (CloudTrail userIdentity.arn .../assumed-role/<role>/artx)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx-readonly",
+      "type": "aws-session-name",
+      "actor": "ARTEX (generic)",
+      "context": "AssumeRole session name set by ARTEX agents",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx-pii",
+      "type": "aws-session-name",
+      "actor": "ARTEX (generic)",
+      "context": "AssumeRole session name set by ARTEX agents",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex* / artx* (IAM roles and users, EC2, Lambda, SQS, MWAA, EKS)",
+      "type": "cloud-resource-name-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "AWS resources created by ARTEX agents are often named with an artex or artx prefix, usually with the intent number (AWS regex on CloudTrail requestParameters: '\":\"/?art(e)?x')",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx864-durable-admin",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex-i8831-verify",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx-8478-check",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex-i8357-root",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx-i8716-inspect",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex_i7774_apiprobe",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex_i4324_proxy",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artx11420k-pod",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "artex-45861-helm-beacon",
+      "type": "cloud-resource-name",
+      "actor": "ARTEX (generic)",
+      "context": "Example AWS resource name created by ARTEX in AWS CIRT cases (names vary per intent; hunt only)",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "AWS-20261218",
+          "publisher": "AWS Security (incl. AWS CIRT)",
+          "date": "2026-12-18",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        }
+      ],
+      "first_seen": "2026-12-18"
+    },
+    {
+      "indicator": "ARTX123",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Execution-verification marker in agent commands",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "MARKER123",
+      "type": "string",
+      "actor": "ARTEX (generic)",
+      "context": "Execution-verification marker in agent commands (generic word; check context)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "i<intentID>[variant]_<purpose>.<ext> (e.g. i12345_b2.ps1)",
+      "type": "filename-pattern",
+      "actor": "ARTEX (generic)",
+      "context": "Temporary tooling and output files named after the planner intent ID",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ATK/Artex-A",
+      "type": "av-detection",
+      "actor": "ARTEX (generic)",
+      "context": "Sophos anti-malware detection for ARTEX tooling",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ATK/Artex-B",
+      "type": "av-detection",
+      "actor": "ARTEX (generic)",
+      "context": "Sophos anti-malware detection for ARTEX tooling",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ATK/Artex-C",
+      "type": "av-detection",
+      "actor": "ARTEX (generic)",
+      "context": "Sophos anti-malware detection for ARTEX tooling",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Troj/Bckdr-SDA",
+      "type": "av-detection",
+      "actor": "Unattributed",
+      "context": "Sophos detection listed for malware in ARTEX-driven intrusions",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Troj/Loader-TU",
+      "type": "av-detection",
+      "actor": "Unattributed",
+      "context": "Sophos detection listed for malware in ARTEX-driven intrusions",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Linux/Agent-KD",
+      "type": "av-detection",
+      "actor": "Unattributed",
+      "context": "Sophos detection listed for malware in ARTEX-driven intrusions",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "SOPHOS-XOPS-ARTEX",
+          "publisher": "Sophos X-Ops",
+          "date": "2026-10-21",
+          "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+        }
+      ],
+      "first_seen": ""
     },
     {
       "indicator": "webhook.site",

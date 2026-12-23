@@ -137,7 +137,7 @@ def main():
 
     # Markdown table
     tier_of = {k: v.get("tier", "?") for k, v in sources.items()}
-    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "entra-app-id", "filename", "filename-pattern",
+    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "user-agent-pattern", "aws-session-name", "cloud-resource-name-pattern", "cloud-resource-name", "entra-app-id", "filename", "filename-pattern",
              "path", "account-pattern", "sql-agent-job", "intent-id", "docker-image", "av-detection", "uri-path", "s3-key", "banner-sha1", "ipv4"]
     lines = ["# ARTEX IOC table", "", f"_Generated {now} from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._", "",
              f"**{len(iocs)} indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.", ""]

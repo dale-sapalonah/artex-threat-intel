@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -140,7 +140,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-readonly/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -148,7 +148,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-pentest/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -156,7 +156,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-audit/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -164,7 +164,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-spawn/1",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -172,7 +172,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-verify/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -180,7 +180,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTEX-worker/1.0",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -196,7 +196,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 ARTeX",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -204,7 +204,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTeX-authorized-pentest",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | DATADOG-20261109;S1-20261113;AWS-20261218",
         "to_ids": true
       },
       {
@@ -316,7 +316,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "C:\\Windows\\Temp\\artx_*",
-        "comment": "Unattributed | artx_ prefixed files | HUNTRESS-20261207",
+        "comment": "Unattributed | artx_ prefixed files | HUNTRESS-20261207;SOPHOS-XOPS-ARTEX",
         "to_ids": false
       },
       {
@@ -365,6 +365,30 @@
         "type": "text",
         "value": "congdonglinux/artex",
         "comment": "ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | S1-20261113",
+        "to_ids": false
+      },
+      {
+        "uuid": "9e920de9-0b77-5ce3-82ed-753e1599bcf9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex/1.0",
+        "comment": "ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0) | AWS-20261218",
+        "to_ids": true
+      },
+      {
+        "uuid": "27d41367-b5a0-5afd-b21b-fd4078a7425f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artx/1.0",
+        "comment": "ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications | AWS-20261218",
+        "to_ids": true
+      },
+      {
+        "uuid": "a40b8eeb-b77d-5a5c-9218-ee45a3a2bc73",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i<intentID>[variant]_<purpose>.<ext> (e.g. i12345_b2.ps1)",
+        "comment": "ARTEX (generic) | Temporary tooling and output files named after the planner intent ID | SOPHOS-XOPS-ARTEX",
         "to_ids": false
       },
       {

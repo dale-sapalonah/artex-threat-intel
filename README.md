@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-22** · 2,848 indicators (274 high/medium) · 21 Sigma (+25 upstream SigmaHQ) · 6 YARA · 15 Suricata · 77 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-22** · 2,874 indicators (291 high/medium) · 22 Sigma (+25 upstream SigmaHQ) · 6 YARA · 16 Suricata · 82 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -22,10 +22,10 @@ So the priority order in this repo is:
 |---|---|
 | [`intel/`](intel/) | **[How to detect ARTEX](intel/how-to-detect-artex.md)** (behaviour-first guide) · [Threat overview](intel/overview.md) (actors, campaigns, gaps) · [ATT&CK mapping](intel/attack-mapping.md) · [Tool artifacts from the ARTEX source code](intel/tool-artifacts.md) |
 | [`iocs/`](iocs/) | [`iocs.csv`](iocs/iocs.csv) (source of truth) · [`IOCS.md`](iocs/IOCS.md) (readable, defanged) · `iocs.json` · `stix2.json` (STIX 2.1) · `misp-event.json` · [`blocklists/`](iocs/blocklists/) · [`sources.csv`](iocs/sources.csv) |
-| [`hunting/splunk/`](hunting/splunk/) | 26 SPL hunts (CIM data models plus raw sourcetypes) |
-| [`hunting/kql/`](hunting/kql/) | 35 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata`. Plus 6 MIT Sentinel community hunts in [`upstream-microsoft-sentinel/`](hunting/kql/upstream-microsoft-sentinel/) |
-| [`hunting/sentinelone/`](hunting/sentinelone/) | 16 SentinelOne PowerQuery (S1QL v2) hunts |
-| [`detections/sigma/`](detections/sigma/) | 21 Sigma rules: user agents, webshells, NemesIIS exploit markers, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent. Plus 25 SigmaHQ rules (DRL 1.1) in [`upstream-sigmahq/`](detections/sigma/upstream-sigmahq/). **[Tested, free upstream content](detections/TESTED-UPSTREAM.md)**: Splunk lab-matched and unit-tested detections, SigmaHQ, Elastic, Microsoft |
+| [`hunting/splunk/`](hunting/splunk/) | 28 SPL hunts (CIM data models plus raw sourcetypes) |
+| [`hunting/kql/`](hunting/kql/) | 37 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata`. Plus 6 MIT Sentinel community hunts in [`upstream-microsoft-sentinel/`](hunting/kql/upstream-microsoft-sentinel/) |
+| [`hunting/sentinelone/`](hunting/sentinelone/) | 17 SentinelOne PowerQuery (S1QL v2) hunts |
+| [`detections/sigma/`](detections/sigma/) | 22 Sigma rules: user agents, AWS CloudTrail artex/artx names, webshells, NemesIIS exploit markers, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent. Plus 25 SigmaHQ rules (DRL 1.1) in [`upstream-sigmahq/`](detections/sigma/upstream-sigmahq/). **[Tested, free upstream content](detections/TESTED-UPSTREAM.md)**: Splunk lab-matched and unit-tested detections, SigmaHQ, Elastic, Microsoft |
 | [`detections/yara/`](detections/yara/) | ARTEX Go binaries, deployment files, JSP probe shells, marker scripts, known campaign hashes |
 | [`detections/suricata/`](detections/suricata/) | Inbound UA/webshell, outbound ARTEX console traffic (update checks, search headers), C2 DNS/SNI, console TLS cert and page title |
 | [`community/`](community/) | Catalogue of open-source ARTEX projects (tier 4, reviewed with licence notes) · [Mizan Chain Azure lab summary](community/mizan-chain-lab.md) |

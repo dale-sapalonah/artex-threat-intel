@@ -1,14 +1,15 @@
 title: ARTEX Agent Marker and Echo-Test Commands
 id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f05
 status: experimental
-description: Detects echo markers and test strings ARTEX agents run to confirm execution (==EC2==, ==WEBCONFIG==, OKQUOTED, OKENC, artex-probe:, and 'echo artex-<intent number>' seen by Microsoft in NemesIIS / CVE-2026-142748 exploitation).
+description: Detects echo markers and test strings ARTEX agents run to confirm execution (==EC2==, ==WEBCONFIG==, OKQUOTED, OKENC, artex-probe:, and 'echo artex-<intent number>' seen by Microsoft in NemesIIS / CVE-2026-142748 exploitation), plus the ARTX123 / MARKER123 verification markers reported by Sophos X-Ops.
 references:
     - https://www.huntress.com/blog/detecting-artex-intrusions
     - https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
     - https://github.com/BaaRai/ARTEX/blob/7faef393b5661a765e2e12991f40490f65dfa2c6/sandbox/kube.go
+    - https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-15
+modified: 2026-12-20
 tags:
     - attack.execution
     - attack.t1059
@@ -24,6 +25,8 @@ detection:
             - 'artex-probe:'
             - 'artex-exec-wrap'
             - 'echo artex-'
+            - 'ARTX123'
+            - 'MARKER123'
     condition: selection
 falsepositives:
     - Authorised penetration tests using ARTEX

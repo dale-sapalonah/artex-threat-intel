@@ -1,4 +1,4 @@
-# ARTEX community IOCs (ipv4), high+medium confidence. Generated 2026-12-22T02:46:49Z.
+# ARTEX community IOCs (ipv4), high+medium confidence. Generated 2026-12-23T10:39:56Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 101.53.80.20
 102.216.154.102
