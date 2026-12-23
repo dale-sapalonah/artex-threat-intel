@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23: Two Suricata rules that stopped the file loading
+- Rules 9926026 (self-describing agent user agents) and 9926028 (`deutz-diagnose.de`) had an unescaped semicolon in their message text, so Suricata rejected both and `suricata -T` failed on the whole file. The semicolons are removed; what the rules match is unchanged. All 28 rules load in Suricata 7.0.3.
+
 ## 2026-12-23: eSentire ties an ARTEX panel to a NemesIIS backdoor kit, Proofpoint's free rules, Huntress and Group-IB
 - **5 new tier 2 sources**, each read at the original. New this week: [Proofpoint, 21 Dec](https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community). Missed by earlier sweeps: eSentire ([NemesIIS, 10 Dec](https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity) and [ARTEX advisory, 1 Dec](https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage)), [Group-IB, 10 Dec](https://www.group-ib.com/blog/cybersuperman-ai-agent/), [Huntress, 16 Oct](https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access).
 - **eSentire, NemesIIS:** an ARTEX panel tried 27 servers at 15 customers in about four hours and dropped FleetAgent V8 at two. 9 indicators: panel and C2 IPs, a `nip.io` host, 2 SHA-256, the `artex-panel` certificate name, `ARTEX-P5` (all high), and the `winsvc.exe` path and `WinWatchdog` task (medium). Its other NemesIIS payloads are not tied to ARTEX and were left out.
