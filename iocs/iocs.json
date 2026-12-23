@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T11:55:38Z",
-  "count": 3366,
+  "generated": "2026-12-23T11:58:50Z",
+  "count": 3367,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -57967,6 +57967,28 @@
         }
       ],
       "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "HeadlessChrome/159.0.8154.6",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build sends it, and it changes when ARTEX bumps the pin: hunt only, pair with burst behaviour",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v072",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-14",
+          "url": "https://github.com/BaaRai/ARTEX/tree/1418228fc374b9df6bcb2fa1dded695571bf7ceb"
+        },
+        {
+          "id": "DCIFTCI-20261222",
+          "publisher": "dciftci (GitHub user; no named author; no licence)",
+          "date": "2026-12-22",
+          "url": "https://dciftci.github.io/ai-artex-detection/"
+        }
+      ],
+      "first_seen": "2026-12-22"
     }
   ]
 }
