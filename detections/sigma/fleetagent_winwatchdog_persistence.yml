@@ -1,0 +1,30 @@
+title: FleetAgent Backdoor Persistence After ARTEX Panel NemesIIS Exploitation
+id: c366d462-b7c5-495e-bf62-ba882f39a13b
+status: experimental
+description: |
+    Scheduled task WinWatchdog running C:\ProgramData\winsvc.exe every five minutes. eSentire saw this on a server
+    that an ARTEX panel had just exploited through NemesIIS (CVE-2026-142748). The binary is a Go RAT, FleetAgent V8.
+references:
+    - https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity
+author: artex-threat-intel community
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    task_tool:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    task_values:
+        CommandLine|contains:
+            - 'WinWatchdog'
+            - '\ProgramData\winsvc.exe'
+    backdoor:
+        Image|endswith: '\ProgramData\winsvc.exe'
+    condition: (task_tool and task_values) or backdoor
+falsepositives:
+    - Unrelated software that uses the same task or file name (check the file hash)
+level: high

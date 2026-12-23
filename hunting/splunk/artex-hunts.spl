@@ -260,3 +260,18 @@ index=* sourcetype="aws:cloudtrail" earliest=2026-08-01T00:00:00
     | eval signal="intent-ID file name"]
 | convert ctime(first)
 | sort first
+
+``` ===== H33: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (1,3,7,11,22) earliest=2026-12-01T00:00:00
+  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
+   OR "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e" OR "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb")
+| eval signal=case(match(_raw,"179\.43\.140\.215"),"ARTEX panel address",
+    match(_raw,"179\.43\.175\.22(\D|$)"),"FleetAgent C2 address",
+    match(_raw,"(?i)958313a5d79f9746|64e12790ce9c2034"),"FleetAgent kit hash",
+    match(_raw,"(?i)WinWatchdog|ARTEX-P5"),"persistence or stager marker",
+    match(_raw,"(?i)\\\\ProgramData\\\\winsvc\.exe"),"FleetAgent path",
+    match(coalesce(ImageLoaded,TargetFilename),"(?i)\\\\Windows\\\\Temp\\\\.*winmm\.dll$"),"WINMM.dll in Temp")
+| where isnotnull(signal)
+| stats min(_time) as first max(_time) as last values(signal) as signals values(CommandLine) as cmds values(TargetFilename) as files by host
+| convert ctime(first) ctime(last)
+| sort first

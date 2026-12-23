@@ -68,3 +68,7 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Persistence | T1543 / T1053 Create or Modify System Process / Scheduled Task | Six restart mechanisms for tools set up in under two minutes | Sophos MDR (Dec) | (service and task creation bursts; KQL K37 for file names) |
 | Execution | T1059 Command and Scripting Interpreter | `i<intentID>[variant]_<purpose>.<ext>` tooling files and `ARTX123`/`MARKER123` markers | Sophos X-Ops | Sigma `artex_marker_commands`, KQL K37, SPL H28, S1 S17 |
 | Privilege Escalation | T1649 Steal or Forge Authentication Certificates / T1003.006 DCSync | Certificate issued in a DC's name after a 6 s hostname swap, then `krbtgt` replication (lab) | Sophos X-Ops lab | KQL K18, K22, upstream SigmaHQ DCSync rules |
+| Persistence | T1053.005 Scheduled Task | `WinWatchdog` runs `C:\ProgramData\winsvc.exe` (FleetAgent V8) every five minutes, about four minutes after an ARTEX panel first connected | eSentire 10 Dec | Sigma `fleetagent_winwatchdog_persistence`, KQL K43, SPL H33, S1 S20 |
+| Defense Evasion | T1574.002 DLL Side-Loading | Genuine `zoom.exe` loads a malicious `WINMM.dll` from `C:\Windows\Temp` | eSentire 10 Dec | Sigma `zoom_winmm_sideload_from_temp`, KQL K43 |
+| Command and Control | T1105 Ingress Tool Transfer | Hidden encoded PowerShell fetches the kit from a `nip.io` hostname on 443 | eSentire 10 Dec | Suricata 9926036, KQL K43 |
+| Privilege Escalation | T1098.003 Additional Cloud Roles | Vendor service principal adds itself to Global Administrator | Huntress 16 Oct | KQL K44 |

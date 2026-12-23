@@ -244,7 +244,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Python-urllib/3.12",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016",
         "to_ids": false
       },
       {
@@ -252,7 +252,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "curl/7.88.1",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016",
         "to_ids": false
       },
       {
@@ -444,7 +444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.60",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016",
         "to_ids": true
       },
       {
@@ -452,7 +452,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.99",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016",
         "to_ids": true
       },
       {
@@ -460,7 +460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.128",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016",
         "to_ids": true
       },
       {
@@ -2708,7 +2708,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 (ARTEX)",
-        "comment": "ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | RL-202611;AWN-20261202",
+        "comment": "ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | RL-202611;AWN-20261202;PROOFPOINT-20261221",
         "to_ids": true
       },
       {
@@ -2732,7 +2732,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.79.4.33",
-        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110",
+        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;ESENTIRE-20261201",
         "to_ids": false
       },
       {
@@ -11380,7 +11380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.246.247.116",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;ESENTIRE-20261201",
         "to_ids": false
       },
       {
@@ -20588,7 +20588,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "156.238.235.191",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;GROUPIB-20261210",
         "to_ids": false
       },
       {
@@ -23252,7 +23252,159 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.61.137.16",
-        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated); also listed by eSentire (no further context) | UNIT42-20261221;ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "b980f528-b30c-5f2d-a7c9-abe93718326e",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "61e28680-5e87-5c1f-8d10-86347a7d536f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; artex-fp/1.0)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "42461c84-799c-59f8-a33d-165ee8435a7d",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-security-test/1.0",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "03848d09-2f90-52c5-952a-4efea4dbd942",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-ro-probe/1.0",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "212fa447-497c-5d3f-a70e-34b545b25e1b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-Nuclei-Fingerprint/1.0",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "9d74f494-da38-5105-a1cb-e47bfc901f2b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-ctrl-",
+        "comment": "ARTEX (generic) | User agent observed by eSentire (substring match) | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "5b43d84e-b593-5781-9b90-ac92fa9d7249",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-pt-",
+        "comment": "ARTEX (generic) | User agent observed by eSentire (substring match) | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "c3af4011-1811-57c4-943f-8e2e8c54bb2b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; a-verify-i4786)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire; carries an intent number (i4786) | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "e40a36a5-5365-5683-84e5-430ef8b159ab",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; pathscan/1.0)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire; generic scanner name, hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "f0d94479-59a2-524a-b3b9-bd89001e4012",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "156.233.235.221",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX\" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "eb4b218e-61ae-5c61-849d-82ae2422cb21",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "182.16.82.194",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX Console\" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "fdf2e04d-37a7-58dd-b7af-d6a2952ec0b2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "148.66.59.46",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX Console\" on 8787/tcp, seen 15 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7406d05-e944-549d-9174-c9c2475d3a9f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "148.66.13.106",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX Console\" on 8787/tcp, first recorded 28 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "589640f3-27fb-54fa-80dd-e6c022c2a8fa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.132.132.30",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "3601119b-fe74-5997-a5a5-67977d59a38e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.36.161.241",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp; also exposed a /leak exfiltration endpoint | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "1d91e4e4-8404-50cf-b651-81a46167dc4a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.132.132.70",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp, recorded 16 to 24 Nov 2026 | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "2672c122-0711-5f86-8819-b508b5ba7709",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "186.244.247.196",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp, recorded 21 Nov 2026 | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "5e367a6b-25d4-5951-9b0b-4be9b1629034",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artexverify/",
+        "comment": "ARTEX (generic) | User agent matched by Proofpoint ET rules (substring match, page gives it in lowercase) | PROOFPOINT-20261221",
+        "to_ids": true
+      },
+      {
+        "uuid": "b7e414b7-91d5-53d8-90a6-fad226278a1d",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "artex.lol",
+        "comment": "ARTEX (generic) | Domain and subdomains matched by Proofpoint ET DNS and TLS rules as ARTEX infrastructure; page does not say who runs it | PROOFPOINT-20261221",
         "to_ids": false
       },
       {
@@ -24869,6 +25021,406 @@
         "type": "domain",
         "value": "mail.tm",
         "comment": "O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | OKTA-20261217",
+        "to_ids": false
+      },
+      {
+        "uuid": "15447cf6-1c24-5d42-ab58-c278b1a9f044",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.172.94.243",
+        "comment": "Storm-0940 (suspected) | Broad failed login spray from the same provider range as the ConnectWise campaign; Huntress does not tie it to the app sign-ins | HUNTRESS-20261016",
+        "to_ids": false
+      },
+      {
+        "uuid": "f62b98a6-5c49-58ad-aa37-8df62e6085e4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "179.43.140.215",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "e53ac1c7-d456-5b56-96df-c08f407def3d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "179.43.175.22",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "ca442394-8742-57a0-85fc-c188bb5dc874",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "179.43.175.22.nip.io",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Hostname the PowerShell stager used on 443 to fetch the FleetAgent kit | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "76728b8c-c9da-5dc6-8c84-28471cd4f5af",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "8959ab85-9e03-5869-a42e-dddc5b87c93e",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "672f7b7b-2016-5656-932d-1de6adb3bbb6",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\ProgramData\\winsvc.exe",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | ESENTIRE-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0447208-b13c-5745-9a77-7f2b2e4fa513",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.167.124.136",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "7166c7fb-5a72-53c0-988f-28dc1b2a4911",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.157.134.62",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "aed6adcf-22a7-5bcb-a739-25df6c83b6aa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.77.97.20",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "93e88f7d-3454-5079-aab8-941274542158",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "93.123.109.163",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "10ebdfcd-72c8-5ca0-9d2f-a790b1ac50a4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "162.62.117.222",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "1bfb9968-49da-5d27-8188-fcadd2f94c78",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "142.86.8.121",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8e4d11eb-3411-5eed-8478-671d94f23f39",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.172.51.187",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "15d39fc4-d690-577f-b3cb-2f31c03e969a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.131.63.93",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5c582b57-6ba8-5c78-816e-c0392364ec50",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.166.17.172",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "9317bb79-0c7e-559f-9826-97f3bab8f781",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "140.150.227.186",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "ecc83f08-d57a-510f-a142-5fde0246f9b2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "186.240.202.69",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5203b930-5210-5e2f-b6ba-6c31fe6bccf0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.177.72.50",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8dd6516d-de55-5c48-90fe-bcac10b4cf4a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.29.159.16",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "225d4762-c280-517a-b310-ed518cbb957b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.198.52.12",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "18e8ef61-82f3-585e-8b0c-c125180c38a0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.163.172.90",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "26b513f6-99ec-53b3-85e8-0a4da2ba3002",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.204.71.168",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "51489e58-a306-5ff7-b935-d69c1bc53cfa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "64.83.41.91",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "f2e526c8-906f-5760-9813-8e8565824d86",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "64.83.42.68",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "c5019180-48fb-5b53-8d07-8746101af212",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.204.71.197",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8182649e-43ee-5fc6-961f-2df27829fd73",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "207.57.190.183",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "55aa4647-85b9-527e-944f-6266f5f17f21",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "207.57.190.202",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "a3deaf8d-cbd3-5b96-9ec7-a5371e695133",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "34.61.246.29",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "745750a1-42c8-5f3e-af5a-d63752a7983c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.216.61.173",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "961c1f95-3294-5719-b7eb-c06c6456f33a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.102.33",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "d66791fc-cb61-5820-a2a1-7d3e368a8d73",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.85.229",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "4cb66154-c47f-5ca4-9c08-596a3f0ea8bb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.250.178.17",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "9031538a-2eec-57be-96f0-d84bf75dac61",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.216.16.224",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "6b98ce77-5536-5e88-ac16-5e13b751a2d1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.100.41",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8beb29e0-ca9d-5b20-b7b1-c8de4508c3e6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.38.84",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8bdf2e66-6414-561e-b032-17bc33ea6f5d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.215.36.79",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "2d4f6aac-038f-5ce6-b9c8-a4f09f2fab4e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.253.150.248",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "f142076e-88ea-5b44-9eed-a35aa4b788db",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.236.141.169",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "7a6456d1-d8c1-56f9-97db-240d6cedc1f1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.211.189.226",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "fc9a01fa-3b6c-58e4-a1fa-47f90f90836b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.211.51.136",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5a03e111-cd2a-5045-ba19-a38a3369ed25",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.81.152",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0ef6013-cac9-5546-b507-9c54381cb168",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.23.225",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "07047366-e718-594f-9e48-641f5bbc44a1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.215.61.200",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "1e3fc5a9-f494-5297-8d4f-98790d7ec698",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.250.125.197",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "3cf2f5a8-9a00-5d70-8ba3-88217b73663b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.250.213.142",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5cc0d967-a45a-5c3b-b094-a6a268f8ffd1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.88.19",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "fc27355f-dd84-5e49-8627-51ce44a2bdfb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.82.2.163",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "3a05b56b-4aba-5bf8-98e3-3707f7e8e0a7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.122.157",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "19be4f21-1695-58f5-896e-9e8c7aab939a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.219.175.149",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
         "to_ids": false
       }
     ]

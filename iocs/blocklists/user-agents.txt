@@ -1,6 +1,7 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-23T11:11:28Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-23T11:14:02Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARTEX-Assessment/1.0
+ARTEX-Nuclei-Fingerprint/1.0
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
 EdgeFinger/1.0
@@ -8,6 +9,9 @@ HTTPS-Evidence-Collector/1.0
 Mozilla/5.0 (ARTEX)
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit
 Mozilla/5.0 (artex-recon)
+Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)
+Mozilla/5.0 (compatible; a-verify-i4786)
+Mozilla/5.0 (compatible; artex-fp/1.0)
 Mozilla/5.0 (security-testing; authorized)
 Mozilla/5.0 (spa-api-recon
 Mozilla/5.0 (spa-api-recon spider)
@@ -16,16 +20,21 @@ PterodactylScan/2.0
 ReconProbe/1.0
 artex-audit/1.0
 artex-auth-pentest
+artex-ctrl-
 artex-enrich/
 artex-i21861-canary
 artex-pentest/1.0
+artex-pt-
 artex-readonly/1.0
+artex-ro-probe/1.0
+artex-security-test/1.0
 artex-selfupdate
 artex-sni-scan
 artex-spawn/1
 artex-update-check
 artex-verify/1.0
 artex/1.0
+artexverify/
 artx/1.0
 c211-gitprobe/1.0
 c211-readonly-fp
