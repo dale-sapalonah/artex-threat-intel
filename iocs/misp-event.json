@@ -372,7 +372,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex/1.0",
-        "comment": "ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0) | AWS-20261218",
+        "comment": "ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0; CISA rule 261455 lists ArtEx/1.0) | AWS-20261218;CISA-SIGMA-261455",
         "to_ids": true
       },
       {
@@ -23196,7 +23196,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.226.251",
-        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -23204,7 +23204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.226.252",
-        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -23212,7 +23212,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.226.253",
-        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -23220,7 +23220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "23.248.226.254",
-        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {
@@ -23228,7 +23228,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "161.8.161.140",
-        "comment": "Unknown (South Korea financial campaign) | Upstream SOCKS proxy on :11005 (Zscaler) | ZSCALER-20261021",
+        "comment": "Unknown (South Korea financial campaign) | Upstream SOCKS proxy on :11005 (Zscaler) | ZSCALER-20261021;CISA-SIGMA-261455",
         "to_ids": false
       },
       {

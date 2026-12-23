@@ -1,4 +1,4 @@
-# ARTEX community IOCs (sha256, sha1, md5), high+medium confidence. Generated 2026-12-23T11:56:30Z.
+# ARTEX community IOCs (sha256, sha1, md5), high+medium confidence. Generated 2026-12-23T11:58:50Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 001eb437c20805fb94e8e7014c019318f0f3186bc0cd2ea3508245aafbf0c248
 014154af33662f55901a20902b9deae23a63fe3817fad44a2718f6e30e7a9cb1

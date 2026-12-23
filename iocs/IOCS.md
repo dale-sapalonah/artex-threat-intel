@@ -1,6 +1,6 @@
 # ARTEX IOC table
 
-_Generated 2026-12-23T11:56:30Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-23T11:58:50Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
 **3367 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
@@ -352,7 +352,7 @@ _Generated 2026-12-23T11:56:30Z from `iocs.csv`. Network values are defanged her
 | `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2), HUNTRESS-20261016 (T2) |
 | `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2), HUNTRESS-20261016 (T2) |
-| `artex/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0) | high | AWS-20261218 (T2) |
+| `artex/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0; CISA rule 261455 lists ArtEx/1.0) | high | AWS-20261218 (T2), CISA-SIGMA-261455 (T1) |
 | `artx/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications | high | AWS-20261218 (T2) |
 | `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3), AWN-20261202 (T2) |
 | `artex-update-check` | ARTEX (tool) | ARTEX console update check to api.github.com | high | ARTEX-SRC (T3), CISA-SIGMA-261455 (T1) |
@@ -753,11 +753,11 @@ _2655 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `15[.]235[.]160[.]67` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), NYDFS-20261121 (T1) |
 | `211[.]154[.]22[.]69` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |
 | `102[.]220[.]162[.]119` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |
-| `23[.]248[.]226[.]251` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
-| `23[.]248[.]226[.]252` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
-| `23[.]248[.]226[.]253` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
-| `23[.]248[.]226[.]254` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2) |
-| `161[.]8[.]161[.]140` | Unknown (South Korea financial campaign) | Upstream SOCKS proxy on :11005 (Zscaler) | medium | ZSCALER-20261021 (T2) |
+| `23[.]248[.]226[.]251` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
+| `23[.]248[.]226[.]252` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
+| `23[.]248[.]226[.]253` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
+| `23[.]248[.]226[.]254` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
+| `161[.]8[.]161[.]140` | Unknown (South Korea financial campaign) | Upstream SOCKS proxy on :11005 (Zscaler) | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
 | `45[.]61[.]137[.]16` | Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated); also listed by eSentire (no further context) | medium | UNIT42-20261221 (T2), ESENTIRE-20261201 (T2) |
 | `23[.]132[.]132[.]30` | CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page "airsuperMAN" on 19000/tcp | medium | GROUPIB-20261210 (T2) |
 | `154[.]36[.]161[.]241` | CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page "airsuperMAN" on 19000/tcp; also exposed a /leak exfiltration endpoint | medium | GROUPIB-20261210 (T2) |

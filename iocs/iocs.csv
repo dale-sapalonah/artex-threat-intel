@@ -50,7 +50,7 @@ i<digits> (e.g. i34211),intent-id,ARTEX (generic),Leaked ARTEX planner intent ID
 tomicdd/artex,docker-image,ARTEX (generic),Docker image of ARTEX; treat internal pulls as suspicious,high,S1-20261113;CISA-SIGMA-261455,2026-11-13
 congdonglinux/artex,docker-image,ARTEX (generic),Docker image of ARTEX; treat internal pulls as suspicious,high,S1-20261113;CISA-SIGMA-261455,2026-11-13
 Behavior:Win64/ArtexAI,av-detection,ARTEX (generic),Microsoft Defender Antivirus behavioural detection,high,MSFT-20261125,2026-11-25
-artex/1.0,user-agent,ARTEX (generic),ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0),high,AWS-20261218,2026-12-18
+artex/1.0,user-agent,ARTEX (generic),ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0; CISA rule 261455 lists ArtEx/1.0),high,AWS-20261218;CISA-SIGMA-261455,2026-11-25
 artx/1.0,user-agent,ARTEX (generic),ARTEX agent user-agent in HTTP requests to customer applications,high,AWS-20261218,2026-12-18
 artx-<N>probe,user-agent-pattern,ARTEX (generic),"ARTEX agent user-agent with intent number, e.g. regex (?i)artx-[0-9]+probe",high,AWS-20261218,2026-12-18
 artex-i<N>-canary,user-agent-pattern,ARTEX (generic),"ARTEX canary user-agent with intent number, e.g. regex (?i)artex-i[0-9]+-canary (artex-i21861-canary is one instance)",high,AWS-20261218,2026-12-18
@@ -2979,11 +2979,11 @@ ARTEX_EXEC_TASK,string,ARTEX (tool),Environment variable (agent/worker.go ExecTa
 artex-w-*,filename-pattern,ARTEX (tool),Kubernetes worker pod name artex-w-<taskhash>-<6 hex> (v0.7.2 sandbox/kube.go kubePodName); k8s audit logs on a cluster running ARTEX,medium,ARTEX-SRC-v072,
 artex-p-*,filename-pattern,ARTEX (tool),Kubernetes per-task egress proxy pod/service name artex-p-<taskhash> (v0.7.2 sandbox/kube.go),medium,ARTEX-SRC-v072,
 P2SowsbeforecontenttypevalueB,string,ARTEX (generic),Agent-generated probe name F5 observed in real traffic (single sighting; hunt only),low,F5-20261123,2026-11-23
-23.248.226.251,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021,2026-10-21
-23.248.226.252,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021,2026-10-21
-23.248.226.253,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021,2026-10-21
-23.248.226.254,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021,2026-10-21
-161.8.161.140,ipv4,Unknown (South Korea financial campaign),Upstream SOCKS proxy on :11005 (Zscaler),medium,ZSCALER-20261021,2026-10-21
+23.248.226.251,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021;CISA-SIGMA-261455,2026-10-21
+23.248.226.252,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021;CISA-SIGMA-261455,2026-10-21
+23.248.226.253,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021;CISA-SIGMA-261455,2026-10-21
+23.248.226.254,ipv4,Unknown (South Korea financial campaign),Work server (Zscaler); same operator as jump server 38.244.50.120,medium,ZSCALER-20261021;CISA-SIGMA-261455,2026-10-21
+161.8.161.140,ipv4,Unknown (South Korea financial campaign),Upstream SOCKS proxy on :11005 (Zscaler),medium,ZSCALER-20261021;CISA-SIGMA-261455,2026-10-21
 8890/tcp,port,Unknown (South Korea financial campaign),ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only,low,ZSCALER-20261021,2026-10-21
 192.236.172.197,ipv4,ARTEX (generic),"ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse",low,CHECKPOINT-20261105,2026-11-05
 198.44.123.66,ipv4,ARTEX (generic),"ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse",low,CHECKPOINT-20261105,2026-11-05
