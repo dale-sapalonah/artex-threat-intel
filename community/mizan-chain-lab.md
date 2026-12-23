@@ -74,7 +74,19 @@ Part 2 walks through the intrusion step by step from ARTEX's own logs. Times are
 
 **For defenders:** compare upload extensions case-insensitively, require authentication on container registries, and alert on Azure Run Command against domain controllers. After an incident, clean up the Global Admin grants, the added app credentials and any reset admin passwords, not just the hosts. KQL K04, K17, K22 and K23 cover the main steps.
 
+## Detection write-up of this dataset (dciftci, 22 Dec 2026)
+
+A GitHub user, dciftci, published an [ARTEX Detection Report](https://dciftci.github.io/ai-artex-detection/) built on AIR-DS-2026-001, with credit to Renzon Cruz. It is tier 4 (no named author, no licence on the write-up), so we link to it and copy nothing. It walks the intrusion step by step and pairs each step with the log event and a query: 10 SPL, 9 KQL, 21 Cortex XQL, plus SigmaHQ mappings. The ones that add most to this repo's hunts:
+
+- **SQL injection used as a shell:** stacked `UPDATE` statements in the portal query string, and `COPY artex_out FROM PROGRAM` writing command output into an `artex_out` scratch table that the agent read back through the same injection.
+- **Scripted site walking:** the portal mapped at machine speed. Of 25,104 portal requests, 24,956 came as `curl/7.88.1`, 134 as `Python-urllib/3.12` and 13 as `HeadlessChrome/159.0.8154.6`.
+- **AD CS:** anonymous NTLMv1 from the CA to the DC (NTLM Operational 4023) within seconds of a certificate being issued (Security 4887), then a user account logging on with a certificate for the first time.
+- **Entra:** password-only ROPC sign-ins that skipped MFA, sign-ins continuing after lockout, secrets added to an existing app.
+
+Its lab IPs, 10.x addresses, account and app names and hashes of public tools such as Mimikatz and the potato exploits are lab or generic artefacts, so none were imported.
+
 ## Status
 
-- Part 2's article gives no public IPs, domains, user agents or hashes that we could see (the end of the page was cut off in our fetch). The agent transcript and tooling (dataset v1.1.0) are gated and CC BY-NC, so nothing was copied and nothing from this lab is in `iocs.csv`.
+- Part 2's article gives no public IPs, domains, user agents or hashes that we could see (the end of the page was cut off in our fetch). The agent transcript and tooling (dataset v1.1.0) are gated and CC BY-NC, so nothing was copied from the dataset.
+- One value seen in this lab is in `iocs.csv`: the user agent `HeadlessChrome/159.0.8154.6` (low, hunt only). It is sourced to the ARTEX Dockerfile, which pins that Chromium build, with the dciftci write-up below as corroboration.
 - Part 3 (labelled timeline, Sentinel alerts, detections, v1.2.0) is still marked "Coming soon". This repo's daily update watches for it.

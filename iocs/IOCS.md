@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-23T11:14:02Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-23T11:56:30Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3366 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3367 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -330,7 +330,7 @@ _Generated 2026-12-23T11:14:02Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (53)
+## user-agent (54)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -387,6 +387,7 @@ _Generated 2026-12-23T11:14:02Z from `iocs.csv`. Network values are defanged her
 | `admin-probe/1.0` | ARTEX (generic) | Admin surface probe seen in ARTEX activity; generic name, hunt only | low | AWN-20261202 (T2) |
 | `nginx-ssl early hints` | ARTEX (generic) | UA from an ARTEX server-capability test; generic words, hunt only | low | AWN-20261202 (T2) |
 | `python-requests/2.33.0` | ARTEX (generic) | Generic tool UA, only meaningful with burst behaviour | low | AWN-20261203 (T2) |
+| `HeadlessChrome/159.0.8154.6` | ARTEX (tool) | UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build sends it, and it changes when ARTEX bumps the pin: hunt only, pair with burst behaviour | low | ARTEX-SRC-v072 (T3), DCIFTCI-20261222 (T4) |
 
 ## user-agent-pattern (2)
 

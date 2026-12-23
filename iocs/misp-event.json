@@ -25422,6 +25422,14 @@
         "value": "8.219.175.149",
         "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
         "to_ids": false
+      },
+      {
+        "uuid": "0a03b383-87b6-56e5-a467-44be72d7bf1d",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "HeadlessChrome/159.0.8154.6",
+        "comment": "ARTEX (tool) | UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build send",
+        "to_ids": false
       }
     ]
   }

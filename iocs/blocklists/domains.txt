@@ -1,4 +1,4 @@
-# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-23T11:14:02Z.
+# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-23T11:56:30Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 179.43.175.22.nip.io
 artex-hqheizfk.invalid
