@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23: Two Suricata rules that stopped the file loading
+- Rules 9926026 (self-describing agent user agents) and 9926028 (`deutz-diagnose.de`) had an unescaped semicolon in their message text, so Suricata rejected both and `suricata -T` failed on the whole file. The semicolons are removed; what the rules match is unchanged. All 28 rules load in Suricata 7.0.3.
+
 ## 2026-12-23: Merge follow-up for the 20 and 21 Dec updates
 - CISA's ARTEX Sigma rule 261455 (`CISA-SIGMA-261455`, tier 1) also lists six values that the other two updates added from other sources: Zscaler's work servers `23.248.226.251` to `.254`, its SOCKS proxy `161.8.161.140`, and the AWS user agent `artex/1.0` (CISA writes `ArtEx/1.0`). CISA is now a source on those rows, checked in the rule on its `develop` branch. `artex/1.0` first_seen moves from 2026-12-18 to 2026-11-25, the rule's date.
 - No new indicators. Counts unchanged.
@@ -63,6 +66,7 @@
 - 5 new hunts: KQL K38 and K39, SPL H29 and H30, S1 S18.
 - Overview (new actor row, DEUTZ, Unit 42 and CISA sections, gaps), ATT&CK mapping (6 rows) and README updated. 5 community projects catalogued (tier 4, leads only).
 - ARTEX source re-checked: HEAD of BaaRai/ARTEX main is `89cdce8` (20 Dec), latest release still v0.7.2. Unit 42 timely briefs to 18 Dec: no new ARTEX brief. Mizan Chain Part 2/3 still "coming soon".
+
 ## 2026-12-20: AWS CIRT names ARTEX resources, sessions and user agents; three Sophos posts
 - New tier-2 source [AWS Security Blog, 18 Dec 2026](https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/), built on AWS CIRT cases since August 2026. Nearly half of its events began with exposed long-lived IAM keys and about a third with instance credentials taken from IMDSv1. Agents name resources and AssumeRole sessions with an `artex`/`artx` prefix. AWS publishes three Athena regexes, GuardDuty findings by stage and a hardening list.
 - 2 new tier-2 Sophos posts and 1 Sophos lab, all undated on the page, so they do not set `first_seen`: [ARTEX: Attackers apply agentic AI](https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai) (detection names, IPS signatures 2313257 to 2313266, `i<intentID>_*` files, `ARTX123`/`MARKER123` markers), [what Sophos MDR is seeing](https://www.sophos.com/en-us/blog/artex-what-sophos-mdr-is-seeing-and-what-we-re-doing-about-it) (six restart mechanisms in under two minutes, one tool downloaded 97 times) and [Two days to domain admin](https://www.sophos.com/en-us/blog/two-days-to-domain-admin-an-artex-experiment) (lab: Certifried-like path through one under-patched DC).
@@ -74,11 +78,13 @@
 - Overview (AWS cloud section, Sophos section, tempo figures, lab evidence, gaps), ATT&CK mapping (6 rows), tool artifacts (advisory), how-to guide and README counts updated.
 - ARTEX source re-checked at `2da648a` (19 Dec): v0.7.2 is still the latest release. Mizan Chain Part 2/3 still "coming soon".
 - Excluded: Censys's exposed-console count (5 Nov), because only press coverage could be found and not the Censys post itself; news and aggregator write-ups (Infosecurity, letsdatascience, MLQ, CSA daily); and new GitHub repos from 18 to 19 Dec, which are ARTEX forks, mirrors or offensive add-ons rather than defender projects.
+
 ## 2026-12-19: Community catalogue, no new tier 1 or 2 reporting
 - No new government or major-vendor ARTEX reporting since the 17 Dec entries. Checked: Microsoft, CrowdStrike, GTIG, Unit 42 blog and timely-threat-intel briefs to 18 Dec (none mention ARTEX), Elastic (17 Dec post doesn't name ARTEX), CISA, FBI IC3, NCSC, ASD.
 - 4 community projects (tier 4) added to [community/README.md](community/README.md) with licence notes: `ferlosec/haveibeenartexed` (MIT), `noodlemctwoodle/harbourlight-artex-lab` (no licence, link only), `canh0chua/artex-waf` (no licence, link only), `rockerroblox/artexpot-merged` (PolyForm Noncommercial). A fifth, a field-research repo that hosts victim data, is noted but not linked. No values imported from any of them.
 - ARTEX source re-checked: HEAD of BaaRai/ARTEX main is `9c5069c6` (17 Dec), latest release still v0.7.2. Mizan Chain Part 2/3 (dataset v1.1.0 and v1.2.0) still "coming soon".
 - No new indicators. Counts unchanged.
+
 ## 2026-12-17: Research sweep: Zscaler widens the South Korea campaign, Check Point, F5 and five government sources
 - **18 new sources.** Tier 1: Canadian Centre for Cyber Security (21 Nov), CERT-EU (5 Nov, 16 Dec), Swiss NCSC (24 Nov, 16 Dec), BSI press release (26 Nov), FBI IC3 Countershift 01 guides (8 and 15 Dec). Tier 2: Zscaler ThreatLabz (21 Oct; Cairn, 9 Dec), Check Point Research (5 Nov), Elastic Security Labs (13 Nov, already linked from TESTED-UPSTREAM but missing from `sources.csv`), Recorded Future Insikt Group (16 Oct, 1 Dec), F5 Labs (23 Nov), SentinelOne with Incalmo (17 Dec), Trend Micro (2 Dec, German only), Shadowserver (25 Nov). The government sources publish no IOCs. Every source was read at its original URL.
 - **9 new indicators** (5 medium, 4 low). From Zscaler: work servers `23.248.226.251` to `.254` and upstream SOCKS proxy `161.8.161.140` (medium), and host port `8890/tcp` (low). From Check Point cluster 3: `192.236.172.197`, `198.44.123.66` (low). From F5: probe string `P2SowsbeforecontenttypevalueB` (low).
