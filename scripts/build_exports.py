@@ -140,7 +140,7 @@ def main():
 
     # Markdown table
     tier_of = {k: v.get("tier", "?") for k, v in sources.items()}
-    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "entra-app-id", "filename", "filename-pattern",
+    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "user-agent-pattern", "aws-session-name", "cloud-resource-name-pattern", "cloud-resource-name", "entra-app-id", "filename", "filename-pattern",
              "path", "account-pattern", "sql-agent-job", "intent-id", "docker-image", "av-detection", "uri-path", "s3-key", "banner-sha1", "ipv4"]
     order += sorted({r["type"] for r in iocs} - set(order))  # new types are listed last, never dropped
     lines = ["# ARTEX IOC table", "", f"_Generated {now} from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._", "",

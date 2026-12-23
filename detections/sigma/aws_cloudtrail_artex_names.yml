@@ -1,0 +1,33 @@
+title: ARTEX Agent Names in AWS CloudTrail (Resources, Role Sessions, User-Agents)
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f20
+status: experimental
+description: |
+    Detects AWS API calls where an ARTEX agent left its own name: AssumeRole session names starting with artx or artex
+    (for example artx, artx-readonly, artx-pii), user-agents such as artex/1.0, artx/1.0 or artx-<N>probe, and resources
+    (IAM users and roles, EC2, Lambda, SQS, MWAA, EKS) created with an artex or artx prefix (for example artx864-durable-admin).
+    AWS (18 Dec 2026) reports these names in AWS CIRT cases. For the exact prefix logic use AWS's regexes, reproduced in
+    KQL K36 and SPL H27, because Sigma contains-matching on requestParameters is broad.
+references:
+    - https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
+author: artex-threat-intel community
+date: 2026-12-20
+tags:
+    - attack.persistence
+    - attack.t1136.003
+    - attack.t1078.004
+    - detection.emerging-threats
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection_session:
+        userIdentity.arn|re: '(?i):assumed-role/[^/]+/art(e)?x'
+    selection_ua:
+        userAgent|re: '(?i)(^|[ /(])art(e)?x'
+    selection_resource:
+        requestParameters|re: '(?i)":"/?art(e)?x'
+    condition: 1 of selection_*
+falsepositives:
+    - Authorised penetration tests using ARTEX in your AWS accounts
+    - Your own resources whose names start with "artex" or "artx" (for example a product or team name). Baseline these first.
+level: high

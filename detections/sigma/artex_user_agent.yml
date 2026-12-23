@@ -8,9 +8,10 @@ references:
     - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
     - https://github.com/BaaRai/ARTEX/blob/7faef393b5661a765e2e12991f40490f65dfa2c6/config/task_user_agents.go
     - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
+    - https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-17
+modified: 2026-12-20
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -21,6 +22,9 @@ detection:
     selection:
         cs-user-agent|contains:
             - 'artex-'
+            - 'artex/'
+            - 'artx/'
+            - 'artx-'
             - 'ARTEX-'
             - 'ARTeX'
             - 'artex-enrich/'

@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -220,4 +220,28 @@ index=* earliest=2026-08-01T00:00:00 ("artex*@*" OR "artex*%40*")
 | eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
 | stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes values(src) as src by artex_addr
 | convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H27: ARTEX names in AWS CloudTrail: resources, AssumeRole session names and user-agents (AWS, 18 Dec 2026) ===== ```
+index=* sourcetype="aws:cloudtrail" earliest=2026-08-01T00:00:00
+| eval rp=lower(coalesce('requestParameters', "")), arn=lower(coalesce('userIdentity.arn', "")), ua=lower(coalesce(userAgent, ""))
+| eval hit=case(match(rp, "\":\"/?art(e)?x"), "artex/artx resource name",
+                match(arn, ":assumed-role/[^/]+/art(e)?x"), "artex/artx role session name",
+                match(ua, "(^|[ /(])art(e)?x"), "artex/artx user-agent")
+| where isnotnull(hit)
+| stats count min(_time) as first max(_time) as last values(hit) as hits values(eventName) as events by recipientAccountId userIdentity.arn sourceIPAddress userAgent
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H28: Sophos X-Ops host artifacts: ARTX123 / MARKER123 markers and i<intentID>[variant]_<purpose>.<ext> tooling files ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.parent_process_name) as parents
+    from datamodel=Endpoint.Processes where (Processes.process="*ARTX123*" OR Processes.process="*MARKER123*") by Processes.dest Processes.process
+| rename Processes.* as *
+| eval signal="verification marker"
+| append [| tstats summariesonly=false count min(_time) as first values(Filesystem.process_name) as parents
+    from datamodel=Endpoint.Filesystem where (Filesystem.file_path="*\\Windows\\Temp\\i*" OR Filesystem.file_path="*\\ProgramData\\i*" OR Filesystem.file_path="*\\Users\\Public\\i*" OR Filesystem.file_path="/tmp/i*") by Filesystem.dest Filesystem.file_name Filesystem.file_path
+    | rename Filesystem.* as *
+    | regex file_name="(?i)^i\d{3,6}[a-z0-9]{0,4}_[a-z0-9_\-]+\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$"
+    | eval signal="intent-ID file name"]
+| convert ctime(first)
 | sort first
