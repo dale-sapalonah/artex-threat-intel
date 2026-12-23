@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T11:14:02Z",
+  "generated": "2026-12-23T11:55:38Z",
   "count": 3366,
   "indicators": [
     {
@@ -1260,7 +1260,7 @@
       "indicator": "artex/1.0",
       "type": "user-agent",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0)",
+      "context": "ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0; CISA rule 261455 lists ArtEx/1.0)",
       "confidence": "high",
       "sources": [
         {
@@ -1268,9 +1268,15 @@
           "publisher": "AWS Security (incl. AWS CIRT)",
           "date": "2026-12-18",
           "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        },
+        {
+          "id": "CISA-SIGMA-261455",
+          "publisher": "CISA",
+          "date": "2026-11-25",
+          "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
         }
       ],
-      "first_seen": "2026-12-18"
+      "first_seen": "2026-11-25"
     },
     {
       "indicator": "artx/1.0",
@@ -51282,6 +51288,12 @@
           "publisher": "Zscaler ThreatLabz",
           "date": "2026-10-21",
           "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"
+        },
+        {
+          "id": "CISA-SIGMA-261455",
+          "publisher": "CISA",
+          "date": "2026-11-25",
+          "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
         }
       ],
       "first_seen": "2026-10-21"
@@ -51298,6 +51310,12 @@
           "publisher": "Zscaler ThreatLabz",
           "date": "2026-10-21",
           "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"
+        },
+        {
+          "id": "CISA-SIGMA-261455",
+          "publisher": "CISA",
+          "date": "2026-11-25",
+          "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
         }
       ],
       "first_seen": "2026-10-21"
@@ -51314,6 +51332,12 @@
           "publisher": "Zscaler ThreatLabz",
           "date": "2026-10-21",
           "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"
+        },
+        {
+          "id": "CISA-SIGMA-261455",
+          "publisher": "CISA",
+          "date": "2026-11-25",
+          "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
         }
       ],
       "first_seen": "2026-10-21"
@@ -51330,6 +51354,12 @@
           "publisher": "Zscaler ThreatLabz",
           "date": "2026-10-21",
           "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"
+        },
+        {
+          "id": "CISA-SIGMA-261455",
+          "publisher": "CISA",
+          "date": "2026-11-25",
+          "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
         }
       ],
       "first_seen": "2026-10-21"
@@ -51346,6 +51376,12 @@
           "publisher": "Zscaler ThreatLabz",
           "date": "2026-10-21",
           "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign"
+        },
+        {
+          "id": "CISA-SIGMA-261455",
+          "publisher": "CISA",
+          "date": "2026-11-25",
+          "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
         }
       ],
       "first_seen": "2026-10-21"
