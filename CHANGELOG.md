@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23: Merge follow-up for the 20 and 21 Dec updates
+- CISA's ARTEX Sigma rule 261455 (`CISA-SIGMA-261455`, tier 1) also lists six values that the other two updates added from other sources: Zscaler's work servers `23.248.226.251` to `.254`, its SOCKS proxy `161.8.161.140`, and the AWS user agent `artex/1.0` (CISA writes `ArtEx/1.0`). CISA is now a source on those rows, checked in the rule on its `develop` branch. `artex/1.0` first_seen moves from 2026-12-18 to 2026-11-25, the rule's date.
+- No new indicators. Counts unchanged.
+
 ## 2026-12-22: Microsoft DART containment guidance, and a source sweep (Okta, Amazon, AWS, Dutch NCSC, SpyCloud, GMO)
 - **Microsoft DART (14 Dec 2026)** added as tier 2 source `MSFT-DART-20261214`. It names ARTEX, AntiFox, Hexstrike and CAIRN as abused frameworks, reports a China state-aligned actor using an agentic framework against hundreds of organisations, and several cases reaching privileged access in under three hours. No IOCs or KQL.
 - **Hardening guide:** new "Containment and recovery in Entra and Azure" section summarising DART's steps: disable and deactivate a compromised app, rotate its secrets, keep it off for 90 minutes so issued tokens expire, block attacker Named Locations and risky workload identities, emergency Conditional Access set, what to review, and how to reconnect. The IR playbook's service principal row now points to it.
