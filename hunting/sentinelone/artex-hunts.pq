@@ -83,6 +83,15 @@ event.type = 'Process Creation'
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.file.path, tgt.process.cmdline
 | sort -event.time
 
+// ===== S18: DEUTZ SerDia updater supply chain, zz9911 payloads (Microsoft 14 Dec 2026; AOF potentially ARTEX-derived). Set the time range to start 2026-12-01 =====
+( event.type = 'Process Creation' and ( ( tgt.process.name in:anycase ('wscript.exe','cscript.exe','powershell.exe') and tgt.process.cmdline contains:anycase 'zz9911' )
+      or ( tgt.process.name = 'rundll32.exe' and tgt.process.cmdline contains:anycase ('zzd32.dll','zzd64.dll') )
+      or src.process.name = 'DeutzUpdateTool.exe' ) )
+  or ( event.category = 'file' and ( tgt.file.path contains:anycase ('\\ProgramData\\zz9911probe','\\Startup\\zz9911') or tgt.file.name contains:anycase ('zzd32.dll','zzd64.dll','zzd_ran.txt') ) )
+  or ( event.category in ('dns','url') and ( event.dns.request contains:anycase 'deutz-diagnose.de' or url.address contains:anycase '/zz9911b/' ) and src.process.name in:anycase ('wscript.exe','cscript.exe','rundll32.exe','powershell.exe') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path, event.dns.request, url.address
+| sort -event.time
+
 // ===== S16: NemesIIS (CVE-2026-142748) markers and payload staging under w3wp.exe (Sophos, 9-10 Dec 2026). ARTEX is one of several exploiters. Set the time range to start 2026-12-08 =====
 event.type = 'Process Creation' and src.process.name = 'w3wp.exe'
   and ( tgt.process.cmdline contains:anycase 'NEMESIIS'
@@ -107,12 +116,25 @@ event.type = 'Process Creation'
 | filter hosts >= 10
 | sort -hosts
 
+// ===== S19: ARTEX-prefixed ASPX web shells, artex_*.b64 output and ARTEX_PROBE_UNSET (Arctic Wolf 2 Dec) =====
+( event.category = 'file' and tgt.file.path matches '(?i)[\\\\/]artex_[^\\\\/]*\\.(aspx|b64)$' )
+  or ( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('ARTEX_PROBE_UNSET','artex_p2.aspx','artex_sh.aspx','artex_t.aspx') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path
+| sort -event.time
+
 // ===== S15: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) =====
 event.type = 'Process Creation'
   and ( tgt.process.cmdline contains:anycase 'echo artex-'
     or ( src.process.name = 'w3wp.exe' and tgt.process.cmdline contains:anycase ('machineKey','validationKey','VAULT_ADDR','VAULT_TOKEN','hashicorp','connectionString','localhost:40342','127.0.0.1:40342','169.254.169.254','PrintSpoofer','GodPotato','IPC$','NETLOGON','SYSVOL') ) )
 | columns event.time, endpoint.name, src.process.name, src.process.parent.name, tgt.process.cmdline
 | sort -event.time
+
+// ===== S17: Sophos X-Ops host artifacts: ARTX123 / MARKER123 markers and i<intentID>[variant]_<purpose>.<ext> tooling files =====
+( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('ARTX123','MARKER123') )
+  or ( event.category = 'file' and tgt.file.path contains:anycase ('\\Windows\\Temp\\','\\ProgramData\\','\\Users\\Public\\','/tmp/','/dev/shm/')
+       and tgt.file.name matches '(?i)^i[0-9]{3,6}[a-z0-9]{0,4}_[a-z0-9_-]+\\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$' )
+| columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.process.cmdline, tgt.file.path
+| sort +event.time
 
 // ===== S20: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) =====
 ( dst.ip.address in ('179.43.140.215','179.43.175.22') or src.ip.address = '179.43.140.215'

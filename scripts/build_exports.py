@@ -24,6 +24,10 @@ ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 def defang(v, t):
     if t in ("ipv4", "domain", "domain-dualuse"):
         return v.replace(".", "[.]")
+    if t == "ipv4-cidr":
+        return v.replace(".", "[.]")
+    if t == "ipv6":
+        return v.replace(":", "[:]")
     return v
 
 
@@ -37,7 +41,12 @@ def load():
             raise SystemExit(f"Source {sid}: tier must be 1-4, got {s.get('tier')!r}")
         if not ISO_DATE.fullmatch(s["date"]):
             raise SystemExit(f"Source {sid}: date must be YYYY-MM-DD, got {s['date']!r}")
+    seen = set()
     for r in iocs:
+        key = (r["type"], r["indicator"])
+        if key in seen:
+            raise SystemExit(f"Duplicate indicator {r['indicator']} ({r['type']}): merge the rows and their sources")
+        seen.add(key)
         for s in r["sources"].split(";"):
             if s not in sources:
                 raise SystemExit(f"Unknown source id {s!r} on {r['indicator']}")
@@ -51,6 +60,8 @@ def stix_pattern(r):
     esc = v.replace("\\", "\\\\").replace("'", "\\'")
     return {
         "ipv4": f"[ipv4-addr:value = '{esc}']",
+        "ipv6": f"[ipv6-addr:value = '{esc}']",
+        "ipv4-cidr": f"[ipv4-addr:value ISSUBSET '{esc}']",
         "domain": f"[domain-name:value = '{esc}']",
         "sha256": f"[file:hashes.'SHA-256' = '{esc}']",
         "sha1": f"[file:hashes.'SHA-1' = '{esc}']",
@@ -100,8 +111,9 @@ def main():
         json.dump({"type": "bundle", "id": "bundle--" + str(uuid.uuid5(NS, "bundle")), "objects": objs}, f, indent=2)
 
     # MISP
-    mtype = {"ipv4": ("Network activity", "ip-dst"), "domain": ("Network activity", "domain"),
+    mtype = {"ipv4": ("Network activity", "ip-dst"), "ipv6": ("Network activity", "ip-dst"), "domain": ("Network activity", "domain"),
              "domain-dualuse": ("Network activity", "domain"), "sha256": ("Payload delivery", "sha256"), "sha1": ("Payload delivery", "sha1"), "md5": ("Payload delivery", "md5"),
+             "ipv4-cidr": ("Network activity", "ip-dst"),
              "x509-sha256": ("Network activity", "x509-fingerprint-sha256"), "filename": ("Artifacts dropped", "filename"),
              "user-agent": ("Network activity", "user-agent"), "path": ("Artifacts dropped", "filename"),
              "filename-pattern": ("Artifacts dropped", "filename"), "docker-image": ("Artifacts dropped", "text")}
@@ -137,7 +149,7 @@ def main():
 
     # Markdown table
     tier_of = {k: v.get("tier", "?") for k, v in sources.items()}
-    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "entra-app-id", "filename", "filename-pattern",
+    order = ["sha256", "sha1", "md5", "x509-sha256", "x509-cn", "favicon-mmh3", "favicon-sha256", "http-title", "http-header", "port", "string", "domain", "domain-dualuse", "user-agent", "user-agent-pattern", "aws-session-name", "cloud-resource-name-pattern", "cloud-resource-name", "entra-app-id", "filename", "filename-pattern",
              "path", "account-pattern", "sql-agent-job", "intent-id", "docker-image", "av-detection", "uri-path", "s3-key", "banner-sha1", "ipv4"]
     order += sorted({r["type"] for r in iocs} - set(order))  # new types are listed last, never dropped
     lines = ["# ARTEX IOC table", "", f"_Generated {now} from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._", "",

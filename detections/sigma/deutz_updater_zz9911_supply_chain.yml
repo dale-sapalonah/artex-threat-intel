@@ -1,0 +1,52 @@
+title: DEUTZ SerDia Updater Supply Chain Payloads (zz9911, AOF Potentially ARTEX-Derived)
+id: 15a8f2e1-cf3f-48bd-a606-676d821e5af9
+status: experimental
+description: Detects the script and DLL chain Microsoft saw after the DEUTZ SerDia updater (DeutzUpdateTool.exe) was used to push credential-stealing payloads from 2 Dec 2026. Windows Script Host runs zz9911 scripts from the all-users Startup folder, rundll32 loads zzd32.dll or zzd64.dll, and hidden PowerShell runs zz9911.ps1. Microsoft assesses an agentic offensive framework, potentially ARTEX-derived, drove the attack.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+author: artex-threat-intel community
+date: 2026-12-21
+tags:
+    - attack.initial-access
+    - attack.t1195.002
+    - attack.persistence
+    - attack.t1547.001
+    - attack.execution
+    - attack.t1059.005
+    - attack.defense-evasion
+    - attack.t1218.011
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_wsh:
+        Image|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+        CommandLine|contains|all:
+            - '\Start Menu\Programs\Startup'
+            - 'zz9911'
+    selection_dll:
+        Image|endswith: '\rundll32.exe'
+        CommandLine|contains:
+            - 'zzd32.dll'
+            - 'zzd64.dll'
+    selection_ps:
+        Image|endswith: '\powershell.exe'
+        ParentImage|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+        CommandLine|contains|all:
+            - '-WindowStyle Hidden'
+            - 'zz9911'
+    selection_updater:
+        ParentImage|endswith: '\DeutzUpdateTool.exe'
+        Image|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\powershell.exe'
+            - '\rundll32.exe'
+    condition: 1 of selection_*
+falsepositives:
+    - None expected for the zz9911 names. The updater selection may need tuning if the vendor ships scripts.
+level: high

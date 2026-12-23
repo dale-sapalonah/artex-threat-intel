@@ -87,6 +87,55 @@ rule ARTEX_Marker_PowerShell_Scripts
         filesize < 1MB and 2 of them
 }
 
+rule ARTEX_AOF_DEUTZ_Updater_zz9911_Scripts
+{
+    meta:
+        description = "VBScript, PowerShell and launcher payloads from the DEUTZ SerDia updater supply chain attack (Dec 2026). Microsoft assesses an agentic offensive framework, potentially ARTEX-derived, wrote and revised them"
+        author = "artex-threat-intel community"
+        date = "2026-12-21"
+        reference = "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    strings:
+        $c1 = "deutz-diagnose.de" ascii wide nocase
+        $c2 = "/zz9911b/" ascii wide
+        $c3 = "zz9911probe" ascii wide nocase
+        $c4 = "zz_$COMPUTERNAME_$USERNAME" ascii wide
+        $c5 = "zzd64.dll" ascii wide nocase
+        $c6 = "zzd32.dll" ascii wide nocase
+        $c7 = "_B64_" ascii wide
+        $c8 = "zzd_ran.txt" ascii wide nocase
+    condition:
+        filesize < 2MB and 2 of them
+}
+
+rule ARTEX_AOF_DEUTZ_Updater_Known_Hashes
+{
+    meta:
+        description = "Exact SHA-256 hashes of the 19 DEUTZ updater supply chain payloads published by Microsoft (14 Dec 2026)"
+        author = "artex-threat-intel community"
+        date = "2026-12-21"
+        reference = "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    condition:
+        hash.sha256(0, filesize) == "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb" or
+        hash.sha256(0, filesize) == "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470" or
+        hash.sha256(0, filesize) == "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505" or
+        hash.sha256(0, filesize) == "030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51" or
+        hash.sha256(0, filesize) == "b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd" or
+        hash.sha256(0, filesize) == "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606" or
+        hash.sha256(0, filesize) == "fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf" or
+        hash.sha256(0, filesize) == "7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905" or
+        hash.sha256(0, filesize) == "9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b" or
+        hash.sha256(0, filesize) == "c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389" or
+        hash.sha256(0, filesize) == "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38" or
+        hash.sha256(0, filesize) == "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715" or
+        hash.sha256(0, filesize) == "228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47" or
+        hash.sha256(0, filesize) == "ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b" or
+        hash.sha256(0, filesize) == "682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea" or
+        hash.sha256(0, filesize) == "32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3" or
+        hash.sha256(0, filesize) == "847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf" or
+        hash.sha256(0, filesize) == "83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436" or
+        hash.sha256(0, filesize) == "1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478"
+}
+
 rule BLOODALCHEMY_VAPOR_PANDA_ARTEX_Hashes
 {
     meta:
