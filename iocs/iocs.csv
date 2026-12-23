@@ -11,12 +11,12 @@ xcai.pro,domain,Multiple,LLM API reseller used to power ARTEX (South Korea finan
 direct.xcai.pro,domain,Multiple,LLM API reseller endpoint,high,S1-20261113;CISA-SIGMA-261455,2026-11-13
 fofoapi.com,domain,Unattributed,Listed as ARTEX-related infrastructure,medium,S1-20261113;CISA-SIGMA-261455,2026-11-13
 u6ud2s.dnslog.cn,domain,Unattributed,OOB DNS callback domain,medium,S1-20261113;CISA-SIGMA-261455,2026-11-13
-506e08f9-6e9a-4da4-942b-a099a03644ae,entra-app-id,Storm-0940,"ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113,2026-10-21
-24205314-2b89-4e07-a2a4-579e898a5640,entra-app-id,Storm-0940,"ConnectWise MS Teams app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113,2026-10-21
-0de14c77-b9b0-4137-9360-34878a929827,entra-app-id,Storm-0940,"ConnectWise MS Graph app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113,2026-10-21
+506e08f9-6e9a-4da4-942b-a099a03644ae,entra-app-id,Storm-0940,"ConnectWise Cloud Backup app abused for downstream tenant access; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113;HUNTRESS-20261016,2026-10-16
+24205314-2b89-4e07-a2a4-579e898a5640,entra-app-id,Storm-0940,"ConnectWise MS Teams app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113;HUNTRESS-20261016,2026-10-16
+0de14c77-b9b0-4137-9360-34878a929827,entra-app-id,Storm-0940,"ConnectWise MS Graph app; review, do not blindly block (legit vendor app)",medium,MSFT-20261021;S1-20261113;HUNTRESS-20261016,2026-10-16
 artex-auth-pentest,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,FBI-PSA-261205,2026-12-05
 artex-enrich/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,MSFT-20261125;ELASTIC-20261113,2026-11-13
-norma/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),medium,MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113,2026-10-22
+norma/,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),medium,MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113;AHNLAB-20261014,2026-10-14
 artex-readonly/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
 artex-pentest/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
 artex-audit/1.0,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
@@ -28,10 +28,10 @@ Mozilla/5.0 ARTeX,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring m
 ARTeX-authorized-pentest,user-agent,ARTEX (generic),ARTEX/agent user-agent (substring match),high,DATADOG-20261109;S1-20261113;AWS-20261218,2026-11-09
 ReconProbe/1.0,user-agent,Storm-0940,ARTEX/agent user-agent (substring match),medium,TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455,2026-10-22
 azure-toolkit/1.0,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021,2026-10-21
-python-requests/2.34.2,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215,2026-10-21
+python-requests/2.34.2,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215;AWN-20261203,2026-10-21
 python-requests/2.31.0,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021,2026-10-21
-Python-urllib/3.12,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022,2026-10-21
-curl/7.88.1,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022,2026-10-21
+Python-urllib/3.12,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016,2026-10-16
+curl/7.88.1,user-agent,Storm-0940,"Generic tool UA, only meaningful with burst behaviour",low,MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016,2026-10-16
 artex-probe-*,filename-pattern,ARTEX (generic),Probe files written during upload/capability tests (5-digit incrementing suffix),high,GTIG-20261030;TODYL-20261116;S1-20261113,2026-10-30
 cl1217.jsp,filename,Unattributed,JSP webshell,high,GTIG-20261030;TODYL-20261116;CISA-SIGMA-261455,2026-10-30
 f1219a.jsp,filename,Unattributed,JSP webshell,high,GTIG-20261030;TODYL-20261116;CISA-SIGMA-261455,2026-10-30
@@ -82,9 +82,9 @@ api.anthropic.com,domain-dualuse,Multiple,LLM API; anomalous only from servers w
 api.deepseek.com,domain-dualuse,Multiple,LLM API; anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
 open.bigmodel.cn,domain-dualuse,Multiple,LLM API (GLM); anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
 api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers with no AI use,low,FBI-FLASH-261113,2026-11-13
-144.172.64.60,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455,2026-10-21
-144.172.64.99,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455,2026-10-21
-144.172.64.128,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455,2026-10-21
+144.172.64.60,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016,2026-10-16
+144.172.64.99,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016,2026-10-16
+144.172.64.128,ipv4,Storm-0940,ConnectWise campaign infrastructure / password spray,high,FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016,2026-10-16
 187.15.88.186,ipv4,Storm-0940,"Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",medium,MSFT-20261021;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455,2026-10-21
 187.15.89.186,ipv4,Storm-0940,"Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",medium,MSFT-20261021;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455,2026-10-21
 187.15.90.217,ipv4,Storm-0940,"Transient VPN IPs, Graph API via compromised apps (Oct 15-16 2026)",medium,MSFT-20261021;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455,2026-10-21
@@ -96,7 +96,7 @@ api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers wit
 91.92.240.238,ipv4,Storm-3358,ARTEX servers,high,MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455,2026-11-06
 85.11.168.45,ipv4,Storm-3358,ARTEX servers,high,MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455,2026-11-06
 178.16.54.129,ipv4,Storm-3358,ARTEX servers,high,MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455,2026-11-06
-31.77.229.35,ipv4,Storm-3358,ARTEX servers,high,MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455,2026-11-06
+31.77.229.35,ipv4,Storm-3358,ARTEX servers,high,MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455;NYDFS-20261121,2026-11-06
 85.11.167.52,ipv4,Storm-3358,C2 server,high,MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455,2026-11-06
 38.244.50.120,ipv4,Unknown (South Korea financial campaign),"ARTEX console (ports 443, 8090); Zscaler: jump server and default route to targets",high,CS-20261007;FBI-FLASH-261113;S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455,2026-10-07
 101.53.80.20,ipv4,Unknown (South Korea financial campaign),Proxy,medium,CS-20261007;FBI-FLASH-261113;S1-20261113;CISA-SIGMA-261455,2026-10-07
@@ -121,10 +121,10 @@ api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers wit
 154.36.136.23,ipv4,ARTEX (generic),ARTEX in AWS,medium,DATADOG-20261109;S1-20261113;CISA-SIGMA-261455,2026-11-09
 154.64.252.77,ipv4,ARTEX (generic),ARTEX in AWS,medium,DATADOG-20261109;S1-20261113;CISA-SIGMA-261455,2026-11-09
 156.251.11.39,ipv4,ARTEX (generic),"ARTEX panel :8787, SMB toolkit",medium,S1-20261113,2026-11-13
-157.22.126.128,ipv4,ARTEX (generic),Recon against Azure AI workloads,medium,S1-20261113;MSFT-20261105;CISA-SIGMA-261455,2026-11-05
+157.22.126.128,ipv4,ARTEX (generic),Recon against Azure AI workloads,medium,S1-20261113;MSFT-20261105;CISA-SIGMA-261455;WIZ-20261123,2026-11-05
 169.128.55.214,ipv4,ARTEX (generic),ARTEX in AWS,medium,DATADOG-20261109;S1-20261113;CISA-SIGMA-261455,2026-11-09
 199.19.77.18,ipv4,ARTEX (generic),Tor exit node,medium,S1-20261113;MSFT-20261105;CISA-SIGMA-261455,2026-11-05
-199.19.77.84,ipv4,ARTEX (generic),Suspected ARTEX use,medium,S1-20261113;MSFT-20261105;CISA-SIGMA-261455,2026-11-05
+199.19.77.84,ipv4,ARTEX (generic),Suspected ARTEX use,medium,S1-20261113;MSFT-20261105;CISA-SIGMA-261455;WIZ-20261123,2026-11-05
 202.95.14.60,ipv4,ARTEX (generic),Open directory :18090,medium,S1-20261113,2026-11-13
 212.129.221.26,ipv4,ARTEX (generic),Open directory :8080,medium,S1-20261113;TALOS-RL-202611,2026-11-13
 23.248.226.250,ipv4,Unknown (South Korea financial campaign),"SentinelOne: jump server, open directory :18099, JNDI/LDAP :8001. Zscaler: work server (roles differ)",medium,S1-20261113;ZSCALER-20261021;CISA-SIGMA-261455,2026-10-21
@@ -177,7 +177,7 @@ api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers wit
 211.73.189.140,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 45.172.90.130,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 91.205.93.210,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
-149.255.35.138,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205;CISA-SIGMA-261455,2026-11-25
+149.255.35.138,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205;CISA-SIGMA-261455;WIZ-20261123,2026-11-23
 185.93.93.158,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 211.75.35.49,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 45.5.45.97,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
@@ -234,7 +234,7 @@ api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers wit
 220.133.207.128,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 80.250.56.25,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 80.253.237.154,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
-ARTEX-Assessment/1.0,user-agent,ARTEX (tool),Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself,high,ARTEX-SRC,
+ARTEX-Assessment/1.0,user-agent,ARTEX (tool),Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself,high,ARTEX-SRC;AWN-20261202,2026-12-02
 artex-update-check,user-agent,ARTEX (tool),ARTEX console update check to api.github.com,high,ARTEX-SRC;CISA-SIGMA-261455,2026-11-25
 X-Keenable-Title: ARTEX,http-header,ARTEX (tool),Outbound web-search request header to api.keenable.ai,high,ARTEX-SRC,
 ARTEX — Autonomous Penetration Testing Console,http-title,ARTEX (tool),Default console page title,high,ARTEX-SRC;DATADOG-20261109,2026-11-09
@@ -368,28 +368,29 @@ c5d1358ece7dff7834507a29f59fdc35a1a2afa3045ae8d754fb497f6f999296,sha256,ARTEX (g
 a49f43d0ae373cb35df2cb7a5542bc58234764dad15a628d28a5c67fc6834357,sha256,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 cb85a7206290dc1813e3203e044741054b26c7a7c557c7d9d6d91af20aeb232b,sha256,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 ce85d8369ccc1a85423f1f75d2f3afaa2fab759e580da37a6891af2f7392745e,sha256,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-085f53a1ce8c634ac7b0d63e42b56b15,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-0c501aca4fc29efe47f122ddc9c1af85,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-0eb259067e565221109a3ee988e1faa3,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-220a1465b2c5ee3ec86861ee17a91e2f,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-2d13374c14bcaaa99ab00f16cc18b300,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-326bb512422930f723e8434d219bea15,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-4fff3a0e67210deea726a3bd8c0b625f,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-5881f74d3bb167e48f6e61c8d9c220e7,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-5a38c92fcf2772f65517485f3a23810e,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-5d151bb4512fc48932a83d3bc24ea806,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-6593d2601f967566ae1efe521ec7b470,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-773dc8997a50425fb4146161d747c10f,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-78c3efc26c8db056933da58032361706,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-8858508e75ac58ce586631101be87973,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-912e8bb04a86f34c76d7d9bad8b67685,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-baddd4d75a6980e0df8d47333d9472c3,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-be4033d98dd65437516a94048adc8ac5,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-fec5d7eb6cf4ed6cfbcd2c588bb761af,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
+085f53a1ce8c634ac7b0d63e42b56b15,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+0c501aca4fc29efe47f122ddc9c1af85,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+0eb259067e565221109a3ee988e1faa3,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+220a1465b2c5ee3ec86861ee17a91e2f,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+2d13374c14bcaaa99ab00f16cc18b300,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+326bb512422930f723e8434d219bea15,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+4fff3a0e67210deea726a3bd8c0b625f,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+5881f74d3bb167e48f6e61c8d9c220e7,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+5a38c92fcf2772f65517485f3a23810e,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+5d151bb4512fc48932a83d3bc24ea806,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+6593d2601f967566ae1efe521ec7b470,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+773dc8997a50425fb4146161d747c10f,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+78c3efc26c8db056933da58032361706,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+8858508e75ac58ce586631101be87973,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+912e8bb04a86f34c76d7d9bad8b67685,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+baddd4d75a6980e0df8d47333d9472c3,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+be4033d98dd65437516a94048adc8ac5,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+fec5d7eb6cf4ed6cfbcd2c588bb761af,md5,ARTEX (generic),File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+artex-selfupdate,user-agent,ARTEX (generic),"ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs",high,AHNLAB-20261014,2026-10-14
 8211127a7bc385bc784822d22f69c426,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 e9a03f331f3d737a2dcf479a54b94fd7,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 97669d76529bc5efd4fa6506de13fb71,md5,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-134.122.137.132,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
+134.122.137.132,ipv4,ARTEX (generic),"ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab)",medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
 Notexist-xyz,s3-key,ARTEX (generic),Placeholder S3 object key probe,high,DATADOG-20261109;CISA-SIGMA-261455,2026-11-09
 artex-hqheizfk.invalid,domain,ARTEX (generic),Placeholder host in Cognito error artifact (never resolves; string match in logs),medium,DATADOG-20261109,2026-11-09
 zeofast.cn,domain,ARTEX (generic),Domain linked to ARTEX hosting (Zeofast Network),medium,DATADOG-20261109,2026-11-09
@@ -407,12 +408,12 @@ c5f96fe44bb95f24efe844a2c8f492501a28ccedf57c1fd488b707c0e2cc1eaa,favicon-sha256,
 90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907,favicon-sha256,ARTEX forks,ARTEX-titled variant favicon,high,RL-202611;CISA-SIGMA-261455,2026-11-25
 -1356779733,favicon-mmh3,AntiFox (ARTEX-family fork),AntiFox raw-PNG icon,high,RL-202611;CISA-SIGMA-261455,2026-11-25
 -397770841,favicon-mmh3,AntiFox (ARTEX-family fork),AntiFox raw-PNG icon,high,RL-202611;CISA-SIGMA-261455,2026-11-25
-Mozilla/5.0 (ARTEX),user-agent,ARTEX (generic),Seen with placeholder %ARTEX_PROBE_UNSET%,high,RL-202611,
-%ARTEX_PROBE_UNSET%,string,ARTEX (generic),Unset template placeholder leaked in requests,high,RL-202611,
-Mozilla/5.0 (spa-api-recon,user-agent,ARTEX (generic),"Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion",high,RL-202611;UNIT42-20261215,2026-12-15
+Mozilla/5.0 (ARTEX),user-agent,ARTEX (generic),Seen with placeholder %ARTEX_PROBE_UNSET%,high,RL-202611;AWN-20261202;PROOFPOINT-20261221,2026-12-02
+%ARTEX_PROBE_UNSET%,string,ARTEX (generic),Unset template placeholder leaked in requests,high,RL-202611;AWN-20261202,2026-12-02
+Mozilla/5.0 (spa-api-recon,user-agent,ARTEX (generic),"Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion",high,RL-202611;UNIT42-20261215;AWN-20261202,2026-12-02
 Mozilla/5.0 (artex-recon),user-agent,CL-CRI-1331 (Inception),ARTEX recon UA seen in a Com-affiliated extortion intrusion (not in ARTEX source; likely operator-set),high,UNIT42-20261215,2026-12-15
-47.79.4.33,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110,2026-11-10
-8.208.101.210,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110;CISA-SIGMA-261455,2026-11-10
+47.79.4.33,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110;ESENTIRE-20261201,2026-11-10
+8.208.101.210,ipv4,AntiFox (ARTEX-family fork),AntiFox-linked source infrastructure (Alibaba Cloud),medium,AWN-20261110;CISA-SIGMA-261455;WIZ-20261123,2026-11-10
 c370d03542ed2ec696f7337940b14652e98e9bab,banner-sha1,AntiFox (ARTEX-family fork),AntiFox web banner hash,high,AWN-20261110,2026-11-10
 pwn*.aspx,filename-pattern,AntiFox (ARTEX-family fork),"ASPX webshell in upload dir, created by w3wp.exe (also cfg*.txt, wc*.txt, el*.txt staging)",high,AWN-20261110,2026-11-10
 Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox infra (generic),low,AWN-20261110,2026-11-10
@@ -454,7 +455,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 206.187.193.83,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.55.252.181,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.18,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-1.14.104.208,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+1.14.104.208,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran PentAGI, Cobalt Strike (50050) and Adaptix C2 (4321)",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 91.224.92.111,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.18.37,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 83.229.120.132,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -482,7 +483,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 216.108.231.57,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.22,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.11,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
-104.207.150.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+104.207.150.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz)",medium,TALOS-RL-202611;CISA-SIGMA-261455;WIZ-20261123,2026-11-13
 156.234.27.42,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 152.89.170.150,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.139,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -599,7 +600,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 43.240.15.174,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.27.43,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 130.94.32.239,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-45.87.53.6,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+45.87.53.6,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 5.104.85.237,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 182.16.69.133,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.76.215.87,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -692,7 +693,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 156.234.22.23,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.45,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 92.255.57.6,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-134.122.163.240,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+134.122.163.240,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",medium,TALOS-RL-202611;CISA-SIGMA-261455;WIZ-20261123,2026-11-13
 166.0.27.228,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.31,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.38.175.203,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -708,7 +709,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 38.60.157.55,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 191.96.39.33,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.156,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-45.87.53.4,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+45.87.53.4,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 156.234.85.213,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.66,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 192.163.172.20,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -772,7 +773,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 189.24.105.234,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 91.224.92.21,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.76.188.217,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-101.42.4.91,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+101.42.4.91,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell (18080)",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 27.50.63.50,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.27.59,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.18.38,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -792,7 +793,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 152.89.170.71,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.13,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 185.139.214.156,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-181.41.194.136,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+181.41.194.136,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with HTA droppers and a MITM root CA key",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 156.234.22.25,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 206.187.213.145,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.36,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
@@ -816,7 +817,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 156.234.27.60,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.69,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.12.72.75,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-104.250.149.212,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+104.250.149.212,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 207.148.115.197,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 139.224.213.233,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.12.90.68,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1142,7 +1143,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 195.128.248.38,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 192.144.217.101,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 66.94.127.97,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-108.165.147.226,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+108.165.147.226,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with Linux beacons and reverse shells; also FRP and CyberStrikeAI",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 152.89.170.151,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 96.126.191.99,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 103.124.107.131,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1163,7 +1164,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 203.91.77.142,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 106.54.202.72,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 45.61.137.82,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-203.195.243.103,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+203.195.243.103,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with fscan and payloads, next to Vshell",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 168.93.199.230,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.25,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 45.11.57.79,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1237,7 +1238,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 103.48.132.14,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.246,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 103.48.132.10,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-104.250.149.211,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+104.250.149.211,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 156.234.15.42,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.96,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.12.72.73,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1376,7 +1377,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 192.236.151.249,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.62,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 64.83.11.129,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-154.12.86.207,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+154.12.86.207,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory exposing the operator's home folder",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 108.187.14.249,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.76.202.246,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 43.155.201.30,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1449,13 +1450,13 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 38.11.221.108,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.11.173.73,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 149.88.79.244,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-204.194.51.54,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+204.194.51.54,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab)",medium,TALOS-RL-202611;CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
 92.255.57.52,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 108.187.6.7,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 216.144.233.16,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 91.224.92.239,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 45.156.87.185,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-104.250.149.210,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+104.250.149.210,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 91.224.92.88,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.111,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 101.133.144.94,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1493,7 +1494,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 38.11.173.72,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.38.175.207,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 91.92.33.249,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-103.246.247.116,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+103.246.247.116,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;ESENTIRE-20261201,2026-11-13
 38.12.72.91,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 40.81.203.59,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.120,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
@@ -1504,7 +1505,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 103.122.245.218,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 156.234.15.51,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.27.54,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-15.235.160.67,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+15.235.160.67,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context",medium,TALOS-RL-202611;CISA-SIGMA-261455;NYDFS-20261121,2026-11-13
 103.12.149.48,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.125,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 47.82.104.81,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1556,7 +1557,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 38.76.206.179,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 142.4.37.42,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.38.175.216,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-45.87.53.3,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+45.87.53.3,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 92.255.57.63,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 170.9.6.105,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 199.91.220.63,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1605,7 +1606,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 45.32.220.58,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.237,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 192.255.175.231,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-192.210.193.156,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+192.210.193.156,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell and FRP",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 43.142.22.253,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.111,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.23,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
@@ -1694,7 +1695,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 141.147.154.224,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.85,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.11.173.118,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
-206.187.215.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+206.187.215.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 38.76.167.242,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.27.51,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 192.253.229.113,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1931,7 +1932,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 43.251.227.251,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 149.88.76.232,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 117.72.220.212,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-104.250.149.213,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+104.250.149.213,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 82.22.31.84,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 103.122.245.214,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 38.11.56.84,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -1976,7 +1977,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 130.94.34.185,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 152.89.170.74,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.14,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
-211.154.22.69,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+211.154.22.69,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context",medium,TALOS-RL-202611;NYDFS-20261121,2026-11-13
 140.143.236.166,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 154.219.114.77,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 103.122.245.210,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2116,7 +2117,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 121.127.254.25,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.38.166.113,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.173.89,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
-45.87.53.10,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+45.87.53.10,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 38.38.175.209,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 213.136.79.115,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.27.62,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2161,7 +2162,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 91.224.92.26,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.238,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 64.90.17.91,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-45.87.53.14,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+45.87.53.14,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 82.158.89.168,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 157.90.3.42,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.38.175.212,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2368,7 +2369,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 152.89.170.186,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 87.83.206.164,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 106.55.34.199,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-1.14.193.53,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+1.14.193.53,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell, NPS and Gophish",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 82.158.89.227,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 78.232.58.49,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 158.220.107.65,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2387,7 +2388,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 103.48.132.3,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 156.234.57.92,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 202.79.168.14,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-110.42.215.163,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+110.42.215.163,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a Windows lateral-movement kit (GodPotato, pass-the-hash, MSSQL UDF)",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 139.224.40.24,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 115.159.72.181,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 106.13.7.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2580,7 +2581,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 84.247.159.125,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 182.16.69.132,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 91.224.92.182,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-111.68.4.13,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CISA-SIGMA-261455,2026-11-13
+111.68.4.13,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a sudo exploit, heap dumps and brute-force scripts",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 140.238.214.81,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 192.144.162.109,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 91.224.92.100,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2644,7 +2645,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 162.14.65.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 51.158.154.152,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 124.81.137.137,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-156.238.235.191,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+156.238.235.191,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;GROUPIB-20261210,2026-11-13
 38.11.221.44,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 199.47.242.208,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 103.122.245.198,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
@@ -2721,7 +2722,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 144.172.68.197,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 92.255.57.78,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 115.120.198.165,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-102.220.162.119,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+102.220.162.119,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context",medium,TALOS-RL-202611;NYDFS-20261121,2026-11-13
 182.255.81.62,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.221.76,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 207.148.109.44,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -2986,6 +2987,43 @@ P2SowsbeforecontenttypevalueB,string,ARTEX (generic),Agent-generated probe name 
 8890/tcp,port,Unknown (South Korea financial campaign),ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only,low,ZSCALER-20261021,2026-10-21
 192.236.172.197,ipv4,ARTEX (generic),"ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse",low,CHECKPOINT-20261105,2026-11-05
 198.44.123.66,ipv4,ARTEX (generic),"ARTEX panel host in Check Point cluster 3 (synchronous 0.3.15-pro.* version bumps): hunt, not proof of misuse",low,CHECKPOINT-20261105,2026-11-05
+45.61.137.16,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated); also listed by eSentire (no further context)",medium,UNIT42-20261221;ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0),user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; artex-fp/1.0),user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+artex-security-test/1.0,user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+artex-ro-probe/1.0,user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+ARTEX-Nuclei-Fingerprint/1.0,user-agent,ARTEX (generic),User agent observed by eSentire,high,ESENTIRE-20261201,2026-12-01
+artex-ctrl-,user-agent,ARTEX (generic),User agent observed by eSentire (substring match),high,ESENTIRE-20261201,2026-12-01
+artex-pt-,user-agent,ARTEX (generic),User agent observed by eSentire (substring match),high,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; a-verify-i4786),user-agent,ARTEX (generic),User agent observed by eSentire; carries an intent number (i4786),medium,ESENTIRE-20261201,2026-12-01
+Mozilla/5.0 (compatible; pathscan/1.0),user-agent,ARTEX (generic),"User agent observed by eSentire; generic scanner name, hunt only",low,ESENTIRE-20261201,2026-12-01
+156.233.235.221,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX"" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+182.16.82.194,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX Console"" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+148.66.59.46,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX Console"" on 8787/tcp, seen 15 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+148.66.13.106,ipv4,CyberSuperMan (Group-IB),"Exposed ARTEX console, Basic-auth realm ""ARTEX Console"" on 8787/tcp, first recorded 28 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only",low,GROUPIB-20261210,2026-12-10
+23.132.132.30,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp",medium,GROUPIB-20261210,2026-12-10
+154.36.161.241,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp; also exposed a /leak exfiltration endpoint",medium,GROUPIB-20261210,2026-12-10
+23.132.132.70,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp, recorded 16 to 24 Nov 2026",medium,GROUPIB-20261210,2026-12-10
+186.244.247.196,ipv4,CyberSuperMan (Group-IB),"Operator console: rebranded ARTEX login page ""airsuperMAN"" on 19000/tcp, recorded 21 Nov 2026",medium,GROUPIB-20261210,2026-12-10
+airsuperMAN — 自主渗透测试控制台,http-title,CyberSuperMan (Group-IB),"Stock ARTEX console title with the brand changed, seen on 19000/tcp",high,GROUPIB-20261210,2026-12-10
+x-artex,http-header,ARTEX (generic),Custom response header matched by Proofpoint ET rules; may also be authorised testing,medium,PROOFPOINT-20261221,2026-12-21
+x-origin-served: artex,http-header,ARTEX (generic),Custom response header matched by Proofpoint ET rules; may also be authorised testing,medium,PROOFPOINT-20261221,2026-12-21
+x-marker: artex,http-header,ARTEX (generic),Custom response header matched by Proofpoint ET rules; may also be authorised testing,medium,PROOFPOINT-20261221,2026-12-21
+artex_gate,http-cookie,ARTEX (generic),"Cookie set by a server, matched by Proofpoint ET rules; may also be authorised testing",medium,PROOFPOINT-20261221,2026-12-21
+artexverify/,user-agent,ARTEX (generic),"User agent matched by Proofpoint ET rules (substring match, page gives it in lowercase)",high,PROOFPOINT-20261221,2026-12-21
+artex.lol,domain,ARTEX (generic),Domain and subdomains matched by Proofpoint ET DNS and TLS rules as ARTEX infrastructure; page does not say who runs it,medium,PROOFPOINT-20261221,2026-12-21
+ARTEX_PG_DSN,string,ARTEX (tool),"Environment variable the ARTEX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,ARTEX-SRC,
+ARTEX_JWT_KEY_DIR,string,ARTEX (tool),"Environment variable the ARTEX server reads (JWT and secret key directory); visible in process environment, compose files or shell history on an operator host",high,ARTEX-SRC,
+ARTEX_CONFIG,string,ARTEX (tool),"Environment variable the ARTEX server reads (config file path); visible in process environment, compose files or shell history on an operator host",high,ARTEX-SRC,
+49.77.53.44,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+49.77.53.45,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+49.77.53.54,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+58.213.79.138,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+101.33.238.141,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+114.132.157.121,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+144.24.21.191,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+183.206.17.252,ipv4,Unnamed (Unit 42 AI-decoy operation),"Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated)",medium,UNIT42-20261221,2026-12-21
+ARTEX_UA,string,ARTEX (generic),Variable name in ARTEX agent prompts sent to LLM backends (Unit 42). Look in Ollama or LLM gateway request logs,high,UNIT42-20261221,2026-12-21
 104.28.225.223,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-17 to 2026-10-19; Cloudflare AS13335 range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",low,AMZN-20261113;CISA-SIGMA-261455,2026-11-13
 31.22.91.156,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-14 to 2026-10-19",medium,AMZN-20261113;CISA-SIGMA-261455,2026-11-13
 150.136.38.110,ipv4,"Chinese-nexus groups (Amazon, moderate confidence)","ARTEX agent traffic to Amazon MadPot LLM-API decoys, Campaign 1 (AI API key and cloud credential theft), seen 2026-10-31",medium,AMZN-20261113;CISA-SIGMA-261455,2026-11-13
@@ -3037,72 +3075,93 @@ P2SowsbeforecontenttypevalueB,string,ARTEX (generic),Agent-generated probe name 
 203.190.1.60,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 240e:3b2:1959:e4b0:b282:e2ff:fe48:d1ca,ipv6,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 240e:3b2:195a:8b20:b282:e2ff:fe48:d1ca,ipv6,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-192.236.187.90,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-104.223.50.72,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-107.172.5.167,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-107.173.104.66,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-130.94.102.111,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-130.94.103.64,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-130.94.109.218,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-38.60.171.222,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.80.80,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.159,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.160,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.161,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.163,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.164,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.178,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-172.86.82.179,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-118.107.19.99,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-137.220.202.200,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-134.122.173.40,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-143.92.37.131,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-68.166.169.20,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-134.222.209.136,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-129.80.215.35,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-129.121.162.36,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-43.172.40.251,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-129.226.56.74,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-142.86.89.21,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-168.143.104.44,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-103.27.80.145,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-216.203.20.186,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-66.179.31.32,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-8.222.148.117,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-47.79.40.236,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-47.84.82.39,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-47.79.89.122,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-58.243.42.153,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-123.116.51.114,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-5.181.181.168,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-37.77.150.119,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-45.76.225.196,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-72.57.131.24,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-154.86.0.28,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-162.251.248.190,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-166.0.23.89,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-180.178.51.150,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-187.77.250.192,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-194.59.30.231,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-45.199.130.250,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-111.223.247.165,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-45.38.20.153,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-85.193.69.250,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-68.68.250.114,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-192.238.246.157,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-2.26.225.135,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-109.238.87.4,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-111.223.247.202,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-130.94.108.151,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-161.77.116.139,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-185.87.121.140,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-45.199.130.245,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-2.26.226.17,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-2.26.225.235,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-134.122.173.60,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-130.94.103.197,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-76.13.169.197,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-82.29.131.60,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
+192.236.187.90,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+104.223.50.72,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+107.172.5.167,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+107.173.104.66,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+130.94.102.111,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+130.94.103.64,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+130.94.109.218,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+38.60.171.222,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.80.80,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.159,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.160,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.161,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.163,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.164,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.178,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+172.86.82.179,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+118.107.19.99,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+137.220.202.200,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+134.122.173.40,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+143.92.37.131,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+68.166.169.20,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+134.222.209.136,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+129.80.215.35,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+129.121.162.36,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+43.172.40.251,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+129.226.56.74,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+142.86.89.21,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+168.143.104.44,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+103.27.80.145,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+216.203.20.186,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+66.179.31.32,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+8.222.148.117,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+47.79.40.236,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+47.84.82.39,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+47.79.89.122,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+58.243.42.153,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+123.116.51.114,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+5.181.181.168,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+37.77.150.119,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+45.76.225.196,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+72.57.131.24,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+154.86.0.28,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+162.251.248.190,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+166.0.23.89,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+180.178.51.150,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+187.77.250.192,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+194.59.30.231,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+45.199.130.250,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+111.223.247.165,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+45.38.20.153,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+85.193.69.250,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+82.29.53.185,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Hosteons, Late Oct-Nov 23 2026; framework not stated per IP (Wiz)",medium,WIZ-20261123,2026-11-23
+68.68.250.114,ipv4,Multiple unrelated operators (Wiz),"ARTEX operator host, Late Oct-Nov 1 2026 (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+192.238.246.157,ipv4,Multiple unrelated operators (Wiz),"ARTEX operator host, Late Oct-Nov 1 2026 (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+2.26.225.135,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+109.238.87.4,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); B2 Net Solutions, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+111.223.247.202,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); BGP Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+130.94.108.151,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+161.77.116.139,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); RingSquared, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+185.87.121.140,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); MDN Technology, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+45.199.130.245,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Zillion Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz). Listed in the NYDFS ARTEX alert, no per-value context",medium,CISA-SIGMA-261455;WIZ-20261123;NYDFS-20261121,2026-11-21
+2.26.226.17,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+2.26.225.235,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+134.122.173.60,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); CTG Server, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+130.94.103.197,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+76.13.169.197,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hostinger, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+82.29.131.60,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hosteons, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+130.94.35.151,ipv4,Multiple unrelated operators (Wiz),"Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz)",low,WIZ-20261123,2026-11-23
+13.206.0.162,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+185.218.86.26,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+185.218.86.27,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+91.224.92.49,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+45.95.42.53,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+93.123.109.117,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+43.228.157.90,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+43.173.160.193,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+108.61.192.36,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+104.207.73.202,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+45.148.10.95,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+104.28.204.176,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",low,NYDFS-20261121,2026-11-21
+104.28.204.178,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",low,NYDFS-20261121,2026-11-21
+104.28.204.180,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",low,NYDFS-20261121,2026-11-21
+104.28.204.181,ipv4,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block",low,NYDFS-20261121,2026-11-21
+2a09:bac1:76c0:118::4fa:67,ipv6,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range, likely shared egress such as WARP: hunt only, don't block",low,NYDFS-20261121,2026-11-21
+45.138.12.0/24,ipv4-cidr,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; whole /24, so not in the blocklists: hunt first",medium,NYDFS-20261121,2026-11-21
+roomsranked.com,domain,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
+euploading.com,domain,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
 185.209.178.153,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 56.10.188.158,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 74.82.199.230,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
@@ -3133,8 +3192,43 @@ art18-,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-val
 Autumn-27/artex,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 artex-selfupdate,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 /cmd/artex,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-pivot_relay.ps1,filename,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-extract_hprof.py,filename,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
+pivot_relay.ps1,filename,ARTEX (generic),From an open attack directory on an ARTEX host: relays external connections to internal RDP,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+extract_hprof.py,filename,ARTEX (generic),From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials,medium,CISA-SIGMA-261455;AHNLAB-20261014,2026-10-14
+LocaleMgr.exe,filename,ARTEX (generic),"From an open attack directory on an ARTEX host: has command execution, file handling and tunnelling strings",medium,AHNLAB-20261014,2026-10-14
+artex-sni-scan,user-agent,ARTEX (generic),SNI scanning client,high,AWN-20261202,2026-12-02
+PterodactylScan/2.0,user-agent,ARTEX (generic),Custom scanner UA seen in ARTEX activity,medium,AWN-20261202,2026-12-02
+c211-readonly-fp,user-agent,ARTEX (generic),Task-specific fingerprinting marker from ARTEX activity,medium,AWN-20261202,2026-12-02
+c211-gitprobe/1.0,user-agent,ARTEX (generic),Git exposure probe from ARTEX activity,medium,AWN-20261202,2026-12-02
+c211-sweep,user-agent,ARTEX (generic),Recon sweep marker from ARTEX activity,medium,AWN-20261202,2026-12-02
+EdgeFinger/1.0,user-agent,ARTEX (generic),Service inventory client seen in ARTEX activity,medium,AWN-20261202,2026-12-02
+HTTPS-Evidence-Collector/1.0,user-agent,ARTEX (generic),Evidence collection client seen in ARTEX activity,medium,AWN-20261202,2026-12-02
+origin-probe-80/2.0,user-agent,ARTEX (generic),Origin-server probe seen in ARTEX activity,medium,AWN-20261202,2026-12-02
+cloud-bucket-osint/1.0,user-agent,ARTEX (generic),Cloud storage recon client seen in ARTEX activity (213.199.49.235),medium,AWN-20261202,2026-12-02
+admin-probe/1.0,user-agent,ARTEX (generic),"Admin surface probe seen in ARTEX activity; generic name, hunt only",low,AWN-20261202,2026-12-02
+nginx-ssl early hints,user-agent,ARTEX (generic),"UA from an ARTEX server-capability test; generic words, hunt only",low,AWN-20261202,2026-12-02
+45.148.10.183,ipv4,ARTEX (generic),"Highest-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",medium,AWN-20261202,2026-12-02
+2.57.122.207,ipv4,ARTEX (generic),"High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",medium,AWN-20261202,2026-12-02
+154.12.32.118,ipv4,ARTEX (generic),"High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",medium,AWN-20261202,2026-12-02
+80.82.65.22,ipv4,ARTEX (generic),"High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026",medium,AWN-20261202,2026-12-02
+213.199.49.235,ipv4,ARTEX (generic),Cloud bucket scanning with the cloud-bucket-osint/1.0 UA,medium,AWN-20261202,2026-12-02
+artex_p2.aspx,filename,ARTEX (generic),ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers,high,AWN-20261202,2026-12-02
+artex_sh.aspx,filename,ARTEX (generic),ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers,high,AWN-20261202,2026-12-02
+artex_t.aspx,filename,ARTEX (generic),ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers,high,AWN-20261202,2026-12-02
+%TEMP%\artex_*.b64,filename-pattern,ARTEX (generic),Temporary Base64 command output written during database and privilege discovery,high,AWN-20261202,2026-12-02
+dnslog.cn,domain-dualuse,ARTEX (generic),Public out-of-band DNS service; callbacks on its subdomains embedded in ARTEX user agents,low,AWN-20261202,2026-12-02
+oast.online,domain-dualuse,ARTEX (generic),Public interactsh callback domain seen during command execution; only useful with the process and command pattern,low,AWN-20261202,2026-12-02
+43.166.214.43,ipv4,AntiFox operator (Arctic Wolf),"AntiFox panel on 80/tcp (Tencent, AS132203); source of the Microsoft 365 sign-ins, MFA enrolment and SharePoint collection",medium,AWN-20261203,2026-12-03
+d9db5009-4f54-4db7-8b18-03a17d07a2fa,entra-app-id,AntiFox operator (Arctic Wolf),"PnP PowerShell public client, used as the compromised user to reach SharePoint; legitimate app, review its use",low,AWN-20261203,2026-12-03
+python-requests/2.33.0,user-agent,ARTEX (generic),"Generic tool UA, only meaningful with burst behaviour",low,AWN-20261203,2026-12-03
+i###probe.aspx,filename-pattern,AntiFox operator (Arctic Wolf),"SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",low,AWN-20261203,2026-12-03
+i###_probe.txt,filename-pattern,AntiFox operator (Arctic Wolf),"SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",low,AWN-20261203,2026-12-03
+i###plain.aspx,filename-pattern,AntiFox operator (Arctic Wolf),"SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",low,AWN-20261203,2026-12-03
+i###page.aspx,filename-pattern,AntiFox operator (Arctic Wolf),"SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour",low,AWN-20261203,2026-12-03
+82.47.0.124,ipv4,"Unattributed (vendor credential abuse, Arctic Wolf)",RedSwitches VPS signing in with stolen vendor service principals and AWS keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one,low,AWN-20261216,2026-12-16
+84.75.40.31,ipv4,"Unattributed (vendor credential abuse, Arctic Wolf)",RedSwitches VPS signing in with stolen vendor service principals. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one,low,AWN-20261216,2026-12-16
+32.197.127.15,ipv4,"Unattributed (vendor credential abuse, Arctic Wolf)",AWS EC2 IP making API calls with stolen vendor keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one,low,AWN-20261216,2026-12-16
+ARTEX v2 · Agent Security Workbench,http-title,ARTEX (generic),Renamed ARTEX console title,medium,CENSYS-20261105,2026-11-05
+ARTEX MX,http-title,ARTEX (generic),Renamed ARTEX console title (104.250.149.210 to .213),medium,CENSYS-20261105,2026-11-05
 proxypool_enum.py,filename,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 3aC1db3gGU08O4UHbAt4J,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 f585e980a16e52b8da2d2328dc5688cb0a1dc5cd,string,ARTEX (generic),40-hex value listed in CISA ARTEX Sigma rule 261455; CISA does not say what it hashes,low,CISA-SIGMA-261455,2026-11-25
@@ -3214,3 +3308,60 @@ authorized-pentest,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455
 authorized-security-research,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 artex-exec-drop,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 mail.tm,domain-dualuse,O-UNC-103 (Okta),Disposable email service used to register fraudulent test accounts; legit service,low,OKTA-20261217,2026-12-17
+144.172.94.243,ipv4,Storm-0940 (suspected),Broad failed login spray from the same provider range as the ConnectWise campaign; Huntress does not tie it to the app sign-ins,low,HUNTRESS-20261016,2026-10-16
+b78f6a77-d4e5-46fb-87e5-d1648bd02519,entra-app-id,Storm-0940,"ConnectWise Cloud Management - Exchange Online app, abused; review, do not blindly block (legit vendor app)",medium,HUNTRESS-20261016,2026-10-16
+b2b55f5b-7758-4719-8d8f-88ae172e6bdb,entra-app-id,Storm-0940,"ConnectWise Cloud Management - SharePoint Online app, abused; review, do not blindly block (legit vendor app)",medium,HUNTRESS-20261016,2026-10-16
+2399d300-6fca-4e6a-a686-399fefe75b83,entra-app-id,Storm-0940,"ConnectWise Cloud Management app, listed to check (abuse not stated); review, do not blindly block (legit vendor app)",low,HUNTRESS-20261016,2026-10-16
+412dcf96-176d-4b3a-a1b0-4981ad66971e,entra-app-id,Storm-0940,"ConnectWise Cloud Management - Partner Center app, listed to check (abuse not stated); review, do not blindly block (legit vendor app)",low,HUNTRESS-20261016,2026-10-16
+179.43.140.215,ipv4,"Unattributed (NemesIIS, ARTEX panel)",ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two,high,ESENTIRE-20261210,2026-12-10
+179.43.175.22,ipv4,"Unattributed (NemesIIS, ARTEX panel)",FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS,high,ESENTIRE-20261210,2026-12-10
+179.43.175.22.nip.io,domain,"Unattributed (NemesIIS, ARTEX panel)",Hostname the PowerShell stager used on 443 to fetch the FleetAgent kit,high,ESENTIRE-20261210,2026-12-10
+958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e,sha256,"Unattributed (NemesIIS, ARTEX panel)","winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited",high,ESENTIRE-20261210,2026-12-10
+64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb,sha256,"Unattributed (NemesIIS, ARTEX panel)","Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS",high,ESENTIRE-20261210,2026-12-10
+artex-panel,x509-cn,"Unattributed (NemesIIS, ARTEX panel)",Self-signed TLS certificate CN on the ARTEX panel (issued 2 Dec 2026),high,ESENTIRE-20261210,2026-12-10
+ARTEX-P5,string,"Unattributed (NemesIIS, ARTEX panel)",Status marker in the PowerShell stager output,high,ESENTIRE-20261210,2026-12-10
+C:\ProgramData\winsvc.exe,path,"Unattributed (NemesIIS, ARTEX panel)","FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog",medium,ESENTIRE-20261210,2026-12-10
+WinWatchdog,scheduled-task,"Unattributed (NemesIIS, ARTEX panel)",Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes,medium,ESENTIRE-20261210,2026-12-10
+43.167.124.136,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.157.134.62,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+187.77.97.20,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+93.123.109.163,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+162.62.117.222,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+142.86.8.121,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.172.51.187,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.131.63.93,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+43.166.17.172,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+140.150.227.186,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+186.240.202.69,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+185.177.72.50,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+2.29.159.16,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+154.198.52.12,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+192.163.172.90,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+45.204.71.168,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+64.83.41.91,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+64.83.42.68,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+45.204.71.197,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+207.57.190.183,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+207.57.190.202,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+34.61.246.29,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.216.61.173,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.102.33,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.85.229,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.250.178.17,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.216.16.224,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.100.41,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.38.84,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.215.36.79,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.253.150.248,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.236.141.169,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.211.189.226,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.211.51.136,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.81.152,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.208.23.225,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.215.61.200,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.250.125.197,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.250.213.142,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.88.19,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.82.2.163,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+47.79.122.157,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
+8.219.175.149,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01

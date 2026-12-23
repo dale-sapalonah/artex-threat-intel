@@ -359,6 +359,48 @@ SigninLogs
 | order by First asc
 // Also search web and IdP logs for the literal values zz_no_such_user_9f3a, zzq.nonexistent9x7, precheck.not-a-user@example.invalid, /zzzrandom12345, nonexistent-i3185, zz-no-such-key-1a2b3c.html (SPL H30 does this across all indexes).
 
+// ===== K40 (Sentinel): SharePoint search burst for secrets or payment terms (Arctic Wolf 3 Dec: AntiFox ran 1,000+ searches in under an hour, peak 129 a minute) =====
+// Needs SharePoint search auditing (SearchQueryPerformed). Tune the threshold to your busiest human searchers; eDiscovery and migration tools can match.
+let Terms = dynamic(["password","secret","api key","access key","private key","connection string","client secret","key vault","ssh-rsa","token","credential","database.windows.net","routing number","account number","SWIFT","ACH","settlement"]);
+OfficeActivity
+| where TimeGenerated > datetime(2026-10-01)
+| where Operation in~ ("SearchQueryPerformed", "SearchQueryInitiatedSharePoint")
+| extend Raw = tostring(pack_all())
+| extend Sensitive = Raw has_any (Terms), Scripted = UserAgent has_any ("python-requests", "Python-urllib", "curl/")
+| summarize Searches = count(), SensitiveSearches = countif(Sensitive), ScriptedSearches = countif(Scripted), Agents = make_set(UserAgent, 5) by UserId, ClientIP, bin(TimeGenerated, 5m)
+| where Searches >= 100 or (SensitiveSearches >= 10 and ScriptedSearches > 0)
+| order by Searches desc
+
+// ===== K41 (Sentinel): sign-in, new MFA method and device registration from one IP within 30 minutes (Arctic Wolf 3 Dec, AntiFox) =====
+// AntiFox registered an Authenticator app about 3 minutes after its first successful sign-in, then registered a device seconds after a join was blocked.
+// Real onboarding looks the same: weight hosting-provider ASNs, IPs new to the user, and failed sign-ins just before.
+let Changes = AuditLogs
+  | where TimeGenerated > datetime(2026-10-01)
+  | where OperationName in ("User registered security info", "Register device", "Add registered owner to device", "Add device")
+  | extend Upn = tolower(tostring(InitiatedBy.user.userPrincipalName)), Ip = tostring(InitiatedBy.user.ipAddress)
+  | where isnotempty(Upn) and isnotempty(Ip)
+  | project ChangeTime = TimeGenerated, OperationName, Upn, Ip;
+SigninLogs
+| where TimeGenerated > datetime(2026-10-01)
+| extend Upn = tolower(UserPrincipalName), Ok = ResultType == "0"
+| summarize Failures = countif(not(Ok)), FirstSuccess = minif(TimeGenerated, Ok) by Upn, IPAddress, Asn = AutonomousSystemNumber, Day = bin(TimeGenerated, 1d)
+| where isnotnull(FirstSuccess) and Failures > 0
+| join kind=inner Changes on Upn, $left.IPAddress == $right.Ip
+| where ChangeTime between (FirstSuccess .. FirstSuccess + 30m)
+| summarize Operations = make_set(OperationName), FirstChange = min(ChangeTime) by Upn, IPAddress, Asn, Failures, FirstSuccess
+| extend MinutesToChange = datetime_diff("second", FirstChange, FirstSuccess) / 60.0
+| order by array_length(Operations) desc, MinutesToChange asc
+
+// ===== K42 (Defender XDR): ARTEX-prefixed ASPX files, artex_*.b64 output and ARTEX_PROBE_UNSET (Arctic Wolf 2 Dec) =====
+union isfuzzy=true
+  (DeviceFileEvents | where Timestamp > datetime(2026-08-01)
+   | where FileName matches regex @"(?i)^artex_.*\.(aspx|b64)$"
+   | project Timestamp, DeviceName, Kind = "file", Detail = FolderPath, Initiator = InitiatingProcessFileName, Cmd = InitiatingProcessCommandLine),
+  (DeviceProcessEvents | where Timestamp > datetime(2026-08-01)
+   | where ProcessCommandLine contains "ARTEX_PROBE_UNSET" or ProcessCommandLine matches regex @"(?i)\bartex_\w+\.(aspx|b64)"
+   | project Timestamp, DeviceName, Kind = "process", Detail = ProcessCommandLine, Initiator = InitiatingProcessFileName, Cmd = InitiatingProcessCommandLine)
+| order by Timestamp asc
+
 // ===== K33 (Defender XDR): w3wp.exe children hunting secrets and identity endpoints (Microsoft 11 Dec, NemesIIS Servers A, B and D) =====
 // After NemesIIS entry ARTEX searched config for machineKey, Vault references, tokens and connection strings, probed the local Azure Arc identity endpoint, fetched PrintSpoofer/GodPotato and tried IPC$/NETLOGON/SYSVOL. Patch status does not matter: run this on patched servers too.
 DeviceProcessEvents
@@ -412,3 +454,31 @@ union
       | extend Signal="intent-ID file name", Detail=FolderPath)
 | project Timestamp, DeviceName, Signal, Detail, InitiatingProcessFileName, InitiatingProcessCommandLine
 | order by Timestamp asc
+
+// ===== K43 (Defender XDR): FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) =====
+// Panel 179.43.140.215 went from first connection to scheduled-task persistence in about four minutes. A clean IP match does not clear a host: check the files and task too.
+let since = datetime(2026-12-01);
+let Ips = dynamic(["179.43.140.215","179.43.175.22"]);
+let Hashes = dynamic(["958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e","64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb"]);
+union isfuzzy=true
+  (DeviceNetworkEvents | where Timestamp > since and (RemoteIP in (Ips) or RemoteUrl has "179.43.175.22") | extend Signal="ARTEX panel or C2 address", Detail=strcat(RemoteIP, " ", RemoteUrl)),
+  (DeviceFileEvents | where Timestamp > since and (SHA256 in (Hashes) or FolderPath =~ @"C:\ProgramData\winsvc.exe" or (FileName =~ "winmm.dll" and FolderPath has @"\Windows\Temp\")) | extend Signal="FleetAgent kit file", Detail=strcat(FolderPath, " ", SHA256)),
+  (DeviceImageLoadEvents | where Timestamp > since and FileName =~ "winmm.dll" and InitiatingProcessFileName =~ "zoom.exe" and FolderPath has @"\Windows\Temp\" | extend Signal="WINMM.dll side-load", Detail=FolderPath),
+  (DeviceProcessEvents | where Timestamp > since and (ProcessCommandLine has_any ("WinWatchdog","ARTEX-P5") or FolderPath =~ @"C:\ProgramData\winsvc.exe") | extend Signal="Persistence or stager marker", Detail=ProcessCommandLine)
+| summarize First=min(Timestamp), Last=max(Timestamp), Signals=make_set(Signal), Details=make_set(Detail, 20) by DeviceName
+| order by First asc
+
+// ===== K44 (Sentinel): service principal adds itself to a directory role (Huntress 16 Oct 2026, ConnectWise apps / Storm-0940) =====
+// Huntress saw ConnectWise Cloud Management apps give themselves Global Administrator (one tenant) and mostly Exchange Administrator (about 50 tenants).
+// The Exchange Administrator changes may be the vendor's own automation (user agent kiota-dotnet), so confirm with the vendor before you call it an intrusion.
+AuditLogs
+| where TimeGenerated > datetime(2026-10-01)
+| where OperationName in ("Add member to role", "Add eligible member to role") and Result =~ "success"
+| extend ActorSp = tostring(InitiatedBy.app.servicePrincipalId), ActorApp = tostring(InitiatedBy.app.displayName)
+| where isnotempty(ActorSp)
+| mv-expand Target = TargetResources
+| where tostring(Target.id) =~ ActorSp
+| mv-expand Prop = Target.modifiedProperties
+| where tostring(Prop.displayName) == "Role.DisplayName"
+| project TimeGenerated, ActorApp, ActorSp, Role = trim('"', tostring(Prop.newValue)), CorrelationId
+| order by TimeGenerated asc

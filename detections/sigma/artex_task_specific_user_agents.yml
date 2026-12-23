@@ -1,0 +1,29 @@
+title: ARTEX Task-Specific Scanner User-Agents (Arctic Wolf)
+id: c0b7a1de-52a4-4a0d-9d0e-6f3f1c0c7a21
+status: experimental
+description: Detects user agents that ARTEX agents made up for individual scanning tasks, as listed by Arctic Wolf Labs for 23 Oct to 24 Nov 2026. Agents invent new names per task, so a miss proves nothing. The prefixes artex- and (spa-api-recon are covered by artex_user_agent.yml.
+references:
+    - https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+author: artex-threat-intel community
+date: 2026-12-22
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|contains:
+            - 'PterodactylScan/'
+            - 'c211-readonly-fp'
+            - 'c211-gitprobe/'
+            - 'c211-sweep'
+            - 'EdgeFinger/'
+            - 'HTTPS-Evidence-Collector/'
+            - 'origin-probe-80/'
+            - 'cloud-bucket-osint/'
+    condition: selection
+falsepositives:
+    - Authorised penetration tests using ARTEX
+level: medium

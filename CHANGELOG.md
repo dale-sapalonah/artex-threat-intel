@@ -4,6 +4,33 @@
 - CISA's ARTEX Sigma rule 261455 (`CISA-SIGMA-261455`, tier 1) also lists six values that the other two updates added from other sources: Zscaler's work servers `23.248.226.251` to `.254`, its SOCKS proxy `161.8.161.140`, and the AWS user agent `artex/1.0` (CISA writes `ArtEx/1.0`). CISA is now a source on those rows, checked in the rule on its `develop` branch. `artex/1.0` first_seen moves from 2026-12-18 to 2026-11-25, the rule's date.
 - No new indicators. Counts unchanged.
 
+## 2026-12-23: eSentire ties an ARTEX panel to a NemesIIS backdoor kit, Proofpoint's free rules, Huntress and Group-IB
+- **5 new tier 2 sources**, each read at the original. New this week: [Proofpoint, 21 Dec](https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community). Missed by earlier sweeps: eSentire ([NemesIIS, 10 Dec](https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity) and [ARTEX advisory, 1 Dec](https://www.esentire.com/security-advisories/increase-in-artex-and-other-autonomous-penetration-testing-framework-usage)), [Group-IB, 10 Dec](https://www.group-ib.com/blog/cybersuperman-ai-agent/), [Huntress, 16 Oct](https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access).
+- **eSentire, NemesIIS:** an ARTEX panel tried 27 servers at 15 customers in about four hours and dropped FleetAgent V8 at two. 9 indicators: panel and C2 IPs, a `nip.io` host, 2 SHA-256, the `artex-panel` certificate name, `ARTEX-P5` (all high), and the `winsvc.exe` path and `WinWatchdog` task (medium). Its other NemesIIS payloads are not tied to ARTEX and were left out.
+- **eSentire, advisory:** 43 new IPs from its own research (low, hunt only, because the page covers several frameworks and gives no context), 45.61.137.16 (medium) and 9 user agents (7 high, 1 medium, 1 low). The table's rows credited to other vendors were not imported from here.
+- **Group-IB:** four rebranded `airsuperMAN` ARTEX consoles (medium), their page title (high) and four exposed ARTEX consoles (low). The intrusion in that post ran on CyberStrikeAI, so its other indicators were left out.
+- **Proofpoint:** three response headers, the `artex_gate` cookie and `artex.lol` (medium), and the `artexverify/` user agent (high).
+- **Huntress:** four more ConnectWise app IDs (two abused, medium; two to check, low) and 144.172.94.243 (low). Huntress added to 8 existing rows, so their first_seen moves to 2026-10-16.
+- **ARTEX source code (tier 3):** environment variables `ARTEX_PG_DSN`, `ARTEX_JWT_KEY_DIR` and `ARTEX_CONFIG` (high), checked in the source at the pinned commit.
+- **Detections:** Sigma `fleetagent_winwatchdog_persistence` and `zoom_winmm_sideload_from_temp`; Suricata 9926031 to 9926036; KQL K43 (FleetAgent kit) and K44 (service principal gives itself a role); SPL H33; S1 S20. The skipped IDs belong to open PRs 12, 13 and 15.
+- **Fixed:** Suricata 9926023 could never match (`within` shorter than its text). Same fix as PR 15. All 21 rules load in Suricata 7.0.3.
+- **Build script:** new indicator types are listed in `IOCS.md` instead of being dropped (same line as PR 13 and 15).
+- ARTEX source checked at `1a42d61` (22 Dec): still v0.7.2, no release that changes default artifacts. No news of Mizan Chain Part 3 turned up in search; its two home pages could not be opened directly.
+- **Not imported:** the Ivanti cloud ITSM incident (press says Ivanti names ARTEX, but the Ivanti advisory and Microsoft post could not be opened; see the overview's gaps). Fortinet (22 Dec) repeats markers "reported" elsewhere. Binary Defense's string analysis (smaller vendor) was used only as a lead. CISA Sigma rule 261475 (NemesIIS) lists the same FleetAgent hashes and C2 but does not name ARTEX. Hunt.io and posts on X are leads only.
+- Counts: 2,933 indicators, 308 high/medium (was 2,848 and 274).
+
+## 2026-12-22 (daily update): Unit 42 reads ARTEX agent prompts, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys indicators
+- **9 new sources.** Tier 1: NYDFS industry letter (21 Nov). Tier 2: Unit 42 brief (21 Dec), Microsoft Perception post (21 Dec, no IOCs), Arctic Wolf (2, 3 and 16 Dec), Wiz (23 Nov), Censys (5 Nov), AhnLab ASEC (14 Oct). The older ones were missed by earlier sweeps because web search didn't surface them. Each was read at the original.
+- **154 new indicators:** 68 from Wiz, 23 AhnLab, 22 Arctic Wolf 2 Dec, 19 NYDFS, 10 Unit 42, 7 Arctic Wolf 3 Dec (AntiFox), 3 Arctic Wolf 16 Dec, 2 Censys console titles. 39 existing rows gained a source. Five IPs moved from low to medium on new vendor or regulator evidence (Wiz: 134.122.163.240, 104.207.150.173; NYDFS: 15.235.160.67, 211.154.22.69, 102.220.162.119) and one on AhnLab's (204.194.51.54).
+- **Confidence calls:** Wiz IPs used with stolen credentials are medium, its 14 "may be a failed attempt" IPs are low (one, 45.199.130.245, is medium because NYDFS lists it too). NYDFS's Cloudflare addresses are low, and its /24 is kept out of the blocklists. The three Arctic Wolf 16 Dec IPs are low because the ARTEX link is indirect.
+- **Detections:** Sigma `artex_task_specific_user_agents` and `artex_prefixed_aspx_and_b64_output`; Suricata 9926029 and 9926030 (agent prompts reaching an exposed LLM server); KQL K40 (SharePoint search burst), K41 (sign-in, MFA method and device from one IP), K42; SPL H31, H32; S1 S19. IDs K36 to K39, H27 to H30, S17, S18 and 9926024 to 9926028 are used by open PRs 12 and 13.
+- **Fixed:** Suricata rule 9926023 (ARTEX console page title) had a `within` value shorter than its match text, so Suricata 7 rejected it and it could never fire. All 17 rules now load in Suricata 7.0.3.
+- **Mizan Chain Part 2** (21 Dec, community lab) summarised in `community/mizan-chain-lab.md`. Part 3 is not out.
+- **Build script:** supports `ipv6` and `ipv4-cidr`, lists new types instead of dropping them, and now stops on duplicate indicators.
+- ARTEX source checked at `202f4a3` (22 Dec): still v0.7.2, no release that changes default artifacts.
+- Not imported: Arctic Wolf's PentAGI, CAIRN and CyberStrikeAI indicators and its residential proxy IPs (not ARTEX or shared), AhnLab's generic `ws.sh` and `P.class`, SharePoint search words, and Darktrace's 18 Nov cases (ARTEX only suspected).
+- Counts: 3,002 indicators, 403 high/medium (was 2,848 and 274).
+
 ## 2026-12-22: Microsoft DART containment guidance, and a source sweep (Okta, Amazon, AWS, Dutch NCSC, SpyCloud, GMO)
 - **Microsoft DART (14 Dec 2026)** added as tier 2 source `MSFT-DART-20261214`. It names ARTEX, AntiFox, Hexstrike and CAIRN as abused frameworks, reports a China state-aligned actor using an agentic framework against hundreds of organisations, and several cases reaching privileged access in under three hours. No IOCs or KQL.
 - **Hardening guide:** new "Containment and recovery in Entra and Azure" section summarising DART's steps: disable and deactivate a compromised app, rotate its secrets, keep it off for 90 minutes so issued tokens expire, block attacker Named Locations and risky workload identities, emergency Conditional Access set, what to review, and how to reconnect. The IR playbook's service principal row now points to it.
@@ -13,6 +40,11 @@
 - Overview: two new actor rows (Amazon's Chinese-nexus groups, Okta's O-UNC-103), Dutch NCSC and GMO bullets, SpyCloud exposure note, AWS WAF coverage note, gaps updated.
 - Not imported: Okta's gated customer IOCs and the ASNs it mentions (no IPs given), Microsoft Perception's IP and UA counts (values not published, product post), SpyCloud's `msedge.dll` and `artex` SSH user (too generic without more context), Sophos's lab experiment "Two days to domain admin" (lab, undated), and press or small-vendor items found during the sweep. Nothing newer than 17 Dec from government sources turned up.
 - Counts: 2,848 indicators, 274 high/medium (was 2,836 and 267).
+
+## 2026-12-22: Seven community Sentinel and Defender XDR rules
+- **7 KQL rules** copied unchanged from `noodlemctwoodle/artex-beta-detections` @ `4eb619f` (Apache-2.0, tier 4) into [`hunting/kql/upstream-artex-beta-detections/`](hunting/kql/upstream-artex-beta-detections/): agent-driven web attack scoring, three web traps, managed identity token theft and reuse, and lateral movement from an IIS web shell. Queries were syntax-checked, not run on data.
+- Community catalogue: this project is the renamed `harbourlight-artex-lab` listed on 19 Dec as having no licence. The row now has the new name, licence and content.
+- No new indicators. Counts unchanged.
 
 ## 2026-12-22: Microsoft names Hounded, a rebranded ARTEX
 - New tier-2 source `MSFT-20261221` ([Microsoft Security Research, 21 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)). An operator replaced a CyberStrikeAI console with **Hounded**, a modified, rebranded ARTEX, on the same infrastructure. Microsoft says this does not link it to other ARTEX operations.

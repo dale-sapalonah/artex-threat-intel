@@ -1,0 +1,25 @@
+title: Zoom Side-Loading WINMM.dll From a Temp Folder
+id: d5cb3547-7553-4a83-b5b3-c903e136d994
+status: experimental
+description: |
+    A genuine zoom.exe loading WINMM.dll from under C:\Windows\Temp instead of System32. eSentire saw this kit
+    (C:\Windows\Temp\W944795313\zoom.exe with a malicious WINMM.dll) after an ARTEX panel exploited NemesIIS.
+references:
+    - https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity
+author: artex-threat-intel community
+date: 2026-12-23
+tags:
+    - attack.defense-evasion
+    - attack.t1574.002
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\zoom.exe'
+        ImageLoaded|contains: '\Windows\Temp\'
+        ImageLoaded|endswith: '\winmm.dll'
+    condition: selection
+falsepositives:
+    - None expected. Zoom loads winmm.dll from System32 or SysWOW64
+level: high

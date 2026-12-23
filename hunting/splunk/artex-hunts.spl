@@ -196,6 +196,21 @@ index=* sourcetype IN ("access_combined","iis","ms:iis:auto","nginx:plus:kv","aw
 | where reqs>=50 AND pauses>=5 AND fast/reqs>=0.6
 | sort - pauses
 
+``` ===== H31: Is your exposed LLM server working for ARTEX? Agent prompts in Ollama or LLM gateway logs (Unit 42 21 Dec) ===== ```
+``` ARTEX operators add other people's open LLM servers to their backend pool. They list the models, send a fixed health check, then real agent prompts. Needs request-body logging on the LLM server, gateway or reverse proxy. "ARTEX_UA" is the strong signal; the health checks alone are weak. ```
+index=* earliest="10/01/2026:00:00:00" ("ARTEX_UA" OR "Reply with exactly: OK" OR "Reply with exactly the word: PONG")
+| eval signal=case(like(_raw,"%ARTEX_UA%"),"ARTEX agent prompt", true(),"backend health check")
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
+| stats count min(_time) as first max(_time) as last values(signal) as signals by src host sourcetype
+| convert ctime(first) ctime(last)
+| sort - signals
+
+``` ===== H32: ARTEX task-specific scanner user agents and ARTEX-prefixed files (Arctic Wolf 2 Dec) ===== ```
+index=* earliest="08/01/2026:00:00:00" ("artex-sni-scan" OR "PterodactylScan/" OR "c211-readonly-fp" OR "c211-gitprobe" OR "c211-sweep" OR "EdgeFinger/" OR "HTTPS-Evidence-Collector/" OR "origin-probe-80/" OR "cloud-bucket-osint/" OR "ARTEX_PROBE_UNSET" OR "artex_p2.aspx" OR "artex_sh.aspx" OR "artex_t.aspx" OR "artex_*.b64")
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
+| stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes by src host
+| convert ctime(first) ctime(last)
+
 ``` ===== H24: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) ===== ```
 index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 earliest=-30d
   (ParentImage="*\\w3wp.exe" OR CommandLine="*echo artex-*")
@@ -244,4 +259,19 @@ index=* sourcetype="aws:cloudtrail" earliest=2026-08-01T00:00:00
     | regex file_name="(?i)^i\d{3,6}[a-z0-9]{0,4}_[a-z0-9_\-]+\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$"
     | eval signal="intent-ID file name"]
 | convert ctime(first)
+| sort first
+
+``` ===== H33: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (1,3,7,11,22) earliest=2026-12-01T00:00:00
+  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
+   OR "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e" OR "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb")
+| eval signal=case(match(_raw,"179\.43\.140\.215"),"ARTEX panel address",
+    match(_raw,"179\.43\.175\.22(\D|$)"),"FleetAgent C2 address",
+    match(_raw,"(?i)958313a5d79f9746|64e12790ce9c2034"),"FleetAgent kit hash",
+    match(_raw,"(?i)WinWatchdog|ARTEX-P5"),"persistence or stager marker",
+    match(_raw,"(?i)\\\\ProgramData\\\\winsvc\.exe"),"FleetAgent path",
+    match(coalesce(ImageLoaded,TargetFilename),"(?i)\\\\Windows\\\\Temp\\\\.*winmm\.dll$"),"WINMM.dll in Temp")
+| where isnotnull(signal)
+| stats min(_time) as first max(_time) as last values(signal) as signals values(CommandLine) as cmds values(TargetFilename) as files by host
+| convert ctime(first) ctime(last)
 | sort first

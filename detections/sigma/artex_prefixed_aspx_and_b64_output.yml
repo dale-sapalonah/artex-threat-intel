@@ -1,0 +1,28 @@
+title: ARTEX-Prefixed ASPX Web Shell or Base64 Output File
+id: 8d2e4b6f-0f5b-4a57-8f0c-2b7c5d9e1a34
+status: experimental
+description: Detects creation of ARTEX-prefixed ASPX files on IIS servers and artex_*.b64 command output in temp folders, both seen by Arctic Wolf Labs in ARTEX intrusions.
+references:
+    - https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/
+author: artex-threat-intel community
+date: 2026-12-22
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.collection
+    - attack.t1074.001
+    - detection.emerging-threats
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_aspx:
+        TargetFilename|contains: '\artex_'
+        TargetFilename|endswith: '.aspx'
+    selection_b64:
+        TargetFilename|contains: '\Temp\artex_'
+        TargetFilename|endswith: '.b64'
+    condition: 1 of selection_*
+falsepositives:
+    - Authorised penetration tests using ARTEX
+level: high

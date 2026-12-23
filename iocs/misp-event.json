@@ -132,7 +132,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "norma/",
-        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113",
+        "comment": "ARTEX (generic) | ARTEX/agent user-agent (substring match) | MSFT-20261125;TODYL-20261116;WIZ-20261022;ELASTIC-20261113;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -228,7 +228,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "python-requests/2.34.2",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;UNIT42-20261215;AWN-20261203",
         "to_ids": false
       },
       {
@@ -244,7 +244,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Python-urllib/3.12",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016",
         "to_ids": false
       },
       {
@@ -252,7 +252,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "curl/7.88.1",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016",
         "to_ids": false
       },
       {
@@ -444,7 +444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.60",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016",
         "to_ids": true
       },
       {
@@ -452,7 +452,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.99",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016",
         "to_ids": true
       },
       {
@@ -460,7 +460,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "144.172.64.128",
-        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455",
+        "comment": "Storm-0940 | ConnectWise campaign infrastructure / password spray | FBI-FLASH-261113;MSFT-20261021;S1-20261113;TODYL-20261116;WIZ-20261022;CISA-SIGMA-261455;HUNTRESS-20261016",
         "to_ids": true
       },
       {
@@ -556,7 +556,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "31.77.229.35",
-        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455",
+        "comment": "Storm-3358 | ARTEX servers | MSFT-20261106;FBI-FLASH-261113;TODYL-20261116;S1-20261113;CISA-SIGMA-261455;NYDFS-20261121",
         "to_ids": true
       },
       {
@@ -756,7 +756,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "157.22.126.128",
-        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113;MSFT-20261105;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Recon against Azure AI workloads | S1-20261113;MSFT-20261105;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -780,7 +780,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "199.19.77.84",
-        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113;MSFT-20261105;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Suspected ARTEX use | S1-20261113;MSFT-20261105;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -1204,7 +1204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "149.255.35.138",
-        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | FBI PSA source IP (proxy/VPN, may be reassigned) | FBI-PSA-261205;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -1660,7 +1660,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "ARTEX-Assessment/1.0",
-        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC",
+        "comment": "ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | ARTEX-SRC;AWN-20261202",
         "to_ids": true
       },
       {
@@ -2508,7 +2508,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "085f53a1ce8c634ac7b0d63e42b56b15",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2516,7 +2516,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "0c501aca4fc29efe47f122ddc9c1af85",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2524,7 +2524,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "0eb259067e565221109a3ee988e1faa3",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2532,7 +2532,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "220a1465b2c5ee3ec86861ee17a91e2f",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2540,7 +2540,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "2d13374c14bcaaa99ab00f16cc18b300",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2548,7 +2548,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "326bb512422930f723e8434d219bea15",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2556,7 +2556,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "4fff3a0e67210deea726a3bd8c0b625f",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2564,7 +2564,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "5881f74d3bb167e48f6e61c8d9c220e7",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2572,7 +2572,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "5a38c92fcf2772f65517485f3a23810e",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2580,7 +2580,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "5d151bb4512fc48932a83d3bc24ea806",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2588,7 +2588,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "6593d2601f967566ae1efe521ec7b470",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2596,7 +2596,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "773dc8997a50425fb4146161d747c10f",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2604,7 +2604,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "78c3efc26c8db056933da58032361706",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2612,7 +2612,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "8858508e75ac58ce586631101be87973",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2620,7 +2620,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "912e8bb04a86f34c76d7d9bad8b67685",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2628,7 +2628,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "baddd4d75a6980e0df8d47333d9472c3",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2636,7 +2636,7 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "be4033d98dd65437516a94048adc8ac5",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2644,8 +2644,16 @@
         "category": "Payload delivery",
         "type": "md5",
         "value": "fec5d7eb6cf4ed6cfbcd2c588bb761af",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | File from one of two open attack directories on ARTEX hosts; AhnLab does not say which file | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
+      },
+      {
+        "uuid": "ad60c104-e54b-5bc7-a3f4-07f9a09d78e9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-selfupdate",
+        "comment": "ARTEX (generic) | ARTEX update check to GitHub; seen leaving the ARTEX host, never in the target's web logs | AHNLAB-20261014",
+        "to_ids": true
       },
       {
         "uuid": "f813f7d7-683b-5780-b621-cb5ea10ca08d",
@@ -2676,7 +2684,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.137.132",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX host with an open directory of attack tooling (relay, RDP, web shell and heap-dump scripts) (AhnLab) | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -2700,7 +2708,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 (ARTEX)",
-        "comment": "ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | RL-202611",
+        "comment": "ARTEX (generic) | Seen with placeholder %ARTEX_PROBE_UNSET% | RL-202611;AWN-20261202;PROOFPOINT-20261221",
         "to_ids": true
       },
       {
@@ -2708,7 +2716,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Mozilla/5.0 (spa-api-recon",
-        "comment": "ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | RL-202611;UNIT42-20261215",
+        "comment": "ARTEX (generic) | Default UA of the ARTEX api-recon skill (harvest_static.py; spider_mpa.py adds 'spider'), substring. Also seen from AntiFox and in a CL-CRI-1331 (Inception) intrusion | RL-202611;UNIT42-20261215;AWN-20261202",
         "to_ids": true
       },
       {
@@ -2724,7 +2732,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.79.4.33",
-        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110",
+        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;ESENTIRE-20261201",
         "to_ids": false
       },
       {
@@ -2732,7 +2740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "8.208.101.210",
-        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;CISA-SIGMA-261455",
+        "comment": "AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | AWN-20261110;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -3060,7 +3068,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "1.14.104.208",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran PentAGI, Cobalt Strike (50050) and Adaptix C2 (4321) | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -3284,7 +3292,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.207.150.173",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz) | TALOS-RL-202611;CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -4220,7 +4228,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.6",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -4964,7 +4972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.163.240",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | TALOS-RL-202611;CISA-S",
         "to_ids": false
       },
       {
@@ -5092,7 +5100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.4",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -5604,7 +5612,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "101.42.4.91",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell (18080) | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -5764,7 +5772,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "181.41.194.136",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with HTA droppers and a MITM root CA key | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -5956,7 +5964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.212",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -8564,7 +8572,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "108.165.147.226",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with Linux beacons and reverse shells; also FRP and CyberStrikeAI | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-2",
         "to_ids": false
       },
       {
@@ -8732,7 +8740,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "203.195.243.103",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with fscan and payloads, next to Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -9324,7 +9332,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.211",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -10436,7 +10444,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.12.86.207",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory exposing the operator's home folder | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -11020,7 +11028,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "204.194.51.54",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab) | TALOS-RL-202611;CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -11068,7 +11076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.210",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -11372,7 +11380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.246.247.116",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;ESENTIRE-20261201",
         "to_ids": false
       },
       {
@@ -11460,7 +11468,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "15.235.160.67",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;CISA-SIGMA-261455;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -11876,7 +11884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.3",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -12268,7 +12276,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.210.193.156",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell and FRP | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -12980,7 +12988,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "206.187.215.173",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -14876,7 +14884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.250.149.213",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of four adjacent hosts running a build titled ARTEX MX | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -15236,7 +15244,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "211.154.22.69",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -16356,7 +16364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.10",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -16716,7 +16724,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.87.53.14",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: one of five identical hosts also running CyberStrikeAI, ARL and Vshell | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -18372,7 +18380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "1.14.193.53",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: also ran Vshell, NPS and Gophish | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -18524,7 +18532,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "110.42.215.163",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a Windows lateral-movement kit (GodPotato, pass-the-hash, MSSQL UDF) | TALOS-RL-202611;CISA-SIGMA-261455;",
         "to_ids": false
       },
       {
@@ -20068,7 +20076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.68.4.13",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a sudo exploit, heap dumps and brute-force scripts | TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105",
         "to_ids": false
       },
       {
@@ -20580,7 +20588,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "156.238.235.191",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611;GROUPIB-20261210",
         "to_ids": false
       },
       {
@@ -21196,7 +21204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "102.220.162.119",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | TALOS-RL-202611;NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -23240,6 +23248,230 @@
         "to_ids": false
       },
       {
+        "uuid": "591de642-5c53-5447-8c2f-f7defd51ab8f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.61.137.16",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated); also listed by eSentire (no further context) | UNIT42-20261221;ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "b980f528-b30c-5f2d-a7c9-abe93718326e",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "61e28680-5e87-5c1f-8d10-86347a7d536f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; artex-fp/1.0)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "42461c84-799c-59f8-a33d-165ee8435a7d",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-security-test/1.0",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "03848d09-2f90-52c5-952a-4efea4dbd942",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-ro-probe/1.0",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "212fa447-497c-5d3f-a70e-34b545b25e1b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-Nuclei-Fingerprint/1.0",
+        "comment": "ARTEX (generic) | User agent observed by eSentire | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "9d74f494-da38-5105-a1cb-e47bfc901f2b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-ctrl-",
+        "comment": "ARTEX (generic) | User agent observed by eSentire (substring match) | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "5b43d84e-b593-5781-9b90-ac92fa9d7249",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-pt-",
+        "comment": "ARTEX (generic) | User agent observed by eSentire (substring match) | ESENTIRE-20261201",
+        "to_ids": true
+      },
+      {
+        "uuid": "c3af4011-1811-57c4-943f-8e2e8c54bb2b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; a-verify-i4786)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire; carries an intent number (i4786) | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "e40a36a5-5365-5683-84e5-430ef8b159ab",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; pathscan/1.0)",
+        "comment": "ARTEX (generic) | User agent observed by eSentire; generic scanner name, hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "f0d94479-59a2-524a-b3b9-bd89001e4012",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "156.233.235.221",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX\" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "eb4b218e-61ae-5c61-849d-82ae2422cb21",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "182.16.82.194",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX Console\" on 8787/tcp. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "fdf2e04d-37a7-58dd-b7af-d6a2952ec0b2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "148.66.59.46",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX Console\" on 8787/tcp, seen 15 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7406d05-e944-549d-9174-c9c2475d3a9f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "148.66.13.106",
+        "comment": "CyberSuperMan (Group-IB) | Exposed ARTEX console, Basic-auth realm \"ARTEX Console\" on 8787/tcp, first recorded 28 Oct 2026. Found while tracking the CyberSuperMan operator; exposure only | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "589640f3-27fb-54fa-80dd-e6c022c2a8fa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.132.132.30",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "3601119b-fe74-5997-a5a5-67977d59a38e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.36.161.241",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp; also exposed a /leak exfiltration endpoint | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "1d91e4e4-8404-50cf-b651-81a46167dc4a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.132.132.70",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp, recorded 16 to 24 Nov 2026 | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "2672c122-0711-5f86-8819-b508b5ba7709",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "186.244.247.196",
+        "comment": "CyberSuperMan (Group-IB) | Operator console: rebranded ARTEX login page \"airsuperMAN\" on 19000/tcp, recorded 21 Nov 2026 | GROUPIB-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "5e367a6b-25d4-5951-9b0b-4be9b1629034",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artexverify/",
+        "comment": "ARTEX (generic) | User agent matched by Proofpoint ET rules (substring match, page gives it in lowercase) | PROOFPOINT-20261221",
+        "to_ids": true
+      },
+      {
+        "uuid": "b7e414b7-91d5-53d8-90a6-fad226278a1d",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "artex.lol",
+        "comment": "ARTEX (generic) | Domain and subdomains matched by Proofpoint ET DNS and TLS rules as ARTEX infrastructure; page does not say who runs it | PROOFPOINT-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "3cd13fa9-4daa-5901-9b9b-a6e1f79a1446",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.77.53.44",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "44564187-5f8e-50f2-89f8-4f98f2791f81",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.77.53.45",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "e59fb544-850c-53e4-af63-8a730f421479",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "49.77.53.54",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "3b62295c-3935-5c39-9dd6-de6b0bf142fc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "58.213.79.138",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "a76ea413-1d04-5637-ac1b-4617f0a5e55f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.33.238.141",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "ac68eefd-e1ae-503f-bef4-912bf14f4386",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "114.132.157.121",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "260e159e-45cc-5994-adb2-c2fcacefcf45",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.24.21.191",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
+        "uuid": "55c8ab44-6ead-5ea3-a8ec-1afc1973a83d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "183.206.17.252",
+        "comment": "Unnamed (Unit 42 AI-decoy operation) | Listed for the ARTEX operation that used Unit 42's Ollama decoys as an LLM backend, 26 Oct to 2 Dec 2026 (role of each IP not stated) | UNIT42-20261221",
+        "to_ids": false
+      },
+      {
         "uuid": "f6a3a884-2147-5a1d-aa97-93328d0b9756",
         "category": "Network activity",
         "type": "ip-dst",
@@ -23652,7 +23884,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.236.187.90",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23660,7 +23892,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.223.50.72",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23668,7 +23900,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "107.172.5.167",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23676,7 +23908,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "107.173.104.66",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; HostPapa, Nov 5-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23684,7 +23916,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.102.111",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23692,7 +23924,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.103.64",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23700,7 +23932,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.109.218",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23708,7 +23940,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "38.60.171.222",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LIGHT NODE, Nov 8-18 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23716,7 +23948,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.80.80",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23724,7 +23956,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.159",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23732,7 +23964,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.160",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23740,7 +23972,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.161",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23748,7 +23980,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.163",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23756,7 +23988,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.164",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23764,7 +23996,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.178",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23772,7 +24004,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "172.86.82.179",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; RouterHosting, Late Oct-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23780,7 +24012,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "118.107.19.99",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23788,7 +24020,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "137.220.202.200",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23796,7 +24028,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.173.40",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23804,7 +24036,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "143.92.37.131",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23812,7 +24044,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "68.166.169.20",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; FDCservers, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23820,7 +24052,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.222.209.136",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; EGIHosting, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23828,7 +24060,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "129.80.215.35",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23836,7 +24068,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "129.121.162.36",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Oracle Cloud, Nov 12-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23844,7 +24076,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "43.172.40.251",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23852,7 +24084,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "129.226.56.74",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23860,7 +24092,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "142.86.89.21",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23868,7 +24100,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "168.143.104.44",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23876,7 +24108,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "103.27.80.145",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23884,7 +24116,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "216.203.20.186",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23892,7 +24124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "66.179.31.32",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23900,7 +24132,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "8.222.148.117",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23908,7 +24140,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.79.40.236",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23916,7 +24148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.84.82.39",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23924,7 +24156,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "47.79.89.122",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23932,7 +24164,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "58.243.42.153",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23940,7 +24172,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "123.116.51.114",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; China Unicom, Oct 31-Nov 6 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23948,7 +24180,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "5.181.181.168",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Mynymbox, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23956,7 +24188,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "37.77.150.119",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Proton66, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23964,7 +24196,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.76.225.196",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Vultr, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23972,7 +24204,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "72.57.131.24",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23980,7 +24212,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "154.86.0.28",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; LightLayer, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23988,7 +24220,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "162.251.248.190",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -23996,7 +24228,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "166.0.23.89",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Evoxt, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24004,7 +24236,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "180.178.51.150",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; N963, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24012,7 +24244,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "187.77.250.192",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hostinger, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24020,7 +24252,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "194.59.30.231",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24028,7 +24260,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.199.130.250",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Zillion Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24036,7 +24268,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.223.247.165",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BGP Network, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24044,7 +24276,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.38.20.153",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Aokigahara, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24052,7 +24284,15 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "85.193.69.250",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; B2 Net Solutions, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "43eaed71-0385-5e52-9fc6-e1d2164b6cd4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "82.29.53.185",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; Hosteons, Late Oct-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24060,7 +24300,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "68.68.250.114",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24068,7 +24308,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "192.238.246.157",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | ARTEX operator host, Late Oct-Nov 1 2026 (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24076,7 +24316,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.26.225.135",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24084,7 +24324,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "109.238.87.4",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); B2 Net Solutions, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24092,7 +24332,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "111.223.247.202",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); BGP Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24100,7 +24340,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.108.151",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24108,7 +24348,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "161.77.116.139",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); RingSquared, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24116,7 +24356,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "185.87.121.140",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); MDN Technology, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24124,7 +24364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "45.199.130.245",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Zillion Network, Oct 31-Nov 23 2026; framework not stated per IP (Wiz). Listed in the NYDFS ARTEX alert, no per-v",
         "to_ids": false
       },
       {
@@ -24132,7 +24372,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.26.226.17",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24140,7 +24380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "2.26.225.235",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); VPSPay Networks, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24148,7 +24388,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "134.122.173.60",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); CTG Server, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24156,7 +24396,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "130.94.103.197",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24164,7 +24404,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "76.13.169.197",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hostinger, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
         "to_ids": false
       },
       {
@@ -24172,7 +24412,167 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "82.29.131.60",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); Hosteons, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "854b31e3-a741-5e97-ae6e-acb221f88205",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "130.94.35.151",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen credentials and for wide probing and password spraying (match may be a failed attempt); LIGHT NODE, Oct 31-Nov 23 2026; framework not stated per IP (Wiz) | WIZ-20261123",
+        "to_ids": false
+      },
+      {
+        "uuid": "d3ca3d53-7abb-5376-923c-d4e5edc7ab86",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "13.206.0.162",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "27f82bc4-7306-578d-84f3-b40260386b47",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.218.86.26",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "c3f59d20-7e30-5e54-885d-f0e2d5bfe062",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.218.86.27",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "000699cb-9faf-596c-8642-2183284c0030",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "91.224.92.49",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "d786f75d-caa6-502e-8d52-a77d0f745fb8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.95.42.53",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "24862f46-3f71-5e50-82ab-08b127df4a3a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "93.123.109.117",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "73f3f79d-4e82-5992-8187-e5609f8d73e1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.228.157.90",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "1f94bf09-5d4d-5eb2-b572-69449aeae2c5",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.173.160.193",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7629f65-b0d0-5a9c-bd4e-22b974fa1d4d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "108.61.192.36",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "92eca589-a84f-54a9-89a7-1dfaf069f25a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.207.73.202",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "73c4639d-4755-51ff-9d23-92939d88026c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.148.10.95",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "84b63e96-e0ae-5420-a83a-ce5aeb5daf48",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.176",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "b481f048-aef1-5850-9057-0141117bbb77",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.178",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "89e727f2-ccd8-5b93-937f-1c4b5d258357",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.180",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "0f552c7c-bf87-5164-97aa-cda80e9558e2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.28.204.181",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range (104.28.0.0/16), likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "060670ac-c524-5a68-9e91-c9655f5b1eeb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2a09:bac1:76c0:118::4fa:67",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; Cloudflare range, likely shared egress such as WARP: hunt only, don't block | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "9486fd08-4a13-5bef-95b7-cc66c497e617",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.138.12.0/24",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context; whole /24, so not in the blocklists: hunt first | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "11885ed9-4b87-53c0-9a32-4cf2f71024f0",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "roomsranked.com",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0a102ff-825b-58a5-b7fc-469fadbcdf1e",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "euploading.com",
+        "comment": "ARTEX (generic) | Listed in the NYDFS ARTEX alert, no per-value context | NYDFS-20261121",
         "to_ids": false
       },
       {
@@ -24308,7 +24708,7 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "pivot_relay.ps1",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: relays external connections to internal RDP | CISA-SIGMA-261455;AHNLAB-20261014",
         "to_ids": false
       },
       {
@@ -24316,7 +24716,263 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "extract_hprof.py",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: searches JVM heap dumps for credentials | CISA-SIGMA-261455;AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "5ed6e1fb-3cfc-5d86-9d58-29b1bbc63dd1",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "LocaleMgr.exe",
+        "comment": "ARTEX (generic) | From an open attack directory on an ARTEX host: has command execution, file handling and tunnelling strings | AHNLAB-20261014",
+        "to_ids": false
+      },
+      {
+        "uuid": "f315b9a4-7402-5d21-b57f-7b7519558a85",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-sni-scan",
+        "comment": "ARTEX (generic) | SNI scanning client | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "c0ec777b-e7f7-55ef-b742-e75a9e826721",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "PterodactylScan/2.0",
+        "comment": "ARTEX (generic) | Custom scanner UA seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "dcfdf4ce-2001-5139-b77a-1457a93e46fc",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "c211-readonly-fp",
+        "comment": "ARTEX (generic) | Task-specific fingerprinting marker from ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "15dfe654-2b65-5b69-b093-ccbfef7bfe11",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "c211-gitprobe/1.0",
+        "comment": "ARTEX (generic) | Git exposure probe from ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "0f3d1970-53c3-571c-8d07-02d199ef6af3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "c211-sweep",
+        "comment": "ARTEX (generic) | Recon sweep marker from ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "e8e382d5-4972-52c3-aeff-f520c5f2edf6",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "EdgeFinger/1.0",
+        "comment": "ARTEX (generic) | Service inventory client seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "79173294-0529-50f1-b13d-8db38b7c5de3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "HTTPS-Evidence-Collector/1.0",
+        "comment": "ARTEX (generic) | Evidence collection client seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "7e35be52-ab5a-5ae4-95b3-1d184e17f767",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "origin-probe-80/2.0",
+        "comment": "ARTEX (generic) | Origin-server probe seen in ARTEX activity | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "b66004bd-7a22-5cba-a685-848ba8e530d5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "cloud-bucket-osint/1.0",
+        "comment": "ARTEX (generic) | Cloud storage recon client seen in ARTEX activity (213.199.49.235) | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "9038e64f-a228-5f36-9ad8-354e797bf6f3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "admin-probe/1.0",
+        "comment": "ARTEX (generic) | Admin surface probe seen in ARTEX activity; generic name, hunt only | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "29bdb2cc-18da-5cf2-9846-78fcd21c9853",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "nginx-ssl early hints",
+        "comment": "ARTEX (generic) | UA from an ARTEX server-capability test; generic words, hunt only | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "f7d8111d-bd35-5dca-b78e-2aac62215dc9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.148.10.183",
+        "comment": "ARTEX (generic) | Highest-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "92c32d93-8596-527c-b324-59a0463548d8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.57.122.207",
+        "comment": "ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "d128d1ae-cb4e-5425-8281-cb40f67f759e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.12.32.118",
+        "comment": "ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "9c007f99-55f1-5482-a8a2-2ea8521d55b4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.82.65.22",
+        "comment": "ARTEX (generic) | High-volume ARTEX source seen by Arctic Wolf, 23 Oct to 24 Nov 2026 | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "7c320951-3be0-58bf-8fe6-550c747b446a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "213.199.49.235",
+        "comment": "ARTEX (generic) | Cloud bucket scanning with the cloud-bucket-osint/1.0 UA | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "9c3d431f-d382-5829-948d-bcd39e01270f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_p2.aspx",
+        "comment": "ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "04142f47-20d3-5d87-bbad-9f09f2df390a",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_sh.aspx",
+        "comment": "ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "e3956d5e-8ec9-5b77-9577-15bc775c7044",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_t.aspx",
+        "comment": "ARTEX (generic) | ARTEX-prefixed ASPX web shell or test payload on compromised IIS servers | AWN-20261202",
+        "to_ids": true
+      },
+      {
+        "uuid": "3175017a-7c84-5fb3-a071-a1c6dd37bb21",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "%TEMP%\\artex_*.b64",
+        "comment": "ARTEX (generic) | Temporary Base64 command output written during database and privilege discovery | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "cf118ce7-ff49-59c0-b179-5374b4502672",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "dnslog.cn",
+        "comment": "ARTEX (generic) | Public out-of-band DNS service; callbacks on its subdomains embedded in ARTEX user agents | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "20e69f06-0d4d-52e8-a269-942070ee3a7f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "oast.online",
+        "comment": "ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | AWN-20261202",
+        "to_ids": false
+      },
+      {
+        "uuid": "98a4ec7b-d5d7-551a-8bc6-dc4f572393e9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.166.214.43",
+        "comment": "AntiFox operator (Arctic Wolf) | AntiFox panel on 80/tcp (Tencent, AS132203); source of the Microsoft 365 sign-ins, MFA enrolment and SharePoint collection | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "654b7e05-ce29-57af-8128-ee5cf31e55ef",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "python-requests/2.33.0",
+        "comment": "ARTEX (generic) | Generic tool UA, only meaningful with burst behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "e43f8c62-980b-5b32-add3-522547ed8af1",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###probe.aspx",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "8f08d935-485c-544c-8df6-d893168a1a4f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###_probe.txt",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "fa1f3328-189d-55c1-a3b3-33a80cbead8f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###plain.aspx",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "3077f154-d059-5d03-b651-80b0a5c2553c",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "i###page.aspx",
+        "comment": "AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | AWN-20261203",
+        "to_ids": false
+      },
+      {
+        "uuid": "050fe361-b5a6-5d4b-96cf-93eb5b225596",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "82.47.0.124",
+        "comment": "Unattributed (vendor credential abuse, Arctic Wolf) | RedSwitches VPS signing in with stolen vendor service principals and AWS keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one | AWN-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "9de4242f-8c7b-5d20-9f51-8726cfbbde60",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "84.75.40.31",
+        "comment": "Unattributed (vendor credential abuse, Arctic Wolf) | RedSwitches VPS signing in with stolen vendor service principals. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one | AWN-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "c6399c36-3fdc-50ce-9dd6-16dc415b1299",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "32.197.127.15",
+        "comment": "Unattributed (vendor credential abuse, Arctic Wolf) | AWS EC2 IP making API calls with stolen vendor keys. ARTEX link is indirect: Arctic Wolf says one IP from the reported breach hosts ARTEX but not which one | AWN-20261216",
         "to_ids": false
       },
       {
@@ -24365,6 +25021,406 @@
         "type": "domain",
         "value": "mail.tm",
         "comment": "O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | OKTA-20261217",
+        "to_ids": false
+      },
+      {
+        "uuid": "15447cf6-1c24-5d42-ab58-c278b1a9f044",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "144.172.94.243",
+        "comment": "Storm-0940 (suspected) | Broad failed login spray from the same provider range as the ConnectWise campaign; Huntress does not tie it to the app sign-ins | HUNTRESS-20261016",
+        "to_ids": false
+      },
+      {
+        "uuid": "f62b98a6-5c49-58ad-aa37-8df62e6085e4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "179.43.140.215",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "e53ac1c7-d456-5b56-96df-c08f407def3d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "179.43.175.22",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "ca442394-8742-57a0-85fc-c188bb5dc874",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "179.43.175.22.nip.io",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Hostname the PowerShell stager used on 443 to fetch the FleetAgent kit | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "76728b8c-c9da-5dc6-8c84-28471cd4f5af",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "8959ab85-9e03-5869-a42e-dddc5b87c93e",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS | ESENTIRE-20261210",
+        "to_ids": true
+      },
+      {
+        "uuid": "672f7b7b-2016-5656-932d-1de6adb3bbb6",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\ProgramData\\winsvc.exe",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | ESENTIRE-20261210",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0447208-b13c-5745-9a77-7f2b2e4fa513",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.167.124.136",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "7166c7fb-5a72-53c0-988f-28dc1b2a4911",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.157.134.62",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "aed6adcf-22a7-5bcb-a739-25df6c83b6aa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.77.97.20",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "93e88f7d-3454-5079-aab8-941274542158",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "93.123.109.163",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "10ebdfcd-72c8-5ca0-9d2f-a790b1ac50a4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "162.62.117.222",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "1bfb9968-49da-5d27-8188-fcadd2f94c78",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "142.86.8.121",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8e4d11eb-3411-5eed-8478-671d94f23f39",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.172.51.187",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "15d39fc4-d690-577f-b3cb-2f31c03e969a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.131.63.93",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5c582b57-6ba8-5c78-816e-c0392364ec50",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.166.17.172",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "9317bb79-0c7e-559f-9826-97f3bab8f781",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "140.150.227.186",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "ecc83f08-d57a-510f-a142-5fde0246f9b2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "186.240.202.69",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5203b930-5210-5e2f-b6ba-6c31fe6bccf0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.177.72.50",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8dd6516d-de55-5c48-90fe-bcac10b4cf4a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "2.29.159.16",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "225d4762-c280-517a-b310-ed518cbb957b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "154.198.52.12",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "18e8ef61-82f3-585e-8b0c-c125180c38a0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.163.172.90",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "26b513f6-99ec-53b3-85e8-0a4da2ba3002",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.204.71.168",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "51489e58-a306-5ff7-b935-d69c1bc53cfa",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "64.83.41.91",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "f2e526c8-906f-5760-9813-8e8565824d86",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "64.83.42.68",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "c5019180-48fb-5b53-8d07-8746101af212",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.204.71.197",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8182649e-43ee-5fc6-961f-2df27829fd73",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "207.57.190.183",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "55aa4647-85b9-527e-944f-6266f5f17f21",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "207.57.190.202",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "a3deaf8d-cbd3-5b96-9ec7-a5371e695133",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "34.61.246.29",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "745750a1-42c8-5f3e-af5a-d63752a7983c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.216.61.173",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "961c1f95-3294-5719-b7eb-c06c6456f33a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.102.33",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "d66791fc-cb61-5820-a2a1-7d3e368a8d73",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.85.229",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "4cb66154-c47f-5ca4-9c08-596a3f0ea8bb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.250.178.17",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "9031538a-2eec-57be-96f0-d84bf75dac61",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.216.16.224",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "6b98ce77-5536-5e88-ac16-5e13b751a2d1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.100.41",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8beb29e0-ca9d-5b20-b7b1-c8de4508c3e6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.38.84",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "8bdf2e66-6414-561e-b032-17bc33ea6f5d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.215.36.79",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "2d4f6aac-038f-5ce6-b9c8-a4f09f2fab4e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.253.150.248",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "f142076e-88ea-5b44-9eed-a35aa4b788db",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.236.141.169",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "7a6456d1-d8c1-56f9-97db-240d6cedc1f1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.211.189.226",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "fc9a01fa-3b6c-58e4-a1fa-47f90f90836b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.211.51.136",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5a03e111-cd2a-5045-ba19-a38a3369ed25",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.81.152",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "c0ef6013-cac9-5546-b507-9c54381cb168",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.208.23.225",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "07047366-e718-594f-9e48-641f5bbc44a1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.215.61.200",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "1e3fc5a9-f494-5297-8d4f-98790d7ec698",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.250.125.197",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "3cf2f5a8-9a00-5d70-8ba3-88217b73663b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.250.213.142",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "5cc0d967-a45a-5c3b-b094-a6a268f8ffd1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.88.19",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "fc27355f-dd84-5e49-8627-51ce44a2bdfb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.82.2.163",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "3a05b56b-4aba-5bf8-98e3-3707f7e8e0a7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "47.79.122.157",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "19be4f21-1695-58f5-896e-9e8c7aab939a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "8.219.175.149",
+        "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
         "to_ids": false
       }
     ]

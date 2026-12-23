@@ -116,6 +116,12 @@ event.type = 'Process Creation'
 | filter hosts >= 10
 | sort -hosts
 
+// ===== S19: ARTEX-prefixed ASPX web shells, artex_*.b64 output and ARTEX_PROBE_UNSET (Arctic Wolf 2 Dec) =====
+( event.category = 'file' and tgt.file.path matches '(?i)[\\\\/]artex_[^\\\\/]*\\.(aspx|b64)$' )
+  or ( event.type = 'Process Creation' and tgt.process.cmdline contains:anycase ('ARTEX_PROBE_UNSET','artex_p2.aspx','artex_sh.aspx','artex_t.aspx') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path
+| sort -event.time
+
 // ===== S15: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) =====
 event.type = 'Process Creation'
   and ( tgt.process.cmdline contains:anycase 'echo artex-'
@@ -129,3 +135,12 @@ event.type = 'Process Creation'
        and tgt.file.name matches '(?i)^i[0-9]{3,6}[a-z0-9]{0,4}_[a-z0-9_-]+\\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$' )
 | columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.process.cmdline, tgt.file.path
 | sort +event.time
+
+// ===== S20: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) =====
+( dst.ip.address in ('179.43.140.215','179.43.175.22') or src.ip.address = '179.43.140.215'
+  or event.dns.request contains '179.43.175.22'
+  or tgt.process.cmdline contains:anycase ('WinWatchdog','ARTEX-P5')
+  or tgt.file.path contains:anycase 'ProgramData\\winsvc.exe'
+  or tgt.file.sha256 in ('958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e','64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb') )
+| columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path, src.ip.address, dst.ip.address, event.dns.request
+| sort -event.time
