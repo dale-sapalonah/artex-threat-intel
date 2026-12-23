@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T11:58:50Z",
-  "count": 3367,
+  "generated": "2026-12-23T20:38:19Z",
+  "count": 3391,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -806,6 +806,12 @@
           "publisher": "Microsoft Threat Intelligence",
           "date": "2026-10-21",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+        },
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
         }
       ],
       "first_seen": "2026-10-21"
@@ -846,6 +852,12 @@
           "publisher": "Huntress",
           "date": "2026-10-16",
           "url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access"
+        },
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
         }
       ],
       "first_seen": "2026-10-16"
@@ -886,6 +898,12 @@
           "publisher": "Huntress",
           "date": "2026-10-16",
           "url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access"
+        },
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
         }
       ],
       "first_seen": "2026-10-16"
@@ -57986,6 +58004,390 @@
           "publisher": "dciftci (GitHub user; no named author; no licence)",
           "date": "2026-12-22",
           "url": "https://dciftci.github.io/ai-artex-detection/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.162.217.241",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.162.133.89",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "119.28.10.96",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "101.32.76.2",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.132.115.221",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.132.131.52",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.162.132.81",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "101.32.72.225",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.132.193.105",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.154.207.124",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "129.226.120.225",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.135.41.35",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.135.19.148",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.129.162.44",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.135.87.132",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.135.15.21",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.132.198.185",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.132.192.10",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "101.32.202.214",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "124.156.107.54",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "43.159.193.195",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "150.109.104.46",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "101.32.207.229",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        }
+      ],
+      "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "129.226.67.248",
+      "type": "ipv4",
+      "actor": "Storm-3429",
+      "context": "Listed only in Ivanti's advisory (per Microsoft), not observed by Microsoft. Hunt only. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "MSFT-20261222",
+          "publisher": "Microsoft Threat Intelligence",
+          "date": "2026-12-22",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
         }
       ],
       "first_seen": "2026-12-22"

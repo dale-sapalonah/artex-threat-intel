@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-23T11:58:50Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-23T20:38:19Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3367 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3391 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -349,9 +349,9 @@ _Generated 2026-12-23T11:58:50Z from `iocs.csv`. Network values are defanged her
 | `ReconProbe/1.0` | Storm-0940 | ARTEX/agent user-agent (substring match) | medium | TODYL-20261116 (T4), WIZ-20261022 (T2), CISA-SIGMA-261455 (T1) |
 | `azure-toolkit/1.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
 | `python-requests/2.34.2` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), UNIT42-20261215 (T2), AWN-20261203 (T2) |
-| `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2) |
-| `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2), HUNTRESS-20261016 (T2) |
-| `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2), HUNTRESS-20261016 (T2) |
+| `python-requests/2.31.0` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), MSFT-20261222 (T2) |
+| `Python-urllib/3.12` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2), HUNTRESS-20261016 (T2), MSFT-20261222 (T2) |
+| `curl/7.88.1` | Storm-0940 | Generic tool UA, only meaningful with burst behaviour | low | MSFT-20261021 (T2), TODYL-20261116 (T4), WIZ-20261022 (T2), AWN-20261203 (T2), HUNTRESS-20261016 (T2), MSFT-20261222 (T2) |
 | `artex/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications (AWS lists with artx/1.0; CISA rule 261455 lists ArtEx/1.0) | high | AWS-20261218 (T2), CISA-SIGMA-261455 (T1) |
 | `artx/1.0` | ARTEX (generic) | ARTEX agent user-agent in HTTP requests to customer applications | high | AWS-20261218 (T2) |
 | `ARTEX-Assessment/1.0` | ARTEX (tool) | Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself | high | ARTEX-SRC (T3), AWN-20261202 (T2) |
@@ -582,9 +582,9 @@ _Generated 2026-12-23T11:58:50Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `c370d03542ed2ec696f7337940b14652e98e9bab` | AntiFox (ARTEX-family fork) | AntiFox web banner hash | high | AWN-20261110 (T2) |
 
-## ipv4 (2919)
+## ipv4 (2943)
 
-_2655 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
+_2656 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -852,6 +852,29 @@ _2655 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `43[.]166[.]214[.]43` | AntiFox operator (Arctic Wolf) | AntiFox panel on 80/tcp (Tencent, AS132203); source of the Microsoft 365 sign-ins, MFA enrolment and SharePoint collection | medium | AWN-20261203 (T2) |
 | `179[.]43[.]140[.]215` | Unattributed (NemesIIS, ARTEX panel) | ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two | high | ESENTIRE-20261210 (T2) |
 | `179[.]43[.]175[.]22` | Unattributed (NemesIIS, ARTEX panel) | FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS | high | ESENTIRE-20261210 (T2) |
+| `43[.]162[.]217[.]241` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]162[.]133[.]89` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `119[.]28[.]10[.]96` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `101[.]32[.]76[.]2` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]132[.]115[.]221` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]132[.]131[.]52` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]162[.]132[.]81` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `101[.]32[.]72[.]225` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]132[.]193[.]105` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]154[.]207[.]124` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `129[.]226[.]120[.]225` | Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]135[.]41[.]35` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]135[.]19[.]148` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]129[.]162[.]44` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]135[.]87[.]132` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]135[.]15[.]21` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]132[.]198[.]185` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]132[.]192[.]10` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `101[.]32[.]202[.]214` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `124[.]156[.]107[.]54` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `43[.]159[.]193[.]195` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `150[.]109[.]104[.]46` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `101[.]32[.]207[.]229` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
 
 ## email (9)
 

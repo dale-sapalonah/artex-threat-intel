@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24: Microsoft on Storm-3429 and the stolen Ivanti integration credentials
+- **New tier 2 source `MSFT-20261222`:** [Microsoft, 22 Dec](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/). An actor used client secrets stored in Ivanti cloud ITSM to sign in to customers' Entra tenants, read mail and add credentials to other apps. This closes most of the gap left open on 23 Dec.
+- **ARTEX link is indirect.** Microsoft says an agentic offensive framework and does not name ARTEX. Press reports say Ivanti's advisory does. Every new row says so.
+- **24 new IPs** from Microsoft's table: 23 it observed (medium), and 129.226.67.248, which Microsoft lists only from Ivanti's advisory (low, hunt only). Microsoft added as a source on three generic user agents already here (still low).
+- **Hunts:** KQL K45 (sign-ins from the listed IPs and what the app changed), K46 (app-only mailbox search for secrets, app adding credentials to apps), SPL H34. Not run on live data. No Sigma, YARA or Suricata: the activity is all in Entra and Graph logs.
+- Overview section, actor row and gaps, four ATT&CK rows, one IR playbook row, two rows in the detection guide.
+- **Checked, nothing to import:** ARTEX source at `de1c334` (23 Dec), still v0.7.2 with no change to default artifacts. Sysdig (20 Nov, ARTEX details are second-hand), ReliaQuest (19 Nov, no IOCs). Sysdig's Zammad post and Dragos's AI in OT post do not mention ARTEX. No sign of Mizan Chain Part 3.
+- **Not imported:** two IPs (43.135.107.74, 43.135.107.146) that a community feed credits to Ivanti's advisory, which could not be read.
+- Counts: 3,391 indicators, 604 high/medium (was 3,367 and 581).
+
 ## 2026-12-23: dciftci's ARTEX detection report (tier 4) and the ARTEX browser user agent
 - **New tier 4 source `DCIFTCI-20261222`:** [ARTEX Detection Report](https://dciftci.github.io/ai-artex-detection/) by GitHub user dciftci (22 Dec, no named author, no licence). It is a detection write-up of Renzon Cruz's Mizan Chain dataset (AIR-DS-2026-001, the "MizanPay" portal), not a separate run. Listed in `community/README.md` (link only) and summarised in `community/mizan-chain-lab.md`, with its SPL, KQL and XQL highlights.
 - **1 new indicator:** `HeadlessChrome/159.0.8154.6` (low, hunt only, kept out of the blocklists). Checked in the ARTEX source: the Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec, released in v0.7.2, still pinned at `c3f4b55` on 23 Dec), the browser runs headless and the code says it does no `HeadlessChrome` rewrite. The report saw it on 13 portal requests. Sourced to `ARTEX-SRC-v072` with the report as corroboration. Added to `intel/tool-artifacts.md`.
