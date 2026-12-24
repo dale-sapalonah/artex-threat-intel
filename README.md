@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-23** · 3,367 indicators (581 high/medium) · 30 Sigma (+25 upstream SigmaHQ) · 8 YARA · 28 Suricata · 97 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-24** · 3,367 indicators (581 high/medium) · 30 Sigma (+25 upstream SigmaHQ) · 8 YARA · 28 Suricata · 97 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -44,7 +44,7 @@ All content traces to government advisories, major security vendors, or the ARTE
 
 - FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · FBI Countershift 01 guides (8 and 15 Dec 2026) · CISA (30 Nov 2026) · [CISA ARTEX Sigma rule 261455](https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR) (25 Nov, modified 2 Dec 2026) · NCSC (24 Nov 2026) · ASD's ACSC
 - Canadian Centre for Cyber Security (21 Nov 2026) · CERT-EU (5 Nov and 16 Dec 2026) · Swiss NCSC (24 Nov and 16 Dec 2026) · BSI (26 Nov 2026) · Dutch NCSC (27 Nov 2026) · NYDFS (21 Nov 2026)
-- Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026) · Microsoft Security Research (DEUTZ updater supply chain, 14 Dec 2026; Hounded, 21 Dec 2026) · Microsoft DART containment guidance (14 Dec 2026)
+- Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026) · Microsoft Security Research (DEUTZ updater supply chain, 14 Dec 2026; Hounded, 21 Dec 2026; operators' agent conversations, 23 Dec 2026) · Microsoft DART containment guidance (14 Dec 2026)
 - CrowdStrike (VAPOR PANDA, 29 Oct 2026) · Google Threat Intelligence Group / Mandiant (30 Oct 2026)
 - SentinelOne (13 Nov 2026) · Sophos CTU (Nov 2026) · Sophos X-Ops NemesIIS (9 Dec 2026) · Huntress (7 Dec 2026) · CrowdStrike leadership guidance (9 Dec 2026)
 - Palo Alto Networks Unit 42 (11 Nov 2026; timely briefs: exposed APIs and IdP probing, 30 Oct 2026; Inception / CL-CRI-1331 brief, 15 Dec 2026; agent prompts brief, 21 Dec 2026)
