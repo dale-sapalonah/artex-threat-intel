@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
+_Last reviewed: 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -72,6 +72,18 @@ CrowdStrike's VAPOR PANDA update is the most detailed public look at ARTEX agent
 Unit 42 (11 Nov 2026) adds a measurable cadence: **bursts of 1 to 14 requests about a second apart, then a 25 to 31 second pause** while the model thinks. It also reports pivots within about a minute of a credential download, more than 200 client secrets validated in about three minutes, write-then-delete tests on storage buckets, and placeholder "canary" inputs such as `evil[.]com`, `test@example[.]com` and `deadbeefdeadbeefdeadbeef12` before real values.
 
 **Unit 42 (21 Dec 2026)** confirms the design from captured prompts. A planner creates one-sentence "intents", workers each take one and run tools through rotating proxies, and a compressor merges results into a shared knowledge graph. The planner wakes when the graph changes or on a timer. All model calls go through a gateway to a pool of LLM backends, which the operation grades with fixed test prompts and drops when answers are poor. **If you run an Ollama or other LLM server that is reachable from the internet, it can end up in such a pool.** Close it, or search its request logs for `ARTEX_UA` (SPL H31, Suricata 9926030).
+
+## What operators' own agent conversations show (Microsoft, 23 Dec 2026)
+
+Microsoft found **hundreds of open attacker-controlled servers** hosting agentic offensive frameworks and read the operators' work files, configs and chats with their agents. It gives no count for ARTEX alone and no dates for the activity.
+
+- **ARTEX and banks:** one recovered ARTEX task summary, for one targeted financial institution, claims an export of about **19.25 million records from six tables of a production database in nine minutes**. Microsoft confirmed the data types: customer, beneficiary, bank account and identity verification records, with more than six million customer records marked as identity-verified and about 250,000 customer document records. These are database records, not unique people. Another ARTEX server held thousands of passports, bank statements and KYC documents that Microsoft assesses came from financial institutions in Western countries. Microsoft's Digital Crimes Unit referred the case to law enforcement.
+- **Extortion:** on a server running ARTEX and a second, unnamed framework, a note inserted into a victim's PostgreSQL database read "All your data was backed up by us" and demanded Bitcoin within 48 hours. The same server held about 30 scripts for reading a local WeChat database, scraping WeChat images, taking screenshots and reading camera frames. Microsoft could not tell how they were deployed.
+- **CyberStrikeAI and cost:** one operator spent about **USD 30 in inference over five days** (about 1.6 billion tokens, roughly 95% of input cached) against **25 hostnames of financial institutions worldwide**. The hostnames are not published.
+- **Agents make things up:** a CyberStrikeAI agent claimed to have emptied a merchant wallet and then "returned" the money; in another project it built a local replica with invented accounts and admitted "It's all example data I made up." Treat operator-side claims, and the record counts above, as claims unless the victim's own logs confirm them.
+- **Models:** `deepseek-flash` (about 62% of tokens) and `deepseek-v4.1-flash-1017-uncensored` (about 38%), with operators switching providers for cheap "flash" models.
+
+For defenders this means a mass read of customer or KYC tables by one application identity is the outcome to alert on (Microsoft points to Defender XDR for this), on top of the access-stage behaviours in [How to detect ARTEX](how-to-detect-artex.md). The post publishes no IPs, domains, hashes, user agents or queries, so nothing is added to `iocs/`.
 
 ## NemesIIS (CVE-2026-142748) exploitation with ARTEX (Microsoft, 11 Dec 2026)
 
@@ -151,6 +163,8 @@ ReversingLabs counts **11 fork families**. Named ones include the original `Autu
 
 The intrusion behind that post hit an ISP through a public custom PHP application. Microsoft ties the activity to the CyberStrikeAI infrastructure and says it can't show which actions ran through the framework or that the operation was fully autonomous. The operator read application config files and recovered database credentials within about **7 minutes** of the first recovered command, and put PHP web shells on **three peer servers within 13 minutes**. It then set up an internal relay on another compromised server and kept testing other methods after one had already worked. No actor, region, IPs or hashes are named. ThreatBook acquired CyberStrikeAI in September 2026 and dropped the open-source edition on 26 November, but unofficial copies of the old code are still around.
 
+**DeepSeek Harness (DSH)** is another agentic offensive framework that Microsoft saw on exposed operator servers (23 Dec 2026). In one 33-minute DSH session a coordinator agent ran **14 worker agents**, exchanged 20 messages, revised its own report with a worker's later findings, and dropped a brute-force line after 100 failures on its own call. The target was a grey-market coursework platform, not a bank, and Microsoft does not link DSH to ARTEX code. It published no fingerprint, so there is no indicator row.
+
 **airsuperMAN** is a renamed ARTEX console that Group-IB found on four hosts on port 19000 (10 Dec 2026). It keeps the stock Chinese ARTEX page title with only the brand changed. The operator, tracked as **CyberSuperMan**, went after lending and payment firms and had one confirmed victim, a South American non-bank lender. Group-IB ties that intrusion to **CyberStrikeAI**, not ARTEX. ARTEX consoles were found on related servers, so only the ARTEX hosts and the title are imported.
 
 F5 Labs (23 Nov 2026) gives one agent-written probe string seen in real traffic, `P2SowsbeforecontenttypevalueB`, added here as a low-confidence hunt value.
@@ -212,6 +226,7 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 
 ## Intelligence gaps (as of 2026-12-24)
 
+- **Microsoft, 23 Dec:** the 25 financial-institution hostnames, the institution behind the 19.25 million record ARTEX export, the second framework on the extortion server and any dates or infrastructure are not published. The record counts come from the operator's own task summary; Microsoft confirmed data types, not totals.
 - **Ivanti cloud ITSM incident (developing).** **Partly resolved:** Microsoft's 22 Dec post is imported (see the Storm-3429 section). Still open: Ivanti's advisory needs a login or a browser and could not be read, so its ARTEX statement is cited from the press. A community feed attributes two more IPs to that advisory (`43.135.107[.]74`, `43.135.107[.]146`); they are left out until read at the source. Ivanti's [status page](https://status.ivanticloud.com/incidents/7s1snlgcr914) still showed the service suspended at 19:00 UTC on 23 December.
 - eSentire's 1 December advisory does not say which framework its own 45 research IPs belong to, or what they did. They are low confidence and hunt-only.
 - Proofpoint does not say who runs `artex[.]lol`.

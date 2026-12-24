@@ -10,6 +10,12 @@
 - **Not imported:** two IPs (43.135.107.74, 43.135.107.146) that a community feed credits to Ivanti's advisory, which could not be read.
 - Counts: 3,391 indicators, 604 high/medium (was 3,367 and 581).
 
+## 2026-12-24: Microsoft reads ARTEX operators' own agent conversations
+- **New tier 2 source `MSFT-20261223`:** [Microsoft Security Research and Microsoft Threat Intelligence, 23 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/). Microsoft read work files and agent chats on hundreds of exposed operator servers running ARTEX, CyberStrikeAI and DeepSeek Harness.
+- **Financial sector:** an ARTEX task summary claims about 19.25 million records exported from one financial institution's production database in nine minutes (data types confirmed by Microsoft). A CyberStrikeAI operator spent about USD 30 over five days against 25 financial-institution hostnames. Summarised in a new overview section.
+- **DeepSeek Harness (DSH)** added to the forks and related frameworks section (one coordinator directing 14 worker agents). Microsoft does not link it to ARTEX code.
+- **No new indicators:** the post publishes no IPs, domains, hashes, user agents, hostnames or queries. Counts unchanged at 3,367 indicators, 581 high/medium.
+
 ## 2026-12-23: dciftci's ARTEX detection report (tier 4) and the ARTEX browser user agent
 - **New tier 4 source `DCIFTCI-20261222`:** [ARTEX Detection Report](https://dciftci.github.io/ai-artex-detection/) by GitHub user dciftci (22 Dec, no named author, no licence). It is a detection write-up of Renzon Cruz's Mizan Chain dataset (AIR-DS-2026-001, the "MizanPay" portal), not a separate run. Listed in `community/README.md` (link only) and summarised in `community/mizan-chain-lab.md`, with its SPL, KQL and XQL highlights.
 - **1 new indicator:** `HeadlessChrome/159.0.8154.6` (low, hunt only, kept out of the blocklists). Checked in the ARTEX source: the Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec, released in v0.7.2, still pinned at `c3f4b55` on 23 Dec), the browser runs headless and the code says it does no `HeadlessChrome` rewrite. The report saw it on 13 portal requests. Sourced to `ARTEX-SRC-v072` with the report as corroboration. Added to `intel/tool-artifacts.md`.
