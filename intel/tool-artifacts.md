@@ -45,6 +45,7 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 - **Security advisory GHSA-9fqx-7xv3-gj58 (1 Dec 2026):** in ARTEX 0.7.0 and earlier, a target web page can embed instructions that make the agent run a shell command inside the ARTEX panel container (uid 10001). From there it can read other engagements' transcripts, which may hold credentials, and plant files that later tasks use. Fixed in 0.7.1; no CVE. Defenders should know that operators running old or forked builds can be attacked through the sites they scan. That is how hack-back honeypots such as ArtexPot work, and it needs legal advice before anyone tries it.
 
 - **Unreleased (main, `f870da0a`, 15 Dec 2026): AI application testing.** A new `ai-app-security` skill and passive `traffic_ai_surface` detector point agents at your own AI apps: LLM chat routes (`/v1/chat/completions`, `/v1/messages`, `/api/chat`), RAG ingestion (`/ingest`, `/knowledge`, `/documents`, `/vector`) and MCP endpoints (`/mcp`, `/mcp/sse`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/read`). Indirect prompt injection is proved with a Markdown image to the operator's `dnslog` domain (no default domain is hard-coded). Expect unauthenticated `tools/list` calls on exposed MCP servers and LLM-rendered fetches to OOB DNS hosts once this ships in a release. Not yet in v0.7.2.
+- **Unreleased (main, `ffa8a89a`, 24 Dec 2026): CVE lookups, batch probing and three new audit skills.** Agents can now fetch CVE records from CISA's Vulnrichment repository on `raw.githubusercontent.com` with the user agent `ARTEX-cve-lookup` (since `94552d4`, 23 Dec). That traffic leaves the operator's host, so it only helps if someone runs ARTEX inside your network. New worker tools decide SQL injection and timing flaws in code and send values in batches. New skills cover Active Directory, Kubernetes and cloud, and compiled programs. ARTEX now also backs off when a host bans it, so a rate-limited scan may pause and resume instead of hammering on. Not yet in v0.7.2.
 - The **planner, worker and reporter** split and the per-task **intent budget** (`ARTEX_INTENT_BUDGET_TURNS`) explain the leaked `i<digits>` intent IDs and the burst-then-pause cadence defenders see.
 - There is **built-in guardrail logic** (target gate, egress proxy, argv allow/deny rules, an LLM "judge"). The CHANGELOG shows these are often bypassed and then patched. Malicious operators run forks with them removed, so never assume a guardrail limits what an attacker's ARTEX will do.
 - An optional **Telegram chat bridge** (`/api/chat-bridges/telegram`) lets operators steer tasks remotely. Watch for Telegram API egress from unexpected servers.
@@ -57,3 +58,15 @@ Every earlier source-code indicator was re-checked at `00708a2f` (15 Dec) and is
 - Kubernetes backend: worker pods `artex-w-<taskhash>-<6 hex>` and a per-task egress proxy `artex-p-<taskhash>` (`sandbox/kube.go`). Sigma `artex_kubernetes_sandbox_pods`.
 - The console now sends a Content-Security-Policy with `img-src 'self' data: blob:` and refuses external Markdown images. That is a hardening change, not an indicator.
 
+## ScopeWeaver (fork)
+
+Read from [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) at commit `798e39f6` (24 Dec 2026, latest tag v0.9.6). Read only, never built or run.
+
+| Artifact | Where it appears |
+|---|---|
+| UA `scopeweaver-enrich/1.0` | HTTP probe sent to **target** hosts (`enrich/enrich.go`), since 29 Nov 2026. The one to look for in your web logs. Sigma `artex_user_agent`, Suricata 9926037 |
+| UA `scopeweaver-selfupdate` | Console update check to `api.github.com` (`selfupdate/`), since 2 Oct 2026. Suricata 9926038 |
+| UA `scopeweaver` | Default on requests to the LLM provider (`agent/provider.go`) |
+| Env vars `SCOPEWEAVER_PG_DSN`, `SCOPEWEAVER_CONFIG` | Process environment, compose files or shell history on an operator host |
+| Cookie `scopeweaver_token` (the older `artex_token` is still accepted) | Browser session to the console |
+| Ports 8787/tcp and 8788/tcp | Same console and recording-proxy defaults as ARTEX |

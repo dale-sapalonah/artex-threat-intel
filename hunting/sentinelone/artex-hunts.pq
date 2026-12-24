@@ -49,6 +49,12 @@ event.type = 'DNS Resolved'
 | group count = count(), domains = array_agg_distinct(event.dns.request) by endpoint.name, src.process.name, endpoint.os
 | sort -count
 
+// ===== S21: Server lookups of wildcard DNS and Interactsh names (JPCERT/CC 14 Dec 2026). Developers use both: start with web and database servers =====
+event.type = 'DNS Resolved'
+  and event.dns.request matches '(?i)[.](sslip[.]io|nip[.]io|interact[.]sh|oast[.](pro|live|site|online|fun|me))[.]?$'
+| group count = count(), domains = array_agg_distinct(event.dns.request) by endpoint.name, src.process.name, endpoint.os
+| sort -count
+
 // ===== S08: Connections to ARTEX IOC IPs (high-confidence subset; full list in iocs/blocklists/ipv4.txt) =====
 event.category = 'ip'
   and dst.ip.address in ('144.172.64.60','144.172.64.99','144.172.64.128','199.19.95.66','199.19.95.67','199.19.95.68','91.92.240.238','85.11.168.45','178.16.54.129','31.77.229.35','85.11.167.52','38.244.50.120','45.153.126.223','89.46.234.50','192.121.47.20','85.202.161.25','45.249.89.172')

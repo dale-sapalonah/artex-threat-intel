@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-24T06:50:22Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-24T20:41:11Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARTEX-Assessment/1.0
 ARTEX-Nuclei-Fingerprint/1.0
@@ -43,3 +43,5 @@ cloud-bucket-osint/1.0
 norma/
 norma/0.4
 origin-probe-80/2.0
+scopeweaver-enrich/1.0
+scopeweaver-selfupdate

@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-24T06:50:22Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-24T20:41:11Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3367 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3373 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -189,7 +189,7 @@ _Generated 2026-12-24T06:50:22Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (94)
+## string (96)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -287,6 +287,8 @@ _Generated 2026-12-24T06:50:22Z from `iocs.csv`. Network values are defanged her
 | `authorized-security-research` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `artex-exec-drop` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ARTEX-P5` | Unattributed (NemesIIS, ARTEX panel) | Status marker in the PowerShell stager output | high | ESENTIRE-20261210 (T2) |
+| `SCOPEWEAVER_PG_DSN` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
+| `SCOPEWEAVER_CONFIG` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (config file path); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
 
 ## domain (22)
 
@@ -330,7 +332,7 @@ _Generated 2026-12-24T06:50:22Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (54)
+## user-agent (56)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -387,6 +389,8 @@ _Generated 2026-12-24T06:50:22Z from `iocs.csv`. Network values are defanged her
 | `admin-probe/1.0` | ARTEX (generic) | Admin surface probe seen in ARTEX activity; generic name, hunt only | low | AWN-20261202 (T2) |
 | `nginx-ssl early hints` | ARTEX (generic) | UA from an ARTEX server-capability test; generic words, hunt only | low | AWN-20261202 (T2) |
 | `python-requests/2.33.0` | ARTEX (generic) | Generic tool UA, only meaningful with burst behaviour | low | AWN-20261203 (T2) |
+| `scopeweaver-enrich/1.0` | ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's HTTP probe against target hosts (enrich/enrich.go doHTTP), in the code since 29 Nov 2026 | high | SCOPEWEAVER-SRC (T3) |
+| `scopeweaver-selfupdate` | ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack | high | SCOPEWEAVER-SRC (T3) |
 | `HeadlessChrome/159.0.8154.6` | ARTEX (tool) | UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build sends it, and it changes when ARTEX bumps the pin: hunt only, pair with burst behaviour | low | ARTEX-SRC-v072 (T3), DCIFTCI-20261222 (T4) |
 
 ## user-agent-pattern (2)
@@ -582,9 +586,9 @@ _Generated 2026-12-24T06:50:22Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `c370d03542ed2ec696f7337940b14652e98e9bab` | AntiFox (ARTEX-family fork) | AntiFox web banner hash | high | AWN-20261110 (T2) |
 
-## ipv4 (2919)
+## ipv4 (2921)
 
-_2655 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
+_2656 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -749,6 +753,7 @@ _2655 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `8[.]208[.]101[.]210` | AntiFox (ARTEX-family fork) | AntiFox-linked source infrastructure (Alibaba Cloud) | medium | AWN-20261110 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
 | `104[.]207[.]150[.]173` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX operator host; Vultr, Late Oct-Nov 1 2026 (Wiz) | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
 | `134[.]122[.]163[.]240` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Used with stolen cloud or identity credentials; CTG Server, Nov 3-23 2026; framework not stated per IP (Wiz) | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), WIZ-20261123 (T2) |
+| `104[.]223[.]55[.]96` | ARTEX (generic) | On the Talos/ReversingLabs ARTEX infrastructure list, and one of three attack servers JPCERT/CC investigated (AOF server or proxy, role not stated). These servers often go dark within days | medium | TALOS-RL-202611 (T2), JPCERT-20261214 (T1) |
 | `204[.]194[.]51[.]54` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. ARTEX host with an open directory of attack tooling (AhnLab) | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), AHNLAB-20261014 (T2) |
 | `15[.]235[.]160[.]67` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), NYDFS-20261121 (T1) |
 | `211[.]154[.]22[.]69` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |

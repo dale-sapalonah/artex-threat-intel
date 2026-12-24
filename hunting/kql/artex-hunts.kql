@@ -134,6 +134,21 @@ DeviceNetworkEvents
 | where DeviceType == "Server" or InitiatingProcessFileName in~ ("w3wp.exe","sqlservr.exe","java.exe","curl.exe","powershell.exe")
 | summarize Hits=count(), Urls=make_set(RemoteUrl, 20), First=min(Timestamp) by DeviceName, InitiatingProcessFileName
 
+// ===== K47 (Defender XDR): server lookups of wildcard DNS and Interactsh names (JPCERT/CC 14 Dec 2026) =====
+// JPCERT/CC found Interactsh and wildcard DNS (such as sslip.io) on both agent servers and their proxies. nip.io is the same kind of service and eSentire saw it in an ARTEX-panel intrusion.
+// Developers and Kubernetes labs use these services too. Self-hosted Interactsh on a private domain will not match. Start with web and database servers.
+let Oob = dynamic(["sslip.io","nip.io","interact.sh","oast.pro","oast.live","oast.site","oast.online","oast.fun","oast.me"]);
+union
+  (DeviceNetworkEvents | where Timestamp > ago(30d) and isnotempty(RemoteUrl) | extend Name = tolower(iff(RemoteUrl has "://", tostring(parse_url(RemoteUrl).Host), tostring(split(RemoteUrl, "/")[0])))),
+  (DeviceEvents | where Timestamp > ago(30d) and ActionType == "DnsQueryResponse" | extend Name = tolower(tostring(parse_json(AdditionalFields).DnsQueryString)))
+| extend Name = tostring(split(Name, ":")[0])
+| extend Parts = split(Name, ".")
+| where array_length(Parts) >= 2 and strcat(tostring(Parts[-2]), ".", tostring(Parts[-1])) in (Oob)
+| join kind=leftouter (DeviceInfo | summarize arg_max(Timestamp, DeviceType) by DeviceId | project DeviceId, DeviceType) on DeviceId
+| where DeviceType == "Server" or InitiatingProcessFileName in~ ("w3wp.exe","sqlservr.exe","java.exe","php-cgi.exe")
+| summarize Hits = count(), Names = make_set(Name, 20), Commands = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, InitiatingProcessFileName
+| order by First asc
+
 // ===== K15 (Defender XDR): Defender ArtexAI behaviour detection =====
 AlertEvidence
 | where Timestamp > datetime(2026-08-01)

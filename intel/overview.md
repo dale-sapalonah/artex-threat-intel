@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-24 (Microsoft's 23 Dec post on operators' own agent conversations added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
+_Last reviewed: 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft's 23 Dec post on operators' own agent conversations added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -27,6 +27,7 @@ The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no ne
 - The Canadian Centre for Cyber Security reports activity **against Canadian organisations from servers running ARTEX** for several months, Of the AI offensive-tool infrastructure it analysed, about 46% was ARTEX. No IOCs. (CCCS, 21 Nov 2026)
 - CERT-EU assesses that ARTEX was highly likely used against its constituency (5 November). By 16 December it reports a growing number of incidents across Union entities since October in which AI carried out the intrusion itself. No IOCs. (CERT-EU, 5 Nov and 16 Dec 2026)
 - Switzerland's NCSC confirmed its first AI-agent attacks on 24 November, naming ARTEX and CyberStrikeAI, and says **every known case ended in a successful compromise**. Publicly reachable offensive agents nearly doubled from October. By 16 December, critical infrastructure operators had filed 82 reports in November and 101 in the first two weeks of December, and the NCSC had notified 17 Swiss companies. It shares indicators with operators only. (Swiss NCSC, 24 Nov and 16 Dec 2026)
+- **JPCERT/CC** tracks attack servers behind agentic attacks on Japanese organisations. In one case ARTEX was running on the server on 30 October, and its files sat in an open directory until 2 November. Attack servers tend to go quiet **within two to three days**, and since November attackers route through several VPNs and proxies, so JPCERT/CC expects sharing server IPs to have little practical value. Traits that both agent servers and proxies shared: **Interactsh** and wildcard DNS such as **`sslip.io`**. Some servers also ran `opencode2api` or a tool called "API Key Monitor" to juggle LLM keys. It lists three IPs without saying what each one did. (JPCERT/CC, 14 Dec 2026)
 - Germany's BSI names Artex, Cairn and PentAGI. No IOCs. (BSI, 26 Nov 2026)
 - The FBI's two "Countershift 01" guides (8 and 15 Dec 2026) cite the ARTEX FLASH and turn it into defensive guidance. One company reported more than **80,000 requests from one attacker in 90 minutes**, and one supply-chain compromise reached more than 2,250 downstream customer environments. No IOCs. (FBI IC3, 8 and 15 Dec 2026)
 - AWS CIRT (18 Dec 2026) says successful ARTEX intrusions in AWS mostly began with **exposed long-lived IAM access keys (nearly half of its events)** or **instance credentials taken from the metadata service (about a third)**. Instances that still allowed IMDSv1 were the common factor. Unpatched internet-facing applications made up the rest. Agents then ran discovery bursts, harvested secrets, created IAM identities and changed policies for persistence, and tampered with logging. (AWS, 18 Dec 2026)
@@ -124,6 +125,20 @@ eSentire watched an **ARTEX panel at 179.43.140[.]215** (AS51852, Private Layer)
 - eSentire also covers Cobalt Strike, XMRig, web shells and other NemesIIS payloads. It does not tie those to ARTEX, so they are not imported.
 - **Hunts here:** KQL K43, SPL H33, S1 S20, Sigma `fleetagent_winwatchdog_persistence` and `zoom_winmm_sideload_from_temp`, Suricata 9926035 and 9926036.
 
+### An ARTEX-style kit that known indicators would miss (Bitdefender, 10 Dec 2026)
+
+Bitdefender analysed NemesIIS activity at 655 organisations in 62 countries, up to 07:38 UTC on 10 December. It has high confidence that an agentic framework was involved at 96 of them.
+
+- **Speed and reach:** the first ARTEX-style deployment came 4 hours 25 minutes after the first exploitation. That kit reached **66 organisations in about 18 hours**, running the same script on each server.
+- **Repetition as a tell:** the same ARTEX script ran 10 times on 6 servers. On 4 of them the agent repeated the whole chain on a machine it had already compromised.
+- **Indicator hunting would have failed:** Bitdefender says none of the markers, hosts or tooling in public ARTEX reporting appeared on these servers. It recognised the kit by signs such as status labels in the scripts. The implant was `v8agent`, dropped with an antivirus killer.
+- **Behaviour that did show:** 79% of the 419 organisations where commands ran under the IIS worker process saw PowerShell download commands. Plain automation did this too, so it points to NemesIIS, not to ARTEX.
+- It publishes no IPs, domains or hashes, so nothing is imported.
+
+### Agent-run NemesIIS attacks in Japan (JPCERT/CC, 22 Dec 2026)
+
+JPCERT/CC read an attacker's own server. The AI tool on it was **Strix** with a DeepSeek model, **not ARTEX**, so its indicators are not imported. The pattern still helps defenders. In one case an agent was told to find IIS servers in Japan through FOFA and backdoor them: 10,000 targets listed, signs of success on three. A second list, built with ZoomEye, had 145 targets and two successes. In the detailed intrusion on 10 December, reconnaissance began at 15:14 UTC. A web shell, credential dumping and hash cracking followed by 16:12, large-scale data theft ran from 17:32 to 18:02, and clean-up ended at 19:56.
+
 ## How much ARTEX infrastructure is exposed
 
 Counts differ by method and date, but every source agrees ARTEX is the most common framework seen online:
@@ -144,6 +159,8 @@ Exposed consoles are also targets. Zscaler reports that a Chinese-speaking actor
 ## Forks and related frameworks
 
 ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
+
+**ScopeWeaver** is still actively developed (v0.9.6; source checked at `798e39f6`, 24 Dec 2026). Its code gives two user agents of its own: `scopeweaver-enrich/1.0` on probes sent to target hosts, and `scopeweaver-selfupdate` from the console to GitHub. See [tool-artifacts.md](tool-artifacts.md#scopeweaver-fork).
 
 **Cairn** is the framework most often reported alongside ARTEX. F5 Labs says it was used in intrusions in September and October 2026, and Zscaler (9 Dec 2026) describes a Chinese-speaking actor using Cairn against more than 50 organisations from September to November. That campaign is not ARTEX, so its SNOWLIGHT and VSHELL indicators are not imported here.
 
@@ -212,8 +229,10 @@ Commercial coverage exists too. **Free network rules:** Proofpoint added a dozen
 
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-24)
+## Intelligence gaps (as of 2026-12-25)
 
+- **JPCERT/CC (14 Dec)** does not say which of its three IPs ran ARTEX and which was a proxy. `104.223.55.96` is also on the Talos list, so it is medium. The other two are low and hunt-only.
+- **Bitdefender (10 Dec)** calls the kit "ARTEX-style" and says public ARTEX markers were absent, so its link to ARTEX itself rests on Bitdefender's own judgement. Whether `v8agent` is the FleetAgent V8 that eSentire describes is not stated by either.
 - **Microsoft, 23 Dec:** the 25 financial-institution hostnames, the institution behind the 19.25 million record ARTEX export, the second framework on the extortion server and any dates or infrastructure are not published. The record counts come from the operator's own task summary; Microsoft confirmed data types, not totals.
 - **Ivanti cloud ITSM incident (developing, not imported).** Ivanti's [status page](https://status.ivanticloud.com/incidents/7s1snlgcr914) confirms it suspended the cloud service on 21 December to contain a security incident. Press reports say Ivanti's advisory names ARTEX, and that Microsoft tracks related abuse of customers' Microsoft 365 integration credentials as Storm-3429. Neither the Ivanti advisory nor the Microsoft post could be opened for this review, so the ARTEX link and the 23 IPs quoted in the press are left out until they are read at the source. If you use Ivanti cloud ITSM, read the advisory in Ivanti's customer portal.
 - eSentire's 1 December advisory does not say which framework its own 45 research IPs belong to, or what they did. They are low confidence and hunt-only.

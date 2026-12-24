@@ -47,6 +47,7 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Credential Access | T1558.001 Golden Ticket | Golden ticket forged from the `krbtgt` hash | CrowdStrike 10 Dec | (use your existing golden ticket detections) |
 | Credential Access | T1110.003 Password Spraying | 11-minute spray locked 129 of 135 accounts; more than 3 million attempts in one task | CrowdStrike 10 Dec | KQL K25, SPL H20 |
 | Command and Control | T1102.002 Web Service: Bidirectional Communication | Graphode uses OneDrive and the Graph API for C2 | CrowdStrike 10 Dec | Sigma `vapor_panda_graphode_edge_exe`, KQL K27, SPL H21 |
+| Command and Control | T1090.002 External Proxy | Since November, several VPNs and proxies sit between agent servers and targets. Agent servers and proxies share Interactsh and wildcard DNS such as `sslip.io` | JPCERT/CC 14 Dec | KQL K47, SPL H35, S1 S21 |
 | Command and Control | T1071.001 Web Protocols | Pressgang mimics WordPress URIs in C2 requests | CrowdStrike 10 Dec | (no public URIs yet) |
 | Command and Control | T1572 Protocol Tunneling | Reverse SSH tunnel to adversary infrastructure to reach a likely DC | CrowdStrike 10 Dec | Sigma `tunnel_tools` (partial) |
 | Persistence | T1556.006 Modify Authentication Process: Multi-Factor Authentication / T1098.005 Device Registration | New Authenticator app about 3 min after first sign-in, then a registered device | Arctic Wolf 3 Dec | KQL K41 |
