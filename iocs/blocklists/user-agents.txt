@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-25T05:20:35Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-25T20:42:33Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARTEX-Assessment/1.0
 ARTEX-Nuclei-Fingerprint/1.0
@@ -22,8 +22,10 @@ artex-audit/1.0
 artex-auth-pentest
 artex-ctrl-
 artex-enrich/
+artex-health-check
 artex-i21861-canary
 artex-pentest/1.0
+artex-proxy-check
 artex-pt-
 artex-readonly/1.0
 artex-ro-probe/1.0
