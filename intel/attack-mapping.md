@@ -28,7 +28,8 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Credential Access | T1555.006 Cloud Secrets Management Stores | Bulk Key Vault secret reads | Microsoft 21 Oct | KQL `keyvault-bulk-read` |
 | Credential Access | T1552.001 Unsecured Credentials: Credentials in Files | Commands reading three or more kinds of secret files (.env, web.config, credentials) | Microsoft 25 Nov | Sigma `secret_file_sweep` |
 | Credential Access | T1110.003 Password Spraying | Up to 2,900 failed sign-ins a minute | Microsoft 25 Nov | SPL/KQL `password-spray-burst` |
-| Credential Access | T1558.003 Kerberoasting | Defender alert "Possible Kerberoasting attack" | Microsoft 25 Nov | (use your existing Kerberoast detections) |
+| Credential Access | T1558.003 Kerberoasting | Defender alert "Possible Kerberoasting attack" | Microsoft 25 Nov, Unit 42 21 Dec (AOF guide) | KQL K48, SPL H36 |
+| Discovery | T1135 / T1069 / T1087 Share, Group and Account Discovery | More than 30 file-share destinations in five minutes, or the `srvsvc`, `lsarpc` and `samr` pipes hit from one source in under a minute. Detection guidance for agentic frameworks in general | Unit 42 21 Dec (AOF guide) | KQL K49, SPL H37 |
 | Discovery | T1087.004 Cloud Account Discovery / T1580 Cloud Infrastructure Discovery | Graph reconnaissance, 27 AWS permission checks in 23 s, 8 s ARM `deployments/validate` sweep | Microsoft 21 Oct, GTIG | SPL `aws-permission-burst`, KQL `arm-validate-sweep` |
 | Discovery | T1087.002 Domain Account Discovery | More than 110,000 AD objects enumerated | GTIG | (LDAP volume detections) |
 | Lateral Movement | T1021 Remote Services | WISP, vshell and AdaptixC2 RATs, SMB toolkit | Microsoft 6 Nov, SentinelOne | IOC IPs, Suricata |

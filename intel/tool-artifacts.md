@@ -21,6 +21,8 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 | Favicon mmh3 `-576220750`, SHA-256 `8b567c02…9856b` | Console `/favicon.ico` (Shodan `http.favicon.hash:-576220750`) |
 | API paths `/api/auth/login`, `/api/auth/status`, `/api/health`, `/api/agents`, `/api/assets`, `/api/conversations` | Console API |
 | UA `artex-update-check` → `api.github.com/repos/BaaRai/ARTEX/releases/latest` | Outbound from any running console |
+| UA `artex-health-check` → the target itself | **Seen by defenders.** After a host bans or rate-limits it, ARTEX waits out the cooldown and sends one `GET /` with this agent to see if it can start again (`server/target_ban.go`). A hit means a paused task is about to resume. On `main` since 24 Dec 2026, not in v0.7.2 |
+| UA `artex-proxy-check` → an IP echo service, through a proxy | Outbound from the console when the operator tests a proxy (`server/proxy_check.go`). On `main` since 15 Dec 2026, not in v0.7.2 |
 | Header `X-Keenable-Title: ARTEX` → `api.keenable.ai` | Outbound when the Keenable web-search backend is used |
 | UA `HeadlessChrome/159.0.8154.6` | ARTEX's built-in Playwright browser runs headless (`--headless`, `db/browser_mcp.go`) and the code says it does no `HeadlessChrome` rewrite. The Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec 2026, released in v0.7.2); v0.7.1 and earlier ship Chromium 155 and 156. Any Playwright on the same build sends it, and the version moves with the next pin bump, so hunt with it alongside burst behaviour (low) |
 | UA `ARTEX-Assessment/1.0` or `ARTEX-Assessment/1.0 (engagement=<ref>)` | **Opt-in** per task. Legitimate testers turn it on to identify themselves. Attackers usually won't |
