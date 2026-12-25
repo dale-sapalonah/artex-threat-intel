@@ -31,6 +31,7 @@ The FBI asks for this explicitly: **preserve logs before taking irreversible act
 |---|---|
 | Compromised user | Revoke sessions (`Revoke-MgUserSignInSession`), reset the password, require phishing-resistant MFA |
 | Compromised app or service principal | **Disable** the service principal and remove the credentials the attacker added. **Don't delete the app registration as a first step** (FBI): deletion destroys evidence and can break recovery. Keep it disabled for 90 minutes so issued tokens expire ([Microsoft DART steps](hardening.md#containment-and-recovery-in-entra-and-azure)) |
+| A vendor that stored your app credentials is breached (for example Ivanti ITSM, Dec 2026) | You must act: the vendor can't rotate apps in your tenant. Disable the integration's service principal, rotate every credential the vendor held (email and collaboration first), then check **all** apps for credentials you didn't add and rotate passwords found in searched mailboxes ([Microsoft 22 Dec](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/)) |
 | Role abuse | Remove attacker-assigned roles (for example a self-assigned Global Admin) and review PIM activations |
 | Webshell or exploited web app | Isolate the host with EDR, take it out of the load balancer, keep a disk image |
 | RAT (WISP, vshell, AdaptixC2, BLOODALCHEMY) | Network-isolate the host and block the C2 IPs and domains from `iocs/blocklists/` at the egress firewall and DNS |

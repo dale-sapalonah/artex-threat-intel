@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -236,7 +236,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "python-requests/2.31.0",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;MSFT-20261222",
         "to_ids": false
       },
       {
@@ -244,7 +244,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "Python-urllib/3.12",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016;MSFT-20261222",
         "to_ids": false
       },
       {
@@ -252,7 +252,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "curl/7.88.1",
-        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016",
+        "comment": "Storm-0940 | Generic tool UA, only meaningful with burst behaviour | MSFT-20261021;TODYL-20261116;WIZ-20261022;AWN-20261203;HUNTRESS-20261016;MSFT-20261222",
         "to_ids": false
       },
       {
@@ -25461,6 +25461,198 @@
         "type": "user-agent",
         "value": "HeadlessChrome/159.0.8154.6",
         "comment": "ARTEX (tool) | UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build send",
+        "to_ids": false
+      },
+      {
+        "uuid": "e5429460-38d1-5c55-95a7-e8f94c585029",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.162.217.241",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "d480016f-feb2-569c-9f9a-6a24f2e2f0a3",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.162.133.89",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "67f662ae-f49c-5128-a236-7dcd5edcbd36",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "119.28.10.96",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "f80797b6-1f52-5e43-ba17-ce6413516594",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.32.76.2",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "f04a784f-58e7-53a5-9345-81e56fba3715",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.132.115.221",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "cfdbb108-808b-5f94-94d0-0a09f6c06431",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.132.131.52",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "00d0991e-59af-5aaa-b6ae-99b80e42efb2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.162.132.81",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "950deddf-ea7d-5f9a-b937-bdeef070ce96",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.32.72.225",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "c13abc16-f351-523c-8d08-c0e406dc8b5c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.132.193.105",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "6528cdd4-7fc1-52c5-9a71-9d6165ddf253",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.154.207.124",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "ba070ccf-b78f-5a34-8858-2cf3e636111c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "129.226.120.225",
+        "comment": "Storm-3429 | Observed by Microsoft in the Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261222",
+        "to_ids": false
+      },
+      {
+        "uuid": "2477a1cf-f78c-546d-b621-779fc1355670",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.135.41.35",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "0e563552-89eb-584b-a00d-ed65f65b8a79",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.135.19.148",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "e8d5f97a-cdcb-54b6-b2f9-7c6a748cefa8",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.129.162.44",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "af3023ef-0a73-57d3-a836-1f3a013e3498",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.135.87.132",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "e73a3176-4679-53a6-98b5-4266156d8870",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.135.15.21",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "4239cf4f-9cd9-5512-98d6-a72ac5a600c6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.132.198.185",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "9ba55fcd-a3ab-5208-993c-04ec485e3ef9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.132.192.10",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "bfec6f96-678e-51fa-80ea-7604f69ac3c4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.32.202.214",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "8f54e36a-f6d4-5fb8-a680-14ea8c3e751a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "124.156.107.54",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "3b97f2ae-dad4-5bee-99f5-ed2561232cdb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.159.193.195",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "bb16a8cd-6c21-593f-8132-2ce87f5e297c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "150.109.104.46",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "fe33c4a3-0efe-5053-9b02-10199626016d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "101.32.207.229",
+        "comment": "Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not name",
+        "to_ids": false
+      },
+      {
+        "uuid": "c2fdd73a-c3e3-563f-b01c-2d950204ce98",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "129.226.67.248",
+        "comment": "Storm-3429 | Listed only in Ivanti's advisory (per Microsoft), not observed by Microsoft. Hunt only. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | MSFT-20261",
         "to_ids": false
       }
     ]

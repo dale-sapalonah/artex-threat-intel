@@ -5,11 +5,21 @@
 - **New tier 2 source:** [Bitdefender, 10 Dec](https://www.bitdefender.com/en-au/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours) (`BITDEFENDER-20261210`). An ARTEX-style kit reached 66 organisations in about 18 hours, and none of the publicly reported ARTEX markers appeared on those servers. No indicators published. Bitdefender is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.
 - **New tier 3 source:** the source code of ScopeWeaver, an ARTEX fork (`SCOPEWEAVER-SRC`, commit `798e39f6`).
 - **6 new indicators:** 2 IPs from JPCERT/CC (low, hunt only, because it does not say which server ran ARTEX), user agents `scopeweaver-enrich/1.0` and `scopeweaver-selfupdate`, and environment variables `SCOPEWEAVER_PG_DSN` and `SCOPEWEAVER_CONFIG` (high). `104.223.55.96` moves from low to medium: JPCERT/CC investigated it and Talos already listed it.
-- **Detections:** KQL K47, SPL H35 and S1 S21 (server lookups of `sslip.io`, `nip.io` and Interactsh names), Suricata 9926037 and 9926038 (ScopeWeaver), and `scopeweaver-` added to Sigma `artex_user_agent`. All 30 Suricata rules load in 7.0.3. The hunts were not run on live data. IDs K45, K46 and H34 belong to the open 24 Dec PR.
+- **Detections:** KQL K47, SPL H35 and S1 S21 (server lookups of `sslip.io`, `nip.io` and Interactsh names), Suricata 9926037 and 9926038 (ScopeWeaver), and `scopeweaver-` added to Sigma `artex_user_agent`. All 30 Suricata rules load in 7.0.3. The hunts were not run on live data.
 - **ARTEX source** checked at `ffa8a89a` (24 Dec): still v0.7.2. Unreleased changes, including the user agent `ARTEX-cve-lookup`, are noted in `intel/tool-artifacts.md`.
 - **Community:** four projects built on the Mizan Chain dataset added to the catalogue. Part 3 is still "Coming soon".
 - **Not imported:** VulnCheck (21 Dec: 36 IPs with ARTEX markers) and Lupovis (22 Dec) are smaller vendors. JPCERT/CC's 21 Oct and 10 Dec posts and Trend Micro's 23 Oct post do not tie their findings to ARTEX.
-- Counts: 3,373 indicators, 586 high/medium (was 3,367 and 581).
+- Counts: 3,397 indicators, 609 high/medium (was 3,391 and 604).
+
+## 2026-12-24: Microsoft on Storm-3429 and the stolen Ivanti integration credentials
+- **New tier 2 source `MSFT-20261222`:** [Microsoft, 22 Dec](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/). An actor used client secrets stored in Ivanti cloud ITSM to sign in to customers' Entra tenants, read mail and add credentials to other apps. This closes most of the gap left open on 23 Dec.
+- **ARTEX link is indirect.** Microsoft says an agentic offensive framework and does not name ARTEX. Press reports say Ivanti's advisory does. Every new row says so.
+- **24 new IPs** from Microsoft's table: 23 it observed (medium), and 129.226.67.248, which Microsoft lists only from Ivanti's advisory (low, hunt only). Microsoft added as a source on three generic user agents already here (still low).
+- **Hunts:** KQL K45 (sign-ins from the listed IPs and what the app changed), K46 (app-only mailbox search for secrets, app adding credentials to apps), SPL H34. Not run on live data. No Sigma, YARA or Suricata: the activity is all in Entra and Graph logs.
+- Overview section, actor row and gaps, four ATT&CK rows, one IR playbook row, two rows in the detection guide.
+- **Checked, nothing to import:** ARTEX source at `de1c334` (23 Dec), still v0.7.2 with no change to default artifacts. Sysdig (20 Nov, ARTEX details are second-hand), ReliaQuest (19 Nov, no IOCs). Sysdig's Zammad post and Dragos's AI in OT post do not mention ARTEX. No sign of Mizan Chain Part 3.
+- **Not imported:** two IPs (43.135.107.74, 43.135.107.146) that a community feed credits to Ivanti's advisory, which could not be read.
+- Counts: 3,391 indicators, 604 high/medium (was 3,367 and 581).
 
 ## 2026-12-24: Microsoft reads ARTEX operators' own agent conversations
 - **New tier 2 source `MSFT-20261223`:** [Microsoft Security Research and Microsoft Threat Intelligence, 23 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/). Microsoft read work files and agent chats on hundreds of exposed operator servers running ARTEX, CyberStrikeAI and DeepSeek Harness.

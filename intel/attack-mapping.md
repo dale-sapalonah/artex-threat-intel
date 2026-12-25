@@ -73,3 +73,7 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Defense Evasion | T1574.002 DLL Side-Loading | Genuine `zoom.exe` loads a malicious `WINMM.dll` from `C:\Windows\Temp` | eSentire 10 Dec | Sigma `zoom_winmm_sideload_from_temp`, KQL K43 |
 | Command and Control | T1105 Ingress Tool Transfer | Hidden encoded PowerShell fetches the kit from a `nip.io` hostname on 443 | eSentire 10 Dec | Suricata 9926036, KQL K43 |
 | Privilege Escalation | T1098.003 Additional Cloud Roles | Vendor service principal adds itself to Global Administrator | Huntress 16 Oct | KQL K44 |
+| Initial Access | T1199 Trusted Relationship / T1078.004 Valid Accounts: Cloud Accounts | Client secrets customers stored in Ivanti ITSM used for app-only sign-in to their Entra tenants (AOF, not named as ARTEX) | Microsoft 22 Dec | KQL K45, K03, SPL H34 |
+| Persistence | T1098.001 Additional Cloud Credentials | An app adds secrets (expiring December 2028) and certificates (January 2027) to other apps | Microsoft 22 Dec | KQL K46, K04 |
+| Credential Access | T1552.008 Unsecured Credentials: Chat Messages | App-only Graph `$search` of mailboxes for `password`, `secret`, `connection string` and similar | Microsoft 22 Dec | KQL K46 |
+| Collection | T1114.002 Remote Email Collection / T1119 Automated Collection | Selected messages fetched by ID through Graph | Microsoft 22 Dec | KQL K46 |

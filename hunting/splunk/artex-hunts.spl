@@ -286,3 +286,16 @@ index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCo
 | stats min(_time) as first max(_time) as last values(signal) as signals values(CommandLine) as cmds values(TargetFilename) as files by host
 | convert ctime(first) ctime(last)
 | sort first
+
+``` ===== H34: Storm-3429 service principal sign-ins, and any IP failing against three or more apps (Microsoft 22 Dec 2026; AOF, ARTEX named only by Ivanti per press) =====
+    Needs Entra service principal sign-in logs. The IPs are commercial cloud addresses and rotate, so the multi-app failure signal matters more than the list.
+    Error codes: 7000215 wrong secret, 7000222 expired secret, 700016 app not found, 700027 bad certificate assertion. ```
+index=* sourcetype IN ("azure:aad:signin","azure:monitor:aad") earliest="12/17/2026:00:00:00" (servicePrincipalId=* OR properties.servicePrincipalId=*)
+| eval ip=coalesce(ipAddress, 'properties.ipAddress', callerIpAddress), app=coalesce(servicePrincipalName, 'properties.servicePrincipalName', servicePrincipalId, 'properties.servicePrincipalId'),
+    code=coalesce('status.errorCode', 'properties.status.errorCode', resultType)
+| eval listed=if(in(ip,"43.162.217.241","43.162.133.89","119.28.10.96","101.32.76.2","43.132.115.221","43.132.131.52","43.162.132.81","101.32.72.225","43.132.193.105","43.154.207.124","129.226.120.225","43.135.41.35","43.135.19.148","43.129.162.44","43.135.87.132","43.135.15.21","43.132.198.185","43.132.192.10","101.32.202.214","124.156.107.54","43.159.193.195","150.109.104.46","101.32.207.229","129.226.67.248"),1,0)
+| eval failed_app=if(in(code,"7000215","7000222","700016","700027"),app,null()), ok_app=if(code="0",app,null())
+| stats min(_time) as first max(_time) as last max(listed) as listed dc(failed_app) as failed_apps values(failed_app) as failed values(ok_app) as succeeded by ip
+| where listed=1 OR failed_apps>=3
+| convert ctime(first) ctime(last)
+| sort - listed failed_apps
