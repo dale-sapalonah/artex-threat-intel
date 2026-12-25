@@ -482,3 +482,43 @@ AuditLogs
 | where tostring(Prop.displayName) == "Role.DisplayName"
 | project TimeGenerated, ActorApp, ActorSp, Role = trim('"', tostring(Prop.newValue)), CorrelationId
 | order by TimeGenerated asc
+
+// ===== K45 (Sentinel): Storm-3429 service principal sign-ins, then what the app did (Microsoft 22 Dec 2026; AOF, ARTEX named only by Ivanti per press) =====
+// Actor signs in app-only with client secrets stored in Ivanti ITSM. Starts 17 Dec 2026, a day before the first sign-in Microsoft saw (18 Dec 08:13 UTC).
+// The IPs are commercial cloud addresses and rotate. If no IP matches, review every sign-in of apps whose secrets Ivanti held.
+let Ips = dynamic(["43.162.217.241","43.162.133.89","119.28.10.96","101.32.76.2","43.132.115.221","43.132.131.52","43.162.132.81","101.32.72.225","43.132.193.105","43.154.207.124","129.226.120.225","43.135.41.35","43.135.19.148","43.129.162.44","43.135.87.132","43.135.15.21","43.132.198.185","43.132.192.10","101.32.202.214","124.156.107.54","43.159.193.195","150.109.104.46","101.32.207.229","129.226.67.248"]);
+let Hits = AADServicePrincipalSignInLogs
+    | where TimeGenerated > datetime(2026-12-17) and IPAddress in (Ips)
+    | summarize FirstSignIn=min(TimeGenerated), LastSignIn=max(TimeGenerated), Success=countif(ResultType == "0"), Failed=countif(ResultType != "0"),
+        IPs=make_set(IPAddress, 30), Resources=make_set(ResourceDisplayName, 20) by ServicePrincipalId, ServicePrincipalName, AppId;
+Hits
+| join kind=leftouter (AuditLogs
+    | where TimeGenerated > datetime(2026-12-17)
+    | extend ServicePrincipalId = tostring(InitiatedBy.app.servicePrincipalId)
+    | where isnotempty(ServicePrincipalId)
+    | summarize DirectoryChanges=make_set(strcat(OperationName, " -> ", tostring(TargetResources[0].displayName)), 50) by ServicePrincipalId) on ServicePrincipalId
+| project-away ServicePrincipalId1
+| order by Success desc, Failed desc
+
+// ===== K46 (Sentinel): app-only mailbox search for secrets, or an app adding credentials to other apps (Storm-3429, Microsoft 22 Dec 2026) =====
+// IP-independent. Part 1 needs MicrosoftGraphActivityLogs. Expect hits from eDiscovery, DLP and mail-security apps, and from identity automation in part 2.
+// For part 2 hits, check the new credential's end date: Microsoft saw secrets expiring December 2028 and certificates January 2027.
+let Terms = dynamic(["password","passwd","secret","sql","vpn","connection string","api key","apikey"]);
+let MailSearch = MicrosoftGraphActivityLogs
+    | where TimeGenerated > datetime(2026-12-17) and RequestMethod == "GET" and ResponseStatusCode between (200 .. 299)
+    | where isempty(UserId) and isnotempty(ServicePrincipalId)
+    | extend Uri = replace_string(tolower(url_decode(RequestUri)), "+", " ")
+    | where Uri has "messages" and Uri contains "$search="
+    | extend Search = extract(@"\$search=([^&]+)", 1, Uri)
+    | where Search has_any (Terms)
+    | summarize First=min(TimeGenerated), Last=max(TimeGenerated), Events=count(), IPs=make_set(IPAddress, 20), Details=make_set(Search, 30) by ServicePrincipalId
+    | extend Signal="App-only mailbox search for secrets";
+let AppAddsCred = AuditLogs
+    | where TimeGenerated > datetime(2026-12-17) and Result =~ "success"
+    | where OperationName has "Add service principal credentials" or OperationName has "Certificates and secrets management"
+    | extend ServicePrincipalId = tostring(InitiatedBy.app.servicePrincipalId)
+    | where isnotempty(ServicePrincipalId)
+    | summarize First=min(TimeGenerated), Last=max(TimeGenerated), Events=count(), Details=make_set(tostring(TargetResources[0].displayName), 30) by ServicePrincipalId
+    | extend Signal="App added credentials to an app";
+union MailSearch, AppAddsCred
+| order by First asc
