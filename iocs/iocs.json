@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T20:43:05Z",
-  "count": 3391,
+  "generated": "2026-12-25T05:20:35Z",
+  "count": 3397,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -18584,14 +18584,20 @@
       "indicator": "104.223.55.96",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "On the Talos/ReversingLabs ARTEX infrastructure list, and one of three attack servers JPCERT/CC investigated (AOF server or proxy, role not stated). These servers often go dark within days",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
           "publisher": "Cisco Talos and ReversingLabs",
           "date": "2026-11-13",
           "url": "https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt"
+        },
+        {
+          "id": "JPCERT-20261214",
+          "publisher": "JPCERT/CC",
+          "date": "2026-12-14",
+          "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html"
         }
       ],
       "first_seen": "2026-11-13"
@@ -57953,6 +57959,102 @@
         }
       ],
       "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "176.65.144.71",
+      "type": "ipv4",
+      "actor": "ARTEX or other agentic framework",
+      "context": "One of three attack servers JPCERT/CC investigated. At least one ran ARTEX and one was a proxy, but the post does not say which IP is which. Servers often go dark within days. Hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "JPCERT-20261214",
+          "publisher": "JPCERT/CC",
+          "date": "2026-12-14",
+          "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "207.241.172.54",
+      "type": "ipv4",
+      "actor": "ARTEX or other agentic framework",
+      "context": "One of three attack servers JPCERT/CC investigated. At least one ran ARTEX and one was a proxy, but the post does not say which IP is which. Servers often go dark within days. Hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "JPCERT-20261214",
+          "publisher": "JPCERT/CC",
+          "date": "2026-12-14",
+          "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "scopeweaver-enrich/1.0",
+      "type": "user-agent",
+      "actor": "ScopeWeaver (ARTEX fork)",
+      "context": "UA of ScopeWeaver's HTTP probe against target hosts (enrich/enrich.go doHTTP), in the code since 29 Nov 2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SCOPEWEAVER-SRC",
+          "publisher": "cskwork/scopeweaver (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "scopeweaver-selfupdate",
+      "type": "user-agent",
+      "actor": "ScopeWeaver (ARTEX fork)",
+      "context": "UA of ScopeWeaver's update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SCOPEWEAVER-SRC",
+          "publisher": "cskwork/scopeweaver (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "SCOPEWEAVER_PG_DSN",
+      "type": "string",
+      "actor": "ScopeWeaver (ARTEX fork)",
+      "context": "Environment variable the ScopeWeaver server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SCOPEWEAVER-SRC",
+          "publisher": "cskwork/scopeweaver (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "SCOPEWEAVER_CONFIG",
+      "type": "string",
+      "actor": "ScopeWeaver (ARTEX fork)",
+      "context": "Environment variable the ScopeWeaver server reads (config file path); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "SCOPEWEAVER-SRC",
+          "publisher": "cskwork/scopeweaver (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99"
+        }
+      ],
+      "first_seen": ""
     },
     {
       "indicator": "47.79.122.157",

@@ -92,6 +92,17 @@ index=* (sourcetype="WinEventLog:Application" OR sourcetype="XmlWinEventLog:Appl
 | rename DNS.* as *
 ``` Filter src to your server subnets: | search src IN (10.10.*, ...) ```
 
+``` ===== H35: Server lookups of wildcard DNS and Interactsh names (JPCERT/CC 14 Dec 2026) ===== ```
+``` JPCERT/CC found Interactsh and wildcard DNS (such as sslip.io) on agent servers and their proxies. Developers use both, so filter src to web and database servers. ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last from datamodel=Network_Resolution
+    where (DNS.query="*.sslip.io" OR DNS.query="*.nip.io" OR DNS.query="*.interact.sh" OR DNS.query="*.oast.pro" OR DNS.query="*.oast.live"
+        OR DNS.query="*.oast.site" OR DNS.query="*.oast.online" OR DNS.query="*.oast.fun" OR DNS.query="*.oast.me")
+    by DNS.src DNS.query
+| rename DNS.* as *
+| stats sum(count) as lookups dc(query) as names values(query) as queries min(first) as first max(last) as last by src
+| convert ctime(first) ctime(last)
+| sort first
+
 ``` ===== H11: AWS permission-check burst (GTIG: 27 checks in 23 s) ===== ```
 index=* sourcetype="aws:cloudtrail" (eventName IN ("GetCallerIdentity","SimulatePrincipalPolicy","ListAttachedUserPolicies","GetAccountAuthorizationDetails") OR errorCode IN ("AccessDenied","UnauthorizedOperation","Client.UnauthorizedOperation") OR requestParameters.dryRun="true")
 | bin _time span=30s

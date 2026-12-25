@@ -9,9 +9,10 @@ references:
     - https://github.com/BaaRai/ARTEX/blob/7faef393b5661a765e2e12991f40490f65dfa2c6/config/task_user_agents.go
     - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
     - https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
+    - https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-20
+modified: 2026-12-25
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -28,6 +29,7 @@ detection:
             - 'ARTEX-'
             - 'ARTeX'
             - 'artex-enrich/'
+            - 'scopeweaver-'
             - 'ReconProbe/'
             - '(spa-api-recon'
     condition: selection

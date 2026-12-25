@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -7668,7 +7668,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "104.223.55.96",
-        "comment": "ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse | TALOS-RL-202611",
+        "comment": "ARTEX (generic) | On the Talos/ReversingLabs ARTEX infrastructure list, and one of three attack servers JPCERT/CC investigated (AOF server or proxy, role not stated). These servers often go dark within days | TALOS-RL-202611;JPCERT-20261214",
         "to_ids": false
       },
       {
@@ -25406,6 +25406,38 @@
         "value": "47.82.2.163",
         "comment": "ARTEX or other agentic framework | eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only | ESENTIRE-20261201",
         "to_ids": false
+      },
+      {
+        "uuid": "e75c1585-77b5-50f7-b50e-d34cf6be80e9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "176.65.144.71",
+        "comment": "ARTEX or other agentic framework | One of three attack servers JPCERT/CC investigated. At least one ran ARTEX and one was a proxy, but the post does not say which IP is which. Servers often go dark within days. Hunt only | JPCERT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "cefec92c-3735-512b-ae8c-600c4a2b469c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "207.241.172.54",
+        "comment": "ARTEX or other agentic framework | One of three attack servers JPCERT/CC investigated. At least one ran ARTEX and one was a proxy, but the post does not say which IP is which. Servers often go dark within days. Hunt only | JPCERT-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "68aa2667-45d0-5e14-a238-e97710ea00e6",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "scopeweaver-enrich/1.0",
+        "comment": "ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's HTTP probe against target hosts (enrich/enrich.go doHTTP), in the code since 29 Nov 2026 | SCOPEWEAVER-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "0fb54e5a-3711-52a4-92e3-d61874e23c71",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "scopeweaver-selfupdate",
+        "comment": "ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack | SCOPEWEAVER-SRC",
+        "to_ids": true
       },
       {
         "uuid": "3a05b56b-4aba-5bf8-98e3-3707f7e8e0a7",
