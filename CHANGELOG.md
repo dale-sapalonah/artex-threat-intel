@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-27: ARTEX in MITRE ATT&CK, ARTEX on NukeRAT servers, FORANG and Pojun forks
+- **MITRE ATT&CK added ARTEX on 22 Dec as [S9069](https://attack.mitre.org/software/S9069/)** (`MITRE-S9069`, rated tier 2). The techniques missing from our table are now in `intel/attack-mapping.md`. It compiles reports already used here, so it adds no independent confirmation.
+- **New tier 2 source:** ReversingLabs, [NukeRAT](https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat) (`RL-NUKERAT-202612`, undated, data to 23 Dec). Two of 43 NukeRAT servers also ran ARTEX. `151.247.210.210` is new (medium) and `85.239.144.84` moves from low to medium.
+- **New tier 1 sources, context only:** EU CSIRTs Network [CNW-2026-08](https://github.com/enisaeu/CNW/blob/main/advisories/2026/CNW-2026-08_AI-frameworks.md) (16 Dec) and [NCSC-FI](https://www.kyberturvallisuuskeskus.fi/fi/uutiset/kyberturvallisuuskeskuksen-viikkokatsaus-492026) (4 Dec, a few breaches in Finland involved AI agents). No indicators in either.
+- **New tier 3 sources:** the source code of two ARTEX forks, FORANG (`FORANG-SRC`, `aa2bfa02`) and Pojun (`POJUN-SRC`, `7bd23d7e`). 11 indicators, all high. The two that matter most to defenders are the scanner user agent `FORANG-DirScan` and the command `echo pojun_probe_<16 hex>`, which Pojun runs on a victim to test a web shell.
+- **Detections:** Suricata 9926039 and 9926040, `FORANG-` added to Sigma `artex_user_agent`, `pojun_probe_` added to Sigma `artex_marker_commands`, and the matching strings added to the existing KQL, SPL and S1 hunts. All 32 Suricata rules load in 7.0.3. Nothing was run on live data.
+- **ARTEX source** checked at `0d386d6` (26 Dec): still v0.7.2, no new user agents. Two unreleased worker tools, `py_exec` and `probe_body_contract`, are described in `intel/tool-artifacts.md`.
+- **Correction:** the overview said Darktrace's 18 Nov values were all here already. Two are not, and it now names them. They stay out because Darktrace's ARTEX link is only suspected.
+- **Not imported:** Silent Push (23 Dec) and SOCRadar (24 Dec) are smaller vendors. BI.ZONE (25 Dec) names ARTEX, but its text could not be read. The two NukeRAT sample hashes are of memory dumps, so they would not match a file on disk.
+- Counts: 3,409 indicators, 622 high/medium (was 3,397 and 609).
+
 ## 2026-12-25: JPCERT/CC on short-lived attack servers, Bitdefender's NemesIIS data, ScopeWeaver user agents
 - **New tier 1 sources:** JPCERT/CC, [tracking attack infrastructure, 14 Dec](https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html) (`JPCERT-20261214`) and [agent-run NemesIIS attacks, 22 Dec](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) (`JPCERT-20261222`, context only: the tool was Strix, not ARTEX). Earlier sweeps missed the first.
 - **New tier 2 source:** [Bitdefender, 10 Dec](https://www.bitdefender.com/en-au/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours) (`BITDEFENDER-20261210`). An ARTEX-style kit reached 66 organisations in about 18 hours, and none of the publicly reported ARTEX markers appeared on those servers. No indicators published. Bitdefender is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.

@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -104,7 +104,8 @@ DeviceProcessEvents
 // ===== K11 (Defender XDR): ARTEX marker commands, paths and binaries =====
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex")
+| where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex","ghcr.io/chu0119/pojun")
+    or ProcessCommandLine contains "pojun_probe_"
     or ProcessCommandLine matches regex @"(?i)\\artx_|\\Users\\Public\\artx"
 | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
 

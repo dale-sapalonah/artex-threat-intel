@@ -2883,7 +2883,7 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 8.135.3.123,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 154.219.110.71,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.56.90,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
-85.239.144.84,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+85.239.144.84,ipv4,ARTEX (generic),"Server running ARTEX, RedAmon, Ollama and a NukeRAT team server on 9000/tcp (ReversingLabs, Dec 2026); also on the Talos/ReversingLabs ARTEX list",medium,TALOS-RL-202611;RL-NUKERAT-202612,2026-11-13
 154.219.125.94,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 178.107.169.88,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 39.109.63.48,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -3396,3 +3396,15 @@ HeadlessChrome/159.0.8154.6,user-agent,ARTEX (tool),"UA of ARTEX's built-in head
 150.109.104.46,ipv4,Storm-3429,"Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",medium,MSFT-20261222,2026-12-22
 101.32.207.229,ipv4,Storm-3429,"Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",medium,MSFT-20261222,2026-12-22
 129.226.67.248,ipv4,Storm-3429,"Listed only in Ivanti's advisory (per Microsoft), not observed by Microsoft. Hunt only. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX",low,MSFT-20261222,2026-12-22
+151.247.210.210,ipv4,Unattributed (NukeRAT operators),"C2 of two NukeRAT samples (443/tcp) on a server that also ran ARTEX; NukeRAT team server on 9000/tcp. ReversingLabs says this shows shared hosting, not that agents controlled the implants",medium,RL-NUKERAT-202612,
+FORANG-DirScan,user-agent,FORANG (ARTEX fork),Substring of the UA FORANG's directory scanner sends to targets: Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan (server/dirscan.go),high,FORANG-SRC,
+FORANG-Repeater,user-agent,FORANG (ARTEX fork),Default UA in FORANG's manual request tool (web toolbox page); sent to targets unless the operator edits it,high,FORANG-SRC,
+forang-selfupdate,user-agent,FORANG (ARTEX fork),"Update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack",high,FORANG-SRC,
+FORANG/1.0,user-agent,FORANG (ARTEX fork),"Fetch of the operator's proxy subscription list (server/proxy_subscription.go). Outbound from a host that runs the console, not from an attack",high,FORANG-SRC,
+FORANG — 自主渗透测试控制台,http-title,FORANG (ARTEX fork),FORANG console title (web/src/config/app-config.ts),high,FORANG-SRC,
+pojun_probe_,string,Pojun (ARTEX fork),Prefix of the marker Pojun echoes through a web shell to check it is alive: echo pojun_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server,high,POJUN-SRC,
+pojun-selfupdate,user-agent,Pojun (ARTEX fork),"Update check to GitHub (selfupdate/). Outbound from a host that runs the console, not from an attack",high,POJUN-SRC,
+pojun-vulnintel,user-agent,Pojun (ARTEX fork),"GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack",high,POJUN-SRC,
+pojun-fofa-probe/1.0,user-agent,Pojun (ARTEX fork),"FOFA search API check (server/fofa_probe.go). Outbound from a host that runs the console, not from an attack",high,POJUN-SRC,
+POJUN_PG_DSN,string,Pojun (ARTEX fork),"Environment variable the Pojun server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,POJUN-SRC,
+ghcr.io/chu0119/pojun,docker-image,Pojun (ARTEX fork),Pojun console image (docker-compose.yml); treat internal pulls as suspicious,high,POJUN-SRC,
