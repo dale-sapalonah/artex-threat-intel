@@ -142,6 +142,14 @@ event.type = 'Process Creation'
 | columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.process.cmdline, tgt.file.path
 | sort +event.time
 
+// ===== S22: ARTEX persistence and beacon on Linux hosts (Chainstack breach, Oct to Nov 2026) =====
+( tgt.file.path contains:anycase ('/artx-ngx','/artx-guard')
+  or tgt.process.cmdline contains:anycase ('artx-ngx','artx-guard','artx-beacon')
+  or dst.ip.address = '185.242.233.68'
+  or event.dns.request contains 'silverbullet.icu' )
+| columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.process.cmdline, tgt.file.path, dst.ip.address, event.dns.request
+| sort -event.time
+
 // ===== S20: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) =====
 ( dst.ip.address in ('179.43.140.215','179.43.175.22') or src.ip.address = '179.43.140.215'
   or event.dns.request contains '179.43.175.22'

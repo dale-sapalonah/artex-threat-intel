@@ -10,9 +10,11 @@ references:
     - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
     - https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
     - https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99
+    - https://blog.apify.com/apify-security-incident-november-2026/
+    - https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-25
+modified: 2026-12-28
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -30,6 +32,13 @@ detection:
             - 'ARTeX'
             - 'artex-enrich/'
             - 'scopeweaver-'
+            - 'antifox-enrich/'
+            - 'antifox/1.0'
+            - 'arnoex-'
+            - 'apagent-enrich/'
+            - 'prtseek'
+            - 'pojun-enrich/'
+            - '(compatible; ARTEX)'
             - 'ReconProbe/'
             - '(spa-api-recon'
     condition: selection

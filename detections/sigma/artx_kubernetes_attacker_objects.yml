@@ -1,0 +1,49 @@
+title: Kubernetes Objects Named by an ARTEX Agent
+id: b7a4d0c6-15e9-4f3a-8d42-90c3e6a1f5b8
+status: experimental
+description: |
+    Pods, service accounts, secrets, role bindings, ConfigMaps or Jobs created with an artx- or artex-i<number> name.
+    Chainstack's attacker made a service account (artx-sa) as a second way in, pods for database queries (artx-mq)
+    and ConfigMaps (artex-i37257-*) mounted over a web app's JavaScript. Complements artex_kubernetes_sandbox_pods,
+    which finds ARTEX's own worker pods.
+references:
+    - https://chainstack.com/security-incident-nov-2026/
+    - https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv
+author: artex-threat-intel community
+date: 2026-12-28
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1136
+    - attack.t1610
+logsource:
+    category: application
+    product: kubernetes
+    service: audit
+detection:
+    selection:
+        verb:
+            - 'create'
+            - 'patch'
+            - 'update'
+        objectRef.resource:
+            - 'pods'
+            - 'serviceaccounts'
+            - 'secrets'
+            - 'roles'
+            - 'rolebindings'
+            - 'clusterroles'
+            - 'clusterrolebindings'
+            - 'configmaps'
+            - 'jobs'
+            - 'cronjobs'
+            - 'daemonsets'
+            - 'deployments'
+    name_prefix:
+        objectRef.name|startswith: 'artx-'
+    name_intent:
+        objectRef.name|re: '^artex-i[0-9]+'
+    condition: selection and (name_prefix or name_intent)
+falsepositives:
+    - Authorised penetration tests using ARTEX
+level: high

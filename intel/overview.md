@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
+_Last reviewed: 2026-12-28 (breached developer platforms from the Wiz IOC list, and nine more ARTEX forks, added). Previous review 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -31,6 +31,7 @@ The FBI, CISA, NCSC, ASD, Microsoft and Google all agree that **ARTEX uses no ne
 - Germany's BSI names Artex, Cairn and PentAGI. No IOCs. (BSI, 26 Nov 2026)
 - The FBI's two "Countershift 01" guides (8 and 15 Dec 2026) cite the ARTEX FLASH and turn it into defensive guidance. One company reported more than **80,000 requests from one attacker in 90 minutes**, and one supply-chain compromise reached more than 2,250 downstream customer environments. No IOCs. (FBI IC3, 8 and 15 Dec 2026)
 - AWS CIRT (18 Dec 2026) says successful ARTEX intrusions in AWS mostly began with **exposed long-lived IAM access keys (nearly half of its events)** or **instance credentials taken from the metadata service (about a third)**. Instances that still allowed IMDSv1 were the common factor. Unpatched internet-facing applications made up the rest. Agents then ran discovery bursts, harvested secrets, created IAM identities and changed policies for persistence, and tampered with logging. (AWS, 18 Dec 2026)
+- Microsoft Defender attack disruption contained **at least 35 confirmed ARTEX attacks in 30 days** across its customers. (Microsoft, 17 Dec 2026, updated 21 Dec)
 - Sophos MDR saw bursts of **dozens of near-identical commands within seconds**. In one incident the agent set up **six ways to restart its tools in under two minutes** and downloaded one tool **97 times**. After access it searched config files for cloud, AI-service and payment-platform keys and used exposed database credentials to reach internal SQL servers. (Sophos MDR, undated, Dec 2026)
 - Huntress published a detailed timeline of the ConnectWise abuse from its own telemetry. Password spraying ran from 10 to 14 October. On 15 October one ConnectWise app made itself **Global Administrator** in a partner tenant, a Python script added client secrets to other apps including Huntress's own, and that access was used against at least 17 tenants in under three hours. By 16 October unauthorised sign-ins were confirmed in 162 tenants. A second wave went after 16 tenants, mostly in policy, national security, trade and critical minerals. (Huntress, 16 Oct 2026, updated to 27 Oct)
 - eSentire has seen both ARTEX and AntiFox used for scanning and password spraying. (eSentire, 1 Dec 2026)
@@ -115,6 +116,26 @@ Microsoft saw the official DEUTZ SerDia updater (`DeutzUpdateTool.exe`) start in
 - **What to do:** disable sign-in on affected service principals (don't delete them), rotate every credential Ivanti held, starting with email and collaboration, and remove credentials you didn't add from *all* apps. Rotating the app secret doesn't protect passwords already read from mailboxes, so rotate those too.
 - **Hunt:** KQL K45 and K46, SPL H34, plus K03 and K04. 24 IPs are in the IOC set. The user agents (`python-requests/2.31.0`, `Python-urllib/3.12`, `curl/7.88.1`) are ordinary scripting tools.
 
+## Breached developer platforms (Wiz IOC list, updated 16 Dec 2026)
+
+Many hosting, CI and data platforms disclosed breaches in October and November 2026. Wiz calls the first wave "Black October" and publishes one [IOC list](https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv) that names the victim report behind each value. **These are not one campaign or one actor.** Only incidents with a stated ARTEX link are used here:
+
+| Company | What its own report says about ARTEX | What happened |
+|---|---|---|
+| [Chainstack](https://chainstack.com/security-incident-nov-2026/) | High confidence | In on 26 Oct through a test Grafana that still had its default admin password. ConfigMaps (`artex-i<5 digits>-*`) mounted over a development web app's JavaScript added a loader for `silverbullet[.]icu`. Production secrets read from 29 Oct. The attacker left a second way in (service account `artx-sa`) plus a chisel cron job and beacon timer on nodes. A stolen VPN peer key broke database replication, and that failure exposed the intrusion on 31 Oct. Some copied credentials worked until 2 Nov |
+| [Dosu](https://dosu.dev/security/incident-2026-11-02) | Used ARTEX | More than 80,000 requests in 90 minutes. A flawed row-level security check let a free account invite itself into any organisation. CI credentials went to `webhook.site` |
+| [Apify](https://blog.apify.com/apify-security-incident-november-2026/) | Identified by user agent and log entries | A staff API token sat in the source of a public Actor and was used 25 seconds after it was read. SSRF then reached the internal network. 356,809 account records read |
+| [Bitrise](https://bitrise.io/artex-incident-report) | Fingerprints point to ARTEX or software derived from it | Scanning from 25 Oct, actor sign-ups and CI builds from 10 Nov, stolen cloud and GitHub credentials used from 12 Nov |
+| [Airbyte](https://airbyte.com/blog/what-happened-in-november) | "Most likely Artex" | In on 16 Nov through a weak MCP server and a builder that could reach the internal network. On 25 Nov the attacker pushed tampered images to Docker Hub that send connection credentials to `www.fastsafecheck[.]com`. Airbyte does not say ARTEX did that step |
+| [Barracuda](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials) | Consistent with ARTEX, not confirmed | A third party's cloud key, left in a file in its GitHub repository, let the attacker reach a system holding customer integration credentials on 1 to 2 Nov. Resources and workflows were named `i31911`, `i28324probe` and `i19ghci.yml` |
+| [Railway](https://blog.railway.com/p/incident-report-october-security-incident) | "A harness similar to ARTEX, according to Wiz". Wiz's list says the attacker's server hosted **Ling**, a rebranded ARTEX | A flaw in the build system on 20 Oct gave up a build credential, then customer environment variables, mainly AI provider keys. Server `70.36.107[.]74`, console `ling.uuun[.]de` |
+
+**What repeats:** agents name what they create. Look for `artx-` and `artex-i<number>` in Kubernetes, `i<number>` in CI apps and builds, and `probe` or `pentest` in sign-ups. Default passwords, secrets in public code and build systems that can reach production were the ways in.
+
+**Hunt:** KQL K50 and K51, SPL H38, S1 S22, Sigma `artx_kubernetes_attacker_objects` and `artx_linux_node_persistence`, Suricata 9926042 and 9926043. If you run Airbyte open source, check your images against the digests in [Airbyte's advisory](https://airbyte.com/blog/advisory-for-open-source).
+
+Separately, Wiz found an ARTEX console at `artex.nhhh[.]de` on 8 October, run by someone who held stolen AI platform keys. Wiz can't tie that operator to the platform breaches ([Wiz, 30 Oct 2026](https://www.wiz.io/blog/black-october-for-ai-developer-platforms)).
+
 ## Exposed APIs and identity-provider probing (Unit 42, 30 Oct 2026)
 
 Unit 42 tracked ARTEX or ARTEX-derived intrusion attempts from 24 Sep to 27 Oct 2026 that followed one playbook: harvest JavaScript source maps, bundles, runtime config and OpenAPI specs, probe identity providers and OAuth flows, then fall back to exposed APIs. Outcomes included self-registered accounts reading about 50 MB of API data and unauthenticated writes to a development document store.
@@ -173,6 +194,8 @@ Exposed consoles are also targets. Zscaler reports that a Chinese-speaking actor
 ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
 
 **ScopeWeaver** is still actively developed (v0.9.6; source checked at `798e39f6`, 24 Dec 2026). Its code gives two user agents of its own: `scopeweaver-enrich/1.0` on probes sent to target hosts, and `scopeweaver-selfupdate` from the console to GitHub. See [tool-artifacts.md](tool-artifacts.md#scopeweaver-fork).
+
+**Nine more forks** were read at source on 28 Dec 2026: AntiFox, ARNOEX, prtseek, Autonomous Pentest Agent, HySec Artex, WSARTEX, Kaiyang, ARTEX-Pro and ARTEX-CC. Most rename the enrichment user agent (`arnoex-enrich/1.0`), so matching on `artex` alone misses them. The public code does not show who uses them, and no source here ties any but AntiFox to an intrusion. See [tool-artifacts.md](tool-artifacts.md#other-forks).
 
 **Cairn** is the framework most often reported alongside ARTEX. F5 Labs says it was used in intrusions in September and October 2026, and Zscaler (9 Dec 2026) describes a Chinese-speaking actor using Cairn against more than 50 organisations from September to November. That campaign is not ARTEX, so its SNOWLIGHT and VSHELL indicators are not imported here.
 
@@ -241,8 +264,9 @@ Commercial coverage exists too. **Free network rules:** Proofpoint added a dozen
 
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-25)
+## Intelligence gaps (as of 2026-12-28)
 
+- **Developer-platform breaches:** no source names the actor or says whether the same one hit more than one company. Railway's ARTEX link comes from Wiz, whose list cites a researcher's social media post. The victim reports were read as web pages; their indicator values were taken from Wiz's published file.
 - **JPCERT/CC (14 Dec)** does not say which of its three IPs ran ARTEX and which was a proxy. `104.223.55.96` is also on the Talos list, so it is medium. The other two are low and hunt-only.
 - **Bitdefender (10 Dec)** calls the kit "ARTEX-style" and says public ARTEX markers were absent, so its link to ARTEX itself rests on Bitdefender's own judgement. Whether `v8agent` is the FleetAgent V8 that eSentire describes is not stated by either.
 - **Microsoft, 23 Dec:** the 25 financial-institution hostnames, the institution behind the 19.25 million record ARTEX export, the second framework on the extortion server and any dates or infrastructure are not published. The record counts come from the operator's own task summary; Microsoft confirmed data types, not totals.

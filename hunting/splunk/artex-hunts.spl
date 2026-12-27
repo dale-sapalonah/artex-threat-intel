@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -270,6 +270,19 @@ index=* sourcetype="aws:cloudtrail" earliest=2026-08-01T00:00:00
     | regex file_name="(?i)^i\d{3,6}[a-z0-9]{0,4}_[a-z0-9_\-]+\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$"
     | eval signal="intent-ID file name"]
 | convert ctime(first)
+| sort first
+
+``` ===== H38: ARTEX objects in Kubernetes and persistence on Linux nodes (Chainstack breach, Oct to Nov 2026) =====
+    Needs Kubernetes audit logs, Linux file or auditd data, or DNS/proxy logs. Set the index and sourcetypes for your site. ```
+index=* earliest="10/01/2026:00:00:00" ("artx-" OR "artex-i" OR "185.242.233.68" OR "silverbullet.icu")
+| eval obj=coalesce('objectRef.name', 'objectRef{}.name'), res='objectRef.resource'
+| eval signal=case(match(obj,"^(artx-|artex-i\d+)") AND in(verb,"create","patch","update"), "Kubernetes ".res." ".obj,
+    match(_raw,"/(etc|usr/local/bin|lib/systemd)[^\s\"]*/art(e)?x-(ngx|guard)|/etc/artx-ngx"), "Linux persistence file",
+    match(_raw,"/artx-beacon"), "artx-guard beacon",
+    match(_raw,"185\.242\.233\.68|silverbullet\.icu"), "Chainstack attacker address")
+| where isnotnull(signal)
+| stats min(_time) as first max(_time) as last count values(signal) as signals values(user.username) as k8s_user values(sourceIPs{}) as src by host
+| convert ctime(first) ctime(last)
 | sort first
 
 ``` ===== H33: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) ===== ```

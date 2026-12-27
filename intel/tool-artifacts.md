@@ -58,6 +58,24 @@ Every earlier source-code indicator was re-checked at `00708a2f` (15 Dec) and is
 - Kubernetes backend: worker pods `artex-w-<taskhash>-<6 hex>` and a per-task egress proxy `artex-p-<taskhash>` (`sandbox/kube.go`). Sigma `artex_kubernetes_sandbox_pods`.
 - The console now sends a Content-Security-Policy with `img-src 'self' data: blob:` and refuses external Markdown images. That is a hardening change, not an indicator.
 
+## Other forks
+
+Read on 28 Dec 2026 at the commits pinned in [`sources.csv`](../iocs/sources.csv). Read only, never built or run. The community user-agent list in [jusso-dev/haveibeenartexed-sentinel](https://github.com/jusso-dev/haveibeenartexed-sentinel) pointed us to them. "To targets" is what your web logs would show.
+
+| Fork | User agents sent to targets | Console traffic (to GitHub) | Notes |
+|---|---|---|---|
+| [AntiFox](https://github.com/AntiFox-AI/antifox) | `antifox-enrich/1.0`; web fetch `antifox/1.0` (seen in the 13 Dec code, now an ordinary Chrome 131 string) | `antifox-selfupdate` | Env var `ANTIFOX_PG_DSN` |
+| [ARNOEX](https://github.com/Arnoedxd/Arnoex) | `arnoex-enrich/1.0`; nine built-in tests named `ARNOEX-<test>/1.0 (authorized external surface verification)` | `arnoex-selfupdate` | The "authorized" label is a default, not proof of permission |
+| [prtseek](https://github.com/Team-intN18-SoybeanSeclab/prtseek) | `prtseek-enrich/1.0`, `prtseek/1.2 HTTP observation` | `prtseek-selfupdate` | Built for CTF contests |
+| [Autonomous Pentest Agent](https://github.com/felixreyner/autonomous-pentest-agent-en) | `apagent-enrich/1.0` | `apagent-selfupdate` | Env var `APAGENT_PG_DSN` |
+| [HySec Artex](https://github.com/mshzy/hysec-artex) | `hysec-artex-enrich/1.0` | `hysec-artex-selfupdate`, `hysec-artex-hostd` | Env var `HYSEC_PG_DSN` |
+| [WSARTEX](https://github.com/willsurpass/WSARTEX) | `wsartex-enrich/1.0`, `norma/0.4` | | Env var `WSARTEX_PG_DSN` |
+| [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork |
+| [ARTEX-Pro](https://github.com/wpsec/ARTEX-Pro) | `assessment-probe/1.0` | `artex-selfupdate` | Generic name, medium confidence |
+| [ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC) | `Mozilla/5.0 (compatible; enricher/1.0)` | | Generic name, hunt only |
+
+Sigma `artex_user_agent` and Suricata 9926001 and 9926041 cover all but the last two. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
+
 ## ScopeWeaver (fork)
 
 Read from [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) at commit `798e39f6` (24 Dec 2026, latest tag v0.9.6). Read only, never built or run.
