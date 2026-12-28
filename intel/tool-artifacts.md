@@ -58,6 +58,22 @@ Every earlier source-code indicator was re-checked at `00708a2f` (15 Dec) and is
 - Kubernetes backend: worker pods `artex-w-<taskhash>-<6 hex>` and a per-task egress proxy `artex-p-<taskhash>` (`sandbox/kube.go`). Sigma `artex_kubernetes_sandbox_pods`.
 - The console now sends a Content-Security-Policy with `img-src 'self' data: blob:` and refuses external Markdown images. That is a hardening change, not an indicator.
 
+## YUELuo (月落, also Moonfall or YCode, fork)
+
+Read from [2561769445/ycode-attack-kill](https://github.com/2561769445/ycode-attack-kill) at commit `8e81c419` (29 Dec 2026). Read only, never built or run. Its README says it is built on ARTEX 0.3.23. It adds login testing, WAF bypass, SSRF and headless browser tools, and checks stolen cloud keys for Alibaba Cloud, AWS, Azure, GCP, Tencent Cloud, Huawei Cloud and Volcengine. No public report ties it to an attack so far.
+
+| Artifact | Where it appears |
+|---|---|
+| UA `Moonfall-recon/1.0` | Path, SSRF, WAF and web login probes sent to **target** hosts, since 19 Dec 2026. Agents can override it in the SSRF and WAF tools. Sigma `artex_user_agent`, Suricata 9926044, KQL K09, SPL H02 |
+| UA `Moonfall-recon/1.0` in Alibaba Cloud logs | The Alibaba Cloud key check sends it too, so look for it in ActionTrail as well as web logs |
+| UA `YCode-recon/0.3` | The same probes before 19 Dec 2026 |
+| UA `artex-enrich/1.0`, `artex-selfupdate` | Unchanged from ARTEX, so the existing rules match them |
+| Request pace | The README promises at least 300 ms between requests to one host. The limiter is in the code (`agent/ratelimit_host.go`), but nothing calls it at this commit, so expect normal ARTEX speed |
+| Page title `月落 — 自主渗透测试控制台` | Console HTML |
+| Image `ruoji6/yueluo` | Container pulls |
+| Port 8787/tcp | `docker-compose.yml` publishes the console on all interfaces |
+| Cookie `artex_token` | Browser session to the console, same as ARTEX |
+
 ## ScopeWeaver (fork)
 
 Read from [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) at commit `798e39f6` (24 Dec 2026, latest tag v0.9.6). Read only, never built or run.

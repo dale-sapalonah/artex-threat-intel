@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
+- **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
+- **Tier 1 source missed by earlier sweeps:** Sweden's NCSC, [27 Nov](https://www.ncsc.se/sv/aktuellt/ai-assisterade-cyberangrepp/) (`NCSCSE-20261127`). No indicators.
+- **New tier 4 source, context only:** Orlando Health's [incident updates](https://www.orlandohealth.com/updates) (`ORLANDOHEALTH-20261223`). The hospital group names Artex as the tool it was defending against. No indicators.
+- **New tier 3 source:** the source code of [YUELuo](https://github.com/2561769445/ycode-attack-kill) (`YUELUO-SRC`, commit `8e81c419`), an ARTEX fork. jusso-dev's community user agent list pointed us to it. We found no public report of it in an attack.
+- **4 new indicators, all high, all from the YUELuo code:** user agents `Moonfall-recon/1.0` and `YCode-recon/0.3`, a console page title and the Docker image `ruoji6/yueluo`. Neither user agent contains `artex`, so our rules missed them until now.
+- **Detections:** both user agents added to Sigma `artex_user_agent`, KQL K09 and SPL H02, plus new Suricata 9926044. All 31 Suricata rules load in 7.0.3. Nothing was run on live data.
+- **ARTEX source** checked at `87ef47ef` (28 Dec): still v0.7.2, no new user agents.
+- **Community:** Part 2 of the sentinel.blog ARTEX series noted in the catalogue. Mizan Chain Part 3 is still "Coming soon".
+- **Not imported:** James Brine's honeypot IP `37.202.86.86` and Security Joes' claim that an ARTEX cluster swept VMware vCenter servers for CVE-2026-123890 (both community or smaller vendor, 27 and 28 Dec). Ivanti's advisory still can't be read. The PaperCut zero-day notices do not name ARTEX.
+- Counts: 3,401 indicators, 613 high/medium (was 3,397 and 609).
+
 ## 2026-12-25: JPCERT/CC on short-lived attack servers, Bitdefender's NemesIIS data, ScopeWeaver user agents
 - **New tier 1 sources:** JPCERT/CC, [tracking attack infrastructure, 14 Dec](https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html) (`JPCERT-20261214`) and [agent-run NemesIIS attacks, 22 Dec](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) (`JPCERT-20261222`, context only: the tool was Strix, not ARTEX). Earlier sweeps missed the first.
 - **New tier 2 source:** [Bitdefender, 10 Dec](https://www.bitdefender.com/en-au/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours) (`BITDEFENDER-20261210`). An ARTEX-style kit reached 66 organisations in about 18 hours, and none of the publicly reported ARTEX markers appeared on those servers. No indicators published. Bitdefender is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.

@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","Moonfall-recon","YCode-recon") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc

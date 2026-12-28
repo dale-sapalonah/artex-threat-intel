@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-25T05:20:35Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-28T20:46:04Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3397 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3401 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -154,7 +154,7 @@ _Generated 2026-12-25T05:20:35Z from `iocs.csv`. Network values are defanged her
 | `63a35d14f74313299a1f79a5caea4b74f88ba77734234aace15b512db79ff808` | ARTEX forks | 'artex' variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 | `90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907` | ARTEX forks | ARTEX-titled variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 
-## http-title (10)
+## http-title (11)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -168,6 +168,7 @@ _Generated 2026-12-25T05:20:35Z from `iocs.csv`. Network values are defanged her
 | `ARTEX - Autonomous Penetration Testing Console` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ARTEX v2 · Agent Security Workbench` | ARTEX (generic) | Renamed ARTEX console title | medium | CENSYS-20261105 (T2) |
 | `ARTEX MX` | ARTEX (generic) | Renamed ARTEX console title (104.250.149.210 to .213) | medium | CENSYS-20261105 (T2) |
+| `月落 — 自主渗透测试控制台` | YUELuo (ARTEX fork) | YUELuo console title (web/src/config/app-config.ts) | high | YUELUO-SRC (T3) |
 
 ## http-header (6)
 
@@ -332,7 +333,7 @@ _Generated 2026-12-25T05:20:35Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (56)
+## user-agent (58)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -391,6 +392,8 @@ _Generated 2026-12-25T05:20:35Z from `iocs.csv`. Network values are defanged her
 | `python-requests/2.33.0` | ARTEX (generic) | Generic tool UA, only meaningful with burst behaviour | low | AWN-20261203 (T2) |
 | `scopeweaver-enrich/1.0` | ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's HTTP probe against target hosts (enrich/enrich.go doHTTP), in the code since 29 Nov 2026 | high | SCOPEWEAVER-SRC (T3) |
 | `scopeweaver-selfupdate` | ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack | high | SCOPEWEAVER-SRC (T3) |
+| `Moonfall-recon/1.0` | YUELuo (ARTEX fork) | UA of YUELuo's path probe, SSRF, WAF-bypass and web login tools against target hosts (agent/tools_web.go and others), in the code since 19 Dec 2026. Also sent to Alibaba Cloud APIs when it tests stolen access keys (agent/tools_ext.go) | high | YUELUO-SRC (T3) |
+| `YCode-recon/0.3` | YUELuo (ARTEX fork) | UA the same YUELuo tools sent before 19 Dec 2026 (first public commit 26 Oct 2026); older installs may still use it | high | YUELUO-SRC (T3) |
 | `HeadlessChrome/159.0.8154.6` | ARTEX (tool) | UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build sends it, and it changes when ARTEX bumps the pin: hunt only, pair with burst behaviour | low | ARTEX-SRC-v072 (T3), DCIFTCI-20261222 (T4) |
 
 ## user-agent-pattern (2)
@@ -537,13 +540,14 @@ _Generated 2026-12-25T05:20:35Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `i<digits> (e.g. i34211)` | ARTEX (generic) | Leaked ARTEX planner intent ID in command telemetry | high | HUNTRESS-20261207 (T2) |
 
-## docker-image (3)
+## docker-image (4)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `tomicdd/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
+| `ruoji6/yueluo` | YUELuo (ARTEX fork) | YUELuo console image (docker-compose.yml default); treat internal pulls as suspicious | high | YUELUO-SRC (T3) |
 
 ## av-detection (7)
 

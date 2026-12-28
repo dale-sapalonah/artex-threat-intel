@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T05:20:35Z",
-  "count": 3397,
+  "generated": "2026-12-28T20:46:04Z",
+  "count": 3401,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -58052,6 +58052,70 @@
           "publisher": "cskwork/scopeweaver (source code)",
           "date": "2026-12-24",
           "url": "https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Moonfall-recon/1.0",
+      "type": "user-agent",
+      "actor": "YUELuo (ARTEX fork)",
+      "context": "UA of YUELuo's path probe, SSRF, WAF-bypass and web login tools against target hosts (agent/tools_web.go and others), in the code since 19 Dec 2026. Also sent to Alibaba Cloud APIs when it tests stolen access keys (agent/tools_ext.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "YUELUO-SRC",
+          "publisher": "2561769445/ycode-attack-kill (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/2561769445/ycode-attack-kill/tree/8e81c419afaa226c0a931df000e9c07e60f5a529"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "YCode-recon/0.3",
+      "type": "user-agent",
+      "actor": "YUELuo (ARTEX fork)",
+      "context": "UA the same YUELuo tools sent before 19 Dec 2026 (first public commit 26 Oct 2026); older installs may still use it",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "YUELUO-SRC",
+          "publisher": "2561769445/ycode-attack-kill (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/2561769445/ycode-attack-kill/tree/8e81c419afaa226c0a931df000e9c07e60f5a529"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "\u6708\u843d \u2014 \u81ea\u4e3b\u6e17\u900f\u6d4b\u8bd5\u63a7\u5236\u53f0",
+      "type": "http-title",
+      "actor": "YUELuo (ARTEX fork)",
+      "context": "YUELuo console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "YUELUO-SRC",
+          "publisher": "2561769445/ycode-attack-kill (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/2561769445/ycode-attack-kill/tree/8e81c419afaa226c0a931df000e9c07e60f5a529"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ruoji6/yueluo",
+      "type": "docker-image",
+      "actor": "YUELuo (ARTEX fork)",
+      "context": "YUELuo console image (docker-compose.yml default); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "YUELUO-SRC",
+          "publisher": "2561769445/ycode-attack-kill (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/2561769445/ycode-attack-kill/tree/8e81c419afaa226c0a931df000e9c07e60f5a529"
         }
       ],
       "first_seen": ""
