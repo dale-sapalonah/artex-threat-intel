@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-26: Unit 42's agentic framework guide, two new ARTEX user agents, Active Directory hunts
+- **2 new tier 2 sources, both missed by earlier sweeps.** [Unit 42, 21 Dec](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/) (`UNIT42-20261221-AOF`): ARTEX and its variants were the framework it saw most from October to December, and exposed installs of all frameworks rose 113%. [Zscaler, 14 Oct](https://www.zscaler.com/blogs/security-research/threat-actor-abuses-agentic-ai-pentesting-framework-target-south-korean) (`ZSCALER-20261014`): about 67,000 people's records taken in the South Korean finance campaign. Neither publishes network or hash indicators.
+- **2 new indicators (tier 3, high)** from the ARTEX source at `339f1981` (`ARTEX-SRC-20261225`): user agents `artex-health-check`, sent to a target when a ban or rate limit runs out, and `artex-proxy-check`, sent out from an operator's host. Both are on `main` but not in a release. Sigma `artex_user_agent` and Suricata 9926001 already match the first.
+- **Hunts:** KQL K48 and SPL H36 (Kerberoasting), KQL K49 and SPL H37 (fast share sweeps and BloodHound-style pipe collection), using Unit 42's thresholds. These are generic Active Directory techniques, not ARTEX-specific. Not run on live data.
+- **ARTEX source** checked at `339f1981` (25 Dec): still v0.7.2.
+- **Ivanti / Storm-3429:** Ivanti's advisory still can't be read. The Hacker News lists four known-bad IPs, but two of them (`20.190.144.170`, `40.126.35.153`) are in Microsoft's own Entra sign-in ranges. None imported, and the overview warns against blocking those two.
+- **Community:** five projects added to the catalogue. Mizan Chain Part 3 is still "Coming soon".
+- **Not imported:** Cato Networks (18 Nov; exposure counts only), ASD's undated supply chain and cloud blog (does not name ARTEX).
+- Counts: 3,399 indicators, 611 high/medium (was 3,397 and 609).
+
 ## 2026-12-25: JPCERT/CC on short-lived attack servers, Bitdefender's NemesIIS data, ScopeWeaver user agents
 - **New tier 1 sources:** JPCERT/CC, [tracking attack infrastructure, 14 Dec](https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html) (`JPCERT-20261214`) and [agent-run NemesIIS attacks, 22 Dec](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) (`JPCERT-20261222`, context only: the tool was Strix, not ARTEX). Earlier sweeps missed the first.
 - **New tier 2 source:** [Bitdefender, 10 Dec](https://www.bitdefender.com/en-au/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours) (`BITDEFENDER-20261210`). An ARTEX-style kit reached 66 organisations in about 18 hours, and none of the publicly reported ARTEX markers appeared on those servers. No indicators published. Bitdefender is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T05:20:35Z",
-  "count": 3397,
+  "generated": "2026-12-25T20:42:33Z",
+  "count": 3399,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -5131,6 +5131,38 @@
         }
       ],
       "first_seen": "2026-11-25"
+    },
+    {
+      "indicator": "artex-health-check",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-20261225",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-proxy-check",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-20261225",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        }
+      ],
+      "first_seen": ""
     },
     {
       "indicator": "X-Keenable-Title: ARTEX",

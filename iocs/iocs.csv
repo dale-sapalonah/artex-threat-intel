@@ -236,6 +236,8 @@ api.x.ai,domain-dualuse,Multiple,LLM API (Grok); anomalous only from servers wit
 80.253.237.154,ipv4,ARTEX (generic),"FBI PSA source IP (proxy/VPN, may be reassigned)",medium,FBI-PSA-261205,2026-12-05
 ARTEX-Assessment/1.0,user-agent,ARTEX (tool),Opt-in assessment UA; may carry '(engagement=<ref>)'. Seen = ARTEX that chose to identify itself,high,ARTEX-SRC;AWN-20261202,2026-12-02
 artex-update-check,user-agent,ARTEX (tool),ARTEX console update check to api.github.com,high,ARTEX-SRC;CISA-SIGMA-261455,2026-11-25
+artex-health-check,user-agent,ARTEX (tool),"UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release",high,ARTEX-SRC-20261225,
+artex-proxy-check,user-agent,ARTEX (tool),"UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release",high,ARTEX-SRC-20261225,
 X-Keenable-Title: ARTEX,http-header,ARTEX (tool),Outbound web-search request header to api.keenable.ai,high,ARTEX-SRC,
 ARTEX — Autonomous Penetration Testing Console,http-title,ARTEX (tool),Default console page title,high,ARTEX-SRC;DATADOG-20261109,2026-11-09
 -576220750,favicon-mmh3,ARTEX (tool),Console favicon (Shodan http.favicon.hash),high,ARTEX-SRC;RL-202611;CISA-SIGMA-261455,2026-11-25

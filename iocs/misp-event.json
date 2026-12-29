@@ -1672,6 +1672,22 @@
         "to_ids": true
       },
       {
+        "uuid": "bda4ea2e-ae53-529d-9de7-13314910846c",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-health-check",
+        "comment": "ARTEX (tool) | UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release | ARTEX-SRC-20261225",
+        "to_ids": true
+      },
+      {
+        "uuid": "50ddcbb5-87f0-578b-9e55-b207abdf5d8f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-proxy-check",
+        "comment": "ARTEX (tool) | UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release | ARTEX-SRC-20261225",
+        "to_ids": true
+      },
+      {
         "uuid": "f862ee7a-0b4f-56df-beb9-1d3ab4892bb1",
         "category": "Artifacts dropped",
         "type": "text",

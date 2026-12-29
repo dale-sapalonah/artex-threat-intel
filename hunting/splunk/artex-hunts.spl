@@ -299,3 +299,41 @@ index=* sourcetype IN ("azure:aad:signin","azure:monitor:aad") earliest="12/17/2
 | where listed=1 OR failed_apps>=3
 | convert ctime(first) ctime(last)
 | sort - listed failed_apps
+
+``` ===== H36: Kerberoasting at agent speed, RC4 service tickets for four or more service accounts from one device (Unit 42, 21 Dec 2026) =====
+    Threshold from Unit 42: four or more user-backed service accounts within 12 hours. Generic AD technique, not ARTEX-specific.
+    Needs Security event 4769 from domain controllers (XML format). Expect hits from old apps that still use RC4 and from scanners.
+    https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/ ```
+index=* sourcetype="XmlWinEventLog*" EventCode=4769 earliest=-30d
+| eval enc=lower(TicketEncryptionType), src=replace(IpAddress,"^::ffff:","")
+| where in(enc,"0x17","0x18") AND Status="0x0" AND NOT match(ServiceName,"\$$") AND lower(ServiceName)!="krbtgt"
+| bin _time span=12h as window
+| stats min(_time) as first max(_time) as last count as tickets dc(ServiceName) as service_accounts values(ServiceName) as accounts values(TargetUserName) as requesters by src window
+| where service_accounts>=4
+| eval seconds=round(last-first,0)
+| convert ctime(first) ctime(last)
+| fields - window
+| sort - service_accounts
+
+``` ===== H37: Fast share sweep, or BloodHound-style named pipe collection (Unit 42, 21 Dec 2026) =====
+    Thresholds from Unit 42: more than 30 destinations in 5 minutes (event 5140), or srvsvc, lsarpc and samr from one source in under a minute (event 5145).
+    Needs the "File Share" and "Detailed File Share" audit subcategories, which are off by default. Exclude scanners, backup and management servers.
+    https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/ ```
+index=* sourcetype="XmlWinEventLog*" EventCode=5140 earliest=-14d
+| eval src=replace(IpAddress,"^::ffff:","")
+| where NOT in(src,"::1","127.0.0.1","-")
+| bin _time span=5m as window
+| stats min(_time) as first max(_time) as last dc(host) as destinations values(SubjectUserName) as accounts values(ShareName) as details by src window
+| where destinations>30
+| eval signal="share sweep"
+| append
+    [ search index=* sourcetype="XmlWinEventLog*" EventCode=5145 earliest=-14d
+    | eval src=replace(IpAddress,"^::ffff:",""), pipe=lower(RelativeTargetName)
+    | where in(pipe,"srvsvc","lsarpc","samr") AND NOT in(src,"::1","127.0.0.1","-")
+    | bin _time span=1m as window
+    | stats min(_time) as first max(_time) as last dc(host) as destinations dc(pipe) as pipes values(SubjectUserName) as accounts values(pipe) as details by src window
+    | where pipes=3
+    | eval signal="srvsvc, lsarpc and samr within a minute"]
+| fields first last signal src destinations accounts details
+| convert ctime(first) ctime(last)
+| sort first
