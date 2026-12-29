@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-29T08:37:09Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-29T03:18:40Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
 ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
