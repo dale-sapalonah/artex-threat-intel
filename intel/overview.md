@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-26 (Unit 42's 21 Dec defence guide and Zscaler's 14 Oct report added). Previous review 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
+_Last reviewed: 2026-12-27 (MITRE ATT&CK's ARTEX entry, ReversingLabs on NukeRAT, the EU CSIRTs Network notice and the FORANG and Pojun forks added). Previous review 2026-12-26 (Unit 42's 21 Dec defence guide and Zscaler's 14 Oct report added). Previous review 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -161,6 +161,12 @@ Bitdefender analysed NemesIIS activity at 655 organisations in 62 countries, up 
 
 JPCERT/CC read an attacker's own server. The AI tool on it was **Strix** with a DeepSeek model, **not ARTEX**, so its indicators are not imported. The pattern still helps defenders. In one case an agent was told to find IIS servers in Japan through FOFA and backdoor them: 10,000 targets listed, signs of success on three. A second list, built with ZoomEye, had 145 targets and two successes. In the detailed intrusion on 10 December, reconnaissance began at 15:14 UTC. A web shell, credential dumping and hash cracking followed by 16:12, large-scale data theft ran from 17:32 to 18:02, and clean-up ended at 19:56.
 
+### ARTEX on NukeRAT servers (ReversingLabs, late Dec 2026)
+
+NukeRAT is a command-and-control framework published on GitHub on 6 November 2026. Its author advertises it as compatible with ARTEX, and ReversingLabs cites Huntress for its use after NemesIIS exploitation. Of the 43 NukeRAT servers ReversingLabs found, two also ran ARTEX: `151.247.210[.]210`, which two samples use as C2 on 443/tcp, and `85.239.144[.]84`, which also ran RedAmon and Ollama. ReversingLabs is clear about the limit: the tools share servers, which does not show that agents controlled the implants.
+
+The rest of its indicators cover NukeRAT in general and are not imported here. If you find NukeRAT, use [its two CSV files](https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat). Useful signs from the post: POSTs with the user agent exactly `Mozilla/5.0` and content type `application/octet-stream`, a team server on 9000/tcp, and `w3wp.exe` starting a shell and then an unsigned program from `C:\Windows\Temp`.
+
 ## How much ARTEX infrastructure is exposed
 
 Counts differ by method and date, but every source agrees ARTEX is the most common framework seen online:
@@ -183,6 +189,8 @@ Exposed consoles are also targets. Zscaler reports that a Chinese-speaking actor
 ReversingLabs counts **11 fork families**. Named ones include the original `Autumn-27/artex`, `RuoJi6/ARTEX` (which rotates through 23 desktop browser UAs), `cskwork/scopeweaver` (ScopeWeaver), `jaykwok/ARTEX`, **AntiFox** and **Raidlex**. Datadog saw rebranded consoles titled `ScopeWeaver — Autonomous Penetration Testing Console`, `LUCK — 自主资产控制台` and `观澜SEC渗透测试平台`. Arctic Wolf tied **AntiFox**, a Chinese-language ARTEX-family platform on Alibaba Cloud, to IIS webshell intrusions that went on to steal AWS secrets (`ListSecrets` → `GetSecretValue`). Fork favicons, titles and UAs are in [`iocs/`](../iocs/IOCS.md).
 
 **ScopeWeaver** is still actively developed (v0.9.6; source checked at `798e39f6`, 24 Dec 2026). Its code gives two user agents of its own: `scopeweaver-enrich/1.0` on probes sent to target hosts, and `scopeweaver-selfupdate` from the console to GitHub. See [tool-artifacts.md](tool-artifacts.md#scopeweaver-fork).
+
+**FORANG** and **Pojun** are two more public forks, both in Chinese and checked in source on 27 Dec 2026. FORANG adds web shell and C2 management and announces itself as `FORANG-DirScan` when it scans. Pojun hides behind an ordinary Chrome user agent, but leaves `echo pojun_probe_<16 hex>` on hosts where it tests a web shell. No tier 1 or 2 source reports either one in an intrusion. See [tool-artifacts.md](tool-artifacts.md#forang-fork).
 
 **Cairn** is the framework most often reported alongside ARTEX. F5 Labs says it was used in intrusions in September and October 2026, and Zscaler (9 Dec 2026) describes a Chinese-speaking actor using Cairn against more than 50 organisations from September to November. That campaign is not ARTEX, so its SNOWLIGHT and VSHELL indicators are not imported here.
 
@@ -251,8 +259,9 @@ Commercial coverage exists too. **Free network rules:** Proofpoint added a dozen
 
 Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `artx` paths, intent IDs) as **high-fidelity, low-coverage** tripwires on top of that.
 
-## Intelligence gaps (as of 2026-12-26)
+## Intelligence gaps (as of 2026-12-27)
 
+- **European warnings.** The EU CSIRTs Network notice (CNW-2026-08, 16 Dec) is an index of national warnings and carries no indicators. Finland's NCSC-FI (4 Dec) says a few breaches in Finland involved AI agents and names ARTEX as the best-known tool, without details. Italy's ACN, Croatia's NCSC-HR and the Irish NCSC's own advisory could not be opened, so they are not cited as sources.
 - **JPCERT/CC (14 Dec)** does not say which of its three IPs ran ARTEX and which was a proxy. `104.223.55.96` is also on the Talos list, so it is medium. The other two are low and hunt-only.
 - **Bitdefender (10 Dec)** calls the kit "ARTEX-style" and says public ARTEX markers were absent, so its link to ARTEX itself rests on Bitdefender's own judgement. Whether `v8agent` is the FleetAgent V8 that eSentire describes is not stated by either.
 - **Microsoft, 23 Dec:** the 25 financial-institution hostnames, the institution behind the 19.25 million record ARTEX export, the second framework on the extortion server and any dates or infrastructure are not published. The record counts come from the operator's own task summary; Microsoft confirmed data types, not totals.
@@ -277,7 +286,7 @@ Use the ARTEX-specific strings (user agents, `artex-probe-*`, `ArtexProbe`, `art
 - The CCCS advisory refers to a joint FBI, CISA, NSA and NCSC-UK advisory, AA26-281A. It could not be found on cisa.gov or elsewhere for this review, so it is not cited.
 - Italy's ACN / CSIRT Italia reportedly named ARTEX among frameworks in recent incidents (Nov 2026), but its site could not be reached for this review. Not cited until it is read at the original.
 - Shadowserver, the Swiss NCSC and Recorded Future hold IP-level data on ARTEX hosts but share it only with network owners, CI operators or customers.
-- Darktrace (18 Nov) and NorForge (14 Dec) published ARTEX-related cases. Darktrace's ARTEX link is suspected, not confirmed, and its values are already here from CrowdStrike and Microsoft. NorForge is a smaller vendor. Neither is imported.
+- Darktrace (18 Nov) and NorForge (14 Dec) published ARTEX-related cases. Darktrace's ARTEX link is suspected, not confirmed. Most of its values are already here from CrowdStrike and Microsoft; the two that are not are `213.111.150[.]145` (WISP C2, port 8099) and `43.98.196[.]73` (tied to ARTEX only by open scanning data). NorForge is a smaller vendor. Neither is imported.
 - Okta (17 Dec) keeps O-UNC-103's IPs behind a customer-only link, and Microsoft's Perception post (29 Nov) gives counts of Storm-3358 and Wiz campaign IPs and user agents but not the values. Neither adds indicators here.
 - The Dutch NCSC links a separate CTI report from its 27 Nov news item. It was not read for this review.
 - Amazon (13 Nov) published 11 campaign IPs that this repo had missed until now. Four sit in `104.28.0.0/16`, a Cloudflare (AS13335) range that geolocates across 248 countries, which fits shared egress such as WARP. Those four are low confidence and hunt-only, so blocking on them can't cut off ordinary users.

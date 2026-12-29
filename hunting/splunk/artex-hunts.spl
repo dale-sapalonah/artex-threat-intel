@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -45,7 +45,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 ``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
-    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
         OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
         OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
     by Processes.dest Processes.user Processes.parent_process_name Processes.process_name

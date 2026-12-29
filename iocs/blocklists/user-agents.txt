@@ -1,10 +1,13 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-25T20:42:33Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-29T03:16:16Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARTEX-Assessment/1.0
 ARTEX-Nuclei-Fingerprint/1.0
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
 EdgeFinger/1.0
+FORANG-DirScan
+FORANG-Repeater
+FORANG/1.0
 HTTPS-Evidence-Collector/1.0
 Mozilla/5.0 (ARTEX)
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit
@@ -42,8 +45,12 @@ c211-gitprobe/1.0
 c211-readonly-fp
 c211-sweep
 cloud-bucket-osint/1.0
+forang-selfupdate
 norma/
 norma/0.4
 origin-probe-80/2.0
+pojun-fofa-probe/1.0
+pojun-selfupdate
+pojun-vulnintel
 scopeweaver-enrich/1.0
 scopeweaver-selfupdate

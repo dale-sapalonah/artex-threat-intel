@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-29T03:16:16Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3399 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3411 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -154,7 +154,7 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 | `63a35d14f74313299a1f79a5caea4b74f88ba77734234aace15b512db79ff808` | ARTEX forks | 'artex' variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 | `90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907` | ARTEX forks | ARTEX-titled variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 
-## http-title (10)
+## http-title (11)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -168,6 +168,7 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 | `ARTEX - Autonomous Penetration Testing Console` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ARTEX v2 · Agent Security Workbench` | ARTEX (generic) | Renamed ARTEX console title | medium | CENSYS-20261105 (T2) |
 | `ARTEX MX` | ARTEX (generic) | Renamed ARTEX console title (104.250.149.210 to .213) | medium | CENSYS-20261105 (T2) |
+| `FORANG — 自主渗透测试控制台` | FORANG (ARTEX fork) | FORANG console title (web/src/config/app-config.ts) | high | FORANG-SRC (T3) |
 
 ## http-header (6)
 
@@ -189,7 +190,7 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (96)
+## string (98)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -289,6 +290,8 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 | `ARTEX-P5` | Unattributed (NemesIIS, ARTEX panel) | Status marker in the PowerShell stager output | high | ESENTIRE-20261210 (T2) |
 | `SCOPEWEAVER_PG_DSN` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
 | `SCOPEWEAVER_CONFIG` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (config file path); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
+| `pojun_probe_` | Pojun (ARTEX fork) | Prefix of the marker Pojun echoes through a web shell to check it is alive: echo pojun_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server | high | POJUN-SRC (T3) |
+| `POJUN_PG_DSN` | Pojun (ARTEX fork) | Environment variable the Pojun server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | POJUN-SRC (T3) |
 
 ## domain (22)
 
@@ -332,7 +335,7 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (58)
+## user-agent (65)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -394,6 +397,13 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 | `scopeweaver-enrich/1.0` | ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's HTTP probe against target hosts (enrich/enrich.go doHTTP), in the code since 29 Nov 2026 | high | SCOPEWEAVER-SRC (T3) |
 | `scopeweaver-selfupdate` | ScopeWeaver (ARTEX fork) | UA of ScopeWeaver's update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack | high | SCOPEWEAVER-SRC (T3) |
 | `HeadlessChrome/159.0.8154.6` | ARTEX (tool) | UA of ARTEX's built-in headless Playwright browser: the Dockerfile pins Chromium 159.0.8154.6 since 3 Dec 2026 (v0.7.2) and ARTEX does no UA rewrite. Seen on 13 requests in the Mizan Chain lab. Any Playwright on the same Chromium build sends it, and it changes when ARTEX bumps the pin: hunt only, pair with burst behaviour | low | ARTEX-SRC-v072 (T3), DCIFTCI-20261222 (T4) |
+| `FORANG-DirScan` | FORANG (ARTEX fork) | Substring of the UA FORANG's directory scanner sends to targets: Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan (server/dirscan.go) | high | FORANG-SRC (T3) |
+| `FORANG-Repeater` | FORANG (ARTEX fork) | Default UA in FORANG's manual request tool (web toolbox page); sent to targets unless the operator edits it | high | FORANG-SRC (T3) |
+| `forang-selfupdate` | FORANG (ARTEX fork) | Update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack | high | FORANG-SRC (T3) |
+| `FORANG/1.0` | FORANG (ARTEX fork) | Fetch of the operator's proxy subscription list (server/proxy_subscription.go). Outbound from a host that runs the console, not from an attack | high | FORANG-SRC (T3) |
+| `pojun-selfupdate` | Pojun (ARTEX fork) | Update check to GitHub (selfupdate/). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
+| `pojun-vulnintel` | Pojun (ARTEX fork) | GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
+| `pojun-fofa-probe/1.0` | Pojun (ARTEX fork) | FOFA search API check (server/fofa_probe.go). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
 
 ## user-agent-pattern (2)
 
@@ -539,13 +549,14 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `i<digits> (e.g. i34211)` | ARTEX (generic) | Leaked ARTEX planner intent ID in command telemetry | high | HUNTRESS-20261207 (T2) |
 
-## docker-image (3)
+## docker-image (4)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `tomicdd/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
+| `ghcr.io/chu0119/pojun` | Pojun (ARTEX fork) | Pojun console image (docker-compose.yml); treat internal pulls as suspicious | high | POJUN-SRC (T3) |
 
 ## av-detection (7)
 
@@ -588,9 +599,9 @@ _Generated 2026-12-25T20:42:33Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `c370d03542ed2ec696f7337940b14652e98e9bab` | AntiFox (ARTEX-family fork) | AntiFox web banner hash | high | AWN-20261110 (T2) |
 
-## ipv4 (2945)
+## ipv4 (2946)
 
-_2657 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
+_2656 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -760,6 +771,7 @@ _2657 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `15[.]235[.]160[.]67` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), CISA-SIGMA-261455 (T1), NYDFS-20261121 (T1) |
 | `211[.]154[.]22[.]69` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |
 | `102[.]220[.]162[.]119` | ARTEX (generic) | ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Listed in the NYDFS ARTEX alert, no per-value context | medium | TALOS-RL-202611 (T2), NYDFS-20261121 (T1) |
+| `85[.]239[.]144[.]84` | ARTEX (generic) | Server running ARTEX, RedAmon, Ollama and a NukeRAT team server on 9000/tcp (ReversingLabs, Dec 2026); also on the Talos/ReversingLabs ARTEX list | medium | TALOS-RL-202611 (T2), RL-NUKERAT-202612 (T2) |
 | `23[.]248[.]226[.]251` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
 | `23[.]248[.]226[.]252` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
 | `23[.]248[.]226[.]253` | Unknown (South Korea financial campaign) | Work server (Zscaler); same operator as jump server 38.244.50.120 | medium | ZSCALER-20261021 (T2), CISA-SIGMA-261455 (T1) |
@@ -882,6 +894,7 @@ _2657 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `43[.]159[.]193[.]195` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
 | `150[.]109[.]104[.]46` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
 | `101[.]32[.]207[.]229` | Storm-3429 | Observed by Microsoft and listed in Ivanti's advisory (per Microsoft), Ivanti integration credential campaign. Commercial cloud address, so an IP match alone does not confirm compromise. Microsoft says an agentic offensive framework, not named as ARTEX | medium | MSFT-20261222 (T2) |
+| `151[.]247[.]210[.]210` | Unattributed (NukeRAT operators) | C2 of two NukeRAT samples (443/tcp) on a server that also ran ARTEX; NukeRAT team server on 9000/tcp. ReversingLabs says this shows shared hosting, not that agents controlled the implants | medium | RL-NUKERAT-202612 (T2) |
 
 ## email (9)
 
