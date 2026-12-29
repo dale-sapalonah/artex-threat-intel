@@ -75,6 +75,10 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Persistence | T1136 Create Account / T1610 Deploy Container | Kubernetes service account `artx-sa` with a long-lived token; `artx-*` pods for database queries and relaying | Chainstack (via Wiz) | Sigma `artx_kubernetes_attacker_objects`, KQL K51 |
 | Collection | T1185 Browser Session Hijacking (script injection) | ConfigMaps `artex-i<number>-*` mounted over a web app's JavaScript to load a second script | Chainstack (via Wiz) | Sigma `artx_kubernetes_attacker_objects`, Suricata 9926043 |
 | Persistence | T1053.005 Scheduled Task | `WinWatchdog` runs `C:\ProgramData\winsvc.exe` (FleetAgent V8) every five minutes, about four minutes after an ARTEX panel first connected | eSentire 10 Dec | Sigma `fleetagent_winwatchdog_persistence`, KQL K43, SPL H33, S1 S20 |
+| Defense Evasion | T1562.001 Disable or Modify Tools | `avkiller_2d.zip`, a tool that stops security products, downloaded a minute before FleetAgent V8 | Check Point 16 Dec | KQL K43, SPL H33, S1 S20 |
+| Persistence | T1547.001 Registry Run Keys / Startup Folder | `WinComponent.lnk` in the Startup folder and Run keys, next to three scheduled tasks | Check Point 16 Dec | KQL K43, SPL H33, S1 S20 |
+| Execution | T1648 Serverless Execution | Worker scripts named `artex-*` created in a customer's Cloudflare account with a stolen CI/CD token | Cloudflare 13 Nov | SPL H39 |
+| Command and Control | T1572 Protocol Tunneling | KESTREL fork drops a chisel client in `/tmp/.kestrel-<8 hex>/` (source code, not seen in an attack) | KESTREL source | Sigma `kestrel_fork_victim_files` |
 | Defense Evasion | T1574.002 DLL Side-Loading | Genuine `zoom.exe` loads a malicious `WINMM.dll` from `C:\Windows\Temp` | eSentire 10 Dec | Sigma `zoom_winmm_sideload_from_temp`, KQL K43 |
 | Command and Control | T1105 Ingress Tool Transfer | Hidden encoded PowerShell fetches the kit from a `nip.io` hostname on 443 | eSentire 10 Dec | Suricata 9926036, KQL K43 |
 | Privilege Escalation | T1098.003 Additional Cloud Roles | Vendor service principal adds itself to Global Administrator | Huntress 16 Oct | KQL K44 |

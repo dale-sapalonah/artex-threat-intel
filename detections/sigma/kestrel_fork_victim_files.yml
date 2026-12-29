@@ -1,0 +1,27 @@
+title: KESTREL (ARTEX Fork) Hidden Files on a Compromised Linux Host
+id: 0b1f6c52-3f0e-4b57-9a0d-6d2b7a4f9e31
+status: experimental
+description: |
+    Files the KESTREL fork of ARTEX writes on a victim host by default. /tmp/.kestrel-<8 hex>/ holds its chisel tunnel client (ch)
+    and run.log. /tmp/.kestrel_* holds scripts and the LD_PRELOAD library it uses to test PHP servers with exec functions disabled.
+    Read from the source code. No public report of KESTREL in an attack is known as of 30 Dec 2026.
+references:
+    - https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540
+author: artex-threat-intel community
+date: 2026-12-30
+tags:
+    - attack.command-and-control
+    - attack.t1572
+    - attack.t1574.006
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection:
+        TargetFilename|startswith:
+            - '/tmp/.kestrel-'
+            - '/tmp/.kestrel_'
+    condition: selection
+falsepositives:
+    - Authorised penetration tests using KESTREL
+level: high
