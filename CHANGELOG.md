@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29: Suricata rules checked in CI, MITRE listed as tier 2
+- **CI:** the `validate` check now loads every file in `detections/suricata/` with `suricata -T`. It fails on rules that don't parse, duplicate SIDs and unknown classtypes. This only checks that rules load, not that they match ARTEX traffic.
+- **Sourcing policy:** `CONTRIBUTING.md` and the research routine now list MITRE ATT&CK as tier 2, which is how `MITRE-S9069` was already rated. No indicators changed.
+
 ## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
 - **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
 - **Tier 1 source missed by earlier sweeps:** Sweden's NCSC, [27 Nov](https://www.ncsc.se/sv/aktuellt/ai-assisterade-cyberangrepp/) (`NCSCSE-20261127`). No indicators.
