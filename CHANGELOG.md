@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29: Automated feed check
+- Talos IOC list: 2546 IPv4 values upstream, 0 new rows added (low confidence, hunt only).
+- ARTEX source: upstream HEAD `86a0b018` (2026-12-29), latest tag `v0.7.2`. Pinned `ad8d12f8` (2026-12-12, 17 days old).
+- ARTEX source: 27 of 27 ARTEX-SRC indicators found at HEAD.
+- ARTEX source: pin moved to `86a0b018`.
+
 ## 2026-12-25: JPCERT/CC on short-lived attack servers, Bitdefender's NemesIIS data, ScopeWeaver user agents
 - **New tier 1 sources:** JPCERT/CC, [tracking attack infrastructure, 14 Dec](https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html) (`JPCERT-20261214`) and [agent-run NemesIIS attacks, 22 Dec](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) (`JPCERT-20261222`, context only: the tool was Strix, not ARTEX). Earlier sweeps missed the first.
 - **New tier 2 source:** [Bitdefender, 10 Dec](https://www.bitdefender.com/en-au/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours) (`BITDEFENDER-20261210`). An ARTEX-style kit reached 66 organisations in about 18 hours, and none of the publicly reported ARTEX markers appeared on those servers. No indicators published. Bitdefender is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.

@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-25** · 3,397 indicators (609 high/medium) · 30 Sigma (+25 upstream SigmaHQ) · 8 YARA · 30 Suricata · 103 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-29** · 3,397 indicators (609 high/medium) · 30 Sigma (+25 upstream SigmaHQ) · 8 YARA · 30 Suricata · 103 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -51,7 +51,7 @@ All content traces to government advisories, major security vendors, or the ARTE
 - Zscaler ThreatLabz (21 Oct 2026; Cairn, 9 Dec 2026) · Check Point Research (5 Nov 2026) · Recorded Future Insikt Group (16 Oct, 1 Dec 2026) · F5 Labs (23 Nov 2026) · Elastic Security Labs (13 Nov 2026) · SentinelOne lab study (17 Dec 2026) · Trend Micro (2 Dec 2026) · Shadowserver (25 Nov 2026)
 - Amazon Threat Intelligence (MadPot, 13 Nov 2026) · AWS WAF (17 Dec 2026) · Okta Threat Intelligence (17 Dec 2026) · SpyCloud Labs (3 Dec 2026) · GMO Cybersecurity (19 Oct 2026) · Bitdefender (10 Dec 2026)
 - Cisco Talos and ReversingLabs IOC list · ReversingLabs (forks) · Datadog Security Labs · Wiz Research (22 Oct, 23 Nov 2026) · Arctic Wolf Labs (Nov to 16 Dec 2026) · AhnLab ASEC (14 Oct 2026) · Censys (5 Nov 2026) · CrowdStrike (South Korea finance)
-- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f` · ScopeWeaver fork: [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) @ `798e39f6`
+- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `86a0b018` (artifacts re-verified 2026-12-29), v0.7.2 additions @ `86a0b018` (artifacts re-verified 2026-12-29) · ScopeWeaver fork: [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) @ `86a0b018` (artifacts re-verified 2026-12-29)
 
 ## Status and caveats
 

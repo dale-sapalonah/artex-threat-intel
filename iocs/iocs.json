@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T05:20:35Z",
+  "generated": "2026-12-29T02:06:43Z",
   "count": 3397,
   "indicators": [
     {
@@ -5098,8 +5098,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "AWN-20261202",
@@ -5120,8 +5120,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "CISA-SIGMA-261455",
@@ -5142,8 +5142,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5158,8 +5158,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "DATADOG-20261109",
@@ -5180,8 +5180,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "RL-202611",
@@ -5208,8 +5208,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "RL-202611",
@@ -5236,8 +5236,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "UNIT42-20261215",
@@ -5258,8 +5258,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5274,8 +5274,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5290,8 +5290,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5306,8 +5306,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5322,8 +5322,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5338,8 +5338,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5354,8 +5354,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5370,8 +5370,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5386,8 +5386,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5402,8 +5402,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5418,8 +5418,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -5434,8 +5434,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "RL-202611",
@@ -50978,8 +50978,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -50994,8 +50994,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -51010,8 +51010,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "CISA-SIGMA-261455",
@@ -51032,8 +51032,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         },
         {
           "id": "CISA-SIGMA-261455",
@@ -51054,8 +51054,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -51874,8 +51874,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -51890,8 +51890,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
@@ -51906,8 +51906,8 @@
         {
           "id": "ARTEX-SRC",
           "publisher": "BaaRai/ARTEX (source code)",
-          "date": "2026-12-12",
-          "url": "https://github.com/BaaRai/ARTEX/tree/ad8d12f8b18c9621a5ba92374dc6d07366f5af85"
+          "date": "2026-12-29",
+          "url": "https://github.com/BaaRai/ARTEX/tree/86a0b018ee6c0d4d5666c7f7ee420a8e6c7c1286"
         }
       ],
       "first_seen": ""
