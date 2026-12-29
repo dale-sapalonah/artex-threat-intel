@@ -26,6 +26,8 @@ These hold up against forks, model swaps and IP rotation, because they target ho
 | **SharePoint and Microsoft 365 sweeps** | One session running 100 or more SharePoint searches in minutes for passwords, keys and payment terms, often from python-requests or curl; a new MFA method and device within minutes of a first sign-in | KQL K40, K41 |
 | **App-only mailbox secret hunting** | A service principal, not a user, searching mail through Graph for passwords, keys and connection strings, or adding credentials to other apps (Microsoft 22 Dec, Storm-3429) | KQL K46 |
 | **Credential then role** | The same identity adds an app credential and assigns a privileged role within an hour | KQL K04 |
+| **AD sweeps at machine speed** | RC4 tickets for four or more service accounts from one device in 12 hours, more than 30 share destinations in five minutes, or `srvsvc`, `lsarpc` and `samr` pipes from one source in under a minute (thresholds from [Unit 42](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/), 21 Dec, for agentic frameworks in general) | KQL K48, K49 · SPL H36, H37 |
+| **User-agent switching** | One source moving between browser, tool and script user agents within a minute, together with a jump in malformed requests and 4xx/5xx errors (Unit 42, 21 Dec) | Combine with SPL H03 · KQL K09 |
 | **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18, K22, K23 · SPL H14, H16, H18 · Sigma `azure_runcommand_tier0` |
 | **Server egress to agent infrastructure** | Web or DB tiers calling LLM APIs, webhook.site, OOB DNS (dnslog, interactsh) or geolocation APIs | Sigma `server_egress_webhook_llm_oob` · KQL K14 · SPL H10 · S1 S07 |
 
