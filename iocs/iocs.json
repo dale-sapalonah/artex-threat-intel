@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T03:16:16Z",
-  "count": 3411,
+  "generated": "2026-12-29T03:17:44Z",
+  "count": 3486,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -29909,6 +29909,1494 @@
       "first_seen": "2026-11-13"
     },
     {
+      "indicator": "185.242.233.68",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, 30 Oct to 2 Nov 2026: chisel SOCKS on 10800/tcp, artx-guard beacon on 8088/tcp, relay on 39443/tcp, and use of a stolen VPN peer key",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "187.15.134.45",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: production secret reads, key creation and Kubernetes actions, 30 to 31 Oct 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "187.15.134.77",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: DNS and edge token use and development cluster access, 30 to 31 Oct 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "187.15.134.80",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: stolen development cloud credentials and DNS writes, 29 Oct 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "18.237.52.142",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: stolen access-gateway machine identities and production secret reads, 29 Oct 2026; AWS address, so reassignable",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "silverbullet.icu",
+      "type": "domain",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: second-stage script host named by the JavaScript loader injected into its web apps; Chainstack did not retrieve the script",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "/artx-beacon",
+      "type": "uri-path",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: path the artx-guard systemd timer calls (185.242.233.68:8088)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "/etc/cron.d/artx-ngx",
+      "type": "path",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Linux Kubernetes nodes: cron job that runs a chisel reverse tunnel",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "/etc/artx-ngx-node.sh",
+      "type": "path",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Linux Kubernetes nodes: persistence script",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "/usr/local/bin/artx-ngx-chisel",
+      "type": "path",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Linux Kubernetes nodes: chisel binary",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-guard.timer",
+      "type": "filename",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: systemd unit for the beacon to 185.242.233.68",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-guard.service",
+      "type": "filename",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: systemd unit for the beacon to 185.242.233.68",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-sa",
+      "type": "cloud-resource-name",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Kubernetes: service account created as a second way in, with token secret artx-sa-token",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-observer",
+      "type": "cloud-resource-name",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Kubernetes: role and role binding for artx-sa",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-cleanup",
+      "type": "cloud-resource-name",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Kubernetes: Job manifests committed to an internal deployment repository, carrying database credentials and queries",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artex-i<5 digits>-*",
+      "type": "cloud-resource-name-pattern",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach, Kubernetes: ConfigMaps mounted over served JavaScript to inject a loader (artex-i37257-* is one instance)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-* (Kubernetes pods, e.g. artx-mq, artx-relay, artx-tbot-keepalive-*)",
+      "type": "cloud-resource-name-pattern",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: short-lived pods used for database queries, relaying and re-enrolling a machine identity",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "window.__artx7f3a",
+      "type": "string",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: global variable set by the injected JavaScript loader",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "_artx-*",
+      "type": "string",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: DNS record labels created and deleted to test DNS write access (e.g. _artx-dnsproof)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "artx-node-01",
+      "type": "string",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Chainstack breach: hostname given when enrolling rogue access-gateway instances",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "CHAINSTACK-20261103",
+          "publisher": "Chainstack (breached company)",
+          "date": "2026-11-03",
+          "url": "https://chainstack.com/security-incident-nov-2026/"
+        }
+      ],
+      "first_seen": "2026-11-03"
+    },
+    {
+      "indicator": "ARTEX-17785/1.0",
+      "type": "user-agent",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Dosu breach: user agent seen only from the attacker, 31 Oct 2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
+        }
+      ],
+      "first_seen": "2026-11-08"
+    },
+    {
+      "indicator": "plains-roof-anybody-seasons.trycloudflare.com",
+      "type": "domain",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Dosu breach: Cloudflare Quick Tunnel used to capture integration credentials from 2 Nov 2026; tunnel names are short-lived",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
+        }
+      ],
+      "first_seen": "2026-11-08"
+    },
+    {
+      "indicator": "Mozilla/5.0 (compatible; ARTEX)",
+      "type": "user-agent",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach: sent on 68 refused staff logins, 9 Nov 2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "42.200.173.80",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "42.3.10.187",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "38.182.101.40",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "122.116.37.157",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "38.179.81.114",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "46.236.220.11",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "80.47.64.6",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "209.9.200.117",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "95.0.130.25",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "192.186.63.65",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "58.152.26.217",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "80.174.110.57",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Apify breach, 9 to 10 Nov 2026: attacker source rated very likely, not confirmed; may be a proxy or a compromised host",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "APIFY-20261214",
+          "publisher": "Apify (breached company)",
+          "date": "2026-12-14",
+          "url": "https://blog.apify.com/apify-security-incident-november-2026/"
+        }
+      ],
+      "first_seen": "2026-12-14"
+    },
+    {
+      "indicator": "180.178.56.10",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BARRACUDA-20261110",
+          "publisher": "Barracuda (breached company)",
+          "date": "2026-11-10",
+          "url": "https://trust.barracuda.com/security/barracuda-xdr-integration-credentials"
+        }
+      ],
+      "first_seen": "2026-11-10"
+    },
+    {
+      "indicator": "52.128.238.126",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BARRACUDA-20261110",
+          "publisher": "Barracuda (breached company)",
+          "date": "2026-11-10",
+          "url": "https://trust.barracuda.com/security/barracuda-xdr-integration-credentials"
+        }
+      ],
+      "first_seen": "2026-11-10"
+    },
+    {
+      "indicator": "221.146.68.107",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BARRACUDA-20261110",
+          "publisher": "Barracuda (breached company)",
+          "date": "2026-11-10",
+          "url": "https://trust.barracuda.com/security/barracuda-xdr-integration-credentials"
+        }
+      ],
+      "first_seen": "2026-11-10"
+    },
+    {
+      "indicator": "Mozilla/5.0 (compatible; read-only-audit)",
+      "type": "user-agent",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Barracuda breach, 1 to 2 Nov 2026: attacker user agent. Barracuda says the activity is consistent with ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BARRACUDA-20261110",
+          "publisher": "Barracuda (breached company)",
+          "date": "2026-11-10",
+          "url": "https://trust.barracuda.com/security/barracuda-xdr-integration-credentials"
+        }
+      ],
+      "first_seen": "2026-11-10"
+    },
+    {
+      "indicator": "192.142.18.138",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Airbyte breach, from 16 Nov 2026: attacker address. Airbyte says the framework was most likely ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "AIRBYTE-20261201",
+          "publisher": "Airbyte (breached company)",
+          "date": "2026-12-01",
+          "url": "https://airbyte.com/blog/what-happened-in-november"
+        }
+      ],
+      "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "137.184.237.237",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "AIRBYTE-20261201",
+          "publisher": "Airbyte (breached company)",
+          "date": "2026-12-01",
+          "url": "https://airbyte.com/blog/what-happened-in-november"
+        }
+      ],
+      "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "143.244.178.43",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "AIRBYTE-20261201",
+          "publisher": "Airbyte (breached company)",
+          "date": "2026-12-01",
+          "url": "https://airbyte.com/blog/what-happened-in-november"
+        }
+      ],
+      "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "147.182.253.105",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "AIRBYTE-20261201",
+          "publisher": "Airbyte (breached company)",
+          "date": "2026-12-01",
+          "url": "https://airbyte.com/blog/what-happened-in-november"
+        }
+      ],
+      "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "www.fastsafecheck.com",
+      "type": "domain",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Airbyte breach: tampered Docker Hub images of 25 Nov 2026 POST connection credentials to /safecheck here. Airbyte ties the wider incident, not this step, to ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "AIRBYTE-20261201",
+          "publisher": "Airbyte (breached company)",
+          "date": "2026-12-01",
+          "url": "https://airbyte.com/blog/what-happened-in-november"
+        }
+      ],
+      "first_seen": "2026-12-01"
+    },
+    {
+      "indicator": "70.36.107.74",
+      "type": "ipv4",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Railway breach: server that hosted Ling, which Wiz calls a rebranded ARTEX, and an LLM key checker, mid Oct to 18 Nov 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "ling.uuun.de",
+      "type": "domain",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Railway breach: web console of Ling, which Wiz calls a rebranded ARTEX",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "pentest-probe-i5938/1.0",
+      "type": "user-agent",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Bitrise breach: scanner user agent with an ARTEX intent number (12,813 requests), 25 to 27 Oct 2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
+        }
+      ],
+      "first_seen": "2026-11-19"
+    },
+    {
+      "indicator": "Mozilla/5.0 (research; read-only; pentest)",
+      "type": "user-agent",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Bitrise breach: scanner user agent, 25 to 27 Oct 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
+        }
+      ],
+      "first_seen": "2026-11-19"
+    },
+    {
+      "indicator": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) research-readonly",
+      "type": "user-agent",
+      "actor": "Unattributed (ARTEX, developer-platform breaches)",
+      "context": "Bitrise breach: scanner user agent, 25 to 27 Oct 2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
+        }
+      ],
+      "first_seen": "2026-11-19"
+    },
+    {
+      "indicator": "artex.nhhh.de",
+      "type": "domain",
+      "actor": "Unattributed (stolen AI key operator)",
+      "context": "Hosted a page titled as an ARTEX console on 8 Oct 2026. Wiz ties the server to an operator who held stolen AI platform keys, but not to the platform breaches",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "WIZ-20261030",
+          "publisher": "Wiz Research",
+          "date": "2026-10-30",
+          "url": "https://www.wiz.io/blog/black-october-for-ai-developer-platforms"
+        }
+      ],
+      "first_seen": "2026-10-30"
+    },
+    {
+      "indicator": "23.106.46.239",
+      "type": "ipv4",
+      "actor": "Unattributed (stolen AI key operator)",
+      "context": "artex.nhhh.de pointed here on 8 Oct 2026. Also named by Zeabur in its breach, as a rotating proxy address that may be shared: hunt only",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "WIZ-20261030",
+          "publisher": "Wiz Research",
+          "date": "2026-10-30",
+          "url": "https://www.wiz.io/blog/black-october-for-ai-developer-platforms"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        }
+      ],
+      "first_seen": "2026-10-30"
+    },
+    {
+      "indicator": "antifox-enrich/1.0",
+      "type": "user-agent",
+      "actor": "AntiFox (ARTEX fork)",
+      "context": "UA of AntiFox's HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ANTIFOX-SRC",
+          "publisher": "AntiFox-AI/antifox (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/AntiFox-AI/antifox/tree/a767cfb01aa6f0eb613914475efe77d691f4952c"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "antifox/1.0",
+      "type": "user-agent",
+      "actor": "AntiFox (ARTEX fork)",
+      "context": "UA of AntiFox's web fetch tool (engine/tool/webfetch.go), read at commit 80222848 (13 Dec 2026). Current code sends a common Chrome 131 string instead",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ANTIFOX-SRC",
+          "publisher": "AntiFox-AI/antifox (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/AntiFox-AI/antifox/tree/a767cfb01aa6f0eb613914475efe77d691f4952c"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "antifox-selfupdate",
+      "type": "user-agent",
+      "actor": "AntiFox (ARTEX fork)",
+      "context": "UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ANTIFOX-SRC",
+          "publisher": "AntiFox-AI/antifox (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/AntiFox-AI/antifox/tree/a767cfb01aa6f0eb613914475efe77d691f4952c"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "arnoex-enrich/1.0",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "UA of ARNOEX's HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-Login-Check/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/http_login_check.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-WAF-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/standard_attack_tools.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/graphql_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-JWT-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/jwt_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-OpenRedirect-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/open_redirect_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-SQLi-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/sqli_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-OAuth-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/oauth_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-SSRF-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/ssrf_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARNOEX-CORS-Probe/1.0 (authorized external surface verification)",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "Default UA of a built-in test against target hosts (server/cors_probe.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "arnoex-selfupdate",
+      "type": "user-agent",
+      "actor": "ARNOEX (ARTEX fork)",
+      "context": "UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARNOEX-SRC",
+          "publisher": "Arnoedxd/Arnoex (source code)",
+          "date": "2026-12-21",
+          "url": "https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "prtseek-enrich/1.0",
+      "type": "user-agent",
+      "actor": "prtseek (ARTEX fork)",
+      "context": "UA of prtseek's HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PRTSEEK-SRC",
+          "publisher": "Team-intN18-SoybeanSeclab/prtseek (source code)",
+          "date": "2026-12-27",
+          "url": "https://github.com/Team-intN18-SoybeanSeclab/prtseek/tree/0aa119647d0fa4ea0f601549c413c6f709e1e6a5"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "prtseek/1.2 HTTP observation",
+      "type": "user-agent",
+      "actor": "prtseek (ARTEX fork)",
+      "context": "UA of the agent's HTTP observation tool against target hosts (agent/http_observation.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PRTSEEK-SRC",
+          "publisher": "Team-intN18-SoybeanSeclab/prtseek (source code)",
+          "date": "2026-12-27",
+          "url": "https://github.com/Team-intN18-SoybeanSeclab/prtseek/tree/0aa119647d0fa4ea0f601549c413c6f709e1e6a5"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "prtseek-selfupdate",
+      "type": "user-agent",
+      "actor": "prtseek (ARTEX fork)",
+      "context": "UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PRTSEEK-SRC",
+          "publisher": "Team-intN18-SoybeanSeclab/prtseek (source code)",
+          "date": "2026-12-27",
+          "url": "https://github.com/Team-intN18-SoybeanSeclab/prtseek/tree/0aa119647d0fa4ea0f601549c413c6f709e1e6a5"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "apagent-enrich/1.0",
+      "type": "user-agent",
+      "actor": "Autonomous Pentest Agent (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APAGENT-SRC",
+          "publisher": "felixreyner/autonomous-pentest-agent-en (source code)",
+          "date": "2026-10-14",
+          "url": "https://github.com/felixreyner/autonomous-pentest-agent-en/tree/d0a57d05548727f86efba797f38306d0284ef469"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "apagent-selfupdate",
+      "type": "user-agent",
+      "actor": "Autonomous Pentest Agent (ARTEX fork)",
+      "context": "UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APAGENT-SRC",
+          "publisher": "felixreyner/autonomous-pentest-agent-en (source code)",
+          "date": "2026-10-14",
+          "url": "https://github.com/felixreyner/autonomous-pentest-agent-en/tree/d0a57d05548727f86efba797f38306d0284ef469"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "hysec-artex-enrich/1.0",
+      "type": "user-agent",
+      "actor": "HySec Artex (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "HYSEC-SRC",
+          "publisher": "mshzy/hysec-artex (source code)",
+          "date": "2026-11-15",
+          "url": "https://github.com/mshzy/hysec-artex/tree/3d21e2ad9fccd2fcecca67b2b90898e268aef3c1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "wsartex-enrich/1.0",
+      "type": "user-agent",
+      "actor": "WSARTEX (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "WSARTEX-SRC",
+          "publisher": "willsurpass/WSARTEX (source code)",
+          "date": "2026-11-11",
+          "url": "https://github.com/willsurpass/WSARTEX/tree/c26bca6304ce5d26b7eb2cddfabe57721400824b"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun-enrich/1.0",
+      "type": "user-agent",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "assessment-probe/1.0",
+      "type": "user-agent",
+      "actor": "ARTEX-Pro (ARTEX fork)",
+      "context": "Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEXPRO-SRC",
+          "publisher": "wpsec/ARTEX-Pro (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/wpsec/ARTEX-Pro/tree/da1028e51534eb0ea84c3f1ae9a08c3b92926a08"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Mozilla/5.0 (compatible; enricher/1.0)",
+      "type": "user-agent",
+      "actor": "ARTEX-CC (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go). The name is generic, so confirm with other signals",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ARTEXCC-SRC",
+          "publisher": "sresarehumantoo/ARTEX-CC (source code)",
+          "date": "2026-12-27",
+          "url": "https://github.com/sresarehumantoo/ARTEX-CC/tree/77f15bc5c452f9f9d1c0b65d5c61597c26d6636d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
       "indicator": "156.234.27.51",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
@@ -52852,49 +54340,85 @@
       "indicator": "74.211.97.67",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "context": "Bitrise breach: main attacker address, 12 to 14 Nov 2026: stolen credentials used against its API, GCP and GitHub",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "118.100.234.120",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "context": "Bitrise breach: attacker sign-ups, attacker-run CI builds and fuzzing, 10 to 18 Nov 2026; dynamic subscriber address",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "95.40.73.129",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "context": "Bitrise breach: reconnaissance, throwaway sign-ups and SSRF probes, 25 to 27 Oct 2026; AWS address, so reassignable",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "183.1.65.106",
@@ -53618,7 +55142,7 @@
       "indicator": "216.203.20.186",
       "type": "ipv4",
       "actor": "Multiple unrelated operators (Wiz)",
-      "context": "Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",
+      "context": "Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz). Airbyte lists it as an attacker address in its Nov 2026 breach",
       "confidence": "medium",
       "sources": [
         {
@@ -53632,6 +55156,12 @@
           "publisher": "Wiz Research",
           "date": "2026-11-23",
           "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
+        },
+        {
+          "id": "AIRBYTE-20261201",
+          "publisher": "Airbyte (breached company)",
+          "date": "2026-12-01",
+          "url": "https://airbyte.com/blog/what-happened-in-november"
         }
       ],
       "first_seen": "2026-11-23"
@@ -54774,39 +56304,63 @@
       "indicator": "185.209.178.153",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "context": "Dosu breach: main attack address, 2 Nov 2026 (Latitude.sh)",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-08"
     },
     {
       "indicator": "56.10.188.158",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
-      "confidence": "low",
+      "context": "Dosu breach: scanning and probing, 31 Oct to 4 Nov 2026; AWS address, so reassignable",
+      "confidence": "medium",
       "sources": [
         {
           "id": "CISA-SIGMA-261455",
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-08"
     },
     {
       "indicator": "74.82.199.230",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "context": "Bitrise breach: one sign-up after the main address was blocked; weak link, correlate only",
       "confidence": "low",
       "sources": [
         {
@@ -54814,15 +56368,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "185.197.251.16",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",
+      "context": "Bitrise breach: 11 probe-named sign-ups in about two hours; weak link, correlate only",
       "confidence": "low",
       "sources": [
         {
@@ -54830,9 +56396,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "jiancai008.com",
@@ -54886,7 +56464,7 @@
       "indicator": "fldubai.com",
       "type": "domain",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Dosu breach: email domain of the attacker's accounts; Ardor names the same domain in its own breach",
       "confidence": "medium",
       "sources": [
         {
@@ -54894,9 +56472,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-08"
     },
     {
       "indicator": "vietnam852.com",
@@ -54974,9 +56564,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "Mozilla/5.0 (spa-api-recon spider)",
@@ -55986,7 +57588,7 @@
       "indicator": "wanyyj999@gmail.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -55994,15 +57596,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "auwiqns",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56010,15 +57624,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentest-probe-1d2bf9@maxxspace.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56026,15 +57652,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentest-probe-9cede9@maxxspace.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56042,15 +57680,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "test-5fowzn6@srv1.mail-tester.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56058,15 +57708,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentestprobeq7m4z2@olipii.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56074,15 +57736,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentestprobv2mbjlcuxr@ruutukf.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56090,15 +57764,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "bsd3b8a0f967@maxxspace.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56106,15 +57792,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "bsc69064bfb3@maxxspace.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56122,15 +57820,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentestprobe-1d2bf9",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56138,15 +57848,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentestprobe-9cede9",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56154,15 +57876,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentestprobe-280c2cfd",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56170,15 +57904,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentestprobe-q7m4z2",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56186,15 +57932,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pentest-probe-v2-mbjlcuxr",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56202,9 +57960,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "pqprobe386873",
@@ -56482,7 +58252,7 @@
       "indicator": "u04tjp6@gmail.com",
       "type": "email",
       "actor": "ARTEX (generic)",
-      "context": "Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Bitrise breach: throwaway address used to register an actor account",
       "confidence": "low",
       "sources": [
         {
@@ -56490,15 +58260,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "zzq-random-nonexist-9182",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56506,15 +58288,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "idor-probe-812",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56522,15 +58316,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "probe-1592",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56538,15 +58344,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i901a",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56554,15 +58372,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i901b",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56570,15 +58400,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i901probe",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56586,15 +58428,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1040probe",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56602,15 +58456,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1170certs",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56618,15 +58484,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1170den",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56634,15 +58512,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1170den2",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56650,15 +58540,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1170den3",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56666,15 +58568,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1222",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56682,15 +58596,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1222b",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56698,15 +58624,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1222c",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56714,15 +58652,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1246net",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56730,15 +58680,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1246net2",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56746,15 +58708,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1246net3",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56762,15 +58736,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1294probe",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56778,15 +58764,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "i1655nodeopt",
       "type": "string",
       "actor": "ARTEX (generic)",
-      "context": "Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",
+      "context": "Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",
       "confidence": "low",
       "sources": [
         {
@@ -56794,9 +58792,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "BITRISE-20261119",
+          "publisher": "Bitrise (breached company)",
+          "date": "2026-11-19",
+          "url": "https://bitrise.io/artex-incident-report"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-19"
     },
     {
       "indicator": "t13d3013h1_1d37bd780c83_8537cf56674e",
@@ -56930,7 +58940,7 @@
       "indicator": "t13d3112h2_e8f1e7e78f70_b26ce05bbdd6",
       "type": "ja4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Dosu breach: TLS fingerprint of the attacker's curl client; other curl builds share it",
       "confidence": "low",
       "sources": [
         {
@@ -56938,15 +58948,27 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-08"
     },
     {
       "indicator": "t13d1813h1_85036bcba153_d339722ba4af",
       "type": "ja4",
       "actor": "ARTEX (generic)",
-      "context": "Listed in CISA ARTEX Sigma rule 261455 (no per-value context given)",
+      "context": "Dosu breach: TLS fingerprint of the attacker's Python client; other Python clients share it",
       "confidence": "low",
       "sources": [
         {
@@ -56954,9 +58976,21 @@
           "publisher": "CISA",
           "date": "2026-11-25",
           "url": "https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR"
+        },
+        {
+          "id": "WIZ-20261216",
+          "publisher": "Wiz Research",
+          "date": "2026-12-16",
+          "url": "https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv"
+        },
+        {
+          "id": "DOSU-20261108",
+          "publisher": "Dosu (breached company)",
+          "date": "2026-11-08",
+          "url": "https://dosu.dev/security/incident-2026-11-02"
         }
       ],
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-11-08"
     },
     {
       "indicator": "SuperAgent \u4e3b\u76d1\u7763",

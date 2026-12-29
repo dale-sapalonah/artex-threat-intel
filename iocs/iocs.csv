@@ -1699,6 +1699,81 @@ Boto3/1.43.125,user-agent,AntiFox (ARTEX-family fork),AWS SDK UA from AntiFox in
 38.11.173.118,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs and Check Point (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611;CHECKPOINT-20261105,2026-11-05
 206.187.215.173,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse. Censys: open directory with a C2 script and Windows stager",low,TALOS-RL-202611;CISA-SIGMA-261455;CENSYS-20261105,2026-11-05
 38.76.167.242,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
+185.242.233.68,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, 30 Oct to 2 Nov 2026: chisel SOCKS on 10800/tcp, artx-guard beacon on 8088/tcp, relay on 39443/tcp, and use of a stolen VPN peer key",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+187.15.134.45,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach: production secret reads, key creation and Kubernetes actions, 30 to 31 Oct 2026",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+187.15.134.77,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach: DNS and edge token use and development cluster access, 30 to 31 Oct 2026",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+187.15.134.80,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach: stolen development cloud credentials and DNS writes, 29 Oct 2026",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+18.237.52.142,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach: stolen access-gateway machine identities and production secret reads, 29 Oct 2026; AWS address, so reassignable",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+silverbullet.icu,domain,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: second-stage script host named by the JavaScript loader injected into its web apps; Chainstack did not retrieve the script,medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+/artx-beacon,uri-path,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: path the artx-guard systemd timer calls (185.242.233.68:8088),high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+/etc/cron.d/artx-ngx,path,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Linux Kubernetes nodes: cron job that runs a chisel reverse tunnel",high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+/etc/artx-ngx-node.sh,path,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Linux Kubernetes nodes: persistence script",high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+/usr/local/bin/artx-ngx-chisel,path,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Linux Kubernetes nodes: chisel binary",high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artx-guard.timer,filename,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: systemd unit for the beacon to 185.242.233.68,high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artx-guard.service,filename,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: systemd unit for the beacon to 185.242.233.68,high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artx-sa,cloud-resource-name,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Kubernetes: service account created as a second way in, with token secret artx-sa-token",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artx-observer,cloud-resource-name,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Kubernetes: role and role binding for artx-sa",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artx-cleanup,cloud-resource-name,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Kubernetes: Job manifests committed to an internal deployment repository, carrying database credentials and queries",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artex-i<5 digits>-*,cloud-resource-name-pattern,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach, Kubernetes: ConfigMaps mounted over served JavaScript to inject a loader (artex-i37257-* is one instance)",high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+"artx-* (Kubernetes pods, e.g. artx-mq, artx-relay, artx-tbot-keepalive-*)",cloud-resource-name-pattern,"Unattributed (ARTEX, developer-platform breaches)","Chainstack breach: short-lived pods used for database queries, relaying and re-enrolling a machine identity",medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+window.__artx7f3a,string,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: global variable set by the injected JavaScript loader,high,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+_artx-*,string,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: DNS record labels created and deleted to test DNS write access (e.g. _artx-dnsproof),medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+artx-node-01,string,"Unattributed (ARTEX, developer-platform breaches)",Chainstack breach: hostname given when enrolling rogue access-gateway instances,medium,WIZ-20261216;CHAINSTACK-20261103,2026-11-03
+ARTEX-17785/1.0,user-agent,"Unattributed (ARTEX, developer-platform breaches)","Dosu breach: user agent seen only from the attacker, 31 Oct 2026",high,WIZ-20261216;DOSU-20261108,2026-11-08
+plains-roof-anybody-seasons.trycloudflare.com,domain,"Unattributed (ARTEX, developer-platform breaches)",Dosu breach: Cloudflare Quick Tunnel used to capture integration credentials from 2 Nov 2026; tunnel names are short-lived,medium,WIZ-20261216;DOSU-20261108,2026-11-08
+Mozilla/5.0 (compatible; ARTEX),user-agent,"Unattributed (ARTEX, developer-platform breaches)","Apify breach: sent on 68 refused staff logins, 9 Nov 2026",high,WIZ-20261216;APIFY-20261214,2026-12-14
+42.200.173.80,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+42.3.10.187,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+38.182.101.40,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+122.116.37.157,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+38.179.81.114,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+46.236.220.11,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+80.47.64.6,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+209.9.200.117,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+95.0.130.25,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+192.186.63.65,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+58.152.26.217,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host",medium,WIZ-20261216;APIFY-20261214,2026-12-14
+80.174.110.57,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Apify breach, 9 to 10 Nov 2026: attacker source rated very likely, not confirmed; may be a proxy or a compromised host",low,WIZ-20261216;APIFY-20261214,2026-12-14
+180.178.56.10,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity",low,WIZ-20261216;BARRACUDA-20261110,2026-11-10
+52.128.238.126,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity",low,WIZ-20261216;BARRACUDA-20261110,2026-11-10
+221.146.68.107,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity",low,WIZ-20261216;BARRACUDA-20261110,2026-11-10
+Mozilla/5.0 (compatible; read-only-audit),user-agent,"Unattributed (ARTEX, developer-platform breaches)","Barracuda breach, 1 to 2 Nov 2026: attacker user agent. Barracuda says the activity is consistent with ARTEX",medium,WIZ-20261216;BARRACUDA-20261110,2026-11-10
+192.142.18.138,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Airbyte breach, from 16 Nov 2026: attacker address. Airbyte says the framework was most likely ARTEX",medium,WIZ-20261216;AIRBYTE-20261201,2026-12-01
+137.184.237.237,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX",low,WIZ-20261216;AIRBYTE-20261201,2026-12-01
+143.244.178.43,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX",low,WIZ-20261216;AIRBYTE-20261201,2026-12-01
+147.182.253.105,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX",low,WIZ-20261216;AIRBYTE-20261201,2026-12-01
+www.fastsafecheck.com,domain,"Unattributed (ARTEX, developer-platform breaches)","Airbyte breach: tampered Docker Hub images of 25 Nov 2026 POST connection credentials to /safecheck here. Airbyte ties the wider incident, not this step, to ARTEX",medium,WIZ-20261216;AIRBYTE-20261201,2026-12-01
+70.36.107.74,ipv4,"Unattributed (ARTEX, developer-platform breaches)","Railway breach: server that hosted Ling, which Wiz calls a rebranded ARTEX, and an LLM key checker, mid Oct to 18 Nov 2026",medium,WIZ-20261216,2026-12-16
+ling.uuun.de,domain,"Unattributed (ARTEX, developer-platform breaches)","Railway breach: web console of Ling, which Wiz calls a rebranded ARTEX",medium,WIZ-20261216,2026-12-16
+pentest-probe-i5938/1.0,user-agent,"Unattributed (ARTEX, developer-platform breaches)","Bitrise breach: scanner user agent with an ARTEX intent number (12,813 requests), 25 to 27 Oct 2026",high,WIZ-20261216;BITRISE-20261119,2026-11-19
+Mozilla/5.0 (research; read-only; pentest),user-agent,"Unattributed (ARTEX, developer-platform breaches)","Bitrise breach: scanner user agent, 25 to 27 Oct 2026",medium,WIZ-20261216;BITRISE-20261119,2026-11-19
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) research-readonly,user-agent,"Unattributed (ARTEX, developer-platform breaches)","Bitrise breach: scanner user agent, 25 to 27 Oct 2026",medium,WIZ-20261216;BITRISE-20261119,2026-11-19
+artex.nhhh.de,domain,Unattributed (stolen AI key operator),"Hosted a page titled as an ARTEX console on 8 Oct 2026. Wiz ties the server to an operator who held stolen AI platform keys, but not to the platform breaches",medium,WIZ-20261030,2026-10-30
+23.106.46.239,ipv4,Unattributed (stolen AI key operator),"artex.nhhh.de pointed here on 8 Oct 2026. Also named by Zeabur in its breach, as a rotating proxy address that may be shared: hunt only",low,WIZ-20261030;WIZ-20261216,2026-10-30
+antifox-enrich/1.0,user-agent,AntiFox (ARTEX fork),UA of AntiFox's HTTP probe against target hosts (enrich/enrich.go),high,ANTIFOX-SRC,
+antifox/1.0,user-agent,AntiFox (ARTEX fork),"UA of AntiFox's web fetch tool (engine/tool/webfetch.go), read at commit 80222848 (13 Dec 2026). Current code sends a common Chrome 131 string instead",high,ANTIFOX-SRC,
+antifox-selfupdate,user-agent,AntiFox (ARTEX fork),"UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",high,ANTIFOX-SRC,
+arnoex-enrich/1.0,user-agent,ARNOEX (ARTEX fork),UA of ARNOEX's HTTP probe against target hosts (enrich/enrich.go),high,ARNOEX-SRC,
+ARNOEX-Login-Check/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/http_login_check.go),high,ARNOEX-SRC,
+ARNOEX-WAF-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/standard_attack_tools.go),high,ARNOEX-SRC,
+ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/graphql_probe.go),high,ARNOEX-SRC,
+ARNOEX-JWT-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/jwt_probe.go),high,ARNOEX-SRC,
+ARNOEX-OpenRedirect-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/open_redirect_probe.go),high,ARNOEX-SRC,
+ARNOEX-SQLi-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/sqli_probe.go),high,ARNOEX-SRC,
+ARNOEX-OAuth-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/oauth_probe.go),high,ARNOEX-SRC,
+ARNOEX-SSRF-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/ssrf_probe.go),high,ARNOEX-SRC,
+ARNOEX-CORS-Probe/1.0 (authorized external surface verification),user-agent,ARNOEX (ARTEX fork),Default UA of a built-in test against target hosts (server/cors_probe.go),high,ARNOEX-SRC,
+arnoex-selfupdate,user-agent,ARNOEX (ARTEX fork),"UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",high,ARNOEX-SRC,
+prtseek-enrich/1.0,user-agent,prtseek (ARTEX fork),UA of prtseek's HTTP probe against target hosts (enrich/enrich.go),high,PRTSEEK-SRC,
+prtseek/1.2 HTTP observation,user-agent,prtseek (ARTEX fork),UA of the agent's HTTP observation tool against target hosts (agent/http_observation.go),high,PRTSEEK-SRC,
+prtseek-selfupdate,user-agent,prtseek (ARTEX fork),"UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",high,PRTSEEK-SRC,
+apagent-enrich/1.0,user-agent,Autonomous Pentest Agent (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go),high,APAGENT-SRC,
+apagent-selfupdate,user-agent,Autonomous Pentest Agent (ARTEX fork),"UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",high,APAGENT-SRC,
+hysec-artex-enrich/1.0,user-agent,HySec Artex (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go),high,HYSEC-SRC,
+wsartex-enrich/1.0,user-agent,WSARTEX (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go),high,WSARTEX-SRC,
+pojun-enrich/1.0,user-agent,Kaiyang (ARTEX fork),"UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun",high,KAIYANG-SRC,
+assessment-probe/1.0,user-agent,ARTEX-Pro (ARTEX fork),"Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals",medium,ARTEXPRO-SRC,
+Mozilla/5.0 (compatible; enricher/1.0),user-agent,ARTEX-CC (ARTEX fork),"UA of its HTTP probe against target hosts (enrich/enrich.go). The name is generic, so confirm with other signals",low,ARTEXCC-SRC,
 156.234.27.51,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 192.253.229.113,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 38.11.56.85,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -3069,9 +3144,9 @@ ARTEX_UA,string,ARTEX (generic),Variable name in ARTEX agent prompts sent to LLM
 103.229.52.185,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 172.86.84.225,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 37.122.150.15,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-74.211.97.67,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-118.100.234.120,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-95.40.73.129,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
+74.211.97.67,ipv4,ARTEX (generic),"Bitrise breach: main attacker address, 12 to 14 Nov 2026: stolen credentials used against its API, GCP and GitHub",medium,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+118.100.234.120,ipv4,ARTEX (generic),"Bitrise breach: attacker sign-ups, attacker-run CI builds and fuzzing, 10 to 18 Nov 2026; dynamic subscriber address",medium,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+95.40.73.129,ipv4,ARTEX (generic),"Bitrise breach: reconnaissance, throwaway sign-ups and SSRF probes, 25 to 27 Oct 2026; AWS address, so reassignable",medium,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
 183.1.65.106,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 95.169.20.166,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
 203.190.1.60,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
@@ -3106,7 +3181,7 @@ ARTEX_UA,string,ARTEX (generic),Variable name in ARTEX agent prompts sent to LLM
 142.86.89.21,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Tencent Cloud, Nov 19-22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
 168.143.104.44,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
 103.27.80.145,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; NTT, Nov 15-23 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
-216.203.20.186,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
+216.203.20.186,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz). Airbyte lists it as an attacker address in its Nov 2026 breach",medium,CISA-SIGMA-261455;WIZ-20261123;AIRBYTE-20261201,2026-11-23
 66.179.31.32,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
 8.222.148.117,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
 47.79.40.236,ipv4,Multiple unrelated operators (Wiz),"Used with stolen cloud or identity credentials; Alibaba Cloud, Sep 30-Nov 22 2026; framework not stated per IP (Wiz)",medium,CISA-SIGMA-261455;WIZ-20261123,2026-11-23
@@ -3164,19 +3239,19 @@ ARTEX_UA,string,ARTEX (generic),Variable name in ARTEX agent prompts sent to LLM
 45.138.12.0/24,ipv4-cidr,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context; whole /24, so not in the blocklists: hunt first",medium,NYDFS-20261121,2026-11-21
 roomsranked.com,domain,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
 euploading.com,domain,ARTEX (generic),"Listed in the NYDFS ARTEX alert, no per-value context",medium,NYDFS-20261121,2026-11-21
-185.209.178.153,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-56.10.188.158,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-74.82.199.230,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
-185.197.251.16,ipv4,ARTEX (generic),"Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone",low,CISA-SIGMA-261455,2026-11-25
+185.209.178.153,ipv4,ARTEX (generic),"Dosu breach: main attack address, 2 Nov 2026 (Latitude.sh)",medium,CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108,2026-11-08
+56.10.188.158,ipv4,ARTEX (generic),"Dosu breach: scanning and probing, 31 Oct to 4 Nov 2026; AWS address, so reassignable",medium,CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108,2026-11-08
+74.82.199.230,ipv4,ARTEX (generic),"Bitrise breach: one sign-up after the main address was blocked; weak link, correlate only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+185.197.251.16,ipv4,ARTEX (generic),"Bitrise breach: 11 probe-named sign-ups in about two hours; weak link, correlate only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
 jiancai008.com,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 ddduuuppp.com,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 bloonspace.com,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-fldubai.com,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
+fldubai.com,domain,ARTEX (generic),Dosu breach: email domain of the attacker's accounts; Ardor names the same domain in its own breach,medium,CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108,2026-11-08
 vietnam852.com,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 zhzy999.net,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 down.zhzy999.net,domain,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 ARTEX - Autonomous Penetration Testing Console,http-title,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
-norma/0.4,user-agent,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
+norma/0.4,user-agent,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
 Mozilla/5.0 (spa-api-recon spider),user-agent,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),high,CISA-SIGMA-261455,2026-11-25
 artex-pentest,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 artex-agent,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
@@ -3239,20 +3314,20 @@ f585e980a16e52b8da2d2328dc5688cb0a1dc5cd,string,ARTEX (generic),40-hex value lis
 /memfd:a (deleted),string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25
 bitrise-pentest-probe,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
 pentest-probe-readonly,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-wanyyj999@gmail.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-auwiqns,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-pentest-probe-1d2bf9@maxxspace.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-pentest-probe-9cede9@maxxspace.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-test-5fowzn6@srv1.mail-tester.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-pentestprobeq7m4z2@olipii.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-pentestprobv2mbjlcuxr@ruutukf.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-bsd3b8a0f967@maxxspace.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-bsc69064bfb3@maxxspace.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-pentestprobe-1d2bf9,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-pentestprobe-9cede9,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-pentestprobe-280c2cfd,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-pentestprobe-q7m4z2,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-pentest-probe-v2-mbjlcuxr,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
+wanyyj999@gmail.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+auwiqns,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentest-probe-1d2bf9@maxxspace.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentest-probe-9cede9@maxxspace.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+test-5fowzn6@srv1.mail-tester.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentestprobeq7m4z2@olipii.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentestprobv2mbjlcuxr@ruutukf.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+bsd3b8a0f967@maxxspace.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+bsc69064bfb3@maxxspace.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentestprobe-1d2bf9,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentestprobe-9cede9,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentestprobe-280c2cfd,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentestprobe-q7m4z2,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+pentest-probe-v2-mbjlcuxr,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
 pqprobe386873,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
 probe387344,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
 pqp390718,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
@@ -3270,26 +3345,26 @@ probe2640930265,string,ARTEX (generic),"Probe account, object or intent name lis
 probe1140114712,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
 probe1114832364,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
 probe2618023238,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-u04tjp6@gmail.com,email,ARTEX (generic),Throwaway or probe email listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-zzq-random-nonexist-9182,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-idor-probe-812,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-probe-1592,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i901a,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i901b,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i901probe,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1040probe,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1170certs,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1170den,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1170den2,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1170den3,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1222,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1222b,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1222c,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1246net,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1246net2,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1246net3,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1294probe,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
-i1655nodeopt,string,ARTEX (generic),"Probe account, object or intent name listed in CISA ARTEX Sigma rule 261455 (victim-specific; hunt only)",low,CISA-SIGMA-261455,2026-11-25
+u04tjp6@gmail.com,email,ARTEX (generic),Bitrise breach: throwaway address used to register an actor account,low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+zzq-random-nonexist-9182,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+idor-probe-812,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+probe-1592,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i901a,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i901b,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i901probe,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1040probe,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1170certs,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1170den,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1170den2,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1170den3,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1222,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1222b,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1222c,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1246net,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1246net2,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1246net3,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1294probe,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
+i1655nodeopt,string,ARTEX (generic),"Bitrise breach: actor account, app, build or probe name; victim-specific, hunt only",low,CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119,2026-11-19
 t13d3013h1_1d37bd780c83_8537cf56674e,ja4,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 t13d3013h2_1d37bd780c83_8537cf56674e,ja4,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 t13d3014h1_1d37bd780c83_5ae85263eb3b,ja4,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
@@ -3298,8 +3373,8 @@ sync-memory.sh,filename,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (
 fofa2.py,filename,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 proxypool.py,filename,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 42ecb092-44f0-4a9c-9b62-696d1405d911,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-t13d3112h2_e8f1e7e78f70_b26ce05bbdd6,ja4,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
-t13d1813h1_85036bcba153_d339722ba4af,ja4,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
+t13d3112h2_e8f1e7e78f70_b26ce05bbdd6,ja4,ARTEX (generic),Dosu breach: TLS fingerprint of the attacker's curl client; other curl builds share it,low,CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108,2026-11-08
+t13d1813h1_85036bcba153_d339722ba4af,ja4,ARTEX (generic),Dosu breach: TLS fingerprint of the attacker's Python client; other Python clients share it,low,CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108,2026-11-08
 SuperAgent 主监督,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 -o bbot-output,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),low,CISA-SIGMA-261455,2026-11-25
 artex-pace,string,ARTEX (generic),Listed in CISA ARTEX Sigma rule 261455 (no per-value context given),medium,CISA-SIGMA-261455,2026-11-25

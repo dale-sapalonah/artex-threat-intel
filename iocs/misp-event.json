@@ -13016,6 +13016,534 @@
         "to_ids": false
       },
       {
+        "uuid": "16ef0e54-ae7a-5eb6-b02e-abb9a2dafb9d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.242.233.68",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, 30 Oct to 2 Nov 2026: chisel SOCKS on 10800/tcp, artx-guard beacon on 8088/tcp, relay on 39443/tcp, and use of a stolen VPN peer key | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "7911189c-8daf-5139-a4dd-3c1bb363a974",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.134.45",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: production secret reads, key creation and Kubernetes actions, 30 to 31 Oct 2026 | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "0311dc41-926f-5fb9-90f3-fee61887f3c9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.134.77",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: DNS and edge token use and development cluster access, 30 to 31 Oct 2026 | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "7a8125cd-1e61-5487-8450-740e0e18cc9e",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "187.15.134.80",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: stolen development cloud credentials and DNS writes, 29 Oct 2026 | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "312beaef-096d-5c99-afa5-935d10191793",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "18.237.52.142",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: stolen access-gateway machine identities and production secret reads, 29 Oct 2026; AWS address, so reassignable | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "66af9aac-7c01-5825-ba11-0f2346fa7709",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "silverbullet.icu",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: second-stage script host named by the JavaScript loader injected into its web apps; Chainstack did not retrieve the script | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "0be79616-e558-57fb-8f89-6b485c49b5cd",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/etc/cron.d/artx-ngx",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Linux Kubernetes nodes: cron job that runs a chisel reverse tunnel | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "2d65c12b-0ac7-593b-b2fd-5005f8f40f1f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/etc/artx-ngx-node.sh",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Linux Kubernetes nodes: persistence script | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "199ba9c3-b914-5115-8152-d12d81f1817f",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/usr/local/bin/artx-ngx-chisel",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Linux Kubernetes nodes: chisel binary | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": false
+      },
+      {
+        "uuid": "d5e770b3-8573-511c-8932-811a2d55f195",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artx-guard.timer",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: systemd unit for the beacon to 185.242.233.68 | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": true
+      },
+      {
+        "uuid": "8af659c6-20c7-5f65-af7c-a5384dff40ae",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artx-guard.service",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: systemd unit for the beacon to 185.242.233.68 | WIZ-20261216;CHAINSTACK-20261103",
+        "to_ids": true
+      },
+      {
+        "uuid": "3f391e79-804b-5939-ba61-c10a81e8981b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-17785/1.0",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Dosu breach: user agent seen only from the attacker, 31 Oct 2026 | WIZ-20261216;DOSU-20261108",
+        "to_ids": true
+      },
+      {
+        "uuid": "01563294-ab10-5281-a6d4-3dcca11fd301",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "plains-roof-anybody-seasons.trycloudflare.com",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Dosu breach: Cloudflare Quick Tunnel used to capture integration credentials from 2 Nov 2026; tunnel names are short-lived | WIZ-20261216;DOSU-20261108",
+        "to_ids": false
+      },
+      {
+        "uuid": "54f2b7e2-99ec-5362-a56d-083b4f085c3a",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; ARTEX)",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach: sent on 68 refused staff logins, 9 Nov 2026 | WIZ-20261216;APIFY-20261214",
+        "to_ids": true
+      },
+      {
+        "uuid": "5ec31f10-81b0-5b45-83dc-d33dbea16e2d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "42.200.173.80",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "a12a5e4b-c0e7-506e-a141-cd65323b2280",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "42.3.10.187",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "c9e8110d-5137-565c-aea5-ba7b7671b3b3",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "38.182.101.40",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "a9b5377b-1893-5f88-b5e3-ab9b880357dc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "122.116.37.157",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "7b365e4a-de73-5db7-83c0-97dfe2b8ea7d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "38.179.81.114",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "bc4ccb92-685e-5ed8-b59a-1b85cf16d112",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "46.236.220.11",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "41a462cf-2660-5164-a910-cc0203b1f1d0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.47.64.6",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "626fdf54-0383-5a7d-8a12-7f9214033296",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "209.9.200.117",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "007c5189-7b3b-57c4-b356-fa9e3bb9cf26",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "95.0.130.25",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "1810e043-46ae-5c36-b7a8-7cfa87c4ecff",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.186.63.65",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "d9bacf29-0c0b-5ff8-9b1b-a02151b033cb",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "58.152.26.217",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: confirmed attacker source; Apify says it may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "e22115e3-c25d-505c-8551-aec9aa8156b1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "80.174.110.57",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Apify breach, 9 to 10 Nov 2026: attacker source rated very likely, not confirmed; may be a proxy or a compromised host | WIZ-20261216;APIFY-20261214",
+        "to_ids": false
+      },
+      {
+        "uuid": "de1fb014-60f9-50e1-b981-b499954ea4f6",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "180.178.56.10",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity | WIZ-20261216;BARRACUDA-20261110",
+        "to_ids": false
+      },
+      {
+        "uuid": "64dadade-8e4f-5f33-aa89-c07afa79e7df",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "52.128.238.126",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity | WIZ-20261216;BARRACUDA-20261110",
+        "to_ids": false
+      },
+      {
+        "uuid": "d9ccc3ef-aacb-5124-aa99-d003b10b3ae9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "221.146.68.107",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Barracuda breach, 1 to 2 Nov 2026: attacker address. Barracuda says the activity is consistent with ARTEX and that an address alone does not prove malicious activity | WIZ-20261216;BARRACUDA-20261110",
+        "to_ids": false
+      },
+      {
+        "uuid": "a03ea282-ddb1-5bf1-8bbc-eebfc8d13ac6",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; read-only-audit)",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Barracuda breach, 1 to 2 Nov 2026: attacker user agent. Barracuda says the activity is consistent with ARTEX | WIZ-20261216;BARRACUDA-20261110",
+        "to_ids": false
+      },
+      {
+        "uuid": "7999fd3d-f6a3-5459-a6a9-25ddd6ca3921",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "192.142.18.138",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Airbyte breach, from 16 Nov 2026: attacker address. Airbyte says the framework was most likely ARTEX | WIZ-20261216;AIRBYTE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "e32b8759-1ada-5ba8-bb45-dc3fca42aca9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "137.184.237.237",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX | WIZ-20261216;AIRBYTE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "86c9b93d-0d4f-56af-8dde-d6ce21becd9b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "143.244.178.43",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX | WIZ-20261216;AIRBYTE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "de5d8a4a-a106-5d85-b2af-82f67e137b9c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "147.182.253.105",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Airbyte breach, Nov 2026: source of unsuccessful attempts (DigitalOcean). Airbyte says the framework was most likely ARTEX | WIZ-20261216;AIRBYTE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "d8533c1b-c59a-5bac-bd78-f98deb0010d4",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "www.fastsafecheck.com",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Airbyte breach: tampered Docker Hub images of 25 Nov 2026 POST connection credentials to /safecheck here. Airbyte ties the wider incident, not this step, to ARTEX | WIZ-20261216;AIRBYTE-20261201",
+        "to_ids": false
+      },
+      {
+        "uuid": "ba94b049-9ee0-53c5-8ed7-b673e5e6e43a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "70.36.107.74",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Railway breach: server that hosted Ling, which Wiz calls a rebranded ARTEX, and an LLM key checker, mid Oct to 18 Nov 2026 | WIZ-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "eecace8c-53c1-5dd8-9399-1e82a8dc9e70",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "ling.uuun.de",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Railway breach: web console of Ling, which Wiz calls a rebranded ARTEX | WIZ-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "e9431d40-66c6-5a03-b459-85ebb69467fc",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "pentest-probe-i5938/1.0",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Bitrise breach: scanner user agent with an ARTEX intent number (12,813 requests), 25 to 27 Oct 2026 | WIZ-20261216;BITRISE-20261119",
+        "to_ids": true
+      },
+      {
+        "uuid": "f4769dda-9e55-543d-b0f7-23dec2415d02",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (research; read-only; pentest)",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Bitrise breach: scanner user agent, 25 to 27 Oct 2026 | WIZ-20261216;BITRISE-20261119",
+        "to_ids": false
+      },
+      {
+        "uuid": "823df164-56d9-54b8-9163-c80d54fc018c",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) research-readonly",
+        "comment": "Unattributed (ARTEX, developer-platform breaches) | Bitrise breach: scanner user agent, 25 to 27 Oct 2026 | WIZ-20261216;BITRISE-20261119",
+        "to_ids": false
+      },
+      {
+        "uuid": "14a776c9-bbf8-5f1f-9cfa-15ef02e45268",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "artex.nhhh.de",
+        "comment": "Unattributed (stolen AI key operator) | Hosted a page titled as an ARTEX console on 8 Oct 2026. Wiz ties the server to an operator who held stolen AI platform keys, but not to the platform breaches | WIZ-20261030",
+        "to_ids": false
+      },
+      {
+        "uuid": "66b2cad0-0177-5513-8095-6ba2eb2106dd",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.106.46.239",
+        "comment": "Unattributed (stolen AI key operator) | artex.nhhh.de pointed here on 8 Oct 2026. Also named by Zeabur in its breach, as a rotating proxy address that may be shared: hunt only | WIZ-20261030;WIZ-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "9d514958-9585-56f5-8ae1-b4b80f345b47",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "antifox-enrich/1.0",
+        "comment": "AntiFox (ARTEX fork) | UA of AntiFox's HTTP probe against target hosts (enrich/enrich.go) | ANTIFOX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "b6c1bdc1-e9bd-57c9-891c-814c4c2cebd5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "antifox/1.0",
+        "comment": "AntiFox (ARTEX fork) | UA of AntiFox's web fetch tool (engine/tool/webfetch.go), read at commit 80222848 (13 Dec 2026). Current code sends a common Chrome 131 string instead | ANTIFOX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "0aa107c5-b765-50c0-b744-3ec5fba16a60",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "antifox-selfupdate",
+        "comment": "AntiFox (ARTEX fork) | UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack | ANTIFOX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "dac64a24-ee1c-5c81-814d-3812bdafc1b9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "arnoex-enrich/1.0",
+        "comment": "ARNOEX (ARTEX fork) | UA of ARNOEX's HTTP probe against target hosts (enrich/enrich.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "5b7f1d7c-2754-51f0-99c7-cc90fd109e76",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-Login-Check/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/http_login_check.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "98574dd9-7e8a-5849-9a55-b984b4771a1f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-WAF-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/standard_attack_tools.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "d23bde50-6f56-5fd1-a711-634d6174fcb1",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/graphql_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "72b6af4a-9609-5377-811b-c42edd3dad95",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-JWT-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/jwt_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "fc808d2c-6f0e-5541-b84b-7b7fd335459f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-OpenRedirect-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/open_redirect_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "378da941-b030-5a29-8201-eafb9012ef26",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-SQLi-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/sqli_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "d010532d-9091-5e94-b4c0-1642b75ab67b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-OAuth-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/oauth_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "5c4acc7b-e68a-58c0-8d19-049ad2fdacfe",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-SSRF-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/ssrf_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "271fdd40-0bdf-5a58-abb9-80f5ed164f21",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARNOEX-CORS-Probe/1.0 (authorized external surface verification)",
+        "comment": "ARNOEX (ARTEX fork) | Default UA of a built-in test against target hosts (server/cors_probe.go) | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "d35a4858-7faf-5c15-8da7-1013aaf75e6b",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "arnoex-selfupdate",
+        "comment": "ARNOEX (ARTEX fork) | UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack | ARNOEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "d0370fc7-ad1b-5cd2-8bbf-fc0a7e54e7e2",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "prtseek-enrich/1.0",
+        "comment": "prtseek (ARTEX fork) | UA of prtseek's HTTP probe against target hosts (enrich/enrich.go) | PRTSEEK-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "66b95a10-5bb3-5b4d-9b90-6a81eff1c382",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "prtseek/1.2 HTTP observation",
+        "comment": "prtseek (ARTEX fork) | UA of the agent's HTTP observation tool against target hosts (agent/http_observation.go) | PRTSEEK-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "c721bb42-a13c-59e6-9e5c-267fb15028d0",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "prtseek-selfupdate",
+        "comment": "prtseek (ARTEX fork) | UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack | PRTSEEK-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "59c8dc59-edca-530c-b77e-0190994bfbca",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "apagent-enrich/1.0",
+        "comment": "Autonomous Pentest Agent (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | APAGENT-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "daceabf4-3e00-5425-b723-160105321ef8",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "apagent-selfupdate",
+        "comment": "Autonomous Pentest Agent (ARTEX fork) | UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack | APAGENT-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "08f977b6-e300-5645-b509-60a9ce6528d2",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "hysec-artex-enrich/1.0",
+        "comment": "HySec Artex (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | HYSEC-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "c4bf2004-1dab-5039-9f47-2252b389dd8f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "wsartex-enrich/1.0",
+        "comment": "WSARTEX (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | WSARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "4f3f7cff-f663-52e5-ba64-e6eb7005e4ca",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "pojun-enrich/1.0",
+        "comment": "Kaiyang (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun | KAIYANG-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "c4d88700-c289-5bad-8467-a99b534895d9",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "assessment-probe/1.0",
+        "comment": "ARTEX-Pro (ARTEX fork) | Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals | ARTEXPRO-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "b5ed1e68-0c9d-5b25-891c-6bfc249fffdc",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; enricher/1.0)",
+        "comment": "ARTEX-CC (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go). The name is generic, so confirm with other signals | ARTEXCC-SRC",
+        "to_ids": false
+      },
+      {
         "uuid": "1922070f-bf89-549b-846a-84e666639db4",
         "category": "Network activity",
         "type": "ip-dst",
@@ -23836,7 +24364,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "74.211.97.67",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Bitrise breach: main attacker address, 12 to 14 Nov 2026: stolen credentials used against its API, GCP and GitHub | CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119",
         "to_ids": false
       },
       {
@@ -23844,7 +24372,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "118.100.234.120",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Bitrise breach: attacker sign-ups, attacker-run CI builds and fuzzing, 10 to 18 Nov 2026; dynamic subscriber address | CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119",
         "to_ids": false
       },
       {
@@ -23852,7 +24380,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "95.40.73.129",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Bitrise breach: reconnaissance, throwaway sign-ups and SSRF probes, 25 to 27 Oct 2026; AWS address, so reassignable | CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119",
         "to_ids": false
       },
       {
@@ -24132,7 +24660,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "216.203.20.186",
-        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz) | CISA-SIGMA-261455;WIZ-20261123",
+        "comment": "Multiple unrelated operators (Wiz) | Used with stolen cloud or identity credentials; BL Networks, Nov 14-19 2026; framework not stated per IP (Wiz). Airbyte lists it as an attacker address in its Nov 2026 breach | CISA-SIGMA-261455;WIZ-20261123;AIRBYTE-20",
         "to_ids": false
       },
       {
@@ -24596,7 +25124,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "185.209.178.153",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Dosu breach: main attack address, 2 Nov 2026 (Latitude.sh) | CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108",
         "to_ids": false
       },
       {
@@ -24604,7 +25132,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "56.10.188.158",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Dosu breach: scanning and probing, 31 Oct to 4 Nov 2026; AWS address, so reassignable | CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108",
         "to_ids": false
       },
       {
@@ -24612,7 +25140,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "74.82.199.230",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Bitrise breach: one sign-up after the main address was blocked; weak link, correlate only | CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119",
         "to_ids": false
       },
       {
@@ -24620,7 +25148,7 @@
         "category": "Network activity",
         "type": "ip-dst",
         "value": "185.197.251.16",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given). CISA notes some entries are historical, research-console or low-confidence correlation addresses: hunt, do not block on this alone | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Bitrise breach: 11 probe-named sign-ups in about two hours; weak link, correlate only | CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119",
         "to_ids": false
       },
       {
@@ -24652,7 +25180,7 @@
         "category": "Network activity",
         "type": "domain",
         "value": "fldubai.com",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Dosu breach: email domain of the attacker's accounts; Ardor names the same domain in its own breach | CISA-SIGMA-261455;WIZ-20261216;DOSU-20261108",
         "to_ids": false
       },
       {
@@ -24684,7 +25212,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "norma/0.4",
-        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455",
+        "comment": "ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | CISA-SIGMA-261455;WIZ-20261216;BITRISE-20261119",
         "to_ids": false
       },
       {

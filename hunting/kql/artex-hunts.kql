@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -134,6 +134,33 @@ DeviceNetworkEvents
 | join kind=leftouter (DeviceInfo | summarize arg_max(Timestamp, DeviceType, OSPlatform) by DeviceId) on DeviceId
 | where DeviceType == "Server" or InitiatingProcessFileName in~ ("w3wp.exe","sqlservr.exe","java.exe","curl.exe","powershell.exe")
 | summarize Hits=count(), Urls=make_set(RemoteUrl, 20), First=min(Timestamp) by DeviceName, InitiatingProcessFileName
+
+// ===== K50 (Defender XDR): ARTEX persistence and beacon on Linux hosts (Chainstack breach, Oct to Nov 2026) =====
+// Cron job running a chisel reverse tunnel, systemd timer calling /artx-beacon. Names may change; the 185.242.233.68 row and any new chisel process are worth a separate look.
+let since = datetime(2026-10-01);
+union
+  (DeviceFileEvents | where Timestamp > since and FolderPath startswith "/" and FileName matches regex @"^art(e)?x-(ngx|guard)" | extend Signal="Persistence file", Detail=FolderPath),
+  (DeviceProcessEvents | where Timestamp > since and (ProcessCommandLine has_any ("artx-ngx","artx-guard","artx-beacon") or FileName startswith "artx-") | extend Signal="Process", Detail=ProcessCommandLine),
+  (DeviceNetworkEvents | where Timestamp > since and (RemoteIP == "185.242.233.68" or RemoteUrl has_any ("artx-beacon","silverbullet.icu")) | extend Signal="Network", Detail=strcat(RemoteIP, ":", tostring(RemotePort), " ", RemoteUrl))
+| summarize First=min(Timestamp), Last=max(Timestamp), Signals=make_set(Signal), Details=make_set(Detail, 20) by DeviceName
+| order by First asc
+
+// ===== K51 (Sentinel, AKSAudit): Kubernetes objects named by an ARTEX agent, and other work by the same identity (Chainstack breach) =====
+// First step finds artx-* and artex-i<number> objects. Second step shows what else that identity created or read in the hour around it, including Secrets.
+let Named = AKSAudit
+    | where TimeGenerated > datetime(2026-10-01) and Verb in ("create","patch","update")
+    | extend Obj = tostring(ObjectRef.name), Res = tostring(ObjectRef.resource), Who = tostring(User.username)
+    | where Obj startswith "artx-" or Obj matches regex @"^artex-i\d+"
+    | summarize First=min(TimeGenerated), Last=max(TimeGenerated), Objects=make_set(strcat(Res, "/", Obj), 50) by Who;
+Named
+| join kind=leftouter (AKSAudit
+    | where TimeGenerated > datetime(2026-10-01)
+    | extend Who = tostring(User.username), Res = tostring(ObjectRef.resource)
+    | where Verb == "create" or (Res == "secrets" and Verb in ("get","list"))
+    | project T=TimeGenerated, Who, Action=strcat(Verb, " ", Res, "/", tostring(ObjectRef.namespace), "/", tostring(ObjectRef.name)), Ip=tostring(SourceIps[0])) on Who
+| where isnull(T) or T between ((First - 1h) .. (Last + 1h))
+| summarize Actions=make_set(Action, 100), IPs=make_set(Ip, 20) by Who, First, Last, tostring(Objects)
+| order by First asc
 
 // ===== K47 (Defender XDR): server lookups of wildcard DNS and Interactsh names (JPCERT/CC 14 Dec 2026) =====
 // JPCERT/CC found Interactsh and wildcard DNS (such as sslip.io) on both agent servers and their proxies. nip.io is the same kind of service and eSentire saw it in an ARTEX-panel intrusion.
