@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -104,7 +104,8 @@ DeviceProcessEvents
 // ===== K11 (Defender XDR): ARTEX marker commands, paths and binaries =====
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex")
+| where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex","ghcr.io/chu0119/pojun")
+    or ProcessCommandLine contains "pojun_probe_"
     or ProcessCommandLine matches regex @"(?i)\\artx_|\\Users\\Public\\artx"
 | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
 
@@ -563,4 +564,51 @@ let AppAddsCred = AuditLogs
     | summarize First=min(TimeGenerated), Last=max(TimeGenerated), Events=count(), Details=make_set(tostring(TargetResources[0].displayName), 30) by ServicePrincipalId
     | extend Signal="App added credentials to an app";
 union MailSearch, AppAddsCred
+| order by First asc
+
+// ===== K48 (Sentinel): Kerberoasting at agent speed, RC4 service tickets for four or more service accounts from one device (Unit 42, 21 Dec 2026) =====
+// Threshold from Unit 42: four or more user-backed service accounts within 12 hours. Generic AD technique, not ARTEX-specific.
+// Needs Security event 4769 from domain controllers. Expect hits from old apps that still use RC4 and from vulnerability scanners.
+// https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/
+SecurityEvent
+| where TimeGenerated > ago(30d) and EventID == 4769
+| extend ServiceAccount = extract(@'Name="ServiceName">([^<]+)<', 1, EventData),
+         Encryption = tolower(extract(@'Name="TicketEncryptionType">([^<]+)<', 1, EventData)),
+         Requester = extract(@'Name="TargetUserName">([^<]+)<', 1, EventData),
+         SourceIp = replace_string(extract(@'Name="IpAddress">([^<]+)<', 1, EventData), "::ffff:", ""),
+         ResultCode = extract(@'Name="Status">([^<]+)<', 1, EventData)
+| where ResultCode == "0x0" and Encryption in ("0x17", "0x18")
+| where ServiceAccount !endswith "$" and ServiceAccount !~ "krbtgt"
+| summarize First=min(TimeGenerated), Last=max(TimeGenerated), Tickets=count(), ServiceAccounts=dcount(ServiceAccount),
+    Accounts=make_set(ServiceAccount, 50), Requesters=make_set(Requester, 10) by SourceIp, bin(TimeGenerated, 12h)
+| where ServiceAccounts >= 4
+| extend Seconds = datetime_diff("second", Last, First)
+| order by ServiceAccounts desc
+
+// ===== K49 (Sentinel): Fast share sweep, or BloodHound-style named pipe collection (Unit 42, 21 Dec 2026) =====
+// Thresholds from Unit 42: more than 30 destinations in 5 minutes (event 5140), or srvsvc, lsarpc and samr from one source in under a minute (event 5145).
+// Needs the "File Share" and "Detailed File Share" audit subcategories, which are off by default. Exclude scanners, backup and management servers.
+// https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/
+let Shares = SecurityEvent
+    | where TimeGenerated > ago(14d) and EventID == 5140
+    | extend SourceIp = replace_string(extract(@'Name="IpAddress">([^<]+)<', 1, EventData), "::ffff:", ""),
+             Account = extract(@'Name="SubjectUserName">([^<]+)<', 1, EventData),
+             Share = extract(@'Name="ShareName">([^<]+)<', 1, EventData)
+    | where isnotempty(SourceIp) and SourceIp !in ("::1", "127.0.0.1", "-")
+    | summarize First=min(TimeGenerated), Last=max(TimeGenerated), Destinations=dcount(Computer), Accounts=make_set(Account, 10), Details=make_set(Share, 20)
+        by SourceIp, bin(TimeGenerated, 5m)
+    | where Destinations > 30
+    | extend Signal = "Share sweep";
+let Pipes = SecurityEvent
+    | where TimeGenerated > ago(14d) and EventID == 5145
+    | extend SourceIp = replace_string(extract(@'Name="IpAddress">([^<]+)<', 1, EventData), "::ffff:", ""),
+             Account = extract(@'Name="SubjectUserName">([^<]+)<', 1, EventData),
+             Pipe = tolower(extract(@'Name="RelativeTargetName">([^<]+)<', 1, EventData))
+    | where Pipe in ("srvsvc", "lsarpc", "samr") and SourceIp !in ("::1", "127.0.0.1", "-")
+    | summarize First=min(TimeGenerated), Last=max(TimeGenerated), Destinations=dcount(Computer), PipeCount=dcount(Pipe), Accounts=make_set(Account, 10), Details=make_set(Pipe)
+        by SourceIp, bin(TimeGenerated, 1m)
+    | where PipeCount == 3
+    | extend Signal = "srvsvc, lsarpc and samr within a minute";
+union Shares, Pipes
+| project First, Last, Signal, SourceIp, Destinations, Accounts, Details
 | order by First asc

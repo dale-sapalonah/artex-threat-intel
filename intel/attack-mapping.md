@@ -28,7 +28,8 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Credential Access | T1555.006 Cloud Secrets Management Stores | Bulk Key Vault secret reads | Microsoft 21 Oct | KQL `keyvault-bulk-read` |
 | Credential Access | T1552.001 Unsecured Credentials: Credentials in Files | Commands reading three or more kinds of secret files (.env, web.config, credentials) | Microsoft 25 Nov | Sigma `secret_file_sweep` |
 | Credential Access | T1110.003 Password Spraying | Up to 2,900 failed sign-ins a minute | Microsoft 25 Nov | SPL/KQL `password-spray-burst` |
-| Credential Access | T1558.003 Kerberoasting | Defender alert "Possible Kerberoasting attack" | Microsoft 25 Nov | (use your existing Kerberoast detections) |
+| Credential Access | T1558.003 Kerberoasting | Defender alert "Possible Kerberoasting attack" | Microsoft 25 Nov, Unit 42 21 Dec (AOF guide) | KQL K48, SPL H36 |
+| Discovery | T1135 / T1069 / T1087 Share, Group and Account Discovery | More than 30 file-share destinations in five minutes, or the `srvsvc`, `lsarpc` and `samr` pipes hit from one source in under a minute. Detection guidance for agentic frameworks in general | Unit 42 21 Dec (AOF guide) | KQL K49, SPL H37 |
 | Discovery | T1087.004 Cloud Account Discovery / T1580 Cloud Infrastructure Discovery | Graph reconnaissance, 27 AWS permission checks in 23 s, 8 s ARM `deployments/validate` sweep | Microsoft 21 Oct, GTIG | SPL `aws-permission-burst`, KQL `arm-validate-sweep` |
 | Discovery | T1087.002 Domain Account Discovery | More than 110,000 AD objects enumerated | GTIG | (LDAP volume detections) |
 | Lateral Movement | T1021 Remote Services | WISP, vshell and AdaptixC2 RATs, SMB toolkit | Microsoft 6 Nov, SentinelOne | IOC IPs, Suricata |
@@ -81,3 +82,23 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Persistence | T1098.001 Additional Cloud Credentials | An app adds secrets (expiring December 2028) and certificates (January 2027) to other apps | Microsoft 22 Dec | KQL K46, K04 |
 | Credential Access | T1552.008 Unsecured Credentials: Chat Messages | App-only Graph `$search` of mailboxes for `password`, `secret`, `connection string` and similar | Microsoft 22 Dec | KQL K46 |
 | Collection | T1114.002 Remote Email Collection / T1119 Automated Collection | Selected messages fetched by ID through Graph | Microsoft 22 Dec | KQL K46 |
+
+## MITRE's own ARTEX entry (S9069)
+
+MITRE added ARTEX to ATT&CK on 22 December 2026 as [software S9069](https://attack.mitre.org/software/S9069/) (type: tool, version 1.0), with 84 technique links. It is built from reports this repo already uses (FBI FLASH, Microsoft 21 Oct and 25 Nov, CrowdStrike 29 Oct and 10 Dec, Unit 42 11 Nov, Elastic 13 Nov, Censys 5 Nov), so it is not independent confirmation. It names no groups or campaigns. Use the ID to tag cases and to load ARTEX as a layer in ATT&CK Navigator.
+
+The techniques below are in S9069 but not in the table above.
+
+| Tactic area | Techniques in S9069 | What MITRE describes | Detect |
+|---|---|---|---|
+| Lateral movement | T1021.001 RDP, T1021.004 SSH, T1021.006 WinRM, T1550.002 Pass the Hash, T1550.003 Pass the Ticket | Reused or captured credentials, then attempts on domain controllers | (existing lateral movement detections; look for several methods from one source in minutes) |
+| Credential access | T1003.008 /etc/shadow, T1110.001 Password Guessing, T1110.002 Password Cracking, T1212 Exploitation for Credential Access, T1557 Adversary-in-the-Middle | SQL injection to dump database credentials; Hydra, John the Ripper and hashcat added by operators; mitmproxy to inspect traffic | SPL/KQL `password-spray-burst` for guessing |
+| Cloud and identity | T1059.009 Cloud API, T1651 Cloud Administration Command, T1526 Cloud Service Discovery, T1069.003 Cloud Groups, T1671 Cloud Application Integration, T1550.001 Application Access Token | Commands through Kudu, Graph API enumeration, credentials added to applications to stay in | KQL K04, K17 |
+| Persistence and privilege | T1098.004 SSH Authorized Keys, T1078.003 Local Accounts, T1543.005 Container Service | SSH key pairs created; root gained in a production container environment | (file and container audit logs) |
+| Discovery | T1049 Network Connections, T1057 Process Discovery, T1083 File and Directory Discovery | `netcat`, `tasklist` and folder listing, partly to find hosts without EDR | KQL K29, S1 S14 |
+| Collection and exfiltration | T1213.003 Code Repositories, T1213.006 Databases, T1530 Data from Cloud Storage, T1567.004 Exfiltration Over Webhook | Mass reads from cloud storage, database extraction, rotating webhook URLs | Sigma/Suricata `webhook_site_from_server` |
+| Command and control | T1008 Fallback Channels, T1090.003 Multi-hop Proxy, T1571 Non-Standard Port | Rotating webhook.site URLs, Tor and SOCKS chains, console on 8787 and 8790 | IOC IPs (short-lived) |
+| Execution | T1059.006 Python, T1059.007 JavaScript | Scripts written at run time | (web or DB server process starting Python) |
+| Before the intrusion | T1586.003, T1587, T1588.007, T1590.004, T1593, T1593.003, T1594, T1595.001, T1596.002, T1596.005, T1683.001, T1683.002 | Reconnaissance, tooling and use of commercial LLMs | n/a (mostly outside your logs) |
+
+_ATT&CK content: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation._

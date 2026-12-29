@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T20:43:30Z",
-  "count": 3472,
+  "generated": "2026-12-29T03:17:44Z",
+  "count": 3486,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -5131,6 +5131,38 @@
         }
       ],
       "first_seen": "2026-11-25"
+    },
+    {
+      "indicator": "artex-health-check",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-20261225",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-proxy-check",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-20261225",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        }
+      ],
+      "first_seen": ""
     },
     {
       "indicator": "X-Keenable-Title: ARTEX",
@@ -51178,14 +51210,20 @@
       "indicator": "85.239.144.84",
       "type": "ipv4",
       "actor": "ARTEX (generic)",
-      "context": "ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",
-      "confidence": "low",
+      "context": "Server running ARTEX, RedAmon, Ollama and a NukeRAT team server on 9000/tcp (ReversingLabs, Dec 2026); also on the Talos/ReversingLabs ARTEX list",
+      "confidence": "medium",
       "sources": [
         {
           "id": "TALOS-RL-202611",
           "publisher": "Cisco Talos and ReversingLabs",
           "date": "2026-11-13",
           "url": "https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt"
+        },
+        {
+          "id": "RL-NUKERAT-202612",
+          "publisher": "ReversingLabs",
+          "date": "2026-12-23",
+          "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat"
         }
       ],
       "first_seen": "2026-11-13"
@@ -60527,6 +60565,198 @@
         }
       ],
       "first_seen": "2026-12-22"
+    },
+    {
+      "indicator": "151.247.210.210",
+      "type": "ipv4",
+      "actor": "Unattributed (NukeRAT operators)",
+      "context": "C2 of two NukeRAT samples (443/tcp) on a server that also ran ARTEX; NukeRAT team server on 9000/tcp. ReversingLabs says this shows shared hosting, not that agents controlled the implants",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "RL-NUKERAT-202612",
+          "publisher": "ReversingLabs",
+          "date": "2026-12-23",
+          "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "FORANG-DirScan",
+      "type": "user-agent",
+      "actor": "FORANG (ARTEX fork)",
+      "context": "Substring of the UA FORANG's directory scanner sends to targets: Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan (server/dirscan.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FORANG-SRC",
+          "publisher": "f0ran9/forang (source code)",
+          "date": "2026-12-10",
+          "url": "https://github.com/f0ran9/forang/tree/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "FORANG-Repeater",
+      "type": "user-agent",
+      "actor": "FORANG (ARTEX fork)",
+      "context": "Default UA in FORANG's manual request tool (web toolbox page); sent to targets unless the operator edits it",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FORANG-SRC",
+          "publisher": "f0ran9/forang (source code)",
+          "date": "2026-12-10",
+          "url": "https://github.com/f0ran9/forang/tree/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "forang-selfupdate",
+      "type": "user-agent",
+      "actor": "FORANG (ARTEX fork)",
+      "context": "Update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FORANG-SRC",
+          "publisher": "f0ran9/forang (source code)",
+          "date": "2026-12-10",
+          "url": "https://github.com/f0ran9/forang/tree/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "FORANG/1.0",
+      "type": "user-agent",
+      "actor": "FORANG (ARTEX fork)",
+      "context": "Fetch of the operator's proxy subscription list (server/proxy_subscription.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FORANG-SRC",
+          "publisher": "f0ran9/forang (source code)",
+          "date": "2026-12-10",
+          "url": "https://github.com/f0ran9/forang/tree/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "FORANG \u2014 \u81ea\u4e3b\u6e17\u900f\u6d4b\u8bd5\u63a7\u5236\u53f0",
+      "type": "http-title",
+      "actor": "FORANG (ARTEX fork)",
+      "context": "FORANG console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "FORANG-SRC",
+          "publisher": "f0ran9/forang (source code)",
+          "date": "2026-12-10",
+          "url": "https://github.com/f0ran9/forang/tree/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun_probe_",
+      "type": "string",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "Prefix of the marker Pojun echoes through a web shell to check it is alive: echo pojun_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun-selfupdate",
+      "type": "user-agent",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "Update check to GitHub (selfupdate/). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun-vulnintel",
+      "type": "user-agent",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun-fofa-probe/1.0",
+      "type": "user-agent",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "FOFA search API check (server/fofa_probe.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "POJUN_PG_DSN",
+      "type": "string",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "Environment variable the Pojun server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ghcr.io/chu0119/pojun",
+      "type": "docker-image",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "Pojun console image (docker-compose.yml); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
     }
   ]
 }
