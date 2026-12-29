@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
+- **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
+- **Tier 1 source missed by earlier sweeps:** Sweden's NCSC, [27 Nov](https://www.ncsc.se/sv/aktuellt/ai-assisterade-cyberangrepp/) (`NCSCSE-20261127`). No indicators.
+- **New tier 4 source, context only:** Orlando Health's [incident updates](https://www.orlandohealth.com/updates) (`ORLANDOHEALTH-20261223`). The hospital group names Artex as the tool it was defending against. No indicators.
+- **New tier 3 source:** the source code of [YUELuo](https://github.com/2561769445/ycode-attack-kill) (`YUELUO-SRC`, commit `8e81c419`), an ARTEX fork. jusso-dev's community user agent list pointed us to it. We found no public report of it in an attack.
+- **4 new indicators, all high, all from the YUELuo code:** user agents `Moonfall-recon/1.0` and `YCode-recon/0.3`, a console page title and the Docker image `ruoji6/yueluo`. Neither user agent contains `artex`, so our rules missed them until now.
+- **Detections:** both user agents added to Sigma `artex_user_agent`, KQL K09 and SPL H02, plus new Suricata 9926044. All 36 Suricata rules load in 7.0.3. Nothing was run on live data.
+- **ARTEX source** checked at `87ef47ef` (28 Dec): still v0.7.2, no new user agents.
+- **Community:** Part 2 of the sentinel.blog ARTEX series noted in the catalogue. Mizan Chain Part 3 is still "Coming soon".
+- **Not imported:** James Brine's honeypot IP `37.202.86.86` and Security Joes' claim that an ARTEX cluster swept VMware vCenter servers for CVE-2026-123890 (both community or smaller vendor, 27 and 28 Dec). Ivanti's advisory still can't be read. The PaperCut zero-day notices do not name ARTEX.
+- Counts: 3,490 indicators, 699 high/medium (was 3,486 and 695).
+
 ## 2026-12-28: Breached developer platforms (Wiz), nine more ARTEX forks
 - **Missed by earlier sweeps: Wiz's [Black October IOC list](https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv)** (`WIZ-20261216`, tier 2, updated 16 Dec) and its [30 Oct post](https://www.wiz.io/blog/black-october-for-ai-developer-platforms) (`WIZ-20261030`). The list gathers values from breached hosting, CI and data platforms. Only incidents tied to ARTEX were used: Chainstack, Dosu, Apify, Bitrise, Airbyte, Barracuda and Railway. New overview section.
 - **Six victim reports** added as tier 4 corroboration: [Chainstack](https://chainstack.com/security-incident-nov-2026/), [Dosu](https://dosu.dev/security/incident-2026-11-02), [Apify](https://blog.apify.com/apify-security-incident-november-2026/), [Airbyte](https://airbyte.com/blog/what-happened-in-november), [Bitrise](https://bitrise.io/artex-incident-report) and [Barracuda](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials). All six name ARTEX, but Airbyte says "most likely" and Barracuda only "consistent with". Railway's own report repeats Wiz: "a harness similar to ARTEX".

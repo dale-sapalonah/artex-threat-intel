@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-28** · 3,486 indicators (695 high/medium) · 32 Sigma (+25 upstream SigmaHQ) · 8 YARA · 35 Suricata · 111 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2026-12-29** · 3,490 indicators (699 high/medium) · 32 Sigma (+25 upstream SigmaHQ) · 8 YARA · 36 Suricata · 111 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -43,7 +43,7 @@ So the priority order in this repo is:
 All content traces to government advisories, major security vendors, or the ARTEX source code. See [`iocs/sources.csv`](iocs/sources.csv) and the [sourcing policy](CONTRIBUTING.md#sourcing-policy). Primary references:
 
 - FBI FLASH-20261113-001 · FBI PSA I-120526-PSA · FBI Countershift 01 guides (8 and 15 Dec 2026) · CISA (30 Nov 2026) · [CISA ARTEX Sigma rule 261455](https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/ARTEX/CISA_SIGMA_261455_r1v1_ARTEX_TLP_CLEAR) (25 Nov, modified 2 Dec 2026) · NCSC (24 Nov 2026) · ASD's ACSC
-- Canadian Centre for Cyber Security (21 Nov 2026) · CERT-EU (5 Nov and 16 Dec 2026) · Swiss NCSC (24 Nov and 16 Dec 2026) · BSI (26 Nov 2026) · Dutch NCSC (27 Nov 2026) · NYDFS (21 Nov 2026) · JPCERT/CC (14 and 22 Dec 2026) · EU CSIRTs Network (16 Dec 2026) · NCSC-FI (4 Dec 2026)
+- Canadian Centre for Cyber Security (21 Nov 2026) · CERT-EU (5 Nov and 16 Dec 2026) · Swiss NCSC (24 Nov and 16 Dec 2026) · BSI (26 Nov 2026) · Dutch NCSC (27 Nov 2026) · Swedish NCSC (27 Nov 2026) · Singapore Police Force and CSA (27 Dec 2026) · NYDFS (21 Nov 2026) · JPCERT/CC (14 and 22 Dec 2026) · EU CSIRTs Network (16 Dec 2026) · NCSC-FI (4 Dec 2026)
 - Microsoft Threat Intelligence (21 Oct, 6 Nov, 25 Nov 2026) · Microsoft Security Research (DEUTZ updater supply chain, 14 Dec 2026; Hounded, 21 Dec 2026; operators' agent conversations, 23 Dec 2026) · Microsoft Threat Intelligence on Storm-3429 (22 Dec 2026) · Microsoft DART containment guidance (14 Dec 2026)
 - CrowdStrike (VAPOR PANDA, 29 Oct 2026) · Google Threat Intelligence Group / Mandiant (30 Oct 2026)
 - SentinelOne (13 Nov 2026) · Sophos CTU (Nov 2026) · Sophos X-Ops NemesIIS (9 Dec 2026) · Huntress (7 Dec 2026) · CrowdStrike leadership guidance (9 Dec 2026)
@@ -51,7 +51,7 @@ All content traces to government advisories, major security vendors, or the ARTE
 - Zscaler ThreatLabz (14 and 21 Oct 2026; Cairn, 9 Dec 2026) · Check Point Research (5 Nov 2026) · Recorded Future Insikt Group (16 Oct, 1 Dec 2026) · F5 Labs (23 Nov 2026) · Elastic Security Labs (13 Nov 2026) · SentinelOne lab study (17 Dec 2026) · Trend Micro (2 Dec 2026) · Shadowserver (25 Nov 2026)
 - Amazon Threat Intelligence (MadPot, 13 Nov 2026) · AWS WAF (17 Dec 2026) · Okta Threat Intelligence (17 Dec 2026) · SpyCloud Labs (3 Dec 2026) · GMO Cybersecurity (19 Oct 2026) · Bitdefender (10 Dec 2026)
 - Cisco Talos and ReversingLabs IOC list · ReversingLabs (forks; NukeRAT, late Dec 2026) · MITRE ATT&CK S9069 (22 Dec 2026) · Datadog Security Labs · Wiz Research (22 Oct, 23 Nov 2026) · Arctic Wolf Labs (Nov to 16 Dec 2026) · AhnLab ASEC (14 Oct 2026) · Censys (5 Nov 2026) · CrowdStrike (South Korea finance)
-- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f` · ScopeWeaver fork: [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) @ `798e39f6` · FORANG fork: [f0ran9/forang](https://github.com/f0ran9/forang) @ `aa2bfa02` · Pojun fork: [chu0119/pojun](https://github.com/chu0119/pojun) @ `7bd23d7e`
+- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f` · ScopeWeaver fork: [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) @ `798e39f6` · FORANG fork: [f0ran9/forang](https://github.com/f0ran9/forang) @ `aa2bfa02` · Pojun fork: [chu0119/pojun](https://github.com/chu0119/pojun) @ `7bd23d7e` · YUELuo fork: [2561769445/ycode-attack-kill](https://github.com/2561769445/ycode-attack-kill) @ `8e81c419`
 
 ## Status and caveats
 
