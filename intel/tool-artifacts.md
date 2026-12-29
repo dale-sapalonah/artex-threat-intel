@@ -21,6 +21,8 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 | Favicon mmh3 `-576220750`, SHA-256 `8b567c02…9856b` | Console `/favicon.ico` (Shodan `http.favicon.hash:-576220750`) |
 | API paths `/api/auth/login`, `/api/auth/status`, `/api/health`, `/api/agents`, `/api/assets`, `/api/conversations` | Console API |
 | UA `artex-update-check` → `api.github.com/repos/BaaRai/ARTEX/releases/latest` | Outbound from any running console |
+| UA `artex-health-check` → the target itself | **Seen by defenders.** After a host bans or rate-limits it, ARTEX waits out the cooldown and sends one `GET /` with this agent to see if it can start again (`server/target_ban.go`). A hit means a paused task is about to resume. On `main` since 24 Dec 2026, not in v0.7.2 |
+| UA `artex-proxy-check` → an IP echo service, through a proxy | Outbound from the console when the operator tests a proxy (`server/proxy_check.go`). On `main` since 15 Dec 2026, not in v0.7.2 |
 | Header `X-Keenable-Title: ARTEX` → `api.keenable.ai` | Outbound when the Keenable web-search backend is used |
 | UA `HeadlessChrome/159.0.8154.6` | ARTEX's built-in Playwright browser runs headless (`--headless`, `db/browser_mcp.go`) and the code says it does no `HeadlessChrome` rewrite. The Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec 2026, released in v0.7.2); v0.7.1 and earlier ship Chromium 155 and 156. Any Playwright on the same build sends it, and the version moves with the next pin bump, so hunt with it alongside burst behaviour (low) |
 | UA `ARTEX-Assessment/1.0` or `ARTEX-Assessment/1.0 (engagement=<ref>)` | **Opt-in** per task. Legitimate testers turn it on to identify themselves. Attackers usually won't |
@@ -46,6 +48,7 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 
 - **Unreleased (main, `f870da0a`, 15 Dec 2026): AI application testing.** A new `ai-app-security` skill and passive `traffic_ai_surface` detector point agents at your own AI apps: LLM chat routes (`/v1/chat/completions`, `/v1/messages`, `/api/chat`), RAG ingestion (`/ingest`, `/knowledge`, `/documents`, `/vector`) and MCP endpoints (`/mcp`, `/mcp/sse`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/read`). Indirect prompt injection is proved with a Markdown image to the operator's `dnslog` domain (no default domain is hard-coded). Expect unauthenticated `tools/list` calls on exposed MCP servers and LLM-rendered fetches to OOB DNS hosts once this ships in a release. Not yet in v0.7.2.
 - **Unreleased (main, `ffa8a89a`, 24 Dec 2026): CVE lookups, batch probing and three new audit skills.** Agents can now fetch CVE records from CISA's Vulnrichment repository on `raw.githubusercontent.com` with the user agent `ARTEX-cve-lookup` (since `94552d4`, 23 Dec). That traffic leaves the operator's host, so it only helps if someone runs ARTEX inside your network. New worker tools decide SQL injection and timing flaws in code and send values in batches. New skills cover Active Directory, Kubernetes and cloud, and compiled programs. ARTEX now also backs off when a host bans it, so a rate-limited scan may pause and resume instead of hammering on. Not yet in v0.7.2.
+- **Unreleased (main, `0d386d6`, 26 Dec 2026): `py_exec` and `probe_body_contract`.** Workers can keep one Python interpreter open between calls, so a logged-in session carries over and a chain of requests comes from a single `python` process. Its files sit in `/tmp/artex-py-<id>/` on the machine running ARTEX. `probe_body_contract` repeats one JSON request without each field, with other types and with made-up field names, up to 60 times. On your side that looks like a short run of near-identical POSTs to one endpoint, mostly 4xx, with one key changing each time. Neither tool brings a new user agent. Not yet in v0.7.2.
 - The **planner, worker and reporter** split and the per-task **intent budget** (`ARTEX_INTENT_BUDGET_TURNS`) explain the leaked `i<digits>` intent IDs and the burst-then-pause cadence defenders see.
 - There is **built-in guardrail logic** (target gate, egress proxy, argv allow/deny rules, an LLM "judge"). The CHANGELOG shows these are often bypassed and then patched. Malicious operators run forks with them removed, so never assume a guardrail limits what an attacker's ARTEX will do.
 - An optional **Telegram chat bridge** (`/api/chat-bridges/telegram`) lets operators steer tasks remotely. Watch for Telegram API egress from unexpected servers.
@@ -57,6 +60,24 @@ Every earlier source-code indicator was re-checked at `00708a2f` (15 Dec) and is
 - `ARTEX_EXEC_TASK`: environment variable the planner and worker set on every Bash they start (`agent/worker.go`).
 - Kubernetes backend: worker pods `artex-w-<taskhash>-<6 hex>` and a per-task egress proxy `artex-p-<taskhash>` (`sandbox/kube.go`). Sigma `artex_kubernetes_sandbox_pods`.
 - The console now sends a Content-Security-Policy with `img-src 'self' data: blob:` and refuses external Markdown images. That is a hardening change, not an indicator.
+
+## Other forks
+
+Read on 28 Dec 2026 at the commits pinned in [`sources.csv`](../iocs/sources.csv). Read only, never built or run. The community user-agent list in [jusso-dev/haveibeenartexed-sentinel](https://github.com/jusso-dev/haveibeenartexed-sentinel) pointed us to them. "To targets" is what your web logs would show.
+
+| Fork | User agents sent to targets | Console traffic (to GitHub) | Notes |
+|---|---|---|---|
+| [AntiFox](https://github.com/AntiFox-AI/antifox) | `antifox-enrich/1.0`; web fetch `antifox/1.0` (seen in the 13 Dec code, now an ordinary Chrome 131 string) | `antifox-selfupdate` | Env var `ANTIFOX_PG_DSN` |
+| [ARNOEX](https://github.com/Arnoedxd/Arnoex) | `arnoex-enrich/1.0`; nine built-in tests named `ARNOEX-<test>/1.0 (authorized external surface verification)` | `arnoex-selfupdate` | The "authorized" label is a default, not proof of permission |
+| [prtseek](https://github.com/Team-intN18-SoybeanSeclab/prtseek) | `prtseek-enrich/1.0`, `prtseek/1.2 HTTP observation` | `prtseek-selfupdate` | Built for CTF contests |
+| [Autonomous Pentest Agent](https://github.com/felixreyner/autonomous-pentest-agent-en) | `apagent-enrich/1.0` | `apagent-selfupdate` | Env var `APAGENT_PG_DSN` |
+| [HySec Artex](https://github.com/mshzy/hysec-artex) | `hysec-artex-enrich/1.0` | `hysec-artex-selfupdate`, `hysec-artex-hostd` | Env var `HYSEC_PG_DSN` |
+| [WSARTEX](https://github.com/willsurpass/WSARTEX) | `wsartex-enrich/1.0`, `norma/0.4` | | Env var `WSARTEX_PG_DSN` |
+| [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork |
+| [ARTEX-Pro](https://github.com/wpsec/ARTEX-Pro) | `assessment-probe/1.0` | `artex-selfupdate` | Generic name, medium confidence |
+| [ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC) | `Mozilla/5.0 (compatible; enricher/1.0)` | | Generic name, hunt only |
+
+Sigma `artex_user_agent` and Suricata 9926001 and 9926041 cover all but the last two. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
 
 ## YUELuo (月落, also Moonfall or YCode, fork)
 
@@ -86,3 +107,31 @@ Read from [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) at commi
 | Env vars `SCOPEWEAVER_PG_DSN`, `SCOPEWEAVER_CONFIG` | Process environment, compose files or shell history on an operator host |
 | Cookie `scopeweaver_token` (the older `artex_token` is still accepted) | Browser session to the console |
 | Ports 8787/tcp and 8788/tcp | Same console and recording-proxy defaults as ARTEX |
+
+## FORANG (fork)
+
+Read from [f0ran9/forang](https://github.com/f0ran9/forang) at commit `aa2bfa02` (10 Dec 2026). Read only, never built or run. It adds a web shell manager compatible with AntSword, Behinder and Godzilla, and a console for its own C2 server (`goc2`), so a FORANG hit may be followed by web shells in those formats.
+
+| Artifact | Where it appears |
+|---|---|
+| UA `Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan` | Directory scan of **target** hosts (`server/dirscan.go`). Sigma `artex_user_agent`, Suricata 9926039 |
+| UA `artex-enrich/1.0` | Fingerprinting requests to **target** hosts (`enrich/enrich.go`), unchanged from ARTEX, so the existing rules match it |
+| UA `FORANG-Repeater` | Default in the manual request tool; the operator can edit it |
+| UA `forang-selfupdate`, `FORANG/1.0` | Console update check and proxy list download. Suricata 9926040 |
+| Page title `FORANG — 自主渗透测试控制台` | Console HTML |
+| Cookie `forang_token` | Browser session to the console |
+| Ports 8787/tcp and 8788/tcp | Same defaults as ARTEX, but `docker-compose.yml` publishes 8787 on all interfaces |
+
+## Pojun (破军, fork)
+
+Read from [chu0119/pojun](https://github.com/chu0119/pojun) at commit `7bd23d7e` (24 Dec 2026). Read only, never built or run. Its README says it started from ARTEX v0.3.15 and has been rebuilt since. Its web tools send an ordinary Chrome 131 user agent, so **user-agent rules will not see Pojun attacking you**.
+
+| Artifact | Where it appears |
+|---|---|
+| Command `echo pojun_probe_<16 hex>` | On the **victim** host, run through a web shell to check it still works (`server/webshell_ledger.go`). Sigma `artex_marker_commands`, KQL K11 |
+| UA `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36` | Default for requests to targets. A real browser string, so it is not in the IOC list |
+| UA `pojun-selfupdate`, `pojun-vulnintel`, `pojun-fofa-probe/1.0` | Console traffic to GitHub and FOFA. Suricata 9926040 |
+| Env vars `POJUN_PG_DSN`, `POJUN_CONFIG` | Process environment, compose files or shell history on an operator host |
+| Image `ghcr.io/chu0119/pojun` | Container pulls |
+| Page title `Console` | Too generic to search for |
+| Ports 8787/tcp and 8788/tcp | Same defaults as ARTEX, bound to 127.0.0.1 |

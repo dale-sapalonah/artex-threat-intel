@@ -1,0 +1,35 @@
+title: ARTEX Agent Persistence Files on Linux Hosts (artx-ngx, artx-guard)
+id: 3f1c8e52-6a0d-4d0b-9c57-2b8e61f4a7d3
+status: experimental
+description: |
+    Files named artx-ngx or artx-guard written to cron, systemd or /usr/local/bin. Chainstack found them on Kubernetes
+    nodes after an ARTEX intrusion: a cron job running a chisel reverse tunnel and a systemd timer calling /artx-beacon.
+references:
+    - https://chainstack.com/security-incident-nov-2026/
+    - https://github.com/wiz-sec-public/wiz-research-iocs/blob/9de3fed43e52d823c9c767ada91fe9582727b0b6/reports/black_october_iocs.csv
+author: artex-threat-intel community
+date: 2026-12-28
+tags:
+    - attack.persistence
+    - attack.t1053.003
+    - attack.t1543.002
+logsource:
+    category: file_event
+    product: linux
+detection:
+    directory:
+        TargetFilename|startswith:
+            - '/etc/'
+            - '/usr/local/bin/'
+            - '/usr/lib/systemd/'
+            - '/lib/systemd/'
+    name:
+        TargetFilename|contains:
+            - '/artx-'
+            - '/artex-'
+    filter_artex_runner:
+        TargetFilename|endswith: '/artex-exec-wrap'
+    condition: directory and name and not filter_artex_runner
+falsepositives:
+    - Authorised penetration tests using ARTEX
+level: high

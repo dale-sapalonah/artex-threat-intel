@@ -1,8 +1,9 @@
-# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-28T20:46:04Z.
+# ARTEX community IOCs (domain), high+medium confidence. Generated 2026-12-29T03:18:40Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 179.43.175.22.nip.io
 artex-hqheizfk.invalid
 artex.lol
+artex.nhhh.de
 bloonspace.com
 ddduuuppp.com
 direct.xcai.pro
@@ -11,12 +12,16 @@ euploading.com
 fldubai.com
 fofoapi.com
 jiancai008.com
+ling.uuun.de
 nginxmysql.com
+plains-roof-anybody-seasons.trycloudflare.com
 roomsranked.com
+silverbullet.icu
 sqlserver-sqlite.com
 u6ud2s.dnslog.cn
 vietnam852.com
 www.ddduuuppp.com
+www.fastsafecheck.com
 xcai.pro
 zeofast.cn
 zhzy999.net
