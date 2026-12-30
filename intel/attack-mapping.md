@@ -56,6 +56,8 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Persistence | T1505.003 Server Software Component: Web Shell | `artex_p2.aspx`, `artex_sh.aspx`, `artex_t.aspx` on IIS | Arctic Wolf 2 Dec | Sigma `artex_prefixed_aspx_and_b64_output`, KQL K42, S1 S19 |
 | Collection | T1074.001 Local Data Staging | Command output written to `%TEMP%\artex_*.b64` | Arctic Wolf 2 Dec | Sigma `artex_prefixed_aspx_and_b64_output`, KQL K42 |
 | Reconnaissance | T1595 Active Scanning | Made-up per-task user agents such as `PterodactylScan/2.0` and `c211-sweep` | Arctic Wolf 2 Dec | Sigma `artex_task_specific_user_agents`, Suricata 9926029, SPL H32 |
+| Reconnaissance | T1595.002 Vulnerability Scanning | Built-in GraphQL and OAuth/OIDC checks that send `zqkvxwjqpzk` and `redirect-check.invalid` | ARTEX v0.7.3 source | Sigma `artex_builtin_probe_strings`, Suricata 9926049 and 9926050, KQL K53, SPL H40 |
+| Initial Access | T1190 Exploit Public-Facing Application | Blind SSRF, XXE and code execution confirmed through ARTEX's own DNS and HTTP callback listener | ARTEX v0.7.3 source | Sigma `artex_oob_dns_callback`, Suricata 9926047 and 9926048, KQL K52, SPL H40, S1 S23 |
 | Resource Development | T1584.004 Compromise Infrastructure: Server | Other people's exposed LLM servers added to the operator's model pool | Unit 42 21 Dec | SPL H31, Suricata 9926030 |
 | Initial Access | T1190 Exploit Public-Facing Application | NemesIIS (CVE-2026-142748) in classic ASP.NET under IIS; first ARTEX command ~1 s after `vbc.exe` compile | Microsoft 11 Dec | KQL K32, SPL H24, S1 S15 |
 | Execution | T1059.003 Windows Command Shell | `cmd /c echo artex-7421` marker (framework name plus intent number) | Microsoft 11 Dec | Sigma `artex_marker_commands`, KQL K32 |

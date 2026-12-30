@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR http_user_agent="OlhoDeZeus-*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -348,5 +348,25 @@ index=* sourcetype="XmlWinEventLog*" EventCode=5140 earliest=-14d
     | where pipes=3
     | eval signal="srvsvc, lsarpc and samr within a minute"]
 | fields first last signal src destinations accounts details
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H40: ARTEX callback lookups and built-in probe strings (ARTEX v0.7.3 source, 30 Dec 2026) =====
+    ARTEX's own listener uses oob-<32 hex>.<operator domain>, so H10 and H35 (public callback services) miss it. Operators have to turn it on.
+    A DNS hit from a server suggests a blind SSRF, XXE or code execution probe worked. Mail and URL scanners that open links can also cause hits.
+    The GraphQL field zqkvxwjqpzk is usually in a POST body, so add your GraphQL error logs or WAF body logs to the second search.
+    https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last from datamodel=Network_Resolution
+    where DNS.query="*oob-*" by DNS.src DNS.query
+| rename DNS.* as *
+| regex query="(?i)(^|\.)oob-[0-9a-f]{32}\."
+| eval signal="callback lookup", detail=query
+| append
+    [ search index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*) earliest=-30d
+        ("zqkvxwjqpzk" OR "redirect-check.invalid" OR "*oob_*" OR "*oob-*")
+    | regex _raw="zqkvxwjqpzk|redirect-check\.invalid|oob[-_][0-9a-f]{32}"
+    | eval src=coalesce(src_ip, clientip, c_ip), signal="probe string in web log", detail=coalesce(uri_query, cs_uri_query, uri)
+    | stats count min(_time) as first max(_time) as last by src detail signal ]
+| table first last signal src detail count
 | convert ctime(first) ctime(last)
 | sort first

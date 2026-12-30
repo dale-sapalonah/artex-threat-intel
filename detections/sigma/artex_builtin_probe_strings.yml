@@ -1,0 +1,26 @@
+title: ARTEX Built-in GraphQL, OIDC and Callback Probe Strings
+id: 7d0c5c0e-3b0f-4b57-9c55-2f6f0b7a7301
+status: experimental
+description: Detects fixed values that ARTEX v0.7.3 puts in requests to a target, whatever user agent it uses. These are the made-up GraphQL field zqkvxwjqpzk, the redirect_uri host redirect-check.invalid sent to OAuth/OIDC authorize endpoints, and callback tokens of the form oob-<32 hex> or oob_<32 hex>. Most GraphQL probes are POST requests, so the field name only shows up here if the endpoint takes GET queries. Search GraphQL error logs or WAF body logs for it too.
+references:
+    - https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d
+author: artex-threat-intel community
+date: 2026-12-31
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    selection_fixed:
+        cs-uri-query|contains:
+            - 'zqkvxwjqpzk'
+            - 'redirect-check.invalid'
+    selection_token:
+        cs-uri-query|re: 'oob[-_][0-9a-f]{32}'
+    condition: 1 of selection_*
+falsepositives:
+    - Authorised penetration tests using ARTEX
+    - Another tool that uses the same callback token format
+level: high

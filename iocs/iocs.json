@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T03:18:40Z",
-  "count": 3490,
+  "generated": "2026-12-30T20:41:28Z",
+  "count": 3500,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -5136,7 +5136,7 @@
       "indicator": "artex-health-check",
       "type": "user-agent",
       "actor": "ARTEX (tool)",
-      "context": "UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release",
+      "context": "UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). Released in v0.7.3 (30 Dec 2026)",
       "confidence": "high",
       "sources": [
         {
@@ -5144,6 +5144,12 @@
           "publisher": "BaaRai/ARTEX (source code)",
           "date": "2026-12-25",
           "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        },
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
         }
       ],
       "first_seen": ""
@@ -5152,7 +5158,7 @@
       "indicator": "artex-proxy-check",
       "type": "user-agent",
       "actor": "ARTEX (tool)",
-      "context": "UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release",
+      "context": "UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. Released in v0.7.3 (30 Dec 2026)",
       "confidence": "high",
       "sources": [
         {
@@ -5160,6 +5166,12 @@
           "publisher": "BaaRai/ARTEX (source code)",
           "date": "2026-12-25",
           "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        },
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
         }
       ],
       "first_seen": ""
@@ -60818,6 +60830,166 @@
           "publisher": "chu0119/pojun (source code)",
           "date": "2026-12-24",
           "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "zqkvxwjqpzk",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Made-up GraphQL field name that verify_graphql sends to the TARGET as {zqkvxwjqpzk} to see how it answers unknown fields (agent/probe_graphql.go). Fixed in the code. Look in GraphQL error logs and request bodies. New in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "redirect-check.invalid",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Host in the redirect_uri (https://redirect-check.invalid/callback) that verify_jwt_oidc sends to the TARGET's OAuth/OIDC authorize endpoint (agent/probe_oidc.go). Never resolves, so look in web and identity provider logs, not DNS. New in v0.7.3",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "oob-<32 hex>.<operator domain>",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Host name a VICTIM looks up when a blind SSRF, XXE or code execution probe works and the operator runs ARTEX's own DNS callback listener (oob/oob.go). Off by default. Match the first label with ^oob-[0-9a-f]{32}$. New in v0.7.3",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/oob/oob_<32 hex>",
+      "type": "uri-path",
+      "actor": "ARTEX (tool)",
+      "context": "Path a VICTIM requests on the operator's server when a blind probe works and the operator runs ARTEX's own HTTP callback listener (oob/oob.go). Off by default; the operator's base URL may add a prefix. New in v0.7.3",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX_OOB_DNS_DOMAIN",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Environment variable naming the operator's DNS callback domain; its value is worth collecting from a seized or exposed operator host. New in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX_OOB_PUBLIC_BASE_URL",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Environment variable naming the operator's HTTP callback address; its value is worth collecting from a seized or exposed operator host. New in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX-cve-lookup",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of CVE record downloads from CISA's Vulnrichment repository on raw.githubusercontent.com (agent/cve_lookup.go). Outbound from an operator host, not seen by targets. Released in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "OlhoDeZeus-SecurityAudit/1.0",
+      "type": "user-agent",
+      "actor": "Apollo ARTEX / Olho de Zeus (ARTEX fork)",
+      "context": "UA of the first GET its web audit sends to a TARGET, since 30 Dec 2026 (secengine/runners.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APOLLO-SRC",
+          "publisher": "Alisson-cardozo/APOLLO-ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Apollo-ARTEX-SecurityAudit/1.0",
+      "type": "user-agent",
+      "actor": "Apollo ARTEX / Olho de Zeus (ARTEX fork)",
+      "context": "UA of the same web audit request in the 29 Dec 2026 version (commit af01b9cd)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APOLLO-SRC",
+          "publisher": "Alisson-cardozo/APOLLO-ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Olho de Zeus \u2014 Console Aut\u00f4nomo de Seguran\u00e7a",
+      "type": "http-title",
+      "actor": "Apollo ARTEX / Olho de Zeus (ARTEX fork)",
+      "context": "Console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APOLLO-SRC",
+          "publisher": "Alisson-cardozo/APOLLO-ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2"
         }
       ],
       "first_seen": ""

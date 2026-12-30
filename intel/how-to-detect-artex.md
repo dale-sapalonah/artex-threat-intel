@@ -31,6 +31,8 @@ These hold up against forks, model swaps and IP rotation, because they target ho
 | **Agents naming their own objects in Kubernetes and CI** | New pods, service accounts or ConfigMaps called `artx-*` or `artex-i<number>`, or CI apps and builds called `i<number>...`, often many in a few minutes, and a new identity that then reads Secrets | Sigma `artx_kubernetes_attacker_objects`, `artx_linux_node_persistence` · KQL K50, K51 · SPL H38 · S1 S22 |
 | **Control-plane jumps** | Azure Run Command on DCs or CAs, AD CS certificates issued for admins, Cognito self-signup followed by discovery | KQL K17, K18, K22, K23 · SPL H14, H16, H18 · Sigma `azure_runcommand_tier0` |
 | **Server egress to agent infrastructure** | Web or DB tiers calling LLM APIs, webhook.site, OOB DNS (dnslog, interactsh) or geolocation APIs | Sigma `server_egress_webhook_llm_oob` · KQL K14 · SPL H10 · S1 S07 |
+| **ARTEX's own callback server** | A server looking up `oob-<32 hex>.<any domain>` or requesting `/oob/oob_<32 hex>`: a blind probe may have worked (v0.7.3, off by default) | Sigma `artex_oob_dns_callback` · Suricata 9926047, 9926048 · KQL K52 · SPL H40 · S1 S23 |
+| **Fixed probe strings** | `zqkvxwjqpzk` in GraphQL queries, or `redirect-check.invalid` in an OAuth `redirect_uri` (v0.7.3). They stay when the user agent changes | Sigma `artex_builtin_probe_strings` · Suricata 9926049, 9926050 · KQL K53 · SPL H40 |
 
 **Don't rely on LLM-API egress alone.** In the Mizan Chain lab, ARTEX used a model the attacker hosted, so the victim network never saw LLM API traffic. Hunts like KQL K14 only fire when an agent runs inside your estate on a commercial API.
 

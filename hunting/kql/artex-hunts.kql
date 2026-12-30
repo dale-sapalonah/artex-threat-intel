@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich","Moonfall-recon","YCode-recon") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich","Moonfall-recon","YCode-recon","OlhoDeZeus") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -611,4 +611,23 @@ let Pipes = SecurityEvent
     | extend Signal = "srvsvc, lsarpc and samr within a minute";
 union Shares, Pipes
 | project First, Last, Signal, SourceIp, Destinations, Accounts, Details
+| order by First asc
+
+// ===== K52 (Defender XDR): Lookups of or requests to an ARTEX callback address (ARTEX v0.7.3 source, 30 Dec 2026) =====
+// ARTEX's own listener uses oob-<32 hex>.<operator domain> and /oob/oob_<32 hex>, so K14 and K47 (public callback services) miss it. Operators have to turn it on.
+// A hit on a server suggests a blind SSRF, XXE or code execution probe worked. Mail and URL scanners that open links can also cause hits.
+// https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d
+union
+  (DeviceNetworkEvents | where Timestamp > ago(30d) and isnotempty(RemoteUrl) | extend Name = tolower(RemoteUrl)),
+  (DeviceEvents | where Timestamp > ago(30d) and ActionType == "DnsQueryResponse" | extend Name = tolower(tostring(parse_json(AdditionalFields).DnsQueryString)))
+| where Name matches regex @"(^|[./])oob-[0-9a-f]{32}\." or Name matches regex @"/oob/oob_[0-9a-f]{32}"
+| summarize Hits = count(), Names = make_set(Name, 20), Commands = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, InitiatingProcessFileName
+| order by First asc
+
+// ===== K53 (Sentinel, IIS): ARTEX built-in probe strings in the query string (ARTEX v0.7.3 source, 30 Dec 2026) =====
+// The GraphQL field is usually sent in a POST body, which IIS does not log. Search your GraphQL error logs for zqkvxwjqpzk as well.
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where csUriQuery has_any ("zqkvxwjqpzk", "redirect-check.invalid") or csUriQuery matches regex @"oob[-_][0-9a-f]{32}"
+| summarize Requests = count(), Paths = make_set(csUriStem, 20), Queries = make_set(csUriQuery, 10), UAs = make_set(csUserAgent, 5), First = min(TimeGenerated), Last = max(TimeGenerated) by cIP, sSiteName
 | order by First asc
