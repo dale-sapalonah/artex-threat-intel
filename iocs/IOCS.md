@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2026-12-31T20:40:34Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3490 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3504 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -171,7 +171,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `月落 — 自主渗透测试控制台` | YUELuo (ARTEX fork) | YUELuo console title (web/src/config/app-config.ts) | high | YUELUO-SRC (T3) |
 | `FORANG — 自主渗透测试控制台` | FORANG (ARTEX fork) | FORANG console title (web/src/config/app-config.ts) | high | FORANG-SRC (T3) |
 
-## http-header (6)
+## http-header (7)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -181,6 +181,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `x-origin-served: artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
 | `x-marker: artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
 | `X-ARTX-KEY` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
+| `X-C2-Sign` | Pojun and Artex Strike (ARTEX forks) | Request header sent once by the built-in Python and PowerShell implants when they register: POST /c2/<32 hex>/register (c2/native/payload.go). Python sends it as X-c2-sign. The name is not unique to these forks, so match it with the path | medium | ARTEXSTRIKE-SRC (T3), POJUN-SRC (T3) |
 
 ## port (4)
 
@@ -191,7 +192,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (101)
+## string (103)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -295,6 +296,8 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `SCOPEWEAVER_PG_DSN` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
 | `SCOPEWEAVER_CONFIG` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (config file path); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
 | `pojun_probe_` | Pojun (ARTEX fork) | Prefix of the marker Pojun echoes through a web shell to check it is alive: echo pojun_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server | high | POJUN-SRC (T3) |
+| `artex-strike_probe_` | Artex Strike (ARTEX fork) | Prefix of the marker echoed through a web shell to check it is alive: echo artex-strike_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server | high | ARTEXSTRIKE-SRC (T3) |
+| `web+artex` | ARTEX (tool) | URL scheme the OAuth/OIDC check puts in redirect_uri when it tests a login service (agent/probe_oidc.go). Reaches TARGET identity providers whatever the user agent. On main, not in a release yet | high | ARTEX-SRC-20261231 (T3) |
 | `POJUN_PG_DSN` | Pojun (ARTEX fork) | Environment variable the Pojun server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | POJUN-SRC (T3) |
 
 ## domain (27)
@@ -344,7 +347,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (97)
+## user-agent (105)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -442,6 +445,14 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `FORANG-Repeater` | FORANG (ARTEX fork) | Default UA in FORANG's manual request tool (web toolbox page); sent to targets unless the operator edits it | high | FORANG-SRC (T3) |
 | `forang-selfupdate` | FORANG (ARTEX fork) | Update check to api.github.com (selfupdate/github.go). Outbound from a host that runs the console, not from an attack | high | FORANG-SRC (T3) |
 | `FORANG/1.0` | FORANG (ARTEX fork) | Fetch of the operator's proxy subscription list (server/proxy_subscription.go). Outbound from a host that runs the console, not from an attack | high | FORANG-SRC (T3) |
+| `artex-beacon/1.0` | NeuroArtex (ARTEX fork) | Default UA of the built-in Python implant. The operator can change it. Seen leaving a VICTIM host | high | NEUROARTEX-SRC (T3) |
+| `NeuroArtex-Scanner/1.0` | NeuroArtex (ARTEX fork) | Default UA of the Playwright browser bridge (tools/browser/playwright_bridge.py). Would reach target hosts | high | NEUROARTEX-SRC (T3) |
+| `artex-redirector-agent/1.0` | NeuroArtex (ARTEX fork) | Redirector agent polling its relay (arsenal-kit/redirector/agent.py). Operator infrastructure, not target logs | high | NEUROARTEX-SRC (T3) |
+| `artex-strike-selfupdate` | Artex Strike (ARTEX fork) | Update check (selfupdate/). Outbound from a host that runs the console, not from an attack | high | ARTEXSTRIKE-SRC (T3) |
+| `artex-strike-vulnintel` | Artex Strike (ARTEX fork) | GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack | high | ARTEXSTRIKE-SRC (T3) |
+| `artex-strike-shodan-probe/1.0` | Artex Strike (ARTEX fork) | Shodan connectivity check (server/shodan_probe.go). Outbound from a host that runs the console, not from an attack | high | ARTEXSTRIKE-SRC (T3) |
+| `artex-strike-singbox-installer/1.0` | Artex Strike (ARTEX fork) | Downloads the sing-box proxy (singbox/). Outbound from a host that runs the console, not from an attack | high | ARTEXSTRIKE-SRC (T3) |
+| `artex-strike-rengine-sync/1.0` | Artex Strike (ARTEX fork) | Sync with the operator's own reNgine server (server/sync_rengine.go). Outbound from a host that runs the console, not from an attack | high | ARTEXSTRIKE-SRC (T3) |
 | `pojun-selfupdate` | Pojun (ARTEX fork) | Update check to GitHub (selfupdate/). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
 | `pojun-vulnintel` | Pojun (ARTEX fork) | GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
 | `pojun-fofa-probe/1.0` | Pojun (ARTEX fork) | FOFA search API check (server/fofa_probe.go). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
@@ -499,7 +510,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `2399d300-6fca-4e6a-a686-399fefe75b83` | Storm-0940 | ConnectWise Cloud Management app, listed to check (abuse not stated); review, do not blindly block (legit vendor app) | low | HUNTRESS-20261016 (T2) |
 | `412dcf96-176d-4b3a-a1b0-4981ad66971e` | Storm-0940 | ConnectWise Cloud Management - Partner Center app, listed to check (abuse not stated); review, do not blindly block (legit vendor app) | low | HUNTRESS-20261016 (T2) |
 
-## filename (36)
+## filename (37)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -539,6 +550,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `sync-memory.sh` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `fofa2.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `proxypool.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
+| `artex_beacon.py` | NeuroArtex (ARTEX fork) | Default file name of the generated Python implant (c2/adapters/native.py) | high | NEUROARTEX-SRC (T3) |
 
 ## filename-pattern (14)
 
@@ -600,7 +612,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `i<digits> (e.g. i34211)` | ARTEX (generic) | Leaked ARTEX planner intent ID in command telemetry | high | HUNTRESS-20261207 (T2) |
 
-## docker-image (5)
+## docker-image (6)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -608,6 +620,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
 | `ruoji6/yueluo` | YUELuo (ARTEX fork) | YUELuo console image (docker-compose.yml default); treat internal pulls as suspicious | high | YUELUO-SRC (T3) |
+| `ghcr.io/jaewonb37/artex-strike` | Artex Strike (ARTEX fork) | Artex Strike console image (docker-compose.yml); treat internal pulls as suspicious | high | ARTEXSTRIKE-SRC (T3) |
 | `ghcr.io/chu0119/pojun` | Pojun (ARTEX fork) | Pojun console image (docker-compose.yml); treat internal pulls as suspicious | high | POJUN-SRC (T3) |
 
 ## av-detection (7)
@@ -622,7 +635,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `Troj/Loader-TU` | Unattributed | Sophos detection listed for malware in ARTEX-driven intrusions | medium | SOPHOS-XOPS-ARTEX (T2) |
 | `Linux/Agent-KD` | Unattributed | Sophos detection listed for malware in ARTEX-driven intrusions | medium | SOPHOS-XOPS-ARTEX (T2) |
 
-## uri-path (10)
+## uri-path (11)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -636,6 +649,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `/zz9977b/c.php` | Unattributed (DEUTZ updater supply chain) | Later collector path seen in passive DNS with the intent number incremented (not directly confirmed by Microsoft) | medium | MSFT-20261214 (T2) |
 | `/zzzrandom12345` | ARTEX (generic) | Generated canary path, reused across organisations | high | UNIT42-20261030 (T2) |
 | `/artx-beacon` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: path the artx-guard systemd timer calls (185.242.233.68:8088) | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
+| `/api/neuroartex/beacon/` | NeuroArtex (ARTEX fork) | Callback path of the built-in implant: POST .../enroll, then .../<session>/checkin and .../<session>/result (c2/adapters/native_beacon_template.py). Seen leaving a VICTIM host | high | NEUROARTEX-SRC (T3) |
 
 ## s3-key (4)
 

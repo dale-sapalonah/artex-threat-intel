@@ -8,7 +8,7 @@ C2 frameworks such as Cobalt Strike, Sliver or Brute Ratel have their **own** si
 
 That means:
 
-- **No ARTEX beacon exists to fingerprint.** If you see beacon-like C2, you're looking at the operator's implant (AdaptixC2, vshell and so on). Detect it as that implant.
+- **No ARTEX beacon exists to fingerprint.** If you see beacon-like C2, you're looking at the operator's implant (AdaptixC2, vshell and so on). Detect it as that implant. The exception is three forks, NeuroArtex, Pojun and Artex Strike, which [ship a simple implant of their own](tool-artifacts.md#forks-with-a-built-in-implant-neuroartex-pojun-and-artex-strike).
 - **Signature-only defence will miss it.** String IOCs (user agents, `artex-probe-*`, `ArtexProbe`) are defaults that a fork or careful operator can change. ReversingLabs counts 11 fork families, one of which rotates through 23 ordinary browser UAs, and Microsoft reports that actors rotate UAs and IPs.
 - **What gives ARTEX away is how it behaves:** speed, volume, breadth, an error-driven retry loop, and stage-chaining that no human operator matches.
 

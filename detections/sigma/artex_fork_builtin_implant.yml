@@ -1,0 +1,27 @@
+title: ARTEX Fork Built-in Implant Callback
+id: 5b1e0d2a-7c3e-4b8a-9f61-0a1d2c3e4f3a
+status: experimental
+description: Detects callbacks from the implants built into three ARTEX forks. NeuroArtex posts to /api/neuroartex/beacon/ (default user agent artex-beacon/1.0). Pojun and Artex Strike post to /c2/<32 hex>/register, /poll and /result. ARTEX itself has no implant. Needs a proxy that logs full URLs, so HTTPS traffic is only covered where TLS is inspected.
+references:
+    - https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656
+    - https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1
+    - https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d
+author: artex-threat-intel community
+date: 2027-01-01
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - detection.emerging-threats
+logsource:
+    category: proxy
+detection:
+    selection_neuroartex:
+        c-uri|contains: '/api/neuroartex/beacon/'
+    selection_ua:
+        c-useragent|startswith: 'artex-beacon/'
+    selection_pojun:
+        c-uri|re: '/c2/[0-9a-f]{32}/(register|poll|result)(\?sid=[0-9a-f]{32})?$'
+    condition: 1 of selection_*
+falsepositives:
+    - Authorised penetration tests using these forks
+level: high

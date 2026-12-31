@@ -13,7 +13,7 @@ event.type = 'Process Creation'
 
 // ===== S02: ARTEX marker strings, paths, binaries and images in command lines =====
 event.type = 'Process Creation'
-  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
+  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','artex-strike_probe_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
 | columns event.time, endpoint.name, src.process.name, src.process.cmdline, tgt.process.name, tgt.process.cmdline, src.process.user
 | sort -event.time
 
@@ -157,4 +157,13 @@ event.type = 'Process Creation'
   or tgt.file.path contains:anycase 'ProgramData\\winsvc.exe'
   or tgt.file.sha256 in ('958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e','64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb') )
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path, src.ip.address, dst.ip.address, event.dns.request
+| sort -event.time
+
+// ===== S24: Implants built into ARTEX forks (NeuroArtex, Pojun, Artex Strike; source code, 31 Dec 2026) =====
+// ARTEX itself has no implant, but these forks ship one. Default check-in is every 5 seconds.
+( url.address contains '/api/neuroartex/beacon/'
+  or url.address matches '/c2/[0-9a-f]{32}/(register|poll|result)'
+  or tgt.file.name = 'artex_beacon.py'
+  or tgt.process.cmdline contains 'artex_beacon.py' )
+| columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.file.path, url.address, dst.ip.address
 | sort -event.time

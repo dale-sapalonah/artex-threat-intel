@@ -128,6 +128,7 @@ Read from [chu0119/pojun](https://github.com/chu0119/pojun) at commit `7bd23d7e`
 
 | Artifact | Where it appears |
 |---|---|
+| Built-in implant, `POST /c2/<32 hex>/register` | See [forks with a built-in implant](#forks-with-a-built-in-implant-neuroartex-pojun-and-artex-strike) |
 | Command `echo pojun_probe_<16 hex>` | On the **victim** host, run through a web shell to check it still works (`server/webshell_ledger.go`). Sigma `artex_marker_commands`, KQL K11 |
 | UA `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36` | Default for requests to targets. A real browser string, so it is not in the IOC list |
 | UA `pojun-selfupdate`, `pojun-vulnintel`, `pojun-fofa-probe/1.0` | Console traffic to GitHub and FOFA. Suricata 9926040 |
@@ -135,3 +136,24 @@ Read from [chu0119/pojun](https://github.com/chu0119/pojun) at commit `7bd23d7e`
 | Image `ghcr.io/chu0119/pojun` | Container pulls |
 | Page title `Console` | Too generic to search for |
 | Ports 8787/tcp and 8788/tcp | Same defaults as ARTEX, bound to 127.0.0.1 |
+
+## Forks with a built-in implant: NeuroArtex, Pojun and Artex Strike
+
+ARTEX has no implant. These forks add one, so for them there **is** callback traffic to look for. We read the code and ran none of it, and we found no public report of any of the three implants in an attack. All of them check in every 5 seconds by default, carry the victim's host name and user name in the first request, and run whatever shell command comes back. Sigma `artex_fork_builtin_implant`, YARA `ARTEX_Fork_BuiltIn_Implant_Script`, KQL K54, SPL H41 and S1 S24 cover all three.
+
+| Fork | Implant | On the wire | On the host |
+|---|---|---|---|
+| [NeuroArtex](https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656) at `e2861742` (31 Dec 2026) | Python script | `POST /api/neuroartex/beacon/enroll`, then `/<session>/checkin` and `/<session>/result`. Default UA `artex-beacon/1.0`, 10% jitter by default. Suricata 9926052, 9926053 | Default file name `artex_beacon.py` |
+| [Pojun](https://github.com/chu0119/pojun) and [Artex Strike](https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1) at `c99a1903` (31 Dec 2026) | Python or PowerShell script | `POST /c2/<32 hex>/register` with header `X-C2-Sign`, then `/poll?sid=` and `/result?sid=`. Task data is encrypted with AES-GCM. The scripts set no user agent of their own. Suricata 9926054 | PowerShell runs each task through `cmd /c` |
+
+Pojun's implant was already there when we first read that fork on 27 December, and we missed it.
+
+Other artifacts:
+
+- **NeuroArtex:** UA `NeuroArtex-Scanner/1.0` from its browser bridge would reach targets. It can also drive Cobalt Strike, Sliver, Havoc, Mythic, AdaptixC2, Metasploit, Empire and Brute Ratel, so a NeuroArtex intrusion may show any of those instead.
+- **Artex Strike:** a Korean-language fork of Pojun. It checks web shells with `echo artex-strike_probe_<16 hex>` on the **victim** host. Its web tools send an ordinary Chrome 131 user agent, so user-agent rules will not see it attacking you. Its own update and lookup traffic starts with `artex-strike-`. Image: `ghcr.io/jaewonb37/artex-strike`.
+
+## Unreleased ARTEX changes after v0.7.3 (`435500e8`, 31 Dec 2026)
+
+- The OAuth/OIDC check now also swaps the scheme of `redirect_uri` to **`web+artex`** and tries `http://localhost:8080`. The first is unique to ARTEX and shows up in an identity provider's logs whatever the user agent. Suricata 9926055.
+- New `param_mine` tool looks for hidden parameters. It adds up to 16 common names to one request (`debug`, `admin`, `role`, `redirect` and similar, or headers such as `X-Debug` and `X-Original-URL`), at most 16 requests per run. Unset values look like `zq` plus ten random letters.

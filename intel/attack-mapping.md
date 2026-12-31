@@ -100,5 +100,6 @@ The techniques below are in S9069 but not in the table above.
 | Command and control | T1008 Fallback Channels, T1090.003 Multi-hop Proxy, T1571 Non-Standard Port | Rotating webhook.site URLs, Tor and SOCKS chains, console on 8787 and 8790 | IOC IPs (short-lived) |
 | Execution | T1059.006 Python, T1059.007 JavaScript | Scripts written at run time | (web or DB server process starting Python) |
 | Before the intrusion | T1586.003, T1587, T1588.007, T1590.004, T1593, T1593.003, T1594, T1595.001, T1596.002, T1596.005, T1683.001, T1683.002 | Reconnaissance, tooling and use of commercial LLMs | n/a (mostly outside your logs) |
+| Command and control (forks only) | T1071.001 Web Protocols, T1573.001 Symmetric Cryptography | Not from MITRE: implants built into NeuroArtex, Pojun and Artex Strike, read in their source code. No reported use in an attack | Sigma `artex_fork_builtin_implant`, KQL K54, SPL H41, S1 S24, Suricata 9926052 to 9926054 |
 
 _ATT&CK content: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation._

@@ -160,3 +160,21 @@ rule ARTEX_Campaign_Known_Hashes_Other
         hash.sha256(0, filesize) == "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573" or
         hash.sha256(0, filesize) == "527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5"
 }
+
+rule ARTEX_Fork_BuiltIn_Implant_Script
+{
+    meta:
+        description = "Generated implant script of the NeuroArtex, Pojun or Artex Strike forks (Python or PowerShell)"
+        reference = "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        reference2 = "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        date = "2027-01-01"
+    strings:
+        $n1 = "/api/neuroartex/beacon" ascii wide
+        $n2 = "session_token" ascii wide
+        $n3 = "/checkin" ascii wide
+        $p1 = "c2-session-v1:" ascii wide
+        $p2 = "X-C2-Sign" ascii wide
+        $p3 = "payload_token" ascii wide
+    condition:
+        filesize < 200KB and (all of ($n*) or all of ($p*))
+}

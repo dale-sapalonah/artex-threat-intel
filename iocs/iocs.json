@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T03:18:40Z",
-  "count": 3490,
+  "generated": "2026-12-31T20:40:34Z",
+  "count": 3504,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -60738,6 +60738,236 @@
           "publisher": "chu0119/pojun (source code)",
           "date": "2026-12-24",
           "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/api/neuroartex/beacon/",
+      "type": "uri-path",
+      "actor": "NeuroArtex (ARTEX fork)",
+      "context": "Callback path of the built-in implant: POST .../enroll, then .../<session>/checkin and .../<session>/result (c2/adapters/native_beacon_template.py). Seen leaving a VICTIM host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "NEUROARTEX-SRC",
+          "publisher": "JoasASantos/NeuroArtex (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-beacon/1.0",
+      "type": "user-agent",
+      "actor": "NeuroArtex (ARTEX fork)",
+      "context": "Default UA of the built-in Python implant. The operator can change it. Seen leaving a VICTIM host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "NEUROARTEX-SRC",
+          "publisher": "JoasASantos/NeuroArtex (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex_beacon.py",
+      "type": "filename",
+      "actor": "NeuroArtex (ARTEX fork)",
+      "context": "Default file name of the generated Python implant (c2/adapters/native.py)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "NEUROARTEX-SRC",
+          "publisher": "JoasASantos/NeuroArtex (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "NeuroArtex-Scanner/1.0",
+      "type": "user-agent",
+      "actor": "NeuroArtex (ARTEX fork)",
+      "context": "Default UA of the Playwright browser bridge (tools/browser/playwright_bridge.py). Would reach target hosts",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "NEUROARTEX-SRC",
+          "publisher": "JoasASantos/NeuroArtex (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-redirector-agent/1.0",
+      "type": "user-agent",
+      "actor": "NeuroArtex (ARTEX fork)",
+      "context": "Redirector agent polling its relay (arsenal-kit/redirector/agent.py). Operator infrastructure, not target logs",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "NEUROARTEX-SRC",
+          "publisher": "JoasASantos/NeuroArtex (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-strike_probe_",
+      "type": "string",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "Prefix of the marker echoed through a web shell to check it is alive: echo artex-strike_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "X-C2-Sign",
+      "type": "http-header",
+      "actor": "Pojun and Artex Strike (ARTEX forks)",
+      "context": "Request header sent once by the built-in Python and PowerShell implants when they register: POST /c2/<32 hex>/register (c2/native/payload.go). Python sends it as X-c2-sign. The name is not unique to these forks, so match it with the path",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        },
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-strike-selfupdate",
+      "type": "user-agent",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "Update check (selfupdate/). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-strike-vulnintel",
+      "type": "user-agent",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-strike-shodan-probe/1.0",
+      "type": "user-agent",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "Shodan connectivity check (server/shodan_probe.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-strike-singbox-installer/1.0",
+      "type": "user-agent",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "Downloads the sing-box proxy (singbox/). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex-strike-rengine-sync/1.0",
+      "type": "user-agent",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "Sync with the operator's own reNgine server (server/sync_rengine.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ghcr.io/jaewonb37/artex-strike",
+      "type": "docker-image",
+      "actor": "Artex Strike (ARTEX fork)",
+      "context": "Artex Strike console image (docker-compose.yml); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEXSTRIKE-SRC",
+          "publisher": "JaewonB37/Artex-Strike (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "web+artex",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "URL scheme the OAuth/OIDC check puts in redirect_uri when it tests a login service (agent/probe_oidc.go). Reaches TARGET identity providers whatever the user agent. On main, not in a release yet",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-20261231",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-31",
+          "url": "https://github.com/BaaRai/ARTEX/tree/435500e89969469a6911544cfdf1ad35f1692833"
         }
       ],
       "first_seen": ""

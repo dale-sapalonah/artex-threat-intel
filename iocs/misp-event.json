@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -26262,6 +26262,86 @@
         "value": "FORANG/1.0",
         "comment": "FORANG (ARTEX fork) | Fetch of the operator's proxy subscription list (server/proxy_subscription.go). Outbound from a host that runs the console, not from an attack | FORANG-SRC",
         "to_ids": true
+      },
+      {
+        "uuid": "cfe96808-090d-5319-b645-fa8a414c873f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-beacon/1.0",
+        "comment": "NeuroArtex (ARTEX fork) | Default UA of the built-in Python implant. The operator can change it. Seen leaving a VICTIM host | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "ee8b9389-b0ac-5eb6-aec3-8fc706988c22",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_beacon.py",
+        "comment": "NeuroArtex (ARTEX fork) | Default file name of the generated Python implant (c2/adapters/native.py) | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "b3e561a2-44d9-5985-b03e-f5ee37762b8c",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "NeuroArtex-Scanner/1.0",
+        "comment": "NeuroArtex (ARTEX fork) | Default UA of the Playwright browser bridge (tools/browser/playwright_bridge.py). Would reach target hosts | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "56d28bf3-0594-5774-b4f0-37cd35292dfa",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-redirector-agent/1.0",
+        "comment": "NeuroArtex (ARTEX fork) | Redirector agent polling its relay (arsenal-kit/redirector/agent.py). Operator infrastructure, not target logs | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "77ea89a2-e234-5968-97fd-3b8e0ef926d5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-selfupdate",
+        "comment": "Artex Strike (ARTEX fork) | Update check (selfupdate/). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "e907d92c-4dc7-5baf-b1dd-f1c112b5f683",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-vulnintel",
+        "comment": "Artex Strike (ARTEX fork) | GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "5e64fe88-0b68-5285-aed0-22b749f49ce2",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-shodan-probe/1.0",
+        "comment": "Artex Strike (ARTEX fork) | Shodan connectivity check (server/shodan_probe.go). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "2cc32292-3357-5c05-ada9-5ec71df99c22",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-singbox-installer/1.0",
+        "comment": "Artex Strike (ARTEX fork) | Downloads the sing-box proxy (singbox/). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "1441f3de-d136-5c89-907d-0e26fcf3665a",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-rengine-sync/1.0",
+        "comment": "Artex Strike (ARTEX fork) | Sync with the operator's own reNgine server (server/sync_rengine.go). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "be6e57a5-62ce-5678-bcfa-7bcc87cdf518",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ghcr.io/jaewonb37/artex-strike",
+        "comment": "Artex Strike (ARTEX fork) | Artex Strike console image (docker-compose.yml); treat internal pulls as suspicious | ARTEXSTRIKE-SRC",
+        "to_ids": false
       },
       {
         "uuid": "f0fbbe02-bbd9-5a6a-b188-dadea4e1fcd5",

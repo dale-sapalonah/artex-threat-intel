@@ -105,7 +105,7 @@ DeviceProcessEvents
 DeviceProcessEvents
 | where Timestamp > ago(30d)
 | where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex","ghcr.io/chu0119/pojun")
-    or ProcessCommandLine contains "pojun_probe_"
+    or ProcessCommandLine contains "pojun_probe_" or ProcessCommandLine contains "artex-strike_probe_"
     or ProcessCommandLine matches regex @"(?i)\\artx_|\\Users\\Public\\artx"
 | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
 
@@ -611,4 +611,19 @@ let Pipes = SecurityEvent
     | extend Signal = "srvsvc, lsarpc and samr within a minute";
 union Shares, Pipes
 | project First, Last, Signal, SourceIp, Destinations, Accounts, Details
+| order by First asc
+
+// ===== K54 (Sentinel/Defender XDR): Implants built into ARTEX forks (NeuroArtex, Pojun, Artex Strike; source code, 31 Dec 2026) =====
+// ARTEX itself has no implant, but these forks ship one. Default check-in is every 5 seconds. URL matching needs plain HTTP or TLS inspection.
+// https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656
+// https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1
+let Callback = @"(?i)/api/neuroartex/beacon/|/c2/[0-9a-f]{32}/(register|poll|result)";
+union isfuzzy=true
+  (CommonSecurityLog | where TimeGenerated > ago(30d) | where RequestURL matches regex Callback or RequestClientApplication startswith "artex-beacon/"
+    | project TimeGenerated, Where="Proxy", Host=SourceIP, Value=RequestURL, Extra=RequestClientApplication),
+  (DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteUrl matches regex Callback
+    | project TimeGenerated=Timestamp, Where="Endpoint network", Host=DeviceName, Value=RemoteUrl, Extra=InitiatingProcessCommandLine),
+  (DeviceFileEvents | where Timestamp > ago(30d) | where FileName =~ "artex_beacon.py"
+    | project TimeGenerated=Timestamp, Where="File", Host=DeviceName, Value=FolderPath, Extra=InitiatingProcessCommandLine)
+| summarize First=min(TimeGenerated), Last=max(TimeGenerated), Events=count(), Values=make_set(Value, 10), Extras=make_set(Extra, 5) by Where, Host
 | order by First asc
