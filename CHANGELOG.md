@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-02: Kaiyang web shell traffic, the RuoJi6 fork's hidden user agents, and AutoAR
+- **No new tier 1 or tier 2 report** with ARTEX findings of its own turned up since the 1 January update (PR 32). Everything below comes from source code (tier 3), which was read and never run. We found no public report tying Kaiyang or AutoAR to an attack.
+- **[Kaiyang](https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2) (`KAIYANG-SRC`), read again more closely.** On 28 December we listed only its probe user agent. It also sends `Mozilla/5.0 (KAIYANG)` with every command to a web shell it has registered, and checks those shells with `echo kaiyang_probe_<16 hex>`. Either one in your logs points to a web shell on that server. It also carries the implant code it took from Pojun, which PR 32 covers.
+- **New source: [RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec) (`RUOJI6-SRC`),** a fork with its own releases. Since v0.3.30 (14 Nov) it sends a random choice of 20 ordinary browser user agents, so user-agent rules miss it. When an operator turns on Basic authentication, the console answers `X-Artex-Auth: basic`. That header was left out on 29 December because it is not in the main ARTEX code. This fork is where it comes from.
+- **New source: [AutoAR](https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c) (`AUTOAR-SRC`),** a bug bounty platform that bundles a modified copy of ARTEX. It has legitimate users, so its user agents are medium confidence.
+- **14 new indicators:** 6 from Kaiyang, 4 from RuoJi6, 4 from AutoAR. 9 high, 5 medium.
+- **Detections:** new Suricata 9926056 to 9926058, KQL K55 and SPL H42 (one source switching browser user agents while it scans). Kaiyang and AutoAR strings added to Sigma `artex_user_agent`, KQL K09 and SPL H02; `kaiyang_probe_` added to Sigma `artex_marker_commands`, KQL K11, SPL H05 and the matching S1 hunt. All 39 Suricata rules load in 7.0.3, and the three new ones fired on traffic we made up to match and stayed quiet on near misses. The Sigma rules and hunts were not run on live data.
+- **ARTEX source** checked at `020c62d` (1 Jan): only documentation changed since 31 December. No release since v0.7.3.
+- **Community:** Mizan Chain Part 3 is still "Coming soon".
+- **Not imported:** HarfangLab (18 Dec) could not say which framework was used in its four cases. Nextron's 16 Dec study of open directories is from a smaller vendor. Kroll (1 Dec) and Flashpoint (23 Nov) repeat other vendors' ARTEX findings. CSIRT Panama's 30 Dec advisory still can't be read.
+- Counts: 3,504 indicators, 713 high/medium (was 3,490 and 699). PRs 30, 31 and 32 are still open and are not included in these numbers.
+
 ## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
 - **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
 - **Tier 1 source missed by earlier sweeps:** Sweden's NCSC, [27 Nov](https://www.ncsc.se/sv/aktuellt/ai-assisterade-cyberangrepp/) (`NCSCSE-20261127`). No indicators.

@@ -73,11 +73,36 @@ Read on 28 Dec 2026 at the commits pinned in [`sources.csv`](../iocs/sources.csv
 | [Autonomous Pentest Agent](https://github.com/felixreyner/autonomous-pentest-agent-en) | `apagent-enrich/1.0` | `apagent-selfupdate` | Env var `APAGENT_PG_DSN` |
 | [HySec Artex](https://github.com/mshzy/hysec-artex) | `hysec-artex-enrich/1.0` | `hysec-artex-selfupdate`, `hysec-artex-hostd` | Env var `HYSEC_PG_DSN` |
 | [WSARTEX](https://github.com/willsurpass/WSARTEX) | `wsartex-enrich/1.0`, `norma/0.4` | | Env var `WSARTEX_PG_DSN` |
-| [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork |
+| [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0`, `Mozilla/5.0 (KAIYANG)` (web shells), `cdn-quick-trace/0.1` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork. See [below](#kaiyang-开阳-fork) |
 | [ARTEX-Pro](https://github.com/wpsec/ARTEX-Pro) | `assessment-probe/1.0` | `artex-selfupdate` | Generic name, medium confidence |
 | [ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC) | `Mozilla/5.0 (compatible; enricher/1.0)` | | Generic name, hunt only |
 
 Sigma `artex_user_agent` and Suricata 9926001 and 9926041 cover all but the last two. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
+
+## Kaiyang (开阳, fork)
+
+Read from [3169417664/kaiyang](https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2) at commit `154098d1` (22 Dec 2026). Read only, never built or run. Its README says it is built on Pojun 0.4.82, with parts of artex-ld and AntiFox. No public report ties it to an attack so far.
+
+| Artifact | Where it appears |
+|---|---|
+| UA `Mozilla/5.0 (KAIYANG)` | On every command sent to a registered web shell, so it shows in the **victim** server's web logs. In encrypted mode the request is a `text/plain` POST with a base64 body. Sigma `artex_user_agent`, Suricata 9926056, KQL K09, SPL H02 |
+| Command `echo kaiyang_probe_<16 hex>` | On the **victim** host, to check that a web shell still works. Sigma `artex_marker_commands`, KQL K11, SPL H05 |
+| UA `cdn-quick-trace/0.1` | A script in its CDN skill that looks for the real server behind a CDN. The skill is credited to another author, so it may turn up without Kaiyang. Suricata 9926058 |
+| UA `kaiyang-recon/1.0`, `kaiyang-selfupdate` | Outbound from the operator's console |
+| Cookie `kaiyang_token`, image `ghcr.io/3169417664/kaiyang` | Console and container pulls |
+| Callbacks to `/c2/<32 hex>/register`, `/poll` and `/result` with header `X-C2-Sign` | Python and PowerShell implant taken over from Pojun |
+
+## RuoJi6/ARTEX (fork)
+
+Read from [RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec) at commit `8f7e6fa9` (v0.3.44, 25 Dec 2026). Read only, never built or run.
+
+- **User-agent rules will not see it.** Since v0.3.30 (14 Nov 2026) its web requests use one of 20 ordinary Chrome, Edge, Firefox and Safari strings, picked at random for each request. Its notes list the ARTEX names it removed, `artex-enrich/1.0` and `spa-api-recon` among them. The operator can set a fixed string with `ARTEX_HTTP_USER_AGENT`. Many different browsers from one address during a scan is the sign to look for: KQL K55, SPL H42.
+- **Its console can still be recognised.** With Basic authentication turned on, every 401 carries `X-Artex-Auth: basic`, even though the page title and favicon are hidden. Suricata 9926057 finds one running in your own network.
+- Other defaults: cookie `artex_basic_auth`, images `ruoji6/artex` and `ruoji6/artex-gateway`, console published on port 8787.
+
+## AutoAR (bundles ARTEX)
+
+Read from [h0tak88r/AutoAR](https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c) at commit `f89c2405` (1 Jan 2027). Read only, never built or run. AutoAR is a bug bounty platform. Its optional hunt engine is a modified copy of ARTEX that keeps the `spa-api-recon` user agent, so the existing rules can match it. AutoAR's own scans send `AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)`, `AutoAR-MCP-Discovery/1.0` and `Mozilla/5.0 (compatible; AutoAR/1.0)` to targets. The word "authorized" is fixed in the code, so check it against your own programme. Sigma `artex_user_agent`, Suricata 9926058.
 
 ## YUELuo (月落, also Moonfall or YCode, fork)
 

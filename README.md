@@ -2,7 +2,7 @@
 
 **Community threat intelligence, hunting queries and detection rules for intrusions driven by ARTEX, the open-source agentic AI penetration testing framework that state-aligned and criminal actors adopted in 2026.**
 
-`TLP:CLEAR` · Last update: **2026-12-29** · 3,490 indicators (699 high/medium) · 32 Sigma (+25 upstream SigmaHQ) · 8 YARA · 36 Suricata · 111 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
+`TLP:CLEAR` · Last update: **2027-01-02** · 3,504 indicators (713 high/medium) · 32 Sigma (+25 upstream SigmaHQ) · 8 YARA · 39 Suricata · 113 hunts (SPL, KQL, S1 PowerQuery) + 6 upstream Sentinel · [tested upstream content](detections/TESTED-UPSTREAM.md)
 
 ## Read this first: ARTEX is not a C2 framework
 
@@ -22,8 +22,8 @@ So the priority order in this repo is:
 |---|---|
 | [`intel/`](intel/) | **[How to detect ARTEX](intel/how-to-detect-artex.md)** (behaviour-first guide) · [Threat overview](intel/overview.md) (actors, campaigns, gaps) · [ATT&CK mapping](intel/attack-mapping.md) · [Tool artifacts from the ARTEX source code](intel/tool-artifacts.md) |
 | [`iocs/`](iocs/) | [`iocs.csv`](iocs/iocs.csv) (source of truth) · [`IOCS.md`](iocs/IOCS.md) (readable, defanged) · `iocs.json` · `stix2.json` (STIX 2.1) · `misp-event.json` · [`blocklists/`](iocs/blocklists/) · [`sources.csv`](iocs/sources.csv) |
-| [`hunting/splunk/`](hunting/splunk/) | 38 SPL hunts (CIM data models plus raw sourcetypes) |
-| [`hunting/kql/`](hunting/kql/) | 51 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata`. Plus 6 MIT Sentinel community hunts in [`upstream-microsoft-sentinel/`](hunting/kql/upstream-microsoft-sentinel/) |
+| [`hunting/splunk/`](hunting/splunk/) | 39 SPL hunts (CIM data models plus raw sourcetypes) |
+| [`hunting/kql/`](hunting/kql/) | 52 KQL hunts for Microsoft Sentinel and Defender XDR, including a live IOC loader via `externaldata`. Plus 6 MIT Sentinel community hunts in [`upstream-microsoft-sentinel/`](hunting/kql/upstream-microsoft-sentinel/) |
 | [`hunting/sentinelone/`](hunting/sentinelone/) | 22 SentinelOne PowerQuery (S1QL v2) hunts |
 | [`detections/sigma/`](detections/sigma/) | 32 Sigma rules: user agents, `artx-` Kubernetes objects and Linux persistence, FleetAgent WinWatchdog persistence, Zoom WINMM sideload, ARTEX-prefixed ASPX files, AWS CloudTrail artex/artx names, zz<intent> artifact names, DEUTZ updater supply chain, ZQAgent dbus masquerade, webshells, NemesIIS exploit markers, web/DB-to-shell, marker commands, BLOODALCHEMY sideload, masquerading, egress, tunnels, SQL Agent. Plus 25 SigmaHQ rules (DRL 1.1) in [`upstream-sigmahq/`](detections/sigma/upstream-sigmahq/). **[Tested, free upstream content](detections/TESTED-UPSTREAM.md)**: Splunk lab-matched and unit-tested detections, SigmaHQ, Elastic, Microsoft |
 | [`detections/yara/`](detections/yara/) | ARTEX Go binaries, deployment files, JSP probe shells, marker scripts, known campaign hashes |
@@ -51,7 +51,7 @@ All content traces to government advisories, major security vendors, or the ARTE
 - Zscaler ThreatLabz (14 and 21 Oct 2026; Cairn, 9 Dec 2026) · Check Point Research (5 Nov 2026) · Recorded Future Insikt Group (16 Oct, 1 Dec 2026) · F5 Labs (23 Nov 2026) · Elastic Security Labs (13 Nov 2026) · SentinelOne lab study (17 Dec 2026) · Trend Micro (2 Dec 2026) · Shadowserver (25 Nov 2026)
 - Amazon Threat Intelligence (MadPot, 13 Nov 2026) · AWS WAF (17 Dec 2026) · Okta Threat Intelligence (17 Dec 2026) · SpyCloud Labs (3 Dec 2026) · GMO Cybersecurity (19 Oct 2026) · Bitdefender (10 Dec 2026)
 - Cisco Talos and ReversingLabs IOC list · ReversingLabs (forks; NukeRAT, late Dec 2026) · MITRE ATT&CK S9069 (22 Dec 2026) · Datadog Security Labs · Wiz Research (22 Oct, 23 Nov 2026) · Arctic Wolf Labs (Nov to 16 Dec 2026) · AhnLab ASEC (14 Oct 2026) · Censys (5 Nov 2026) · CrowdStrike (South Korea finance)
-- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f` · ScopeWeaver fork: [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) @ `798e39f6` · FORANG fork: [f0ran9/forang](https://github.com/f0ran9/forang) @ `aa2bfa02` · Pojun fork: [chu0119/pojun](https://github.com/chu0119/pojun) @ `7bd23d7e` · YUELuo fork: [2561769445/ycode-attack-kill](https://github.com/2561769445/ycode-attack-kill) @ `8e81c419`
+- ARTEX source: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) @ `ad8d12f8` (artifacts re-verified 13 Dec 2026), v0.7.2 additions @ `1418228f` · ScopeWeaver fork: [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) @ `798e39f6` · FORANG fork: [f0ran9/forang](https://github.com/f0ran9/forang) @ `aa2bfa02` · Pojun fork: [chu0119/pojun](https://github.com/chu0119/pojun) @ `7bd23d7e` · YUELuo fork: [2561769445/ycode-attack-kill](https://github.com/2561769445/ycode-attack-kill) @ `8e81c419` · Kaiyang fork: [3169417664/kaiyang](https://github.com/3169417664/kaiyang) @ `154098d1` · RuoJi6 fork: [RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX) @ `8f7e6fa9` · AutoAR: [h0tak88r/AutoAR](https://github.com/h0tak88r/AutoAR) @ `f89c2405`
 
 ## Status and caveats
 

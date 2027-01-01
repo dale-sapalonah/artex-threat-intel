@@ -13,7 +13,7 @@ event.type = 'Process Creation'
 
 // ===== S02: ARTEX marker strings, paths, binaries and images in command lines =====
 event.type = 'Process Creation'
-  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
+  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','kaiyang_probe_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
 | columns event.time, endpoint.name, src.process.name, src.process.cmdline, tgt.process.name, tgt.process.cmdline, src.process.user
 | sort -event.time
 

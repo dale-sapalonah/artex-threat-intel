@@ -12,11 +12,13 @@ references:
     - https://github.com/cskwork/scopeweaver/tree/798e39f6958b09a799c68265cc16b45100827b99
     - https://github.com/f0ran9/forang/tree/aa2bfa02f1842451dbbbbfa5d05419d7bfe80c23
     - https://blog.apify.com/apify-security-incident-november-2026/
+    - https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2
+    - https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c
     - https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2
     - https://github.com/2561769445/ycode-attack-kill/tree/8e81c419afaa226c0a931df000e9c07e60f5a529
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-29
+modified: 2027-01-02
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -41,6 +43,11 @@ detection:
             - 'apagent-enrich/'
             - 'prtseek'
             - 'pojun-enrich/'
+            - '(KAIYANG)'
+            - 'cdn-quick-trace/'
+            - 'AutoAR-waf-bypass/'
+            - 'AutoAR-MCP-Discovery/'
+            - 'AutoAR/1.'
             - '(compatible; ARTEX)'
             - 'Moonfall-recon/'
             - 'YCode-recon/'
@@ -49,4 +56,5 @@ detection:
     condition: selection
 falsepositives:
     - Authorised penetration tests using ARTEX
+    - Bug bounty hunters working within your programme's rules with AutoAR
 level: high

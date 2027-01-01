@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-29",
+    "date": "2027-01-01",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -13526,6 +13526,86 @@
         "value": "pojun-enrich/1.0",
         "comment": "Kaiyang (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun | KAIYANG-SRC",
         "to_ids": true
+      },
+      {
+        "uuid": "8fa5f6eb-6847-5727-9101-c154d376e9eb",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (KAIYANG)",
+        "comment": "Kaiyang (ARTEX fork) | UA on every command Kaiyang sends to a web shell it has registered (session/http_shell.go and session/http_shell_enc.go). A hit in your web logs means a web shell on that server is probably in use | KAIYANG-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "941e62de-7a26-5cf1-ad51-8efe7e8b19d1",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "cdn-quick-trace/0.1",
+        "comment": "Kaiyang (ARTEX fork) | UA of the script in its CDN skill that looks for the real server behind a CDN (skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py). Reaches TARGET hosts. The script is credited to another author and could be used without Kaiya",
+        "to_ids": false
+      },
+      {
+        "uuid": "baa0090d-d054-5440-8442-4ea376a21d86",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "kaiyang-recon/1.0",
+        "comment": "Kaiyang (ARTEX fork) | UA of company registration (ICP) lookups (reconmap/icp.go). Outbound from a host that runs the console, not from an attack | KAIYANG-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "2ba742fe-0752-5f07-9425-480a64222d8a",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ghcr.io/3169417664/kaiyang",
+        "comment": "Kaiyang (ARTEX fork) | Kaiyang console image (docker-compose.yml); treat internal pulls as suspicious | KAIYANG-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "6671e835-13b8-543b-a645-40a2c0a35fb2",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ruoji6/artex",
+        "comment": "RuoJi6 ARTEX (fork) | Console image (docker-compose.yml default); treat internal pulls as suspicious | RUOJI6-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "8ba5c0e2-0850-5be3-996a-43325b5c6cb9",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ruoji6/artex-gateway",
+        "comment": "RuoJi6 ARTEX (fork) | Gateway image (docker-compose.yml default); treat internal pulls as suspicious | RUOJI6-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "0af08c19-6b45-5503-aab6-d23aac578eb7",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)",
+        "comment": "AutoAR (bundles ARTEX) | UA of the WAF bypass test against target hosts (internal/api/mcp_waf_bypass.go). The \"authorized\" label is hard-coded, not proof of permission. Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "4116a3db-27b4-51dd-8f67-ec0fff7214c4",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "AutoAR-MCP-Discovery/1.0",
+        "comment": "AutoAR (bundles ARTEX) | UA of the search for exposed MCP servers on target hosts (internal/scanner/mcpdiscovery). Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "bdc74879-995c-588a-893a-a0714fa35fcb",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; AutoAR/1.0)",
+        "comment": "AutoAR (bundles ARTEX) | UA of a check against target hosts behind Cloudflare (internal/scanner/cf1016), also sent to subdomain lookup sites. Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "6ab9edc8-acad-5896-b6a9-48bf2df3fa21",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR)",
+        "comment": "AutoAR (bundles ARTEX) | UA of the check that a target subdomain is live (internal/scanner/subdomain/subdomain.go). Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
       },
       {
         "uuid": "c4d88700-c289-5bad-8467-a99b534895d9",

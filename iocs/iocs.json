@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T03:18:40Z",
-  "count": 3490,
+  "generated": "2027-01-01T20:40:43Z",
+  "count": 3504,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -31360,6 +31360,230 @@
           "publisher": "3169417664/kaiyang (source code)",
           "date": "2026-12-22",
           "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Mozilla/5.0 (KAIYANG)",
+      "type": "user-agent",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "UA on every command Kaiyang sends to a web shell it has registered (session/http_shell.go and session/http_shell_enc.go). A hit in your web logs means a web shell on that server is probably in use",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "kaiyang_probe_",
+      "type": "string",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "Prefix of the marker echoed through a web shell to check it is alive: echo kaiyang_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "cdn-quick-trace/0.1",
+      "type": "user-agent",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "UA of the script in its CDN skill that looks for the real server behind a CDN (skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py). Reaches TARGET hosts. The script is credited to another author and could be used without Kaiyang",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "kaiyang-recon/1.0",
+      "type": "user-agent",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "UA of company registration (ICP) lookups (reconmap/icp.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "kaiyang_token",
+      "type": "http-cookie",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "Session cookie of the Kaiyang console (server/auth.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ghcr.io/3169417664/kaiyang",
+      "type": "docker-image",
+      "actor": "Kaiyang (ARTEX fork)",
+      "context": "Kaiyang console image (docker-compose.yml); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KAIYANG-SRC",
+          "publisher": "3169417664/kaiyang (source code)",
+          "date": "2026-12-22",
+          "url": "https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "X-Artex-Auth",
+      "type": "http-header",
+      "actor": "RuoJi6 ARTEX (fork)",
+      "context": "Response header \"X-Artex-Auth: basic\" that a console with HTTP Basic authentication turned on sends with every 401 (server/basic_auth.go). Shows a console even when its title and favicon are hidden",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "RUOJI6-SRC",
+          "publisher": "RuoJi6/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artex_basic_auth",
+      "type": "http-cookie",
+      "actor": "RuoJi6 ARTEX (fork)",
+      "context": "Cookie set after HTTP Basic authentication to the console (server/basic_auth.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "RUOJI6-SRC",
+          "publisher": "RuoJi6/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ruoji6/artex",
+      "type": "docker-image",
+      "actor": "RuoJi6 ARTEX (fork)",
+      "context": "Console image (docker-compose.yml default); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "RUOJI6-SRC",
+          "publisher": "RuoJi6/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ruoji6/artex-gateway",
+      "type": "docker-image",
+      "actor": "RuoJi6 ARTEX (fork)",
+      "context": "Gateway image (docker-compose.yml default); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "RUOJI6-SRC",
+          "publisher": "RuoJi6/ARTEX (source code)",
+          "date": "2026-12-25",
+          "url": "https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)",
+      "type": "user-agent",
+      "actor": "AutoAR (bundles ARTEX)",
+      "context": "UA of the WAF bypass test against target hosts (internal/api/mcp_waf_bypass.go). The \"authorized\" label is hard-coded, not proof of permission. Shows AutoAR, not that its ARTEX engine was used",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AUTOAR-SRC",
+          "publisher": "h0tak88r/AutoAR (source code)",
+          "date": "2027-01-01",
+          "url": "https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "AutoAR-MCP-Discovery/1.0",
+      "type": "user-agent",
+      "actor": "AutoAR (bundles ARTEX)",
+      "context": "UA of the search for exposed MCP servers on target hosts (internal/scanner/mcpdiscovery). Shows AutoAR, not that its ARTEX engine was used",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AUTOAR-SRC",
+          "publisher": "h0tak88r/AutoAR (source code)",
+          "date": "2027-01-01",
+          "url": "https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Mozilla/5.0 (compatible; AutoAR/1.0)",
+      "type": "user-agent",
+      "actor": "AutoAR (bundles ARTEX)",
+      "context": "UA of a check against target hosts behind Cloudflare (internal/scanner/cf1016), also sent to subdomain lookup sites. Shows AutoAR, not that its ARTEX engine was used",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AUTOAR-SRC",
+          "publisher": "h0tak88r/AutoAR (source code)",
+          "date": "2027-01-01",
+          "url": "https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR)",
+      "type": "user-agent",
+      "actor": "AutoAR (bundles ARTEX)",
+      "context": "UA of the check that a target subdomain is live (internal/scanner/subdomain/subdomain.go). Shows AutoAR, not that its ARTEX engine was used",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "AUTOAR-SRC",
+          "publisher": "h0tak88r/AutoAR (source code)",
+          "date": "2027-01-01",
+          "url": "https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c"
         }
       ],
       "first_seen": ""

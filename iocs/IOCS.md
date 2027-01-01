@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2027-01-01T20:40:43Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3490 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3504 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -171,12 +171,13 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `月落 — 自主渗透测试控制台` | YUELuo (ARTEX fork) | YUELuo console title (web/src/config/app-config.ts) | high | YUELUO-SRC (T3) |
 | `FORANG — 自主渗透测试控制台` | FORANG (ARTEX fork) | FORANG console title (web/src/config/app-config.ts) | high | FORANG-SRC (T3) |
 
-## http-header (6)
+## http-header (7)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `X-Keenable-Title: ARTEX` | ARTEX (tool) | Outbound web-search request header to api.keenable.ai | high | ARTEX-SRC (T3) |
 | `WWW-Authenticate: Basic realm="ARTEX"` | ARTEX (generic) | Response header on an ARTEX operator server (internet-scan pivot) | high | UNIT42-20261030 (T2) |
+| `X-Artex-Auth` | RuoJi6 ARTEX (fork) | Response header "X-Artex-Auth: basic" that a console with HTTP Basic authentication turned on sends with every 401 (server/basic_auth.go). Shows a console even when its title and favicon are hidden | high | RUOJI6-SRC (T3) |
 | `x-artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
 | `x-origin-served: artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
 | `x-marker: artex` | ARTEX (generic) | Custom response header matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
@@ -191,7 +192,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (101)
+## string (102)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -208,6 +209,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `window.__artx7f3a` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: global variable set by the injected JavaScript loader | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `_artx-*` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: DNS record labels created and deleted to test DNS write access (e.g. _artx-dnsproof) | medium | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `artx-node-01` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: hostname given when enrolling rogue access-gateway instances | medium | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
+| `kaiyang_probe_` | Kaiyang (ARTEX fork) | Prefix of the marker echoed through a web shell to check it is alive: echo kaiyang_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server | high | KAIYANG-SRC (T3) |
 | `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC (T3) |
 | `systemd --user` | VAPOR PANDA | Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path | low | CS-20261210 (T2) |
 | `deadbeefdeadbeefdeadbeef12` | ARTEX (generic) | Placeholder canary input ARTEX submits before real values | low | UNIT42-20261111 (T2) |
@@ -344,7 +346,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (97)
+## user-agent (104)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -407,6 +409,13 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `hysec-artex-enrich/1.0` | HySec Artex (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | high | HYSEC-SRC (T3) |
 | `wsartex-enrich/1.0` | WSARTEX (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | high | WSARTEX-SRC (T3) |
 | `pojun-enrich/1.0` | Kaiyang (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun | high | KAIYANG-SRC (T3) |
+| `Mozilla/5.0 (KAIYANG)` | Kaiyang (ARTEX fork) | UA on every command Kaiyang sends to a web shell it has registered (session/http_shell.go and session/http_shell_enc.go). A hit in your web logs means a web shell on that server is probably in use | high | KAIYANG-SRC (T3) |
+| `cdn-quick-trace/0.1` | Kaiyang (ARTEX fork) | UA of the script in its CDN skill that looks for the real server behind a CDN (skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py). Reaches TARGET hosts. The script is credited to another author and could be used without Kaiyang | medium | KAIYANG-SRC (T3) |
+| `kaiyang-recon/1.0` | Kaiyang (ARTEX fork) | UA of company registration (ICP) lookups (reconmap/icp.go). Outbound from a host that runs the console, not from an attack | high | KAIYANG-SRC (T3) |
+| `AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)` | AutoAR (bundles ARTEX) | UA of the WAF bypass test against target hosts (internal/api/mcp_waf_bypass.go). The "authorized" label is hard-coded, not proof of permission. Shows AutoAR, not that its ARTEX engine was used | medium | AUTOAR-SRC (T3) |
+| `AutoAR-MCP-Discovery/1.0` | AutoAR (bundles ARTEX) | UA of the search for exposed MCP servers on target hosts (internal/scanner/mcpdiscovery). Shows AutoAR, not that its ARTEX engine was used | medium | AUTOAR-SRC (T3) |
+| `Mozilla/5.0 (compatible; AutoAR/1.0)` | AutoAR (bundles ARTEX) | UA of a check against target hosts behind Cloudflare (internal/scanner/cf1016), also sent to subdomain lookup sites. Shows AutoAR, not that its ARTEX engine was used | medium | AUTOAR-SRC (T3) |
+| `Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR)` | AutoAR (bundles ARTEX) | UA of the check that a target subdomain is live (internal/scanner/subdomain/subdomain.go). Shows AutoAR, not that its ARTEX engine was used | medium | AUTOAR-SRC (T3) |
 | `assessment-probe/1.0` | ARTEX-Pro (ARTEX fork) | Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals | medium | ARTEXPRO-SRC (T3) |
 | `Mozilla/5.0 (compatible; enricher/1.0)` | ARTEX-CC (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go). The name is generic, so confirm with other signals | low | ARTEXCC-SRC (T3) |
 | `Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
@@ -600,13 +609,16 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `i<digits> (e.g. i34211)` | ARTEX (generic) | Leaked ARTEX planner intent ID in command telemetry | high | HUNTRESS-20261207 (T2) |
 
-## docker-image (5)
+## docker-image (8)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `tomicdd/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
+| `ghcr.io/3169417664/kaiyang` | Kaiyang (ARTEX fork) | Kaiyang console image (docker-compose.yml); treat internal pulls as suspicious | high | KAIYANG-SRC (T3) |
+| `ruoji6/artex` | RuoJi6 ARTEX (fork) | Console image (docker-compose.yml default); treat internal pulls as suspicious | high | RUOJI6-SRC (T3) |
+| `ruoji6/artex-gateway` | RuoJi6 ARTEX (fork) | Gateway image (docker-compose.yml default); treat internal pulls as suspicious | high | RUOJI6-SRC (T3) |
 | `ruoji6/yueluo` | YUELuo (ARTEX fork) | YUELuo console image (docker-compose.yml default); treat internal pulls as suspicious | high | YUELUO-SRC (T3) |
 | `ghcr.io/chu0119/pojun` | Pojun (ARTEX fork) | Pojun console image (docker-compose.yml); treat internal pulls as suspicious | high | POJUN-SRC (T3) |
 
@@ -986,10 +998,12 @@ _2659 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `bsc69064bfb3@maxxspace.com` | ARTEX (generic) | Bitrise breach: throwaway address used to register an actor account | low | CISA-SIGMA-261455 (T1), WIZ-20261216 (T2), BITRISE-20261119 (T4) |
 | `u04tjp6@gmail.com` | ARTEX (generic) | Bitrise breach: throwaway address used to register an actor account | low | CISA-SIGMA-261455 (T1), WIZ-20261216 (T2), BITRISE-20261119 (T4) |
 
-## http-cookie (1)
+## http-cookie (3)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
+| `kaiyang_token` | Kaiyang (ARTEX fork) | Session cookie of the Kaiyang console (server/auth.go) | high | KAIYANG-SRC (T3) |
+| `artex_basic_auth` | RuoJi6 ARTEX (fork) | Cookie set after HTTP Basic authentication to the console (server/basic_auth.go) | high | RUOJI6-SRC (T3) |
 | `artex_gate` | ARTEX (generic) | Cookie set by a server, matched by Proofpoint ET rules; may also be authorised testing | medium | PROOFPOINT-20261221 (T2) |
 
 ## ipv4-cidr (1)
