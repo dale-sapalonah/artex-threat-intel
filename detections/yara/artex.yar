@@ -173,3 +173,21 @@ rule KESTREL_ARTEX_Fork_LD_PRELOAD_Probe
     condition:
         uint32(0) == 0x464c457f and filesize < 64KB and $slot
 }
+
+rule ARTEX_Fork_BuiltIn_Implant_Script
+{
+    meta:
+        description = "Generated implant script of the NeuroArtex, Pojun or Artex Strike forks (Python or PowerShell)"
+        reference = "https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656"
+        reference2 = "https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1"
+        date = "2027-01-01"
+    strings:
+        $n1 = "/api/neuroartex/beacon" ascii wide
+        $n2 = "session_token" ascii wide
+        $n3 = "/checkin" ascii wide
+        $p1 = "c2-session-v1:" ascii wide
+        $p2 = "X-C2-Sign" ascii wide
+        $p3 = "payload_token" ascii wide
+    condition:
+        filesize < 200KB and (all of ($n*) or all of ($p*))
+}

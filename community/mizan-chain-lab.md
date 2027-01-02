@@ -74,6 +74,8 @@ Part 2 walks through the intrusion step by step from ARTEX's own logs. Times are
 
 **For defenders:** compare upload extensions case-insensitively, require authentication on container registries, and alert on Azure Run Command against domain controllers. After an incident, clean up the Global Admin grants, the added app credentials and any reset admin passwords, not just the hosts. KQL K04, K17, K22 and K23 cover the main steps.
 
+Cruz also wrote about the broken limits for [Unit 42 (30 Dec 2026)](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/). That post is tier 2 and is summarised in the [overview](../intel/overview.md#lab-evidence).
+
 ## Detection write-up of this dataset (dciftci, 22 Dec 2026)
 
 A GitHub user, dciftci, published an [ARTEX Detection Report](https://dciftci.github.io/ai-artex-detection/) built on AIR-DS-2026-001, with credit to Renzon Cruz. It is tier 4 (no named author, no licence on the write-up), so we link to it and copy nothing. It walks the intrusion step by step and pairs each step with the log event and a query: 10 SPL, 9 KQL, 21 Cortex XQL, plus SigmaHQ mappings. The ones that add most to this repo's hunts:

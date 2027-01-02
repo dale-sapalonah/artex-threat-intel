@@ -45,7 +45,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 ``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
-    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*kestrel_pen_*" OR Processes.process="*/tmp/.kestrel*" OR Processes.process="*TEMP%\\kestrel_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*artex-strike_probe_*" OR Processes.process="*kestrel_pen_*" OR Processes.process="*/tmp/.kestrel*" OR Processes.process="*TEMP%\\kestrel_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
         OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
         OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
     by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
@@ -379,5 +379,16 @@ index=* sourcetype="XmlWinEventLog*" EventCode=5140 earliest=-14d
     | eval src=coalesce(src_ip, clientip, c_ip), signal="probe string in web log", detail=coalesce(uri_query, cs_uri_query, uri)
     | stats count min(_time) as first max(_time) as last by src detail signal ]
 | table first last signal src detail count
+
+``` ===== H41: Implants built into ARTEX forks (NeuroArtex, Pojun, Artex Strike; source code, 31 Dec 2026) =====
+    ARTEX itself has no implant, but these forks ship one. Default check-in is every 5 seconds. URL matching needs plain HTTP or TLS inspection.
+    https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656
+    https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1 ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last from datamodel=Web
+    where (Web.url="*/api/neuroartex/beacon/*" OR Web.url="*/c2/*" OR Web.http_user_agent="artex-beacon/*")
+    by Web.src Web.dest Web.url Web.http_user_agent
+| rename Web.* as *
+| where like(http_user_agent,"artex-beacon/%") OR match(url,"/api/neuroartex/beacon/|/c2/[0-9a-f]{32}/(register|poll|result)")
+| stats sum(count) as requests min(first) as first max(last) as last values(url) as urls values(http_user_agent) as user_agents by src dest
 | convert ctime(first) ctime(last)
 | sort first

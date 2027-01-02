@@ -13,7 +13,7 @@ event.type = 'Process Creation'
 
 // ===== S02: ARTEX marker strings, paths, binaries and images in command lines =====
 event.type = 'Process Creation'
-  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','kestrel_pen_','/tmp/.kestrel','TEMP%\\kestrel_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
+  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','artex-strike_probe_','kestrel_pen_','/tmp/.kestrel','TEMP%\\kestrel_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
 | columns event.time, endpoint.name, src.process.name, src.process.cmdline, tgt.process.name, tgt.process.cmdline, src.process.user
 | sort -event.time
 
@@ -165,3 +165,12 @@ event.type = 'DNS Resolved'
   and event.dns.request matches '(?i)(^|[.])oob-[0-9a-f]{32}[.]'
 | group count = count(), names = array_agg_distinct(event.dns.request) by endpoint.name, src.process.name, endpoint.os
 | sort -count
+
+// ===== S24: Implants built into ARTEX forks (NeuroArtex, Pojun, Artex Strike; source code, 31 Dec 2026) =====
+// ARTEX itself has no implant, but these forks ship one. Default check-in is every 5 seconds.
+( url.address contains '/api/neuroartex/beacon/'
+  or url.address matches '/c2/[0-9a-f]{32}/(register|poll|result)'
+  or tgt.file.name = 'artex_beacon.py'
+  or tgt.process.cmdline contains 'artex_beacon.py' )
+| columns event.time, endpoint.name, event.type, src.process.name, src.process.cmdline, tgt.file.path, url.address, dst.ip.address
+| sort -event.time
