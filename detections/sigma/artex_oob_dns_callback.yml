@@ -1,0 +1,23 @@
+title: DNS Query for an ARTEX Callback Host Name
+id: 7d0c5c0e-3b0f-4b57-9c55-2f6f0b7a7302
+status: experimental
+description: Detects lookups whose first label, or a later one, is oob- followed by 32 hex characters. ARTEX v0.7.3 gives blind probes this host name when the operator runs its built-in DNS listener on their own domain, so lists of public callback services miss it. A lookup from a server suggests a blind SSRF, XXE or code execution probe worked there. It can also come from a mail or URL scanner that opened the link.
+references:
+    - https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d
+author: artex-threat-intel community
+date: 2026-12-31
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - detection.emerging-threats
+logsource:
+    category: dns
+detection:
+    selection:
+        query|re: '(?i)(^|\.)oob-[0-9a-f]{32}\.'
+    condition: selection
+falsepositives:
+    - Authorised penetration tests using ARTEX
+    - Security scanners that resolve host names found in requests
+    - Another tool that uses the same token format
+level: high

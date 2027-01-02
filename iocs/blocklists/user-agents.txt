@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-01T20:40:43Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-02T10:25:40Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
 ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
@@ -12,8 +12,10 @@ ARNOEX-WAF-Probe/1.0 (authorized external surface verification)
 ARTEX-17785/1.0
 ARTEX-Assessment/1.0
 ARTEX-Nuclei-Fingerprint/1.0
+ARTEX-cve-lookup
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
+Apollo-ARTEX-SecurityAudit/1.0
 AutoAR-MCP-Discovery/1.0
 AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)
 EdgeFinger/1.0
@@ -39,6 +41,9 @@ Mozilla/5.0 (security-testing; authorized)
 Mozilla/5.0 (spa-api-recon
 Mozilla/5.0 (spa-api-recon spider)
 Mozilla/5.0 ARTeX
+NeuroArtex-Scanner/1.0
+OlhoDeZeus-SecurityAudit/1.0
+PenX-Assessment/1.0
 PterodactylScan/2.0
 ReconProbe/1.0
 YCode-recon/0.3
@@ -51,6 +56,7 @@ arnoex-enrich/1.0
 arnoex-selfupdate
 artex-audit/1.0
 artex-auth-pentest
+artex-beacon/1.0
 artex-ctrl-
 artex-enrich/
 artex-health-check
@@ -59,15 +65,24 @@ artex-pentest/1.0
 artex-proxy-check
 artex-pt-
 artex-readonly/1.0
+artex-redirector-agent/1.0
 artex-ro-probe/1.0
 artex-security-test/1.0
 artex-selfupdate
 artex-sni-scan
 artex-spawn/1
+artex-strike-rengine-sync/1.0
+artex-strike-selfupdate
+artex-strike-shodan-probe/1.0
+artex-strike-singbox-installer/1.0
+artex-strike-vulnintel
 artex-update-check
 artex-verify/1.0
 artex/1.0
 artexverify/
+artifex-enrich/1.0
+artifex-sandbox-egress
+artifex-selfupdate
 artx/1.0
 assessment-probe/1.0
 c211-gitprobe/1.0
@@ -75,15 +90,20 @@ c211-readonly-fp
 c211-sweep
 cdn-quick-trace/0.1
 cloud-bucket-osint/1.0
+elenxa-enrich/1.0
 forang-selfupdate
 hysec-artex-enrich/1.0
 kaiyang-recon/1.0
+kestrel-enrich/1.0
 norma/
 norma/0.4
 origin-probe-80/2.0
 pentest-probe-i5938/1.0
+penx-update-check
 pojun-enrich/1.0
 pojun-fofa-probe/1.0
+pojun-hostd
+pojun-mihomo-installer
 pojun-selfupdate
 pojun-vulnintel
 prtseek-enrich/1.0
