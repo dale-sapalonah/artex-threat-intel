@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-31: ARTEX v0.7.3 can run its own callback server
+- **ARTEX [v0.7.3](https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d) was released on 30 Dec** (`ARTEX-SRC-v073`, tier 3, source code read only). Nobody has reported it in an attack yet. What changes for defenders:
+  - It can run its own DNS and HTTP callback server on the operator's domain, so hunts for Interactsh and other public services miss it. It is off by default. The names keep a fixed shape: `oob-<32 hex>.<domain>` and `/oob/oob_<32 hex>`.
+  - New GraphQL and OAuth/OIDC checks send `zqkvxwjqpzk` and `redirect-check.invalid` to targets, whatever the user agent.
+  - `artex-health-check` and `artex-proxy-check`, listed here since 26 Dec, are now in a release. So is `ARTEX-cve-lookup`, now added as an indicator.
+- **New tier 3 source:** the source code of [Apollo ARTEX, renamed Olho de Zeus on 30 Dec](https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2) (`APOLLO-SRC`), a Portuguese-language ARTEX fork. jusso-dev's community user agent list pointed us to it. We found no public report of it in an attack.
+- **10 new indicators:** 7 from ARTEX v0.7.3, 3 from the fork. 7 high, 3 medium.
+- **Detections:** new Sigma `artex_builtin_probe_strings` and `artex_oob_dns_callback`, Suricata 9926047 to 9926051, KQL K52 and K53, SPL H40, S1 S23. The fork's user agent is added to Sigma `artex_user_agent`, KQL K09 and SPL H02. All 41 Suricata rules load in 7.0.3, and the five new ones fired on traffic we made up to match and stayed quiet on near misses. The Sigma rules and hunts were not run on live data.
+- **No new tier 1 or tier 2 report** with ARTEX findings of its own turned up since the 30 Dec update (PR 30).
+- **Community:** Mizan Chain Part 3 is still "Coming soon". MITRE's data was last changed on 23 Dec.
+- **Not imported:** 26 file hashes and `darkrelay.stream` from Security Joes (29 and 30 Dec; smaller vendor, posted on X). Fortinet's [ARTEX outbreak alert](https://fortiguard.fortinet.com/outbreak-alert/artex) (27 Dec) collects other vendors' reports and lists no indicators. The user agent `xz-enrich/1.0` is only reported by offensive.agency.
+- Counts: 3,533 indicators, 739 high/medium (was 3,523 and 729 after the 30 Dec update).
+
 ## 2026-12-30: Check Point's FleetAgent details, Elastic's three-framework server, KESTREL and three more forks
 - **New tier 2 source:** Elastic Security Labs, [28 Dec](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure) (`ELASTIC-20261228`). Two servers behind an AWS intrusion each ran ARTEX, CyberStrikeAI and PentAGI. Elastic can't say which tool made the AWS requests, so `43.240.29.11` and `43.240.29.28` are low confidence, for past logs only.
 - **Tier 2 sources missed by earlier sweeps:**

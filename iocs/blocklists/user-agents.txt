@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-02T10:19:21Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-02T10:21:27Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
 ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
@@ -12,8 +12,10 @@ ARNOEX-WAF-Probe/1.0 (authorized external surface verification)
 ARTEX-17785/1.0
 ARTEX-Assessment/1.0
 ARTEX-Nuclei-Fingerprint/1.0
+ARTEX-cve-lookup
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
+Apollo-ARTEX-SecurityAudit/1.0
 EdgeFinger/1.0
 FORANG-DirScan
 FORANG-Repeater
@@ -34,6 +36,7 @@ Mozilla/5.0 (security-testing; authorized)
 Mozilla/5.0 (spa-api-recon
 Mozilla/5.0 (spa-api-recon spider)
 Mozilla/5.0 ARTeX
+OlhoDeZeus-SecurityAudit/1.0
 PenX-Assessment/1.0
 PterodactylScan/2.0
 ReconProbe/1.0

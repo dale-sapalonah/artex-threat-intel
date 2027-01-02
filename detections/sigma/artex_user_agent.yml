@@ -18,9 +18,10 @@ references:
     - https://github.com/Aporixa/elenxa/tree/5c77a72b20a465199b2318ab68660d84623a968d
     - https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540
     - https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d
+    - https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-30
+modified: 2026-12-31
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -53,6 +54,7 @@ detection:
             - 'elenxa-enrich/'
             - 'kestrel-enrich/'
             - 'PenX-Assessment/'
+            - 'OlhoDeZeus-SecurityAudit/'
             - 'ReconProbe/'
             - '(spa-api-recon'
     condition: selection

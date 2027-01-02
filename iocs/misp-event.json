@@ -1676,7 +1676,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-health-check",
-        "comment": "ARTEX (tool) | UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release | ARTEX-SRC-20261225",
+        "comment": "ARTEX (tool) | UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). Released in v0.7.3 (30 Dec 2026) | ARTEX-SRC-20261225;ARTEX-SRC-v073",
         "to_ids": true
       },
       {
@@ -1684,7 +1684,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-proxy-check",
-        "comment": "ARTEX (tool) | UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release | ARTEX-SRC-20261225",
+        "comment": "ARTEX (tool) | UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. Released in v0.7.3 (30 Dec 2026) | ARTEX-SRC-20261225;ARTEX-SRC-v073",
         "to_ids": true
       },
       {
@@ -26430,6 +26430,30 @@
         "value": "ghcr.io/chu0119/pojun",
         "comment": "Pojun (ARTEX fork) | Pojun console image (docker-compose.yml); treat internal pulls as suspicious | POJUN-SRC",
         "to_ids": false
+      },
+      {
+        "uuid": "eda3d89b-4f8a-52c1-a78e-754678317ba5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-cve-lookup",
+        "comment": "ARTEX (tool) | UA of CVE record downloads from CISA's Vulnrichment repository on raw.githubusercontent.com (agent/cve_lookup.go). Outbound from an operator host, not seen by targets. Released in v0.7.3 | ARTEX-SRC-v073",
+        "to_ids": true
+      },
+      {
+        "uuid": "f1599159-9aa2-5094-8e6c-c54e0b06e030",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "OlhoDeZeus-SecurityAudit/1.0",
+        "comment": "Apollo ARTEX / Olho de Zeus (ARTEX fork) | UA of the first GET its web audit sends to a TARGET, since 30 Dec 2026 (secengine/runners.go) | APOLLO-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "c76425ba-0199-5cd2-a62e-4d90c64a5475",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Apollo-ARTEX-SecurityAudit/1.0",
+        "comment": "Apollo ARTEX / Olho de Zeus (ARTEX fork) | UA of the same web audit request in the 29 Dec 2026 version (commit af01b9cd) | APOLLO-SRC",
+        "to_ids": true
       }
     ]
   }

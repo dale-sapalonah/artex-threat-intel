@@ -158,3 +158,10 @@ event.type = 'Process Creation'
   or tgt.file.sha256 in ('958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e','64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb') )
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path, src.ip.address, dst.ip.address, event.dns.request
 | sort -event.time
+
+// ===== S23: Lookups of an ARTEX callback host name (ARTEX v0.7.3 source, 30 Dec 2026) =====
+// ARTEX's own listener uses oob-<32 hex>.<operator domain>, so S07 and S21 miss it. On a server, a hit suggests a blind probe worked. Mail and URL scanners can also cause hits.
+event.type = 'DNS Resolved'
+  and event.dns.request matches '(?i)(^|[.])oob-[0-9a-f]{32}[.]'
+| group count = count(), names = array_agg_distinct(event.dns.request) by endpoint.name, src.process.name, endpoint.os
+| sort -count

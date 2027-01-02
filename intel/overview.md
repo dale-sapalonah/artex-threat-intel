@@ -1,6 +1,6 @@
 # ARTEX threat overview
 
-_Last reviewed: 2026-12-30 (Check Point on NemesIIS, Elastic and Cloudflare infrastructure findings, the Frappe breach and four more forks added). Previous review 2026-12-29 (Singapore and Sweden advisories, Orlando Health and the YUELuo fork added). Previous review 2026-12-28 (breached developer platforms from the Wiz IOC list, and nine more ARTEX forks, added). Previous review 2026-12-27 (MITRE ATT&CK's ARTEX entry, ReversingLabs on NukeRAT, the EU CSIRTs Network notice and the FORANG and Pojun forks added). Previous review 2026-12-26 (Unit 42's 21 Dec defence guide and Zscaler's 14 Oct report added). Previous review 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
+_Last reviewed: 2026-12-31 (ARTEX v0.7.3 and the Apollo ARTEX fork added). Previous review 2026-12-30 (Check Point on NemesIIS, Elastic and Cloudflare infrastructure findings, the Frappe breach and four more forks added). Previous review 2026-12-29 (Singapore and Sweden advisories, Orlando Health and the YUELuo fork added). Previous review 2026-12-28 (breached developer platforms from the Wiz IOC list, and nine more ARTEX forks, added). Previous review 2026-12-27 (MITRE ATT&CK's ARTEX entry, ReversingLabs on NukeRAT, the EU CSIRTs Network notice and the FORANG and Pojun forks added). Previous review 2026-12-26 (Unit 42's 21 Dec defence guide and Zscaler's 14 Oct report added). Previous review 2026-12-25 (JPCERT/CC's December posts, Bitdefender's NemesIIS data and ScopeWeaver source artifacts added). Previous review 2026-12-24 (Microsoft on Storm-3429 and the Ivanti integration credentials, and Microsoft's 23 Dec post on operators' own agent conversations, added). Previous review 2026-12-23 (eSentire, Huntress, Group-IB and Proofpoint added). Previous review 2026-12-22 (Unit 42, NYDFS, Wiz, Arctic Wolf, AhnLab and Censys reports added in the daily update; earlier the same day: Microsoft's 21 Dec Hounded and CyberStrikeAI post, and Microsoft DART's 14 Dec containment guidance, Okta, Amazon, AWS, the Dutch NCSC, SpyCloud and GMO added). Previous review 2026-12-17: Canadian, EU, Swiss and German government reporting, FBI Countershift guides, Zscaler, Check Point, Recorded Future, F5, Elastic, Shadowserver, Trend Micro and a SentinelOne lab study added). TLP:CLEAR._
 
 ## What ARTEX is
 
@@ -215,6 +215,15 @@ Counts differ by method and date, but every source agrees ARTEX is the most comm
 - AhnLab found about 900 reachable ARTEX IPs by 14 October. Two hosts had open directories with 51 files of attack tooling, including an RDP relay and heap-dump credential scripts. (AhnLab, 14 Oct 2026)
 
 Exposed consoles are also targets. Zscaler reports that a Chinese-speaking actor tasked the Cairn framework with finding pre-authentication RCE bugs in ARTEX v0.3.15 (Zscaler, 9 Dec 2026).
+
+## ARTEX v0.7.3 (released 30 Dec 2026)
+
+[v0.7.3](https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d) is the first release since 14 December. Two changes matter to defenders (read from the source code, tier 3):
+
+- **ARTEX can now run its own DNS and HTTP callback server**, on the operator's own domain. Hunts for public services such as Interactsh will not see it. The names it uses keep a fixed shape, `oob-<32 hex>.<domain>` and `/oob/oob_<32 hex>`, so hunt for that. It is off by default, and nobody has reported it in an attack yet.
+- **New built-in checks send fixed strings to targets**: `zqkvxwjqpzk` to GraphQL endpoints and `redirect-check.invalid` to OAuth/OIDC login endpoints. Changing the user agent does not hide them.
+
+Details and rules are in [tool-artifacts.md](tool-artifacts.md#v073-additions-release-of-30-dec-2026-tag-commit-13afe834). Forks and older installs will not show these until they pick up the new code.
 
 ## Forks and related frameworks
 
