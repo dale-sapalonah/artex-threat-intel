@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02: Four sources missed by earlier sweeps, none with indicators
+- **Canadian Centre for Cyber Security, 2 new tier 1 sources:** its [agentic AI threat bulletin](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks) (`CCCS-20261025`, 25 Oct), which names ARTEX through Microsoft's Storm-0940 report, and the [National Cyber Threat Assessment 2027-2028](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) (`CCCS-NCTA-20261105`, issued 5 Nov, current to 25 Nov), which lists ARTEX among offensive AI frameworks in active use. Neither has Canadian incident data or indicators.
+- **Recorded Future, [8 Dec](https://www.recordedfuture.com/blog/agentic-offensive-framework-risk-lists)** (`RF-20261208`, tier 2): ARTEX was about two in three hosts with a validated framework panel in November. Its four new risk lists are for customers only.
+- **ReversingLabs, [2026 Wrapped](https://www.reversinglabs.com/blog/cyberattacks-and-trends-that-defined-2026)** (`RL-2026WRAPPED`, tier 2, undated, no earlier than 14 Dec): 184 ARTEX programs across 11 families and 969 live consoles. The post gives no date or method for the console count.
+- `intel/overview.md` and its gaps list updated. No indicators or detections changed.
+- **Still not imported:** Hunt.io (21 Dec) and Acronis (21 Dec). No tier 1 to 3 source repeats their values yet; only the press and a Cloud Security Alliance note that summarises Hunt.io.
+- Counts: 3,561 indicators, 767 high/medium (unchanged by this update).
+
 ## 2027-01-02: Kaiyang web shell traffic, the RuoJi6 fork's hidden user agents, and AutoAR
 - **No new tier 1 or tier 2 report** with ARTEX findings of its own turned up since the 1 January update (PR 32). Everything below comes from source code (tier 3), which was read and never run. We found no public report tying Kaiyang or AutoAR to an attack.
 - **[Kaiyang](https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2) (`KAIYANG-SRC`), read again more closely.** On 28 December we listed only its probe user agent. It also sends `Mozilla/5.0 (KAIYANG)` with every command to a web shell it has registered, and checks those shells with `echo kaiyang_probe_<16 hex>`. Either one in your logs points to a web shell on that server. It also carries the implant code it took from Pojun, which PR 32 covers.
