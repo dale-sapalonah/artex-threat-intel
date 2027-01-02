@@ -56,6 +56,8 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Persistence | T1505.003 Server Software Component: Web Shell | `artex_p2.aspx`, `artex_sh.aspx`, `artex_t.aspx` on IIS | Arctic Wolf 2 Dec | Sigma `artex_prefixed_aspx_and_b64_output`, KQL K42, S1 S19 |
 | Collection | T1074.001 Local Data Staging | Command output written to `%TEMP%\artex_*.b64` | Arctic Wolf 2 Dec | Sigma `artex_prefixed_aspx_and_b64_output`, KQL K42 |
 | Reconnaissance | T1595 Active Scanning | Made-up per-task user agents such as `PterodactylScan/2.0` and `c211-sweep` | Arctic Wolf 2 Dec | Sigma `artex_task_specific_user_agents`, Suricata 9926029, SPL H32 |
+| Reconnaissance | T1595.002 Vulnerability Scanning | Built-in GraphQL and OAuth/OIDC checks that send `zqkvxwjqpzk` and `redirect-check.invalid` | ARTEX v0.7.3 source | Sigma `artex_builtin_probe_strings`, Suricata 9926049 and 9926050, KQL K53, SPL H40 |
+| Initial Access | T1190 Exploit Public-Facing Application | Blind SSRF, XXE and code execution confirmed through ARTEX's own DNS and HTTP callback listener | ARTEX v0.7.3 source | Sigma `artex_oob_dns_callback`, Suricata 9926047 and 9926048, KQL K52, SPL H40, S1 S23 |
 | Resource Development | T1584.004 Compromise Infrastructure: Server | Other people's exposed LLM servers added to the operator's model pool | Unit 42 21 Dec | SPL H31, Suricata 9926030 |
 | Initial Access | T1190 Exploit Public-Facing Application | NemesIIS (CVE-2026-142748) in classic ASP.NET under IIS; first ARTEX command ~1 s after `vbc.exe` compile | Microsoft 11 Dec | KQL K32, SPL H24, S1 S15 |
 | Execution | T1059.003 Windows Command Shell | `cmd /c echo artex-7421` marker (framework name plus intent number) | Microsoft 11 Dec | Sigma `artex_marker_commands`, KQL K32 |
@@ -75,6 +77,10 @@ _Techniques observed in ARTEX-driven intrusions, with the source that reports ea
 | Persistence | T1136 Create Account / T1610 Deploy Container | Kubernetes service account `artx-sa` with a long-lived token; `artx-*` pods for database queries and relaying | Chainstack (via Wiz) | Sigma `artx_kubernetes_attacker_objects`, KQL K51 |
 | Collection | T1185 Browser Session Hijacking (script injection) | ConfigMaps `artex-i<number>-*` mounted over a web app's JavaScript to load a second script | Chainstack (via Wiz) | Sigma `artx_kubernetes_attacker_objects`, Suricata 9926043 |
 | Persistence | T1053.005 Scheduled Task | `WinWatchdog` runs `C:\ProgramData\winsvc.exe` (FleetAgent V8) every five minutes, about four minutes after an ARTEX panel first connected | eSentire 10 Dec | Sigma `fleetagent_winwatchdog_persistence`, KQL K43, SPL H33, S1 S20 |
+| Defense Evasion | T1562.001 Disable or Modify Tools | `avkiller_2d.zip`, a tool that stops security products, downloaded a minute before FleetAgent V8 | Check Point 16 Dec | KQL K43, SPL H33, S1 S20 |
+| Persistence | T1547.001 Registry Run Keys / Startup Folder | `WinComponent.lnk` in the Startup folder and Run keys, next to three scheduled tasks | Check Point 16 Dec | KQL K43, SPL H33, S1 S20 |
+| Execution | T1648 Serverless Execution | Worker scripts named `artex-*` created in a customer's Cloudflare account with a stolen CI/CD token | Cloudflare 13 Nov | SPL H39 |
+| Command and Control | T1572 Protocol Tunneling | KESTREL fork drops a chisel client in `/tmp/.kestrel-<8 hex>/` (source code, not seen in an attack) | KESTREL source | Sigma `kestrel_fork_victim_files` |
 | Defense Evasion | T1574.002 DLL Side-Loading | Genuine `zoom.exe` loads a malicious `WINMM.dll` from `C:\Windows\Temp` | eSentire 10 Dec | Sigma `zoom_winmm_sideload_from_temp`, KQL K43 |
 | Command and Control | T1105 Ingress Tool Transfer | Hidden encoded PowerShell fetches the kit from a `nip.io` hostname on 443 | eSentire 10 Dec | Suricata 9926036, KQL K43 |
 | Privilege Escalation | T1098.003 Additional Cloud Roles | Vendor service principal adds itself to Global Administrator | Huntress 16 Oct | KQL K44 |

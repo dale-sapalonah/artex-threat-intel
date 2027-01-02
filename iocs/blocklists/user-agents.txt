@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2026-12-31T20:40:34Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-02T10:23:47Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
 ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
@@ -12,8 +12,10 @@ ARNOEX-WAF-Probe/1.0 (authorized external surface verification)
 ARTEX-17785/1.0
 ARTEX-Assessment/1.0
 ARTEX-Nuclei-Fingerprint/1.0
+ARTEX-cve-lookup
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
+Apollo-ARTEX-SecurityAudit/1.0
 EdgeFinger/1.0
 FORANG-DirScan
 FORANG-Repeater
@@ -35,6 +37,8 @@ Mozilla/5.0 (spa-api-recon
 Mozilla/5.0 (spa-api-recon spider)
 Mozilla/5.0 ARTeX
 NeuroArtex-Scanner/1.0
+OlhoDeZeus-SecurityAudit/1.0
+PenX-Assessment/1.0
 PterodactylScan/2.0
 ReconProbe/1.0
 YCode-recon/0.3
@@ -71,20 +75,28 @@ artex-update-check
 artex-verify/1.0
 artex/1.0
 artexverify/
+artifex-enrich/1.0
+artifex-sandbox-egress
+artifex-selfupdate
 artx/1.0
 assessment-probe/1.0
 c211-gitprobe/1.0
 c211-readonly-fp
 c211-sweep
 cloud-bucket-osint/1.0
+elenxa-enrich/1.0
 forang-selfupdate
 hysec-artex-enrich/1.0
+kestrel-enrich/1.0
 norma/
 norma/0.4
 origin-probe-80/2.0
 pentest-probe-i5938/1.0
+penx-update-check
 pojun-enrich/1.0
 pojun-fofa-probe/1.0
+pojun-hostd
+pojun-mihomo-installer
 pojun-selfupdate
 pojun-vulnintel
 prtseek-enrich/1.0

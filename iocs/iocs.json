@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T20:40:34Z",
-  "count": 3504,
+  "generated": "2027-01-02T10:23:47Z",
+  "count": 3547,
   "indicators": [
     {
       "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
@@ -5136,7 +5136,7 @@
       "indicator": "artex-health-check",
       "type": "user-agent",
       "actor": "ARTEX (tool)",
-      "context": "UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release",
+      "context": "UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). Released in v0.7.3 (30 Dec 2026)",
       "confidence": "high",
       "sources": [
         {
@@ -5144,6 +5144,12 @@
           "publisher": "BaaRai/ARTEX (source code)",
           "date": "2026-12-25",
           "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        },
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
         }
       ],
       "first_seen": ""
@@ -5152,7 +5158,7 @@
       "indicator": "artex-proxy-check",
       "type": "user-agent",
       "actor": "ARTEX (tool)",
-      "context": "UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release",
+      "context": "UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. Released in v0.7.3 (30 Dec 2026)",
       "confidence": "high",
       "sources": [
         {
@@ -5160,6 +5166,12 @@
           "publisher": "BaaRai/ARTEX (source code)",
           "date": "2026-12-25",
           "url": "https://github.com/BaaRai/ARTEX/tree/339f198194df27b00d531078933fd82bae8f85b7"
+        },
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
         }
       ],
       "first_seen": ""
@@ -31376,6 +31388,374 @@
           "publisher": "wpsec/ARTEX-Pro (source code)",
           "date": "2026-12-22",
           "url": "https://github.com/wpsec/ARTEX-Pro/tree/da1028e51534eb0ea84c3f1ae9a08c3b92926a08"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artifex-enrich/1.0",
+      "type": "user-agent",
+      "actor": "ARTIFEX (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTIFEX-SRC",
+          "publisher": "sebastianmkk/ARTIFEX (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/sebastianmkk/ARTIFEX/tree/a86f3cf57986028a346ccef3e1f01edd7d7cddf7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artifex-sandbox-egress",
+      "type": "user-agent",
+      "actor": "ARTIFEX (ARTEX fork)",
+      "context": "UA its sandbox proxy adds to plain HTTP requests that have none (sandbox/egress/proxy.go). Reaches target hosts",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTIFEX-SRC",
+          "publisher": "sebastianmkk/ARTIFEX (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/sebastianmkk/ARTIFEX/tree/a86f3cf57986028a346ccef3e1f01edd7d7cddf7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "artifex-selfupdate",
+      "type": "user-agent",
+      "actor": "ARTIFEX (ARTEX fork)",
+      "context": "UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTIFEX-SRC",
+          "publisher": "sebastianmkk/ARTIFEX (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/sebastianmkk/ARTIFEX/tree/a86f3cf57986028a346ccef3e1f01edd7d7cddf7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTIFEX \u2014 Autonomous Penetration Testing Console",
+      "type": "http-title",
+      "actor": "ARTIFEX (ARTEX fork)",
+      "context": "ARTIFEX console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTIFEX-SRC",
+          "publisher": "sebastianmkk/ARTIFEX (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/sebastianmkk/ARTIFEX/tree/a86f3cf57986028a346ccef3e1f01edd7d7cddf7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTIFEX_PG_DSN",
+      "type": "string",
+      "actor": "ARTIFEX (ARTEX fork)",
+      "context": "Environment variable the ARTIFEX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTIFEX-SRC",
+          "publisher": "sebastianmkk/ARTIFEX (source code)",
+          "date": "2026-12-29",
+          "url": "https://github.com/sebastianmkk/ARTIFEX/tree/a86f3cf57986028a346ccef3e1f01edd7d7cddf7"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "elenxa-enrich/1.0",
+      "type": "user-agent",
+      "actor": "Elenxa (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ELENXA-SRC",
+          "publisher": "Aporixa/elenxa (source code)",
+          "date": "2026-11-29",
+          "url": "https://github.com/Aporixa/elenxa/tree/5c77a72b20a465199b2318ab68660d84623a968d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Elenxa \u2014 Autonomous Penetration Testing Console",
+      "type": "http-title",
+      "actor": "Elenxa (ARTEX fork)",
+      "context": "Elenxa console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ELENXA-SRC",
+          "publisher": "Aporixa/elenxa (source code)",
+          "date": "2026-11-29",
+          "url": "https://github.com/Aporixa/elenxa/tree/5c77a72b20a465199b2318ab68660d84623a968d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ELENXA_PG_DSN",
+      "type": "string",
+      "actor": "Elenxa (ARTEX fork)",
+      "context": "Environment variable the Elenxa server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ELENXA-SRC",
+          "publisher": "Aporixa/elenxa (source code)",
+          "date": "2026-11-29",
+          "url": "https://github.com/Aporixa/elenxa/tree/5c77a72b20a465199b2318ab68660d84623a968d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "kestrel-enrich/1.0",
+      "type": "user-agent",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "UA of its HTTP probe against target hosts (enrich/enrich.go). Not Microsoft's Kestrel web server",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/tmp/.kestrel_",
+      "type": "string",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "Prefix of hidden files it writes on the VICTIM host through a web shell: scripts, a .so and a .mark file (session/session.go, session/bypass.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/tmp/.kestrel-<8 hex>/",
+      "type": "path",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "Folder on the VICTIM host that holds its chisel tunnel client (ch) and run.log (tunnel/plan.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "%TEMP%\\kestrel_<12 hex>.b64",
+      "type": "path",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "Temporary file on a Windows VICTIM host, decoded with certutil and then deleted (session/http_shell.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "kestrel_pen_",
+      "type": "string",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "Prefix of the marker it echoes to test a reverse shell: echo kestrel_pen_<12 hex> (server/reverse.go). Seen on the VICTIM host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "KESTRELLDPATHv1",
+      "type": "string",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "Marker inside the LD_PRELOAD library it drops on PHP servers whose exec functions are disabled (session/bypass.go). Each copy is patched, so match the marker, not a hash",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "KESTREL \u2014 Autonomous Penetration Testing Console",
+      "type": "http-title",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "KESTREL console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "KESTREL_PG_DSN",
+      "type": "string",
+      "actor": "KESTREL (ARTEX fork)",
+      "context": "Environment variable the KESTREL server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "KESTREL-SRC",
+          "publisher": "blackfoxxx/kestrel (source code)",
+          "date": "2026-11-28",
+          "url": "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "PenX-Assessment/1.0",
+      "type": "user-agent",
+      "actor": "PenX (ARTEX fork)",
+      "context": "UA sent to target hosts only for tasks where the operator turns it on (config/task_user_agents.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PENX-SRC",
+          "publisher": "burakkocer/PenX (source code)",
+          "date": "2026-12-07",
+          "url": "https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "penx-update-check",
+      "type": "user-agent",
+      "actor": "PenX (ARTEX fork)",
+      "context": "UA of the update check to GitHub (server/update_check.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PENX-SRC",
+          "publisher": "burakkocer/PenX (source code)",
+          "date": "2026-12-07",
+          "url": "https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "PenX \u2014 Autonomous Penetration Testing Console",
+      "type": "http-title",
+      "actor": "PenX (ARTEX fork)",
+      "context": "PenX console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PENX-SRC",
+          "publisher": "burakkocer/PenX (source code)",
+          "date": "2026-12-07",
+          "url": "https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "PENX_PG_DSN",
+      "type": "string",
+      "actor": "PenX (ARTEX fork)",
+      "context": "Environment variable the PenX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PENX-SRC",
+          "publisher": "burakkocer/PenX (source code)",
+          "date": "2026-12-07",
+          "url": "https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ghcr.io/burakkocer/penx",
+      "type": "docker-image",
+      "actor": "PenX (ARTEX fork)",
+      "context": "PenX console image (also -runner and -worker); treat internal pulls as suspicious",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "PENX-SRC",
+          "publisher": "burakkocer/PenX (source code)",
+          "date": "2026-12-07",
+          "url": "https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun-mihomo-installer",
+      "type": "user-agent",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "Downloads the mihomo proxy (mihomo/install_sources.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "pojun-hostd",
+      "type": "user-agent",
+      "actor": "Pojun (ARTEX fork)",
+      "context": "Host helper downloading tools (hostd/server.go). Outbound from a host that runs the console, not from an attack",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "POJUN-SRC",
+          "publisher": "chu0119/pojun (source code)",
+          "date": "2026-12-24",
+          "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
         }
       ],
       "first_seen": ""
@@ -59284,7 +59664,7 @@
       "indicator": "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
       "type": "sha256",
       "actor": "Unattributed (NemesIIS, ARTEX panel)",
-      "context": "winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited",
+      "context": "winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited. Check Point has the same file as v8agent.exe",
       "confidence": "high",
       "sources": [
         {
@@ -59292,6 +59672,12 @@
           "publisher": "eSentire Threat Response Unit",
           "date": "2026-12-10",
           "url": "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity"
+        },
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
         }
       ],
       "first_seen": "2026-12-10"
@@ -59340,6 +59726,12 @@
           "publisher": "eSentire Threat Response Unit",
           "date": "2026-12-10",
           "url": "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity"
+        },
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
         }
       ],
       "first_seen": "2026-12-10"
@@ -59349,13 +59741,19 @@
       "type": "path",
       "actor": "Unattributed (NemesIIS, ARTEX panel)",
       "context": "FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "id": "ESENTIRE-20261210",
           "publisher": "eSentire Threat Response Unit",
           "date": "2026-12-10",
           "url": "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity"
+        },
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
         }
       ],
       "first_seen": "2026-12-10"
@@ -59365,16 +59763,182 @@
       "type": "scheduled-task",
       "actor": "Unattributed (NemesIIS, ARTEX panel)",
       "context": "Scheduled task that runs C:\\ProgramData\\winsvc.exe every five minutes",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "id": "ESENTIRE-20261210",
           "publisher": "eSentire Threat Response Unit",
           "date": "2026-12-10",
           "url": "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity"
+        },
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
         }
       ],
       "first_seen": "2026-12-10"
+    },
+    {
+      "indicator": "WinComponent",
+      "type": "scheduled-task",
+      "actor": "Unattributed (NemesIIS, ARTEX panel)",
+      "context": "Scheduled task that starts FleetAgent V8 (winsvc.exe)",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "WinUpdate",
+      "type": "scheduled-task",
+      "actor": "Unattributed (NemesIIS, ARTEX panel)",
+      "context": "Scheduled task that starts FleetAgent V8 as SYSTEM. The name is generic: check that it runs C:\\ProgramData\\winsvc.exe",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "WinComponent.lnk",
+      "type": "filename",
+      "actor": "Unattributed (NemesIIS, ARTEX panel)",
+      "context": "Startup folder shortcut that keeps FleetAgent V8 running",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "avkiller_2d.zip",
+      "type": "filename",
+      "actor": "Unattributed (NemesIIS, ARTEX panel)",
+      "context": "Archive with a tool that stops security products, downloaded before FleetAgent V8",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "v8agent.exe",
+      "type": "filename",
+      "actor": "Unattributed (NemesIIS, ARTEX panel)",
+      "context": "Download name of FleetAgent V8, saved as C:\\ProgramData\\winsvc.exe",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "CHECKPOINT-20261216",
+          "publisher": "Check Point Research",
+          "date": "2026-12-16",
+          "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/"
+        }
+      ],
+      "first_seen": "2026-12-16"
+    },
+    {
+      "indicator": "43.240.29.11",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Hosted ARTEX (8789/tcp), CyberStrikeAI and PentAGI consoles; ARTEX seen 2 to 7 Oct 2026. Source of AWS EC2 user-data requests, but Elastic cannot say which tool sent them. Short-lived: hunt only, past dates",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ELASTIC-20261228",
+          "publisher": "Elastic Security Labs",
+          "date": "2026-12-28",
+          "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+        }
+      ],
+      "first_seen": "2026-12-28"
+    },
+    {
+      "indicator": "43.240.29.28",
+      "type": "ipv4",
+      "actor": "ARTEX (generic)",
+      "context": "Hosted ARTEX (8789/tcp), CyberStrikeAI and PentAGI consoles; ARTEX seen 29 Sep to 7 Oct 2026. Tied to 43.240.29.11 by shared SSH keys. Short-lived: hunt only, past dates",
+      "confidence": "low",
+      "sources": [
+        {
+          "id": "ELASTIC-20261228",
+          "publisher": "Elastic Security Labs",
+          "date": "2026-12-28",
+          "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+        }
+      ],
+      "first_seen": "2026-12-28"
+    },
+    {
+      "indicator": "artex-pgrecon-*",
+      "type": "cloud-resource-name-pattern",
+      "actor": "Unattributed (ARTEX, Cloudflare account)",
+      "context": "Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CLOUDFLARE-20261113",
+          "publisher": "Cloudflare (Cloudforce One)",
+          "date": "2026-11-13",
+          "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "artex-pgw-*",
+      "type": "cloud-resource-name-pattern",
+      "actor": "Unattributed (ARTEX, Cloudflare account)",
+      "context": "Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CLOUDFLARE-20261113",
+          "publisher": "Cloudflare (Cloudforce One)",
+          "date": "2026-11-13",
+          "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/"
+        }
+      ],
+      "first_seen": "2026-11-13"
+    },
+    {
+      "indicator": "artex-do-*",
+      "type": "cloud-resource-name-pattern",
+      "actor": "Unattributed (ARTEX, Cloudflare account)",
+      "context": "Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "CLOUDFLARE-20261113",
+          "publisher": "Cloudflare (Cloudforce One)",
+          "date": "2026-11-13",
+          "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/"
+        }
+      ],
+      "first_seen": "2026-11-13"
     },
     {
       "indicator": "43.167.124.136",
@@ -61048,6 +61612,166 @@
           "publisher": "chu0119/pojun (source code)",
           "date": "2026-12-24",
           "url": "https://github.com/chu0119/pojun/tree/7bd23d7e9cc6fba6bd605b42ff235ec947772c1d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "zqkvxwjqpzk",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Made-up GraphQL field name that verify_graphql sends to the TARGET as {zqkvxwjqpzk} to see how it answers unknown fields (agent/probe_graphql.go). Fixed in the code. Look in GraphQL error logs and request bodies. New in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "redirect-check.invalid",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Host in the redirect_uri (https://redirect-check.invalid/callback) that verify_jwt_oidc sends to the TARGET's OAuth/OIDC authorize endpoint (agent/probe_oidc.go). Never resolves, so look in web and identity provider logs, not DNS. New in v0.7.3",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "oob-<32 hex>.<operator domain>",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Host name a VICTIM looks up when a blind SSRF, XXE or code execution probe works and the operator runs ARTEX's own DNS callback listener (oob/oob.go). Off by default. Match the first label with ^oob-[0-9a-f]{32}$. New in v0.7.3",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "/oob/oob_<32 hex>",
+      "type": "uri-path",
+      "actor": "ARTEX (tool)",
+      "context": "Path a VICTIM requests on the operator's server when a blind probe works and the operator runs ARTEX's own HTTP callback listener (oob/oob.go). Off by default; the operator's base URL may add a prefix. New in v0.7.3",
+      "confidence": "medium",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX_OOB_DNS_DOMAIN",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Environment variable naming the operator's DNS callback domain; its value is worth collecting from a seized or exposed operator host. New in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX_OOB_PUBLIC_BASE_URL",
+      "type": "string",
+      "actor": "ARTEX (tool)",
+      "context": "Environment variable naming the operator's HTTP callback address; its value is worth collecting from a seized or exposed operator host. New in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "ARTEX-cve-lookup",
+      "type": "user-agent",
+      "actor": "ARTEX (tool)",
+      "context": "UA of CVE record downloads from CISA's Vulnrichment repository on raw.githubusercontent.com (agent/cve_lookup.go). Outbound from an operator host, not seen by targets. Released in v0.7.3",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "ARTEX-SRC-v073",
+          "publisher": "BaaRai/ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "OlhoDeZeus-SecurityAudit/1.0",
+      "type": "user-agent",
+      "actor": "Apollo ARTEX / Olho de Zeus (ARTEX fork)",
+      "context": "UA of the first GET its web audit sends to a TARGET, since 30 Dec 2026 (secengine/runners.go)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APOLLO-SRC",
+          "publisher": "Alisson-cardozo/APOLLO-ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Apollo-ARTEX-SecurityAudit/1.0",
+      "type": "user-agent",
+      "actor": "Apollo ARTEX / Olho de Zeus (ARTEX fork)",
+      "context": "UA of the same web audit request in the 29 Dec 2026 version (commit af01b9cd)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APOLLO-SRC",
+          "publisher": "Alisson-cardozo/APOLLO-ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2"
+        }
+      ],
+      "first_seen": ""
+    },
+    {
+      "indicator": "Olho de Zeus \u2014 Console Aut\u00f4nomo de Seguran\u00e7a",
+      "type": "http-title",
+      "actor": "Apollo ARTEX / Olho de Zeus (ARTEX fork)",
+      "context": "Console title (web/src/config/app-config.ts)",
+      "confidence": "high",
+      "sources": [
+        {
+          "id": "APOLLO-SRC",
+          "publisher": "Alisson-cardozo/APOLLO-ARTEX (source code)",
+          "date": "2026-12-30",
+          "url": "https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2"
         }
       ],
       "first_seen": ""

@@ -4,10 +4,13 @@ status: experimental
 description: |
     Scheduled task WinWatchdog running C:\ProgramData\winsvc.exe every five minutes. eSentire saw this on a server
     that an ARTEX panel had just exploited through NemesIIS (CVE-2026-142748). The binary is a Go RAT, FleetAgent V8.
+    Check Point saw the same file with two more tasks, WinComponent and WinUpdate. WinUpdate is left out as a name because it is too generic.
 references:
     - https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity
+    - https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/
 author: artex-threat-intel community
 date: 2026-12-23
+modified: 2026-12-30
 tags:
     - attack.persistence
     - attack.t1053.005
@@ -21,6 +24,7 @@ detection:
     task_values:
         CommandLine|contains:
             - 'WinWatchdog'
+            - 'WinComponent'
             - '\ProgramData\winsvc.exe'
     backdoor:
         Image|endswith: '\ProgramData\winsvc.exe'

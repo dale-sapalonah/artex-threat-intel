@@ -7,7 +7,7 @@ Pull requests and issues with new ARTEX intelligence, detections or fixes are we
 Every indicator and claim must trace to a **credible, citable source**. In order of preference:
 
 1. **Government and national CERTs**: FBI/IC3, CISA, NSA, NCSC (UK), ASD's ACSC, CCCS, NIST, CERT-EU, JPCERT, national CERTs.
-2. **Major security vendors and research teams**: CrowdStrike, Mandiant / Google Threat Intelligence Group, Microsoft Threat Intelligence, Kaspersky GReAT, Palo Alto Unit 42, Cisco Talos, SentinelOne, Sophos, ESET, Trend Micro, Elastic Security Labs, Recorded Future, Check Point.
+2. **Major security vendors and research teams**: CrowdStrike, Mandiant / Google Threat Intelligence Group, Microsoft Threat Intelligence, Kaspersky GReAT, Palo Alto Unit 42, Cisco Talos, SentinelOne, Sophos, ESET, Trend Micro, Elastic Security Labs, Recorded Future, Check Point. MITRE ATT&CK also counts as tier 2, but its entries compile other reports, so they are not independent confirmation of those reports.
 3. **Primary artifacts**: the ARTEX source code itself, or your own first-hand incident data (say so explicitly).
 4. Smaller vendors and blogs are accepted **only as corroboration** of 1 to 3, and are labelled as such.
 
@@ -33,4 +33,4 @@ Confidence levels:
 
 - Sigma: follow the [SigmaHQ conventions](https://github.com/SigmaHQ/sigma-specification), use a new UUID, `status: experimental` until field-tested.
 - YARA, Suricata, SPL, KQL and PowerQuery: include the source reference, expected false positives, and the data source required.
-- Suricata SIDs: use the 9926001 to 9926999 range.
+- Suricata SIDs: use the 9926001 to 9926999 range. CI loads the rules with `suricata -T`; to check them first, run `suricata -T -S detections/suricata/artex.rules -l /tmp`.

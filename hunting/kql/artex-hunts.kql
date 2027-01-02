@@ -88,7 +88,7 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich","Moonfall-recon","YCode-recon") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich","Moonfall-recon","YCode-recon","artifex-enrich","artifex-sandbox-egress","elenxa-enrich","kestrel-enrich","PenX-Assessment","OlhoDeZeus") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
@@ -105,7 +105,8 @@ DeviceProcessEvents
 DeviceProcessEvents
 | where Timestamp > ago(30d)
 | where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex","ghcr.io/chu0119/pojun")
-    or ProcessCommandLine contains "pojun_probe_" or ProcessCommandLine contains "artex-strike_probe_"
+    or ProcessCommandLine contains "pojun_probe_" or ProcessCommandLine contains "artex-strike_probe_" or ProcessCommandLine contains "kestrel_pen_"
+    or ProcessCommandLine contains "/tmp/.kestrel" or ProcessCommandLine contains @"TEMP%\kestrel_"
     or ProcessCommandLine matches regex @"(?i)\\artx_|\\Users\\Public\\artx"
 | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
 
@@ -117,6 +118,7 @@ DeviceFileEvents
 | where Timestamp > datetime(2026-08-01)
 | where SHA256 in (Hashes)
     or FileName startswith "artex-probe-" or FileName in~ ("cl1217.jsp","f1219a.jsp","z1219.jsp","graphics-hook-filter64.dll","graphics-hook_config.bin")
+    or FolderPath startswith "/tmp/.kestrel-" or FolderPath startswith "/tmp/.kestrel_"
     or FolderPath has_any (@"\ProgramData\artx5v\", @"\Windows\Temp\artx_", @"\Users\Public\artx")
 | project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine
 
@@ -498,16 +500,16 @@ union
 | project Timestamp, DeviceName, Signal, Detail, InitiatingProcessFileName, InitiatingProcessCommandLine
 | order by Timestamp asc
 
-// ===== K43 (Defender XDR): FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) =====
+// ===== K43 (Defender XDR): FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026, Check Point 16 Dec 2026) =====
 // Panel 179.43.140.215 went from first connection to scheduled-task persistence in about four minutes. A clean IP match does not clear a host: check the files and task too.
 let since = datetime(2026-12-01);
 let Ips = dynamic(["179.43.140.215","179.43.175.22"]);
 let Hashes = dynamic(["958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e","64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb"]);
 union isfuzzy=true
   (DeviceNetworkEvents | where Timestamp > since and (RemoteIP in (Ips) or RemoteUrl has "179.43.175.22") | extend Signal="ARTEX panel or C2 address", Detail=strcat(RemoteIP, " ", RemoteUrl)),
-  (DeviceFileEvents | where Timestamp > since and (SHA256 in (Hashes) or FolderPath =~ @"C:\ProgramData\winsvc.exe" or (FileName =~ "winmm.dll" and FolderPath has @"\Windows\Temp\")) | extend Signal="FleetAgent kit file", Detail=strcat(FolderPath, " ", SHA256)),
+  (DeviceFileEvents | where Timestamp > since and (SHA256 in (Hashes) or FolderPath =~ @"C:\ProgramData\winsvc.exe" or FileName in~ ("WinComponent.lnk","avkiller_2d.zip","v8agent.exe") or (FileName =~ "winmm.dll" and FolderPath has @"\Windows\Temp\")) | extend Signal="FleetAgent kit file", Detail=strcat(FolderPath, " ", SHA256)),
   (DeviceImageLoadEvents | where Timestamp > since and FileName =~ "winmm.dll" and InitiatingProcessFileName =~ "zoom.exe" and FolderPath has @"\Windows\Temp\" | extend Signal="WINMM.dll side-load", Detail=FolderPath),
-  (DeviceProcessEvents | where Timestamp > since and (ProcessCommandLine has_any ("WinWatchdog","ARTEX-P5") or FolderPath =~ @"C:\ProgramData\winsvc.exe") | extend Signal="Persistence or stager marker", Detail=ProcessCommandLine)
+  (DeviceProcessEvents | where Timestamp > since and (ProcessCommandLine has_any ("WinWatchdog","WinComponent","ARTEX-P5") or FolderPath =~ @"C:\ProgramData\winsvc.exe") | extend Signal="Persistence or stager marker", Detail=ProcessCommandLine)
 | summarize First=min(Timestamp), Last=max(Timestamp), Signals=make_set(Signal), Details=make_set(Detail, 20) by DeviceName
 | order by First asc
 
@@ -612,6 +614,24 @@ let Pipes = SecurityEvent
 union Shares, Pipes
 | project First, Last, Signal, SourceIp, Destinations, Accounts, Details
 | order by First asc
+
+// ===== K52 (Defender XDR): Lookups of or requests to an ARTEX callback address (ARTEX v0.7.3 source, 30 Dec 2026) =====
+// ARTEX's own listener uses oob-<32 hex>.<operator domain> and /oob/oob_<32 hex>, so K14 and K47 (public callback services) miss it. Operators have to turn it on.
+// A hit on a server suggests a blind SSRF, XXE or code execution probe worked. Mail and URL scanners that open links can also cause hits.
+// https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d
+union
+  (DeviceNetworkEvents | where Timestamp > ago(30d) and isnotempty(RemoteUrl) | extend Name = tolower(RemoteUrl)),
+  (DeviceEvents | where Timestamp > ago(30d) and ActionType == "DnsQueryResponse" | extend Name = tolower(tostring(parse_json(AdditionalFields).DnsQueryString)))
+| where Name matches regex @"(^|[./])oob-[0-9a-f]{32}\." or Name matches regex @"/oob/oob_[0-9a-f]{32}"
+| summarize Hits = count(), Names = make_set(Name, 20), Commands = make_set(InitiatingProcessCommandLine, 10), First = min(Timestamp), Last = max(Timestamp) by DeviceName, InitiatingProcessFileName
+| order by First asc
+
+// ===== K53 (Sentinel, IIS): ARTEX built-in probe strings in the query string (ARTEX v0.7.3 source, 30 Dec 2026) =====
+// The GraphQL field is usually sent in a POST body, which IIS does not log. Search your GraphQL error logs for zqkvxwjqpzk as well.
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where csUriQuery has_any ("zqkvxwjqpzk", "redirect-check.invalid") or csUriQuery matches regex @"oob[-_][0-9a-f]{32}"
+| summarize Requests = count(), Paths = make_set(csUriStem, 20), Queries = make_set(csUriQuery, 10), UAs = make_set(csUserAgent, 5), First = min(TimeGenerated), Last = max(TimeGenerated) by cIP, sSiteName
 
 // ===== K54 (Sentinel/Defender XDR): Implants built into ARTEX forks (NeuroArtex, Pojun, Artex Strike; source code, 31 Dec 2026) =====
 // ARTEX itself has no implant, but these forks ship one. Default check-in is every 5 seconds. URL matching needs plain HTTP or TLS inspection.

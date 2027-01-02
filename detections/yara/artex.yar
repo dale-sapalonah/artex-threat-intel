@@ -161,6 +161,19 @@ rule ARTEX_Campaign_Known_Hashes_Other
         hash.sha256(0, filesize) == "527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5"
 }
 
+rule KESTREL_ARTEX_Fork_LD_PRELOAD_Probe
+{
+    meta:
+        description = "LD_PRELOAD probe library that the KESTREL fork of ARTEX writes to /tmp/.kestrel_<12 hex>.so on PHP servers. Each copy is patched with a different path, so hashes differ"
+        author = "artex-threat-intel community"
+        date = "2026-12-30"
+        reference = "https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540"
+    strings:
+        $slot = "KESTRELLDPATHv1" ascii
+    condition:
+        uint32(0) == 0x464c457f and filesize < 64KB and $slot
+}
+
 rule ARTEX_Fork_BuiltIn_Implant_Script
 {
     meta:
