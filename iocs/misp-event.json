@@ -2,7 +2,7 @@
   "Event": {
     "uuid": "fdd91da8-8c6f-5821-bbaf-a5d055b1f182",
     "info": "ARTEX agentic AI framework intrusions (community IOC set)",
-    "date": "2026-12-29",
+    "date": "2027-01-02",
     "threat_level_id": "1",
     "analysis": "1",
     "distribution": "3",
@@ -1676,7 +1676,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-health-check",
-        "comment": "ARTEX (tool) | UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). On main since 24 Dec 2026, not yet in a release | ARTEX-SRC-20261225",
+        "comment": "ARTEX (tool) | UA of the single GET / that ARTEX sends straight to a target when a ban or rate-limit cooldown ends, to see if it can resume (server/target_ban.go). Released in v0.7.3 (30 Dec 2026) | ARTEX-SRC-20261225;ARTEX-SRC-v073",
         "to_ids": true
       },
       {
@@ -1684,7 +1684,7 @@
         "category": "Network activity",
         "type": "user-agent",
         "value": "artex-proxy-check",
-        "comment": "ARTEX (tool) | UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. On main since 15 Dec 2026, not yet in a release | ARTEX-SRC-20261225",
+        "comment": "ARTEX (tool) | UA of the console's proxy test, sent through a configured proxy to an IP echo service (server/proxy_check.go). Outbound from an operator host, not seen by targets. Released in v0.7.3 (30 Dec 2026) | ARTEX-SRC-20261225;ARTEX-SRC-v073",
         "to_ids": true
       },
       {
@@ -13528,12 +13528,188 @@
         "to_ids": true
       },
       {
+        "uuid": "8fa5f6eb-6847-5727-9101-c154d376e9eb",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (KAIYANG)",
+        "comment": "Kaiyang (ARTEX fork) | UA on every command Kaiyang sends to a web shell it has registered (session/http_shell.go and session/http_shell_enc.go). A hit in your web logs means a web shell on that server is probably in use | KAIYANG-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "941e62de-7a26-5cf1-ad51-8efe7e8b19d1",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "cdn-quick-trace/0.1",
+        "comment": "Kaiyang (ARTEX fork) | UA of the script in its CDN skill that looks for the real server behind a CDN (skills/kbc-cdn-origin-tracing/scripts/cdn_quick_trace.py). Reaches TARGET hosts. The script is credited to another author and could be used without Kaiya",
+        "to_ids": false
+      },
+      {
+        "uuid": "baa0090d-d054-5440-8442-4ea376a21d86",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "kaiyang-recon/1.0",
+        "comment": "Kaiyang (ARTEX fork) | UA of company registration (ICP) lookups (reconmap/icp.go). Outbound from a host that runs the console, not from an attack | KAIYANG-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "2ba742fe-0752-5f07-9425-480a64222d8a",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ghcr.io/3169417664/kaiyang",
+        "comment": "Kaiyang (ARTEX fork) | Kaiyang console image (docker-compose.yml); treat internal pulls as suspicious | KAIYANG-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "6671e835-13b8-543b-a645-40a2c0a35fb2",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ruoji6/artex",
+        "comment": "RuoJi6 ARTEX (fork) | Console image (docker-compose.yml default); treat internal pulls as suspicious | RUOJI6-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "8ba5c0e2-0850-5be3-996a-43325b5c6cb9",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ruoji6/artex-gateway",
+        "comment": "RuoJi6 ARTEX (fork) | Gateway image (docker-compose.yml default); treat internal pulls as suspicious | RUOJI6-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "0af08c19-6b45-5503-aab6-d23aac578eb7",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)",
+        "comment": "AutoAR (bundles ARTEX) | UA of the WAF bypass test against target hosts (internal/api/mcp_waf_bypass.go). The \"authorized\" label is hard-coded, not proof of permission. Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "4116a3db-27b4-51dd-8f67-ec0fff7214c4",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "AutoAR-MCP-Discovery/1.0",
+        "comment": "AutoAR (bundles ARTEX) | UA of the search for exposed MCP servers on target hosts (internal/scanner/mcpdiscovery). Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "bdc74879-995c-588a-893a-a0714fa35fcb",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; AutoAR/1.0)",
+        "comment": "AutoAR (bundles ARTEX) | UA of a check against target hosts behind Cloudflare (internal/scanner/cf1016), also sent to subdomain lookup sites. Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "6ab9edc8-acad-5896-b6a9-48bf2df3fa21",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR)",
+        "comment": "AutoAR (bundles ARTEX) | UA of the check that a target subdomain is live (internal/scanner/subdomain/subdomain.go). Shows AutoAR, not that its ARTEX engine was used | AUTOAR-SRC",
+        "to_ids": false
+      },
+      {
         "uuid": "c4d88700-c289-5bad-8467-a99b534895d9",
         "category": "Network activity",
         "type": "user-agent",
         "value": "assessment-probe/1.0",
         "comment": "ARTEX-Pro (ARTEX fork) | Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals | ARTEXPRO-SRC",
         "to_ids": false
+      },
+      {
+        "uuid": "ea57ce6e-5d8c-5d26-bd72-acb95dd0aba7",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artifex-enrich/1.0",
+        "comment": "ARTIFEX (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | ARTIFEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "50d1d5e1-92d2-557c-b8a0-cb2be3a91b8f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artifex-sandbox-egress",
+        "comment": "ARTIFEX (ARTEX fork) | UA its sandbox proxy adds to plain HTTP requests that have none (sandbox/egress/proxy.go). Reaches target hosts | ARTIFEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "a0c1d01b-0e18-528c-b943-d5a9ae19e7df",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artifex-selfupdate",
+        "comment": "ARTIFEX (ARTEX fork) | UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack | ARTIFEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "71342d57-091e-555c-8ff4-ae5335f09989",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "elenxa-enrich/1.0",
+        "comment": "Elenxa (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | ELENXA-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "6d3bd21e-5db9-5a8e-8532-a8975d4569bf",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "kestrel-enrich/1.0",
+        "comment": "KESTREL (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go). Not Microsoft's Kestrel web server | KESTREL-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "52b62e74-c012-5e3e-962e-2e66d7572e99",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "/tmp/.kestrel-<8 hex>/",
+        "comment": "KESTREL (ARTEX fork) | Folder on the VICTIM host that holds its chisel tunnel client (ch) and run.log (tunnel/plan.go) | KESTREL-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "78a52f24-42ae-53fb-834d-be3d1a1cbf21",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "%TEMP%\\kestrel_<12 hex>.b64",
+        "comment": "KESTREL (ARTEX fork) | Temporary file on a Windows VICTIM host, decoded with certutil and then deleted (session/http_shell.go) | KESTREL-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "972dea5e-37d7-5e28-8717-81973ce246db",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "PenX-Assessment/1.0",
+        "comment": "PenX (ARTEX fork) | UA sent to target hosts only for tasks where the operator turns it on (config/task_user_agents.go) | PENX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "1e78a1da-a39b-5912-b895-6510513a9ea3",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "penx-update-check",
+        "comment": "PenX (ARTEX fork) | UA of the update check to GitHub (server/update_check.go). Outbound from a host that runs the console, not from an attack | PENX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "36a42455-2f46-544d-9297-e42dbed59287",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ghcr.io/burakkocer/penx",
+        "comment": "PenX (ARTEX fork) | PenX console image (also -runner and -worker); treat internal pulls as suspicious | PENX-SRC",
+        "to_ids": false
+      },
+      {
+        "uuid": "d5b86981-64cc-5b30-b257-84ac31bc4cba",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "pojun-mihomo-installer",
+        "comment": "Pojun (ARTEX fork) | Downloads the mihomo proxy (mihomo/install_sources.go). Outbound from a host that runs the console, not from an attack | POJUN-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "970cfe93-d69f-5a26-bbc0-e216cf6bfe15",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "pojun-hostd",
+        "comment": "Pojun (ARTEX fork) | Host helper downloading tools (hostd/server.go). Outbound from a host that runs the console, not from an attack | POJUN-SRC",
+        "to_ids": true
       },
       {
         "uuid": "b5ed1e68-0c9d-5b25-891c-6bfc249fffdc",
@@ -25604,7 +25780,7 @@
         "category": "Payload delivery",
         "type": "sha256",
         "value": "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
-        "comment": "Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited | ESENTIRE-20261210",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited. Check Point has the same file as v8agent.exe | ESENTIRE-20261210;CHECKPOINT-20261216",
         "to_ids": true
       },
       {
@@ -25620,7 +25796,47 @@
         "category": "Artifacts dropped",
         "type": "filename",
         "value": "C:\\ProgramData\\winsvc.exe",
-        "comment": "Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | ESENTIRE-20261210",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | ESENTIRE-20261210;CHECKPOINT-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "b1645008-171e-5c49-930f-884849e3f1be",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "WinComponent.lnk",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Startup folder shortcut that keeps FleetAgent V8 running | CHECKPOINT-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "ec26ef09-f704-5533-900f-ae15374b7ecb",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "avkiller_2d.zip",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Archive with a tool that stops security products, downloaded before FleetAgent V8 | CHECKPOINT-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "c19194d0-9280-5348-806a-6bef4981fdae",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "v8agent.exe",
+        "comment": "Unattributed (NemesIIS, ARTEX panel) | Download name of FleetAgent V8, saved as C:\\ProgramData\\winsvc.exe | CHECKPOINT-20261216",
+        "to_ids": false
+      },
+      {
+        "uuid": "17c47b19-4ee2-5f3e-893d-4dd3b8421202",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.240.29.11",
+        "comment": "ARTEX (generic) | Hosted ARTEX (8789/tcp), CyberStrikeAI and PentAGI consoles; ARTEX seen 2 to 7 Oct 2026. Source of AWS EC2 user-data requests, but Elastic cannot say which tool sent them. Short-lived: hunt only, past dates | ELASTIC-20261228",
+        "to_ids": false
+      },
+      {
+        "uuid": "55265574-bcc6-5045-83a7-d39ed3e9d85b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "43.240.29.28",
+        "comment": "ARTEX (generic) | Hosted ARTEX (8789/tcp), CyberStrikeAI and PentAGI consoles; ARTEX seen 29 Sep to 7 Oct 2026. Tied to 43.240.29.11 by shared SSH keys. Short-lived: hunt only, past dates | ELASTIC-20261228",
         "to_ids": false
       },
       {
@@ -26264,6 +26480,86 @@
         "to_ids": true
       },
       {
+        "uuid": "cfe96808-090d-5319-b645-fa8a414c873f",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-beacon/1.0",
+        "comment": "NeuroArtex (ARTEX fork) | Default UA of the built-in Python implant. The operator can change it. Seen leaving a VICTIM host | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "ee8b9389-b0ac-5eb6-aec3-8fc706988c22",
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "artex_beacon.py",
+        "comment": "NeuroArtex (ARTEX fork) | Default file name of the generated Python implant (c2/adapters/native.py) | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "b3e561a2-44d9-5985-b03e-f5ee37762b8c",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "NeuroArtex-Scanner/1.0",
+        "comment": "NeuroArtex (ARTEX fork) | Default UA of the Playwright browser bridge (tools/browser/playwright_bridge.py). Would reach target hosts | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "56d28bf3-0594-5774-b4f0-37cd35292dfa",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-redirector-agent/1.0",
+        "comment": "NeuroArtex (ARTEX fork) | Redirector agent polling its relay (arsenal-kit/redirector/agent.py). Operator infrastructure, not target logs | NEUROARTEX-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "77ea89a2-e234-5968-97fd-3b8e0ef926d5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-selfupdate",
+        "comment": "Artex Strike (ARTEX fork) | Update check (selfupdate/). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "e907d92c-4dc7-5baf-b1dd-f1c112b5f683",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-vulnintel",
+        "comment": "Artex Strike (ARTEX fork) | GitHub advisory lookups (vulnintel/ghsa.go). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "5e64fe88-0b68-5285-aed0-22b749f49ce2",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-shodan-probe/1.0",
+        "comment": "Artex Strike (ARTEX fork) | Shodan connectivity check (server/shodan_probe.go). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "2cc32292-3357-5c05-ada9-5ec71df99c22",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-singbox-installer/1.0",
+        "comment": "Artex Strike (ARTEX fork) | Downloads the sing-box proxy (singbox/). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "1441f3de-d136-5c89-907d-0e26fcf3665a",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "artex-strike-rengine-sync/1.0",
+        "comment": "Artex Strike (ARTEX fork) | Sync with the operator's own reNgine server (server/sync_rengine.go). Outbound from a host that runs the console, not from an attack | ARTEXSTRIKE-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "be6e57a5-62ce-5678-bcfa-7bcc87cdf518",
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "ghcr.io/jaewonb37/artex-strike",
+        "comment": "Artex Strike (ARTEX fork) | Artex Strike console image (docker-compose.yml); treat internal pulls as suspicious | ARTEXSTRIKE-SRC",
+        "to_ids": false
+      },
+      {
         "uuid": "f0fbbe02-bbd9-5a6a-b188-dadea4e1fcd5",
         "category": "Network activity",
         "type": "user-agent",
@@ -26294,6 +26590,30 @@
         "value": "ghcr.io/chu0119/pojun",
         "comment": "Pojun (ARTEX fork) | Pojun console image (docker-compose.yml); treat internal pulls as suspicious | POJUN-SRC",
         "to_ids": false
+      },
+      {
+        "uuid": "eda3d89b-4f8a-52c1-a78e-754678317ba5",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "ARTEX-cve-lookup",
+        "comment": "ARTEX (tool) | UA of CVE record downloads from CISA's Vulnrichment repository on raw.githubusercontent.com (agent/cve_lookup.go). Outbound from an operator host, not seen by targets. Released in v0.7.3 | ARTEX-SRC-v073",
+        "to_ids": true
+      },
+      {
+        "uuid": "f1599159-9aa2-5094-8e6c-c54e0b06e030",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "OlhoDeZeus-SecurityAudit/1.0",
+        "comment": "Apollo ARTEX / Olho de Zeus (ARTEX fork) | UA of the first GET its web audit sends to a TARGET, since 30 Dec 2026 (secengine/runners.go) | APOLLO-SRC",
+        "to_ids": true
+      },
+      {
+        "uuid": "c76425ba-0199-5cd2-a62e-4d90c64a5475",
+        "category": "Network activity",
+        "type": "user-agent",
+        "value": "Apollo-ARTEX-SecurityAudit/1.0",
+        "comment": "Apollo ARTEX / Olho de Zeus (ARTEX fork) | UA of the same web audit request in the 29 Dec 2026 version (commit af01b9cd) | APOLLO-SRC",
+        "to_ids": true
       }
     ]
   }

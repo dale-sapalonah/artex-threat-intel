@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR http_user_agent="artifex-enrich/*" OR http_user_agent="artifex-sandbox-egress" OR http_user_agent="elenxa-enrich/*" OR http_user_agent="kestrel-enrich/*" OR http_user_agent="PenX-Assessment/*" OR http_user_agent="OlhoDeZeus-*" OR http_user_agent="*(KAIYANG)*" OR http_user_agent="cdn-quick-trace/*" OR http_user_agent="*AutoAR*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -33,6 +33,19 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 | where reqs>=60 AND err_rate>=50 AND paths>=30
 | sort - reqs
 
+``` ===== H42: One source switching browser user agents while it scans (RuoJi6 ARTEX fork; source code, 25 Dec 2026) =====
+    This fork picks one of 20 current Chrome, Edge, Firefox and Safari user agents at random for each request, so user-agent rules miss it.
+    Shared exits (VPN, mobile, office NAT) also show many browsers, so the error and path limits matter. Tune them to your traffic.
+    https://github.com/RuoJi6/ARTEX/blob/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec/internal/httpidentity/useragent.go ```
+| tstats summariesonly=false count from datamodel=Web by _time span=10m Web.src Web.dest Web.status Web.uri_path Web.http_user_agent
+| rename Web.* as *
+| where like(http_user_agent,"Mozilla/5.0%")
+| eval err=if(status>=400,count,0)
+| rex field=http_user_agent "\((?<os>Windows|Macintosh|X11)"
+| stats sum(count) as reqs sum(err) as errs dc(uri_path) as paths dc(http_user_agent) as browsers dc(os) as systems values(http_user_agent) as uas by _time src dest
+| where browsers>=8 AND systems>=2 AND paths>=20 AND errs*2>=reqs
+| sort - browsers
+
 ``` ===== H04: Web server or database process spawning shell / downloader ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
@@ -45,7 +58,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 ``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
-    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*artex-strike_probe_*" OR Processes.process="*kaiyang_probe_*" OR Processes.process="*kestrel_pen_*" OR Processes.process="*/tmp/.kestrel*" OR Processes.process="*TEMP%\\kestrel_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
         OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
         OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
     by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
@@ -53,7 +66,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 
 | tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Filesystem
     where (Filesystem.file_name="artex-probe-*" OR Filesystem.file_name IN ("cl1217.jsp","f1219a.jsp","z1219.jsp","graphics-hook-filter64.dll","graphics-hook_config.bin")
-        OR Filesystem.file_path="*\\ProgramData\\artx5v\\*" OR Filesystem.file_path="*\\Windows\\Temp\\artx_*" OR Filesystem.file_path="*\\Users\\Public\\artx*" OR Filesystem.file_path="/tmp/zz*.jsp")
+        OR Filesystem.file_path="*\\ProgramData\\artx5v\\*" OR Filesystem.file_path="*\\Windows\\Temp\\artx_*" OR Filesystem.file_path="*\\Users\\Public\\artx*" OR Filesystem.file_path="/tmp/zz*.jsp" OR Filesystem.file_path="/tmp/.kestrel-*" OR Filesystem.file_path="/tmp/.kestrel_*")
     by Filesystem.dest Filesystem.file_path Filesystem.file_name Filesystem.process_name
 | rename Filesystem.* as *
 
@@ -287,18 +300,29 @@ index=* earliest="10/01/2026:00:00:00" ("artx-" OR "artex-i" OR "185.242.233.68"
 
 ``` ===== H33: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) ===== ```
 index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (1,3,7,11,22) earliest=2026-12-01T00:00:00
-  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
+  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "WinComponent*" OR "avkiller_2d.zip" OR "v8agent.exe" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
    OR "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e" OR "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb")
 | eval signal=case(match(_raw,"179\.43\.140\.215"),"ARTEX panel address",
     match(_raw,"179\.43\.175\.22(\D|$)"),"FleetAgent C2 address",
     match(_raw,"(?i)958313a5d79f9746|64e12790ce9c2034"),"FleetAgent kit hash",
-    match(_raw,"(?i)WinWatchdog|ARTEX-P5"),"persistence or stager marker",
+    match(_raw,"(?i)WinWatchdog|WinComponent|avkiller_2d\.zip|v8agent\.exe|ARTEX-P5"),"persistence or stager marker",
     match(_raw,"(?i)\\\\ProgramData\\\\winsvc\.exe"),"FleetAgent path",
     match(coalesce(ImageLoaded,TargetFilename),"(?i)\\\\Windows\\\\Temp\\\\.*winmm\.dll$"),"WINMM.dll in Temp")
 | where isnotnull(signal)
 | stats min(_time) as first max(_time) as last values(signal) as signals values(CommandLine) as cmds values(TargetFilename) as files by host
 | convert ctime(first) ctime(last)
 | sort first
+
+``` ===== H39: ARTEX-named Worker scripts in your Cloudflare account (Cloudflare, 13 Nov 2026) =====
+    One attacker used a stolen CI/CD API token to create many Workers named artex-*, artex-pgrecon-*, artex-pgw-* and artex-do-*.
+    Needs Cloudflare account audit logs in Splunk. Field names differ by log version, so this reads the raw event. Renamed forks will not match:
+    also review any burst of new Workers from one token.
+    https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/ ```
+index=* sourcetype=cloudflare* "artex-*" earliest=-90d
+| rex field=_raw max_match=20 "(?i)(?<worker>artex-(?:pgrecon-|pgw-|do-)?[a-z0-9_-]+)"
+| where isnotnull(worker) AND match(_raw,"(?i)worker|script")
+| stats count min(_time) as first max(_time) as last values(worker) as workers by sourcetype
+| convert ctime(first) ctime(last)
 
 ``` ===== H34: Storm-3429 service principal sign-ins, and any IP failing against three or more apps (Microsoft 22 Dec 2026; AOF, ARTEX named only by Ivanti per press) =====
     Needs Entra service principal sign-in logs. The IPs are commercial cloud addresses and rotate, so the multi-app failure signal matters more than the list.
@@ -348,5 +372,36 @@ index=* sourcetype="XmlWinEventLog*" EventCode=5140 earliest=-14d
     | where pipes=3
     | eval signal="srvsvc, lsarpc and samr within a minute"]
 | fields first last signal src destinations accounts details
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H40: ARTEX callback lookups and built-in probe strings (ARTEX v0.7.3 source, 30 Dec 2026) =====
+    ARTEX's own listener uses oob-<32 hex>.<operator domain>, so H10 and H35 (public callback services) miss it. Operators have to turn it on.
+    A DNS hit from a server suggests a blind SSRF, XXE or code execution probe worked. Mail and URL scanners that open links can also cause hits.
+    The GraphQL field zqkvxwjqpzk is usually in a POST body, so add your GraphQL error logs or WAF body logs to the second search.
+    https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last from datamodel=Network_Resolution
+    where DNS.query="*oob-*" by DNS.src DNS.query
+| rename DNS.* as *
+| regex query="(?i)(^|\.)oob-[0-9a-f]{32}\."
+| eval signal="callback lookup", detail=query
+| append
+    [ search index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*) earliest=-30d
+        ("zqkvxwjqpzk" OR "redirect-check.invalid" OR "*oob_*" OR "*oob-*")
+    | regex _raw="zqkvxwjqpzk|redirect-check\.invalid|oob[-_][0-9a-f]{32}"
+    | eval src=coalesce(src_ip, clientip, c_ip), signal="probe string in web log", detail=coalesce(uri_query, cs_uri_query, uri)
+    | stats count min(_time) as first max(_time) as last by src detail signal ]
+| table first last signal src detail count
+
+``` ===== H41: Implants built into ARTEX forks (NeuroArtex, Pojun, Artex Strike; source code, 31 Dec 2026) =====
+    ARTEX itself has no implant, but these forks ship one. Default check-in is every 5 seconds. URL matching needs plain HTTP or TLS inspection.
+    https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656
+    https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1 ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last from datamodel=Web
+    where (Web.url="*/api/neuroartex/beacon/*" OR Web.url="*/c2/*" OR Web.http_user_agent="artex-beacon/*")
+    by Web.src Web.dest Web.url Web.http_user_agent
+| rename Web.* as *
+| where like(http_user_agent,"artex-beacon/%") OR match(url,"/api/neuroartex/beacon/|/c2/[0-9a-f]{32}/(register|poll|result)")
+| stats sum(count) as requests min(first) as first max(last) as last values(url) as urls values(http_user_agent) as user_agents by src dest
 | convert ctime(first) ctime(last)
 | sort first

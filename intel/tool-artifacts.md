@@ -21,8 +21,8 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 | Favicon mmh3 `-576220750`, SHA-256 `8b567c02…9856b` | Console `/favicon.ico` (Shodan `http.favicon.hash:-576220750`) |
 | API paths `/api/auth/login`, `/api/auth/status`, `/api/health`, `/api/agents`, `/api/assets`, `/api/conversations` | Console API |
 | UA `artex-update-check` → `api.github.com/repos/BaaRai/ARTEX/releases/latest` | Outbound from any running console |
-| UA `artex-health-check` → the target itself | **Seen by defenders.** After a host bans or rate-limits it, ARTEX waits out the cooldown and sends one `GET /` with this agent to see if it can start again (`server/target_ban.go`). A hit means a paused task is about to resume. On `main` since 24 Dec 2026, not in v0.7.2 |
-| UA `artex-proxy-check` → an IP echo service, through a proxy | Outbound from the console when the operator tests a proxy (`server/proxy_check.go`). On `main` since 15 Dec 2026, not in v0.7.2 |
+| UA `artex-health-check` → the target itself | **Seen by defenders.** After a host bans or rate-limits it, ARTEX waits out the cooldown and sends one `GET /` with this agent to see if it can start again (`server/target_ban.go`). A hit means a paused task is about to resume. Released in v0.7.3 (30 Dec 2026) |
+| UA `artex-proxy-check` → an IP echo service, through a proxy | Outbound from the console when the operator tests a proxy (`server/proxy_check.go`). Released in v0.7.3 (30 Dec 2026) |
 | Header `X-Keenable-Title: ARTEX` → `api.keenable.ai` | Outbound when the Keenable web-search backend is used |
 | UA `HeadlessChrome/159.0.8154.6` | ARTEX's built-in Playwright browser runs headless (`--headless`, `db/browser_mcp.go`) and the code says it does no `HeadlessChrome` rewrite. The Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec 2026, released in v0.7.2); v0.7.1 and earlier ship Chromium 155 and 156. Any Playwright on the same build sends it, and the version moves with the next pin bump, so hunt with it alongside burst behaviour (low) |
 | UA `ARTEX-Assessment/1.0` or `ARTEX-Assessment/1.0 (engagement=<ref>)` | **Opt-in** per task. Legitimate testers turn it on to identify themselves. Attackers usually won't |
@@ -46,9 +46,10 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 
 - **Security advisory GHSA-9fqx-7xv3-gj58 (1 Dec 2026):** in ARTEX 0.7.0 and earlier, a target web page can embed instructions that make the agent run a shell command inside the ARTEX panel container (uid 10001). From there it can read other engagements' transcripts, which may hold credentials, and plant files that later tasks use. Fixed in 0.7.1; no CVE. Defenders should know that operators running old or forked builds can be attacked through the sites they scan. That is how hack-back honeypots such as ArtexPot work, and it needs legal advice before anyone tries it.
 
-- **Unreleased (main, `f870da0a`, 15 Dec 2026): AI application testing.** A new `ai-app-security` skill and passive `traffic_ai_surface` detector point agents at your own AI apps: LLM chat routes (`/v1/chat/completions`, `/v1/messages`, `/api/chat`), RAG ingestion (`/ingest`, `/knowledge`, `/documents`, `/vector`) and MCP endpoints (`/mcp`, `/mcp/sse`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/read`). Indirect prompt injection is proved with a Markdown image to the operator's `dnslog` domain (no default domain is hard-coded). Expect unauthenticated `tools/list` calls on exposed MCP servers and LLM-rendered fetches to OOB DNS hosts once this ships in a release. Not yet in v0.7.2.
-- **Unreleased (main, `ffa8a89a`, 24 Dec 2026): CVE lookups, batch probing and three new audit skills.** Agents can now fetch CVE records from CISA's Vulnrichment repository on `raw.githubusercontent.com` with the user agent `ARTEX-cve-lookup` (since `94552d4`, 23 Dec). That traffic leaves the operator's host, so it only helps if someone runs ARTEX inside your network. New worker tools decide SQL injection and timing flaws in code and send values in batches. New skills cover Active Directory, Kubernetes and cloud, and compiled programs. ARTEX now also backs off when a host bans it, so a rate-limited scan may pause and resume instead of hammering on. Not yet in v0.7.2.
-- **Unreleased (main, `0d386d6`, 26 Dec 2026): `py_exec` and `probe_body_contract`.** Workers can keep one Python interpreter open between calls, so a logged-in session carries over and a chain of requests comes from a single `python` process. Its files sit in `/tmp/artex-py-<id>/` on the machine running ARTEX. `probe_body_contract` repeats one JSON request without each field, with other types and with made-up field names, up to 60 times. On your side that looks like a short run of near-identical POSTs to one endpoint, mostly 4xx, with one key changing each time. Neither tool brings a new user agent. Not yet in v0.7.2.
+- **Released in v0.7.3 (first read at `f870da0a`, 15 Dec 2026): AI application testing.** A new `ai-app-security` skill and passive `traffic_ai_surface` detector point agents at your own AI apps: LLM chat routes (`/v1/chat/completions`, `/v1/messages`, `/api/chat`), RAG ingestion (`/ingest`, `/knowledge`, `/documents`, `/vector`) and MCP endpoints (`/mcp`, `/mcp/sse`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/read`). Indirect prompt injection is proved with a Markdown image to the operator's `dnslog` domain (no default domain is hard-coded). Expect unauthenticated `tools/list` calls on exposed MCP servers and LLM-rendered fetches to OOB DNS hosts.
+- **Released in v0.7.3 (first read at `ffa8a89a`, 24 Dec 2026): CVE lookups, batch probing and three new audit skills.** Agents can now fetch CVE records from CISA's Vulnrichment repository on `raw.githubusercontent.com` with the user agent `ARTEX-cve-lookup` (since `94552d4`, 23 Dec). That traffic leaves the operator's host, so it only helps if someone runs ARTEX inside your network. New worker tools decide SQL injection and timing flaws in code and send values in batches. New skills cover Active Directory, Kubernetes and cloud, and compiled programs. ARTEX now also backs off when a host bans it, so a rate-limited scan may pause and resume instead of hammering on.
+- **Released in v0.7.3 (first read at `0d386d6`, 26 Dec 2026): `py_exec` and `probe_body_contract`.** Workers can keep one Python interpreter open between calls, so a logged-in session carries over and a chain of requests comes from a single `python` process. Its files sit in `/tmp/artex-py-<id>/` on the machine running ARTEX. `probe_body_contract` repeats one JSON request without each field, with other types and with made-up field names, up to 60 times. On your side that looks like a short run of near-identical POSTs to one endpoint, mostly 4xx, with one key changing each time. Neither tool brings a new user agent.
+- **Unreleased (main, `50bf950`, 29 Dec 2026): panel traffic now goes through the per-task egress proxy.** Requests the console makes to a target can now leave through the task's `artex-egress-<id>` container instead of the console itself. The headers used between the two (`X-Artex-Tool`, `X-Artex-Pinned-IP`, `X-Artex-Auth-Error`) are internal to the operator's host. `X-ARTEX-Replay-Nonce`, which some community lists name as an ARTEX header, is also internal: the capture proxy strips it before a request reaches the target, so expect no hits in your web logs. No new user agents. Not yet in v0.7.2.
 - The **planner, worker and reporter** split and the per-task **intent budget** (`ARTEX_INTENT_BUDGET_TURNS`) explain the leaked `i<digits>` intent IDs and the burst-then-pause cadence defenders see.
 - There is **built-in guardrail logic** (target gate, egress proxy, argv allow/deny rules, an LLM "judge"). The CHANGELOG shows these are often bypassed and then patched. Malicious operators run forks with them removed, so never assume a guardrail limits what an attacker's ARTEX will do.
 - An optional **Telegram chat bridge** (`/api/chat-bridges/telegram`) lets operators steer tasks remotely. Watch for Telegram API egress from unexpected servers.
@@ -60,6 +61,21 @@ Every earlier source-code indicator was re-checked at `00708a2f` (15 Dec) and is
 - `ARTEX_EXEC_TASK`: environment variable the planner and worker set on every Bash they start (`agent/worker.go`).
 - Kubernetes backend: worker pods `artex-w-<taskhash>-<6 hex>` and a per-task egress proxy `artex-p-<taskhash>` (`sandbox/kube.go`). Sigma `artex_kubernetes_sandbox_pods`.
 - The console now sends a Content-Security-Policy with `img-src 'self' data: blob:` and refuses external Markdown images. That is a hardening change, not an indicator.
+
+## v0.7.3 additions (release of 30 Dec 2026, tag commit `13afe834`)
+
+Read only, never built or run. Every earlier ARTEX source indicator is still present, and the console favicon and Chromium version (159.0.8154.6) are unchanged. The values below are fixed in the code and reach the target **whatever user agent the operator sets**.
+
+| Artifact | Where it appears |
+|---|---|
+| `{zqkvxwjqpzk}` | GraphQL query sent to **target** endpoints by `verify_graphql`: a field no schema has, used as a control (`agent/probe_graphql.go`). Usually a POST body, so look in GraphQL error logs or WAF body logs. Suricata 9926049 and 9926050, Sigma `artex_builtin_probe_strings`, KQL K53, SPL H40 |
+| `redirect_uri=https://redirect-check.invalid/callback` | Sent to a **target's** OAuth/OIDC authorize endpoint by `verify_jwt_oidc` to see if it accepts a foreign redirect (`agent/probe_oidc.go`). A second request adds `/redirect-check` to the real redirect address. The host never resolves, so look in web and identity provider logs. Same rules, except 9926049 |
+| `oob-<32 hex>.<operator domain>` | DNS name the **victim** looks up when a blind SSRF, XXE or code execution probe works (`oob/oob.go`). Suricata 9926047, Sigma `artex_oob_dns_callback`, KQL K52, SPL H40, S1 S23 |
+| `/oob/oob_<32 hex>` | The same over HTTP. The listener answers 204. Suricata 9926048, KQL K52 |
+| Env vars `ARTEX_OOB_DNS_DOMAIN`, `ARTEX_OOB_PUBLIC_BASE_URL` | On an operator host. They name the callback domain and address |
+
+- **The callback listener is new and off by default.** Operators who turn it on no longer need Interactsh or another public service, so hunts for `oast.*` and `interact.sh` will not see them. The token format stays the same on any domain. If the listener is off, the `oob_probe` tool tells the agent not to use public callback services.
+- **Other changes that affect defenders:** offline attack-path graphs for Active Directory, cloud IAM and Kubernetes, tunnels that other agents in the task can use, APK analysis, and live browser sessions synced from an extension. The first and third work on data the agents already collected, so they add no traffic of their own.
 
 ## Other forks
 
@@ -73,11 +89,54 @@ Read on 28 Dec 2026 at the commits pinned in [`sources.csv`](../iocs/sources.csv
 | [Autonomous Pentest Agent](https://github.com/felixreyner/autonomous-pentest-agent-en) | `apagent-enrich/1.0` | `apagent-selfupdate` | Env var `APAGENT_PG_DSN` |
 | [HySec Artex](https://github.com/mshzy/hysec-artex) | `hysec-artex-enrich/1.0` | `hysec-artex-selfupdate`, `hysec-artex-hostd` | Env var `HYSEC_PG_DSN` |
 | [WSARTEX](https://github.com/willsurpass/WSARTEX) | `wsartex-enrich/1.0`, `norma/0.4` | | Env var `WSARTEX_PG_DSN` |
-| [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork |
+| [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0`, `Mozilla/5.0 (KAIYANG)` (web shells), `cdn-quick-trace/0.1` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork. See [below](#kaiyang-开阳-fork) |
 | [ARTEX-Pro](https://github.com/wpsec/ARTEX-Pro) | `assessment-probe/1.0` | `artex-selfupdate` | Generic name, medium confidence |
+| [PenX](https://github.com/burakkocer/PenX) (read 30 Dec) | `PenX-Assessment/1.0`, only when the operator turns it on | `penx-update-check` | Env var `PENX_PG_DSN`; containers `penx-worker-<task>` and `penx-egress-<task>`; image `ghcr.io/burakkocer/penx` |
+| [ARTIFEX](https://github.com/sebastianmkk/ARTIFEX) (read 30 Dec) | `artifex-enrich/1.0`, `artifex-sandbox-egress` | `artifex-selfupdate` | Env var `ARTIFEX_PG_DSN`; publishes 8787 and 8788 on all interfaces by default; has its own C2 listener code |
+| [Elenxa](https://github.com/Aporixa/elenxa) (read 30 Dec) | `elenxa-enrich/1.0` | | From ARTEX v0.3.15. Env var `ELENXA_PG_DSN` |
+| [Apollo ARTEX, now Olho de Zeus](https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2) (read 31 Dec) | `OlhoDeZeus-SecurityAudit/1.0` (`Apollo-ARTEX-SecurityAudit/1.0` on 29 Dec) | `artex-update-check` | Portuguese-language rebrand of the 28 Dec 2026 ARTEX code. Adds its own nmap and nuclei runner. Console title `Olho de Zeus — Console Autônomo de Segurança`. Sigma `artex_user_agent`, Suricata 9926051 |
 | [ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC) | `Mozilla/5.0 (compatible; enricher/1.0)` | | Generic name, hunt only |
 
-Sigma `artex_user_agent` and Suricata 9926001 and 9926041 cover all but the last two. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
+Sigma `artex_user_agent` and Suricata 9926001, 9926041 and 9926045 cover the user agents sent to targets, except those of ARTEX-Pro and ARTEX-CC. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
+
+## KESTREL (fork)
+
+Read from [blackfoxxx/kestrel](https://github.com/blackfoxxx/kestrel) at commit `5db84738` (28 Nov 2026). Read only, never built or run. It builds on ARTEX v0.5.1 and adds web shell sessions, tunnels and leaked-credential searches. Its other web requests use an ordinary Chrome 124 user agent. **Do not confuse it with Microsoft's Kestrel web server.**
+
+| Artifact | Where it appears |
+|---|---|
+| `/tmp/.kestrel-<8 hex>/ch` and `run.log` | On the **victim** host: its chisel tunnel client and log (`tunnel/plan.go`). Sigma `kestrel_fork_victim_files`, KQL K12, SPL H05, S1 S04 |
+| `/tmp/.kestrel_<task>_<intent>_*`, `/tmp/.kestrel_<12 hex>.so` and `.mark` | On the **victim** host, written through a web shell (`session/session.go`, `session/bypass.go`). Same rules |
+| `KESTRELLDPATHv1` inside that `.so` | An `LD_PRELOAD` library that tests whether PHP can run code when its exec functions are disabled. Each copy is patched, so hashes differ. YARA `KESTREL_ARTEX_Fork_LD_PRELOAD_Probe` |
+| `%TEMP%\kestrel_<12 hex>.b64` | On a Windows **victim** host, decoded with `certutil` and deleted. Sigma `artex_marker_commands` |
+| `echo kestrel_pen_<12 hex>` | On the **victim** host, to test a reverse shell (`server/reverse.go`). Sigma `artex_marker_commands`, KQL K11 |
+| UA `kestrel-enrich/1.0` | Probes sent to **target** hosts. Sigma `artex_user_agent`, Suricata 9926045 |
+| Env var `KESTREL_PG_DSN`, title `KESTREL — Autonomous Penetration Testing Console` | On an operator host |
+
+## Kaiyang (开阳, fork)
+
+Read from [3169417664/kaiyang](https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2) at commit `154098d1` (22 Dec 2026). Read only, never built or run. Its README says it is built on Pojun 0.4.82, with parts of artex-ld and AntiFox. No public report ties it to an attack so far.
+
+| Artifact | Where it appears |
+|---|---|
+| UA `Mozilla/5.0 (KAIYANG)` | On every command sent to a registered web shell, so it shows in the **victim** server's web logs. In encrypted mode the request is a `text/plain` POST with a base64 body. Sigma `artex_user_agent`, Suricata 9926056, KQL K09, SPL H02 |
+| Command `echo kaiyang_probe_<16 hex>` | On the **victim** host, to check that a web shell still works. Sigma `artex_marker_commands`, KQL K11, SPL H05 |
+| UA `cdn-quick-trace/0.1` | A script in its CDN skill that looks for the real server behind a CDN. The skill is credited to another author, so it may turn up without Kaiyang. Suricata 9926058 |
+| UA `kaiyang-recon/1.0`, `kaiyang-selfupdate` | Outbound from the operator's console |
+| Cookie `kaiyang_token`, image `ghcr.io/3169417664/kaiyang` | Console and container pulls |
+| Callbacks to `/c2/<32 hex>/register`, `/poll` and `/result` with header `X-C2-Sign` | Python and PowerShell implant taken over from Pojun |
+
+## RuoJi6/ARTEX (fork)
+
+Read from [RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec) at commit `8f7e6fa9` (v0.3.44, 25 Dec 2026). Read only, never built or run.
+
+- **User-agent rules will not see it.** Since v0.3.30 (14 Nov 2026) its web requests use one of 20 ordinary Chrome, Edge, Firefox and Safari strings, picked at random for each request. Its notes list the ARTEX names it removed, `artex-enrich/1.0` and `spa-api-recon` among them. The operator can set a fixed string with `ARTEX_HTTP_USER_AGENT`. Many different browsers from one address during a scan is the sign to look for: KQL K55, SPL H42.
+- **Its console can still be recognised.** With Basic authentication turned on, every 401 carries `X-Artex-Auth: basic`, even though the page title and favicon are hidden. Suricata 9926057 finds one running in your own network.
+- Other defaults: cookie `artex_basic_auth`, images `ruoji6/artex` and `ruoji6/artex-gateway`, console published on port 8787.
+
+## AutoAR (bundles ARTEX)
+
+Read from [h0tak88r/AutoAR](https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c) at commit `f89c2405` (1 Jan 2027). Read only, never built or run. AutoAR is a bug bounty platform. Its optional hunt engine is a modified copy of ARTEX that keeps the `spa-api-recon` user agent, so the existing rules can match it. AutoAR's own scans send `AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)`, `AutoAR-MCP-Discovery/1.0` and `Mozilla/5.0 (compatible; AutoAR/1.0)` to targets. The word "authorized" is fixed in the code, so check it against your own programme. Sigma `artex_user_agent`, Suricata 9926058.
 
 ## YUELuo (月落, also Moonfall or YCode, fork)
 
@@ -128,10 +187,32 @@ Read from [chu0119/pojun](https://github.com/chu0119/pojun) at commit `7bd23d7e`
 
 | Artifact | Where it appears |
 |---|---|
+| Built-in implant, `POST /c2/<32 hex>/register` | See [forks with a built-in implant](#forks-with-a-built-in-implant-neuroartex-pojun-and-artex-strike) |
 | Command `echo pojun_probe_<16 hex>` | On the **victim** host, run through a web shell to check it still works (`server/webshell_ledger.go`). Sigma `artex_marker_commands`, KQL K11 |
 | UA `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36` | Default for requests to targets. A real browser string, so it is not in the IOC list |
-| UA `pojun-selfupdate`, `pojun-vulnintel`, `pojun-fofa-probe/1.0` | Console traffic to GitHub and FOFA. Suricata 9926040 |
+| UA `pojun-selfupdate`, `pojun-vulnintel`, `pojun-fofa-probe/1.0`, `pojun-mihomo-installer`, `pojun-hostd` | Console traffic to GitHub, FOFA and tool download sites. Suricata 9926040 and 9926046 |
 | Env vars `POJUN_PG_DSN`, `POJUN_CONFIG` | Process environment, compose files or shell history on an operator host |
 | Image `ghcr.io/chu0119/pojun` | Container pulls |
 | Page title `Console` | Too generic to search for |
 | Ports 8787/tcp and 8788/tcp | Same defaults as ARTEX, bound to 127.0.0.1 |
+
+## Forks with a built-in implant: NeuroArtex, Pojun and Artex Strike
+
+ARTEX has no implant. These forks add one, so for them there **is** callback traffic to look for. We read the code and ran none of it, and we found no public report of any of the three implants in an attack. All of them check in every 5 seconds by default, carry the victim's host name and user name in the first request, and run whatever shell command comes back. Sigma `artex_fork_builtin_implant`, YARA `ARTEX_Fork_BuiltIn_Implant_Script`, KQL K54, SPL H41 and S1 S24 cover all three.
+
+| Fork | Implant | On the wire | On the host |
+|---|---|---|---|
+| [NeuroArtex](https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656) at `e2861742` (31 Dec 2026) | Python script | `POST /api/neuroartex/beacon/enroll`, then `/<session>/checkin` and `/<session>/result`. Default UA `artex-beacon/1.0`, 10% jitter by default. Suricata 9926052, 9926053 | Default file name `artex_beacon.py` |
+| [Pojun](https://github.com/chu0119/pojun) and [Artex Strike](https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1) at `c99a1903` (31 Dec 2026) | Python or PowerShell script | `POST /c2/<32 hex>/register` with header `X-C2-Sign`, then `/poll?sid=` and `/result?sid=`. Task data is encrypted with AES-GCM. The scripts set no user agent of their own. Suricata 9926054 | PowerShell runs each task through `cmd /c` |
+
+Pojun's implant was already there when we first read that fork on 27 December, and we missed it.
+
+Other artifacts:
+
+- **NeuroArtex:** UA `NeuroArtex-Scanner/1.0` from its browser bridge would reach targets. It can also drive Cobalt Strike, Sliver, Havoc, Mythic, AdaptixC2, Metasploit, Empire and Brute Ratel, so a NeuroArtex intrusion may show any of those instead.
+- **Artex Strike:** a Korean-language fork of Pojun. It checks web shells with `echo artex-strike_probe_<16 hex>` on the **victim** host. Its web tools send an ordinary Chrome 131 user agent, so user-agent rules will not see it attacking you. Its own update and lookup traffic starts with `artex-strike-`. Image: `ghcr.io/jaewonb37/artex-strike`.
+
+## Unreleased ARTEX changes after v0.7.3 (`435500e8`, 31 Dec 2026)
+
+- The OAuth/OIDC check now also swaps the scheme of `redirect_uri` to **`web+artex`** and tries `http://localhost:8080`. The first is unique to ARTEX and shows up in an identity provider's logs whatever the user agent. Suricata 9926055.
+- New `param_mine` tool looks for hidden parameters. It adds up to 16 common names to one request (`debug`, `admin`, `role`, `redirect` and similar, or headers such as `X-Debug` and `X-Original-URL`), at most 16 requests per run. Unset values look like `zq` plus ten random letters.

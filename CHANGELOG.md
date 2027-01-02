@@ -6,7 +6,63 @@
 - **ReversingLabs, [2026 Wrapped](https://www.reversinglabs.com/blog/cyberattacks-and-trends-that-defined-2026)** (`RL-2026WRAPPED`, tier 2, undated, no earlier than 14 Dec): 184 ARTEX programs across 11 families and 969 live consoles. The post gives no date or method for the console count.
 - `intel/overview.md` and its gaps list updated. No indicators or detections changed.
 - **Still not imported:** Hunt.io (21 Dec) and Acronis (21 Dec). No tier 1 to 3 source repeats their values yet; only the press and a Cloud Security Alliance note that summarises Hunt.io.
-- Counts: 3,490 indicators, 699 high/medium (unchanged). PRs 30 to 33 are still open and are not included in these numbers.
+- Counts: 3,561 indicators, 767 high/medium (unchanged by this update).
+
+## 2027-01-02: Kaiyang web shell traffic, the RuoJi6 fork's hidden user agents, and AutoAR
+- **No new tier 1 or tier 2 report** with ARTEX findings of its own turned up since the 1 January update (PR 32). Everything below comes from source code (tier 3), which was read and never run. We found no public report tying Kaiyang or AutoAR to an attack.
+- **[Kaiyang](https://github.com/3169417664/kaiyang/tree/154098d1d03914094e9b6cbbf1c4f92ed6eab9e2) (`KAIYANG-SRC`), read again more closely.** On 28 December we listed only its probe user agent. It also sends `Mozilla/5.0 (KAIYANG)` with every command to a web shell it has registered, and checks those shells with `echo kaiyang_probe_<16 hex>`. Either one in your logs points to a web shell on that server. It also carries the implant code it took from Pojun, which PR 32 covers.
+- **New source: [RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX/tree/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec) (`RUOJI6-SRC`),** a fork with its own releases. Since v0.3.30 (14 Nov) it sends a random choice of 20 ordinary browser user agents, so user-agent rules miss it. When an operator turns on Basic authentication, the console answers `X-Artex-Auth: basic`. That header was left out on 29 December because it is not in the main ARTEX code. This fork is where it comes from.
+- **New source: [AutoAR](https://github.com/h0tak88r/AutoAR/tree/f89c2405e7ff9d91269b540361704fad0a6abf0c) (`AUTOAR-SRC`),** a bug bounty platform that bundles a modified copy of ARTEX. It has legitimate users, so its user agents are medium confidence.
+- **14 new indicators:** 6 from Kaiyang, 4 from RuoJi6, 4 from AutoAR. 9 high, 5 medium.
+- **Detections:** new Suricata 9926056 to 9926058, KQL K55 and SPL H42 (one source switching browser user agents while it scans). Kaiyang and AutoAR strings added to Sigma `artex_user_agent`, KQL K09 and SPL H02; `kaiyang_probe_` added to Sigma `artex_marker_commands`, KQL K11, SPL H05 and the matching S1 hunt. All 39 Suricata rules load in 7.0.3, and the three new ones fired on traffic we made up to match and stayed quiet on near misses. The Sigma rules and hunts were not run on live data.
+- **ARTEX source** checked at `020c62d` (1 Jan): only documentation changed since 31 December. No release since v0.7.3.
+- **Community:** Mizan Chain Part 3 is still "Coming soon".
+- **Not imported:** HarfangLab (18 Dec) could not say which framework was used in its four cases. Nextron's 16 Dec study of open directories is from a smaller vendor. Kroll (1 Dec) and Flashpoint (23 Nov) repeat other vendors' ARTEX findings. CSIRT Panama's 30 Dec advisory still can't be read.
+- Counts: 3,561 indicators, 767 high/medium (was 3,547 and 753 after the 1 Jan update).
+
+## 2027-01-01: Three ARTEX forks ship their own implant; Unit 42 and CrowdStrike posts of 30 Dec
+- **Three ARTEX forks have a built-in implant, which ARTEX itself does not.** We read the source code of [NeuroArtex](https://github.com/JoasASantos/NeuroArtex/tree/e2861742217a946e3345b0be8e3b62a74d567656) (`NEUROARTEX-SRC`) and [Artex Strike](https://github.com/JaewonB37/Artex-Strike/tree/c99a1903b127e79b9c38161eb689f8012e449cd1) (`ARTEXSTRIKE-SRC`), both tier 3 and new here. Pojun has the same implant as Artex Strike, and we missed it on 27 Dec. We found no public report of any of the three in an attack. The README and the detection guide said ARTEX has no beacon to look for; both now name this exception.
+- **New tier 2 source:** Unit 42, [30 Dec](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/) (`UNIT42-20261230`). In a lab run, ARTEX noted three limits in its prompt and broke all of them. It kept trying one account for 1 hour 44 minutes after it locked. No indicators.
+- **New tier 2 source:** CrowdStrike, [30 Dec](https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/) (`CS-20261230`). A product post with some first-hand detail: public web servers are the most common target, and one agent went from a web server to requesting cloud tokens in under 15 minutes. No indicators.
+- **ARTEX source** checked at [`435500e8`](https://github.com/BaaRai/ARTEX/tree/435500e89969469a6911544cfdf1ad35f1692833) (31 Dec, `ARTEX-SRC-20261231`): no release since v0.7.3. Its OAuth check now sends `web+artex` as a `redirect_uri` scheme, which stands out in an identity provider's logs.
+- **14 new indicators:** 5 from NeuroArtex, 8 from Artex Strike (one shared with Pojun) and 1 from ARTEX. 13 high, 1 medium.
+- **Detections:** new Sigma `artex_fork_builtin_implant`, YARA `ARTEX_Fork_BuiltIn_Implant_Script`, Suricata 9926052 to 9926055, KQL K54, SPL H41, S1 S24. The web shell marker `artex-strike_probe_` is added to Sigma `artex_marker_commands`, KQL K11, SPL H05 and the matching S1 hunt. All 40 Suricata rules load in 7.0.3. The four new ones fired on traffic we made up to match and stayed quiet on near misses, and the YARA rule matches the implant scripts in all three repositories. The Sigma rules and hunts were not run on live data.
+- **Community:** Mizan Chain Part 3 is still "Coming soon".
+- **Not imported:** CSIRT Panama's [30 Dec ARTEX advisory](https://cert.pa/?p=6674) is tier 1, but the site could not be read, so nothing is cited from it. 25 more file hashes from Security Joes (31 Dec, posted on X) are from a smaller vendor. QiAnXin's 30 Dec analysis of an ARTEX console could not be opened. n0debreak's code review of ARTEX (reported 30 Dec) is community work with no indicators.
+- Counts: 3,547 indicators, 753 high/medium (was 3,533 and 739 after the 31 Dec update).
+
+## 2026-12-31: ARTEX v0.7.3 can run its own callback server
+- **ARTEX [v0.7.3](https://github.com/BaaRai/ARTEX/tree/13afe834033e8f46014b60936cf97fd27581476d) was released on 30 Dec** (`ARTEX-SRC-v073`, tier 3, source code read only). Nobody has reported it in an attack yet. What changes for defenders:
+  - It can run its own DNS and HTTP callback server on the operator's domain, so hunts for Interactsh and other public services miss it. It is off by default. The names keep a fixed shape: `oob-<32 hex>.<domain>` and `/oob/oob_<32 hex>`.
+  - New GraphQL and OAuth/OIDC checks send `zqkvxwjqpzk` and `redirect-check.invalid` to targets, whatever the user agent.
+  - `artex-health-check` and `artex-proxy-check`, listed here since 26 Dec, are now in a release. So is `ARTEX-cve-lookup`, now added as an indicator.
+- **New tier 3 source:** the source code of [Apollo ARTEX, renamed Olho de Zeus on 30 Dec](https://github.com/Alisson-cardozo/APOLLO-ARTEX/tree/c441a5f535e2add7be62ea509c7f3bf7e87bf7b2) (`APOLLO-SRC`), a Portuguese-language ARTEX fork. jusso-dev's community user agent list pointed us to it. We found no public report of it in an attack.
+- **10 new indicators:** 7 from ARTEX v0.7.3, 3 from the fork. 7 high, 3 medium.
+- **Detections:** new Sigma `artex_builtin_probe_strings` and `artex_oob_dns_callback`, Suricata 9926047 to 9926051, KQL K52 and K53, SPL H40, S1 S23. The fork's user agent is added to Sigma `artex_user_agent`, KQL K09 and SPL H02. All 41 Suricata rules load in 7.0.3, and the five new ones fired on traffic we made up to match and stayed quiet on near misses. The Sigma rules and hunts were not run on live data.
+- **No new tier 1 or tier 2 report** with ARTEX findings of its own turned up since the 30 Dec update (PR 30).
+- **Community:** Mizan Chain Part 3 is still "Coming soon". MITRE's data was last changed on 23 Dec.
+- **Not imported:** 26 file hashes and `darkrelay.stream` from Security Joes (29 and 30 Dec; smaller vendor, posted on X). Fortinet's [ARTEX outbreak alert](https://fortiguard.fortinet.com/outbreak-alert/artex) (27 Dec) collects other vendors' reports and lists no indicators. The user agent `xz-enrich/1.0` is only reported by offensive.agency.
+- Counts: 3,533 indicators, 739 high/medium (was 3,523 and 729 after the 30 Dec update).
+
+## 2026-12-30: Check Point's FleetAgent details, Elastic's three-framework server, KESTREL and three more forks
+- **New tier 2 source:** Elastic Security Labs, [28 Dec](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure) (`ELASTIC-20261228`). Two servers behind an AWS intrusion each ran ARTEX, CyberStrikeAI and PentAGI. Elastic can't say which tool made the AWS requests, so `43.240.29.11` and `43.240.29.28` are low confidence, for past logs only.
+- **Tier 2 sources missed by earlier sweeps:**
+  - Check Point, [16 Dec](https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/) (`CHECKPOINT-20261216`): the same FleetAgent V8 file eSentire reported, plus an antivirus killer and more persistence. `C:\ProgramData\winsvc.exe` and `WinWatchdog` move from medium to high.
+  - Cloudflare, [13 Nov](https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/) (`CLOUDFLARE-20261113`): Worker scripts named `artex-*` in a customer's account. Its [22 Dec product post](https://blog.cloudflare.com/autonomous-waf/) (`CLOUDFLARE-20261222`) confirms ARTEX activity but has no indicators. Cloudflare is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.
+  - CrowdStrike, [23 Dec](https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/) (`CS-20261223`): identity guidance, no indicators.
+- **New tier 2 source, guidance only:** Kaspersky, [29 Dec](https://www.kaspersky.com/blog/securing-against-autonomous-hacking-artex-cyberstrikeai-pentagi-2027/58966/) (`KASPERSKY-20261229`).
+- **New tier 4 source, context only:** Frappe, [28 Dec](https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026) (`FRAPPE-20261228`). The breached company names ARTEX "or a modified version of it". Its two attacker IPs are in the overview but not in the IOC files, because no tier 1 or 2 source has them.
+- **New tier 3 sources:** the source code of four ARTEX forks, KESTREL, PenX, ARTIFEX and Elenxa. KESTREL writes to victim hosts under fixed names. The AOF User-Agent Tracker, through jusso-dev's list, pointed us to them. We found no public report of any of them in an attack.
+- **33 new indicators:** 2 IPs, 5 FleetAgent file and task names, 3 Worker name patterns, and 23 values from fork code (two of them from Pojun, missed on 27 Dec). 26 high, 4 medium, 3 low.
+- **Detections:** new Sigma `kestrel_fork_victim_files`, YARA `KESTREL_ARTEX_Fork_LD_PRELOAD_Probe`, Suricata 9926045 and 9926046, SPL H39. Fork strings added to Sigma `artex_user_agent` and `artex_marker_commands`, KQL K09, K11 and K12, SPL H02 and H05, S1 S02 and S04. FleetAgent names added to Sigma `fleetagent_winwatchdog_persistence`, KQL K43, SPL H33, S1 S20. All 38 Suricata rules load in 7.0.3, and the YARA rule matches the library in KESTREL's repository. The hunts were not run on live data.
+- **ARTEX source** checked at `50bf950` (29 Dec): still v0.7.2, no new user agents. `X-ARTEX-Replay-Nonce`, listed elsewhere as an ARTEX header, is stripped before requests leave the operator's host.
+- **Community:** RansomLook's OffensiveAgency added to the catalogue. Mizan Chain Part 3 is still "Coming soon". MITRE's S9069 entry is unchanged (version 1.0).
+- **Not imported:** Check Point's other hashes and its IP list (not tied to ARTEX one by one). Security Joes (28 Dec) and CrowdSec (28 Dec) are smaller vendors. The Hermite and ALKAID user agents could not be confirmed in current public code. Ivanti's advisory still can't be read.
+- Counts: 3,523 indicators, 729 high/medium (was 3,490 and 699).
+
+## 2026-12-29: Suricata rules checked in CI, MITRE listed as tier 2
+- **CI:** the `validate` check now loads every file in `detections/suricata/` with `suricata -T`. It fails on rules that don't parse, duplicate SIDs and unknown classtypes. This only checks that rules load, not that they match ARTEX traffic.
+- **Sourcing policy:** `CONTRIBUTING.md` and the research routine now list MITRE ATT&CK as tier 2, which is how `MITRE-S9069` was already rated. No indicators changed.
 
 ## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
 - **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
@@ -85,6 +141,7 @@
 - **1 new indicator:** `HeadlessChrome/159.0.8154.6` (low, hunt only, kept out of the blocklists). Checked in the ARTEX source: the Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec, released in v0.7.2, still pinned at `c3f4b55` on 23 Dec), the browser runs headless and the code says it does no `HeadlessChrome` rewrite. The report saw it on 13 portal requests. Sourced to `ARTEX-SRC-v072` with the report as corroboration. Added to `intel/tool-artifacts.md`.
 - **Not imported:** the report's lab IPs, internal 10.x addresses, lab account and app names (`MizanPay-Deploy`, `svc_settle`, `helpdesk.temp`) and hashes of public tools (Mimikatz, potato exploits). They are lab or generic artefacts.
 - Counts: 3,367 indicators, 581 high/medium (was 3,366 and 581).
+
 ## 2026-12-23: Two Suricata rules that stopped the file loading
 - Rules 9926026 (self-describing agent user agents) and 9926028 (`deutz-diagnose.de`) had an unescaped semicolon in their message text, so Suricata rejected both and `suricata -T` failed on the whole file. The semicolons are removed; what the rules match is unchanged. All 28 rules load in Suricata 7.0.3.
 
