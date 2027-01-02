@@ -26,7 +26,7 @@ Look for anything about ARTEX, its forks (AntiFox, ScopeWeaver, LUCK, Raidlex) o
 
 **Tier 2: major vendors already in `sources.csv`**
 
-Microsoft Threat Intelligence, CrowdStrike, Google Threat Intelligence Group / Mandiant, SentinelOne, Sophos CTU, Huntress, Cisco Talos (blog), ReversingLabs, Wiz Research, Datadog Security Labs, Arctic Wolf Labs. Also check Unit 42, Kaspersky GReAT, ESET, Trend Micro, Elastic Security Labs, Recorded Future and Check Point. Search each blog for "ARTEX".
+Microsoft Threat Intelligence, CrowdStrike, Google Threat Intelligence Group / Mandiant, SentinelOne, Sophos CTU, Huntress, Cisco Talos (blog), ReversingLabs, Wiz Research, Datadog Security Labs, Arctic Wolf Labs. Also check Unit 42, Kaspersky GReAT, ESET, Trend Micro, Elastic Security Labs, Recorded Future and Check Point. Search each blog for "ARTEX". MITRE ATT&CK is tier 2 too: check [S9069](https://attack.mitre.org/software/S9069/) for a new version.
 
 Also look for vendor IOC repos linked from those posts (for example `Cisco-Talos/IOCs`, `rtkwlf/wolf-tools`, `PaloAltoNetworks/Unit42-timely-threat-intel`).
 
