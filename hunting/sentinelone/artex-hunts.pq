@@ -13,7 +13,7 @@ event.type = 'Process Creation'
 
 // ===== S02: ARTEX marker strings, paths, binaries and images in command lines =====
 event.type = 'Process Creation'
-  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
+  and tgt.process.cmdline contains:anycase ('==EC2==','==WEBCONFIG==','pojun_probe_','kestrel_pen_','/tmp/.kestrel','TEMP%\\kestrel_','OKQUOTED','OKENC','artex-probe','artx5v','\\artx_','\\Users\\Public\\artx','ArtexProbe','artex-exec-wrap','/app/artex','ghcr.io/baarai/artex','tomicdd/artex','congdonglinux/artex')
 | columns event.time, endpoint.name, src.process.name, src.process.cmdline, tgt.process.name, tgt.process.cmdline, src.process.user
 | sort -event.time
 
@@ -27,7 +27,7 @@ event.type = 'Process Creation'
 event.category = 'file'
   and ( tgt.file.name contains:anycase 'artex-probe-'
         or tgt.file.name in:anycase ('cl1217.jsp','f1219a.jsp','z1219.jsp','graphics-hook-filter64.dll','graphics-hook_config.bin','zzorig.txt')
-        or tgt.file.path contains:anycase ('\\ProgramData\\artx5v\\','\\Windows\\Temp\\artx_','\\Users\\Public\\artx','/opt/artex/')
+        or tgt.file.path contains:anycase ('\\ProgramData\\artx5v\\','\\Windows\\Temp\\artx_','\\Users\\Public\\artx','/opt/artex/','/tmp/.kestrel-','/tmp/.kestrel_')
         or (tgt.file.path contains '/tmp/zz' and tgt.file.name contains:anycase '.jsp') )
 | columns event.time, endpoint.name, event.type, tgt.file.path, tgt.file.sha256, src.process.name, src.process.cmdline
 | sort -event.time
@@ -153,8 +153,8 @@ event.type = 'Process Creation'
 // ===== S20: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) =====
 ( dst.ip.address in ('179.43.140.215','179.43.175.22') or src.ip.address = '179.43.140.215'
   or event.dns.request contains '179.43.175.22'
-  or tgt.process.cmdline contains:anycase ('WinWatchdog','ARTEX-P5')
-  or tgt.file.path contains:anycase 'ProgramData\\winsvc.exe'
+  or tgt.process.cmdline contains:anycase ('WinWatchdog','WinComponent','ARTEX-P5')
+  or tgt.file.path contains:anycase ('ProgramData\\winsvc.exe','WinComponent.lnk','avkiller_2d.zip','v8agent.exe')
   or tgt.file.sha256 in ('958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e','64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb') )
 | columns event.time, endpoint.name, event.type, src.process.name, tgt.process.cmdline, tgt.file.path, src.ip.address, dst.ip.address, event.dns.request
 | sort -event.time

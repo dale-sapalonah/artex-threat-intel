@@ -11,7 +11,27 @@
 - **No new tier 1 or tier 2 report** with ARTEX findings of its own turned up since the 30 Dec update (PR 30).
 - **Community:** Mizan Chain Part 3 is still "Coming soon". MITRE's data was last changed on 23 Dec.
 - **Not imported:** 26 file hashes and `darkrelay.stream` from Security Joes (29 and 30 Dec; smaller vendor, posted on X). Fortinet's [ARTEX outbreak alert](https://fortiguard.fortinet.com/outbreak-alert/artex) (27 Dec) collects other vendors' reports and lists no indicators. The user agent `xz-enrich/1.0` is only reported by offensive.agency.
-- Counts: 3,500 indicators, 709 high/medium (was 3,490 and 699).
+- Counts: 3,533 indicators, 739 high/medium (was 3,523 and 729 after the 30 Dec update).
+
+## 2026-12-30: Check Point's FleetAgent details, Elastic's three-framework server, KESTREL and three more forks
+- **New tier 2 source:** Elastic Security Labs, [28 Dec](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure) (`ELASTIC-20261228`). Two servers behind an AWS intrusion each ran ARTEX, CyberStrikeAI and PentAGI. Elastic can't say which tool made the AWS requests, so `43.240.29.11` and `43.240.29.28` are low confidence, for past logs only.
+- **Tier 2 sources missed by earlier sweeps:**
+  - Check Point, [16 Dec](https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/) (`CHECKPOINT-20261216`): the same FleetAgent V8 file eSentire reported, plus an antivirus killer and more persistence. `C:\ProgramData\winsvc.exe` and `WinWatchdog` move from medium to high.
+  - Cloudflare, [13 Nov](https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/) (`CLOUDFLARE-20261113`): Worker scripts named `artex-*` in a customer's account. Its [22 Dec product post](https://blog.cloudflare.com/autonomous-waf/) (`CLOUDFLARE-20261222`) confirms ARTEX activity but has no indicators. Cloudflare is not named in CONTRIBUTING's tier 2 list, so check you agree with the rating.
+  - CrowdStrike, [23 Dec](https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/) (`CS-20261223`): identity guidance, no indicators.
+- **New tier 2 source, guidance only:** Kaspersky, [29 Dec](https://www.kaspersky.com/blog/securing-against-autonomous-hacking-artex-cyberstrikeai-pentagi-2027/58966/) (`KASPERSKY-20261229`).
+- **New tier 4 source, context only:** Frappe, [28 Dec](https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026) (`FRAPPE-20261228`). The breached company names ARTEX "or a modified version of it". Its two attacker IPs are in the overview but not in the IOC files, because no tier 1 or 2 source has them.
+- **New tier 3 sources:** the source code of four ARTEX forks, KESTREL, PenX, ARTIFEX and Elenxa. KESTREL writes to victim hosts under fixed names. The AOF User-Agent Tracker, through jusso-dev's list, pointed us to them. We found no public report of any of them in an attack.
+- **33 new indicators:** 2 IPs, 5 FleetAgent file and task names, 3 Worker name patterns, and 23 values from fork code (two of them from Pojun, missed on 27 Dec). 26 high, 4 medium, 3 low.
+- **Detections:** new Sigma `kestrel_fork_victim_files`, YARA `KESTREL_ARTEX_Fork_LD_PRELOAD_Probe`, Suricata 9926045 and 9926046, SPL H39. Fork strings added to Sigma `artex_user_agent` and `artex_marker_commands`, KQL K09, K11 and K12, SPL H02 and H05, S1 S02 and S04. FleetAgent names added to Sigma `fleetagent_winwatchdog_persistence`, KQL K43, SPL H33, S1 S20. All 38 Suricata rules load in 7.0.3, and the YARA rule matches the library in KESTREL's repository. The hunts were not run on live data.
+- **ARTEX source** checked at `50bf950` (29 Dec): still v0.7.2, no new user agents. `X-ARTEX-Replay-Nonce`, listed elsewhere as an ARTEX header, is stripped before requests leave the operator's host.
+- **Community:** RansomLook's OffensiveAgency added to the catalogue. Mizan Chain Part 3 is still "Coming soon". MITRE's S9069 entry is unchanged (version 1.0).
+- **Not imported:** Check Point's other hashes and its IP list (not tied to ARTEX one by one). Security Joes (28 Dec) and CrowdSec (28 Dec) are smaller vendors. The Hermite and ALKAID user agents could not be confirmed in current public code. Ivanti's advisory still can't be read.
+- Counts: 3,523 indicators, 729 high/medium (was 3,490 and 699).
+
+## 2026-12-29: Suricata rules checked in CI, MITRE listed as tier 2
+- **CI:** the `validate` check now loads every file in `detections/suricata/` with `suricata -T`. It fails on rules that don't parse, duplicate SIDs and unknown classtypes. This only checks that rules load, not that they match ARTEX traffic.
+- **Sourcing policy:** `CONTRIBUTING.md` and the research routine now list MITRE ATT&CK as tier 2, which is how `MITRE-S9069` was already rated. No indicators changed.
 
 ## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
 - **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
@@ -90,6 +110,7 @@
 - **1 new indicator:** `HeadlessChrome/159.0.8154.6` (low, hunt only, kept out of the blocklists). Checked in the ARTEX source: the Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec, released in v0.7.2, still pinned at `c3f4b55` on 23 Dec), the browser runs headless and the code says it does no `HeadlessChrome` rewrite. The report saw it on 13 portal requests. Sourced to `ARTEX-SRC-v072` with the report as corroboration. Added to `intel/tool-artifacts.md`.
 - **Not imported:** the report's lab IPs, internal 10.x addresses, lab account and app names (`MizanPay-Deploy`, `svc_settle`, `helpdesk.temp`) and hashes of public tools (Mimikatz, potato exploits). They are lab or generic artefacts.
 - Counts: 3,367 indicators, 581 high/medium (was 3,366 and 581).
+
 ## 2026-12-23: Two Suricata rules that stopped the file loading
 - Rules 9926026 (self-describing agent user agents) and 9926028 (`deutz-diagnose.de`) had an unescaped semicolon in their message text, so Suricata rejected both and `suricata -T` failed on the whole file. The semicolons are removed; what the rules match is unchanged. All 28 rules load in Suricata 7.0.3.
 

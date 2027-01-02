@@ -1773,6 +1773,29 @@ hysec-artex-enrich/1.0,user-agent,HySec Artex (ARTEX fork),UA of its HTTP probe 
 wsartex-enrich/1.0,user-agent,WSARTEX (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go),high,WSARTEX-SRC,
 pojun-enrich/1.0,user-agent,Kaiyang (ARTEX fork),"UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun",high,KAIYANG-SRC,
 assessment-probe/1.0,user-agent,ARTEX-Pro (ARTEX fork),"Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals",medium,ARTEXPRO-SRC,
+artifex-enrich/1.0,user-agent,ARTIFEX (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go),high,ARTIFEX-SRC,
+artifex-sandbox-egress,user-agent,ARTIFEX (ARTEX fork),UA its sandbox proxy adds to plain HTTP requests that have none (sandbox/egress/proxy.go). Reaches target hosts,high,ARTIFEX-SRC,
+artifex-selfupdate,user-agent,ARTIFEX (ARTEX fork),"UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack",high,ARTIFEX-SRC,
+ARTIFEX — Autonomous Penetration Testing Console,http-title,ARTIFEX (ARTEX fork),ARTIFEX console title (web/src/config/app-config.ts),high,ARTIFEX-SRC,
+ARTIFEX_PG_DSN,string,ARTIFEX (ARTEX fork),"Environment variable the ARTIFEX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,ARTIFEX-SRC,
+elenxa-enrich/1.0,user-agent,Elenxa (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go),high,ELENXA-SRC,
+Elenxa — Autonomous Penetration Testing Console,http-title,Elenxa (ARTEX fork),Elenxa console title (web/src/config/app-config.ts),high,ELENXA-SRC,
+ELENXA_PG_DSN,string,Elenxa (ARTEX fork),"Environment variable the Elenxa server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,ELENXA-SRC,
+kestrel-enrich/1.0,user-agent,KESTREL (ARTEX fork),UA of its HTTP probe against target hosts (enrich/enrich.go). Not Microsoft's Kestrel web server,high,KESTREL-SRC,
+/tmp/.kestrel_,string,KESTREL (ARTEX fork),"Prefix of hidden files it writes on the VICTIM host through a web shell: scripts, a .so and a .mark file (session/session.go, session/bypass.go)",high,KESTREL-SRC,
+/tmp/.kestrel-<8 hex>/,path,KESTREL (ARTEX fork),Folder on the VICTIM host that holds its chisel tunnel client (ch) and run.log (tunnel/plan.go),high,KESTREL-SRC,
+%TEMP%\kestrel_<12 hex>.b64,path,KESTREL (ARTEX fork),"Temporary file on a Windows VICTIM host, decoded with certutil and then deleted (session/http_shell.go)",high,KESTREL-SRC,
+kestrel_pen_,string,KESTREL (ARTEX fork),Prefix of the marker it echoes to test a reverse shell: echo kestrel_pen_<12 hex> (server/reverse.go). Seen on the VICTIM host,high,KESTREL-SRC,
+KESTRELLDPATHv1,string,KESTREL (ARTEX fork),"Marker inside the LD_PRELOAD library it drops on PHP servers whose exec functions are disabled (session/bypass.go). Each copy is patched, so match the marker, not a hash",high,KESTREL-SRC,
+KESTREL — Autonomous Penetration Testing Console,http-title,KESTREL (ARTEX fork),KESTREL console title (web/src/config/app-config.ts),high,KESTREL-SRC,
+KESTREL_PG_DSN,string,KESTREL (ARTEX fork),"Environment variable the KESTREL server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,KESTREL-SRC,
+PenX-Assessment/1.0,user-agent,PenX (ARTEX fork),UA sent to target hosts only for tasks where the operator turns it on (config/task_user_agents.go),high,PENX-SRC,
+penx-update-check,user-agent,PenX (ARTEX fork),"UA of the update check to GitHub (server/update_check.go). Outbound from a host that runs the console, not from an attack",high,PENX-SRC,
+PenX — Autonomous Penetration Testing Console,http-title,PenX (ARTEX fork),PenX console title (web/src/config/app-config.ts),high,PENX-SRC,
+PENX_PG_DSN,string,PenX (ARTEX fork),"Environment variable the PenX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,PENX-SRC,
+ghcr.io/burakkocer/penx,docker-image,PenX (ARTEX fork),PenX console image (also -runner and -worker); treat internal pulls as suspicious,high,PENX-SRC,
+pojun-mihomo-installer,user-agent,Pojun (ARTEX fork),"Downloads the mihomo proxy (mihomo/install_sources.go). Outbound from a host that runs the console, not from an attack",high,POJUN-SRC,
+pojun-hostd,user-agent,Pojun (ARTEX fork),"Host helper downloading tools (hostd/server.go). Outbound from a host that runs the console, not from an attack",high,POJUN-SRC,
 Mozilla/5.0 (compatible; enricher/1.0),user-agent,ARTEX-CC (ARTEX fork),"UA of its HTTP probe against target hosts (enrich/enrich.go). The name is generic, so confirm with other signals",low,ARTEXCC-SRC,
 156.234.27.51,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
 192.253.229.113,ipv4,ARTEX (generic),"ARTEX infrastructure seen by Talos/ReversingLabs (largely exposed consoles): hunt, not proof of misuse",low,TALOS-RL-202611,2026-11-13
@@ -3393,12 +3416,22 @@ b2b55f5b-7758-4719-8d8f-88ae172e6bdb,entra-app-id,Storm-0940,"ConnectWise Cloud 
 179.43.140.215,ipv4,"Unattributed (NemesIIS, ARTEX panel)",ARTEX panel that tried NemesIIS against 27 servers at 15 customers in about four hours on 10 Dec 2026 and exploited two,high,ESENTIRE-20261210,2026-12-10
 179.43.175.22,ipv4,"Unattributed (NemesIIS, ARTEX panel)",FleetAgent C2 and payload host used after the ARTEX panel exploited NemesIIS,high,ESENTIRE-20261210,2026-12-10
 179.43.175.22.nip.io,domain,"Unattributed (NemesIIS, ARTEX panel)",Hostname the PowerShell stager used on 443 to fetch the FleetAgent kit,high,ESENTIRE-20261210,2026-12-10
-958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e,sha256,"Unattributed (NemesIIS, ARTEX panel)","winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited",high,ESENTIRE-20261210,2026-12-10
+958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e,sha256,"Unattributed (NemesIIS, ARTEX panel)","winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited. Check Point has the same file as v8agent.exe",high,ESENTIRE-20261210;CHECKPOINT-20261216,2026-12-10
 64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb,sha256,"Unattributed (NemesIIS, ARTEX panel)","Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS",high,ESENTIRE-20261210,2026-12-10
 artex-panel,x509-cn,"Unattributed (NemesIIS, ARTEX panel)",Self-signed TLS certificate CN on the ARTEX panel (issued 2 Dec 2026),high,ESENTIRE-20261210,2026-12-10
-ARTEX-P5,string,"Unattributed (NemesIIS, ARTEX panel)",Status marker in the PowerShell stager output,high,ESENTIRE-20261210,2026-12-10
-C:\ProgramData\winsvc.exe,path,"Unattributed (NemesIIS, ARTEX panel)","FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog",medium,ESENTIRE-20261210,2026-12-10
-WinWatchdog,scheduled-task,"Unattributed (NemesIIS, ARTEX panel)",Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes,medium,ESENTIRE-20261210,2026-12-10
+ARTEX-P5,string,"Unattributed (NemesIIS, ARTEX panel)",Status marker in the PowerShell stager output,high,ESENTIRE-20261210;CHECKPOINT-20261216,2026-12-10
+C:\ProgramData\winsvc.exe,path,"Unattributed (NemesIIS, ARTEX panel)","FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog",high,ESENTIRE-20261210;CHECKPOINT-20261216,2026-12-10
+WinWatchdog,scheduled-task,"Unattributed (NemesIIS, ARTEX panel)",Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes,high,ESENTIRE-20261210;CHECKPOINT-20261216,2026-12-10
+WinComponent,scheduled-task,"Unattributed (NemesIIS, ARTEX panel)",Scheduled task that starts FleetAgent V8 (winsvc.exe),medium,CHECKPOINT-20261216,2026-12-16
+WinUpdate,scheduled-task,"Unattributed (NemesIIS, ARTEX panel)",Scheduled task that starts FleetAgent V8 as SYSTEM. The name is generic: check that it runs C:\ProgramData\winsvc.exe,low,CHECKPOINT-20261216,2026-12-16
+WinComponent.lnk,filename,"Unattributed (NemesIIS, ARTEX panel)",Startup folder shortcut that keeps FleetAgent V8 running,medium,CHECKPOINT-20261216,2026-12-16
+avkiller_2d.zip,filename,"Unattributed (NemesIIS, ARTEX panel)","Archive with a tool that stops security products, downloaded before FleetAgent V8",medium,CHECKPOINT-20261216,2026-12-16
+v8agent.exe,filename,"Unattributed (NemesIIS, ARTEX panel)","Download name of FleetAgent V8, saved as C:\ProgramData\winsvc.exe",medium,CHECKPOINT-20261216,2026-12-16
+43.240.29.11,ipv4,ARTEX (generic),"Hosted ARTEX (8789/tcp), CyberStrikeAI and PentAGI consoles; ARTEX seen 2 to 7 Oct 2026. Source of AWS EC2 user-data requests, but Elastic cannot say which tool sent them. Short-lived: hunt only, past dates",low,ELASTIC-20261228,2026-12-28
+43.240.29.28,ipv4,ARTEX (generic),"Hosted ARTEX (8789/tcp), CyberStrikeAI and PentAGI consoles; ARTEX seen 29 Sep to 7 Oct 2026. Tied to 43.240.29.11 by shared SSH keys. Short-lived: hunt only, past dates",low,ELASTIC-20261228,2026-12-28
+artex-pgrecon-*,cloud-resource-name-pattern,"Unattributed (ARTEX, Cloudflare account)",Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token,high,CLOUDFLARE-20261113,2026-11-13
+artex-pgw-*,cloud-resource-name-pattern,"Unattributed (ARTEX, Cloudflare account)",Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token,high,CLOUDFLARE-20261113,2026-11-13
+artex-do-*,cloud-resource-name-pattern,"Unattributed (ARTEX, Cloudflare account)",Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token,high,CLOUDFLARE-20261113,2026-11-13
 43.167.124.136,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
 43.157.134.62,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
 187.77.97.20,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01
@@ -3447,7 +3480,7 @@ scopeweaver-selfupdate,user-agent,ScopeWeaver (ARTEX fork),"UA of ScopeWeaver's 
 SCOPEWEAVER_PG_DSN,string,ScopeWeaver (ARTEX fork),"Environment variable the ScopeWeaver server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host",high,SCOPEWEAVER-SRC,
 SCOPEWEAVER_CONFIG,string,ScopeWeaver (ARTEX fork),"Environment variable the ScopeWeaver server reads (config file path); visible in process environment, compose files or shell history on an operator host",high,SCOPEWEAVER-SRC,
 Moonfall-recon/1.0,user-agent,YUELuo (ARTEX fork),"UA of YUELuo's path probe, SSRF, WAF-bypass and web login tools against target hosts (agent/tools_web.go and others), in the code since 19 Dec 2026. Also sent to Alibaba Cloud APIs when it tests stolen access keys (agent/tools_ext.go)",high,YUELUO-SRC,
-YCode-recon/0.3,user-agent,YUELuo (ARTEX fork),"UA the same YUELuo tools sent before 19 Dec 2026 (first public commit 26 Oct 2026); older installs may still use it",high,YUELUO-SRC,
+YCode-recon/0.3,user-agent,YUELuo (ARTEX fork),UA the same YUELuo tools sent before 19 Dec 2026 (first public commit 26 Oct 2026); older installs may still use it,high,YUELUO-SRC,
 月落 — 自主渗透测试控制台,http-title,YUELuo (ARTEX fork),YUELuo console title (web/src/config/app-config.ts),high,YUELUO-SRC,
 ruoji6/yueluo,docker-image,YUELuo (ARTEX fork),YUELuo console image (docker-compose.yml default); treat internal pulls as suspicious,high,YUELUO-SRC,
 47.79.122.157,ipv4,ARTEX or other agentic framework,"eSentire Research IP in an advisory covering ARTEX, AntiFox and other frameworks; page does not say which framework or what the IP did. Hunt only",low,ESENTIRE-20261201,2026-12-01

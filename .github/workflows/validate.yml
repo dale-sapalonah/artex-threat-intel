@@ -30,3 +30,14 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq yara
           yarac detections/yara/artex.yar /tmp/artex.yarc && echo "YARA OK"
+      - name: Load Suricata rules (fails on broken rules, duplicate SIDs, unknown classtypes)
+        run: |
+          set -o pipefail  # keep suricata's exit code through tee
+          sudo apt-get install -y -qq suricata
+          # Load all files together so a SID reused across files is caught
+          awk 1 detections/suricata/*.rules > /tmp/all.rules
+          mkdir -p /tmp/suricata-log
+          sudo suricata -T -c /etc/suricata/suricata.yaml -S /tmp/all.rules -l /tmp/suricata-log 2>&1 | tee /tmp/suricata.out
+          # Suricata only warns about these, so turn rule warnings into a failure
+          if grep -E '^W: detect' /tmp/suricata.out; then exit 1; fi
+          echo "$(grep -c '^alert' /tmp/all.rules) Suricata rules OK"
