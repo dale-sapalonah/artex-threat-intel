@@ -1,8 +1,8 @@
 # ARTEX IOC table
 
-_Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
+_Generated 2027-01-02T10:19:21Z from `iocs.csv`. Network values are defanged here; raw values are in the CSV/JSON/STIX/MISP files._
 
-**3490 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
+**3523 indicators.** Every row is traceable to at least one source in [sources.csv](sources.csv). Tiers: T1 government, T2 major vendor, T3 primary artifact (ARTEX source code), T4 community/corroboration only.
 
 ## sha256 (78)
 
@@ -84,7 +84,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `a49f43d0ae373cb35df2cb7a5542bc58234764dad15a628d28a5c67fc6834357` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `cb85a7206290dc1813e3203e044741054b26c7a7c557c7d9d6d91af20aeb232b` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ce85d8369ccc1a85423f1f75d2f3afaa2fab759e580da37a6891af2f7392745e` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e` | Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited | high | ESENTIRE-20261210 (T2) |
+| `958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e` | Unattributed (NemesIIS, ARTEX panel) | winsvc.exe, FleetAgent V8 (Go RAT), dropped on both hosts the ARTEX panel exploited. Check Point has the same file as v8agent.exe | high | ESENTIRE-20261210 (T2), CHECKPOINT-20261216 (T2) |
 | `64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb` | Unattributed (NemesIIS, ARTEX panel) | Malicious WINMM.dll side-loaded by a genuine zoom.exe, dropped after the ARTEX panel exploited NemesIIS | high | ESENTIRE-20261210 (T2) |
 
 ## sha1 (1)
@@ -154,7 +154,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `63a35d14f74313299a1f79a5caea4b74f88ba77734234aace15b512db79ff808` | ARTEX forks | 'artex' variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 | `90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907` | ARTEX forks | ARTEX-titled variant favicon | high | RL-202611 (T2), CISA-SIGMA-261455 (T1) |
 
-## http-title (12)
+## http-title (16)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -164,6 +164,10 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `LUCK — 自主资产控制台` | ARTEX forks | LUCK fork console title | high | DATADOG-20261109 (T2) |
 | `观澜SEC渗透测试平台` | ARTEX forks | Guanlan SEC fork console title | high | DATADOG-20261109 (T2) |
 | `AntiFox — 自主渗透测试控制台` | AntiFox (ARTEX-family fork) | AntiFox console title | high | AWN-20261110 (T2) |
+| `ARTIFEX — Autonomous Penetration Testing Console` | ARTIFEX (ARTEX fork) | ARTIFEX console title (web/src/config/app-config.ts) | high | ARTIFEX-SRC (T3) |
+| `Elenxa — Autonomous Penetration Testing Console` | Elenxa (ARTEX fork) | Elenxa console title (web/src/config/app-config.ts) | high | ELENXA-SRC (T3) |
+| `KESTREL — Autonomous Penetration Testing Console` | KESTREL (ARTEX fork) | KESTREL console title (web/src/config/app-config.ts) | high | KESTREL-SRC (T3) |
+| `PenX — Autonomous Penetration Testing Console` | PenX (ARTEX fork) | PenX console title (web/src/config/app-config.ts) | high | PENX-SRC (T3) |
 | `airsuperMAN — 自主渗透测试控制台` | CyberSuperMan (Group-IB) | Stock ARTEX console title with the brand changed, seen on 19000/tcp | high | GROUPIB-20261210 (T2) |
 | `ARTEX - Autonomous Penetration Testing Console` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `ARTEX v2 · Agent Security Workbench` | ARTEX (generic) | Renamed ARTEX console title | medium | CENSYS-20261105 (T2) |
@@ -191,7 +195,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `8789/tcp` | ARTEX (tool) | artex-runner default port | medium | ARTEX-SRC (T3) |
 | `8890/tcp` | Unknown (South Korea financial campaign) | ARTEX interface host port in this operator's Docker Compose (Zscaler); hunt only | low | ZSCALER-20261021 (T2) |
 
-## string (101)
+## string (108)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -208,6 +212,13 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `window.__artx7f3a` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: global variable set by the injected JavaScript loader | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `_artx-*` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: DNS record labels created and deleted to test DNS write access (e.g. _artx-dnsproof) | medium | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `artx-node-01` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: hostname given when enrolling rogue access-gateway instances | medium | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
+| `ARTIFEX_PG_DSN` | ARTIFEX (ARTEX fork) | Environment variable the ARTIFEX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | ARTIFEX-SRC (T3) |
+| `ELENXA_PG_DSN` | Elenxa (ARTEX fork) | Environment variable the Elenxa server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | ELENXA-SRC (T3) |
+| `/tmp/.kestrel_` | KESTREL (ARTEX fork) | Prefix of hidden files it writes on the VICTIM host through a web shell: scripts, a .so and a .mark file (session/session.go, session/bypass.go) | high | KESTREL-SRC (T3) |
+| `kestrel_pen_` | KESTREL (ARTEX fork) | Prefix of the marker it echoes to test a reverse shell: echo kestrel_pen_<12 hex> (server/reverse.go). Seen on the VICTIM host | high | KESTREL-SRC (T3) |
+| `KESTRELLDPATHv1` | KESTREL (ARTEX fork) | Marker inside the LD_PRELOAD library it drops on PHP servers whose exec functions are disabled (session/bypass.go). Each copy is patched, so match the marker, not a hash | high | KESTREL-SRC (T3) |
+| `KESTREL_PG_DSN` | KESTREL (ARTEX fork) | Environment variable the KESTREL server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | KESTREL-SRC (T3) |
+| `PENX_PG_DSN` | PenX (ARTEX fork) | Environment variable the PenX server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | PENX-SRC (T3) |
 | `artex-pace:artex-pace@127.0.0.1:8788` | ARTEX (tool) | HTTP_PROXY credential the ARTEX runner sets for tool egress through its pacing/recording proxy (egress/pace.go PaceUser) | medium | ARTEX-SRC (T3) |
 | `systemd --user` | VAPOR PANDA | Command line the Pressgang Linux implant (Zig) masquerades as; it mimics WordPress URIs in C2. Legitimate on Linux desktops: check the image path | low | CS-20261210 (T2) |
 | `deadbeefdeadbeefdeadbeef12` | ARTEX (generic) | Placeholder canary input ARTEX submits before real values | low | UNIT42-20261111 (T2) |
@@ -291,7 +302,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `authorized-pentest` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `authorized-security-research` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `artex-exec-drop` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `ARTEX-P5` | Unattributed (NemesIIS, ARTEX panel) | Status marker in the PowerShell stager output | high | ESENTIRE-20261210 (T2) |
+| `ARTEX-P5` | Unattributed (NemesIIS, ARTEX panel) | Status marker in the PowerShell stager output | high | ESENTIRE-20261210 (T2), CHECKPOINT-20261216 (T2) |
 | `SCOPEWEAVER_PG_DSN` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (PostgreSQL connection string); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
 | `SCOPEWEAVER_CONFIG` | ScopeWeaver (ARTEX fork) | Environment variable the ScopeWeaver server reads (config file path); visible in process environment, compose files or shell history on an operator host | high | SCOPEWEAVER-SRC (T3) |
 | `pojun_probe_` | Pojun (ARTEX fork) | Prefix of the marker Pojun echoes through a web shell to check it is alive: echo pojun_probe_<16 hex> (server/webshell_ledger.go). Seen on the VICTIM host as a child of the web server | high | POJUN-SRC (T3) |
@@ -344,7 +355,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `oast[.]online` | ARTEX (generic) | Public interactsh callback domain seen during command execution; only useful with the process and command pattern | low | AWN-20261202 (T2) |
 | `mail[.]tm` | O-UNC-103 (Okta) | Disposable email service used to register fraudulent test accounts; legit service | low | OKTA-20261217 (T2) |
 
-## user-agent (97)
+## user-agent (106)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -408,6 +419,15 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `wsartex-enrich/1.0` | WSARTEX (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | high | WSARTEX-SRC (T3) |
 | `pojun-enrich/1.0` | Kaiyang (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go), kept from Pojun | high | KAIYANG-SRC (T3) |
 | `assessment-probe/1.0` | ARTEX-Pro (ARTEX fork) | Default UA for requests to target hosts (runner/http.go, enrich/enrich.go). The name is generic, so confirm with other signals | medium | ARTEXPRO-SRC (T3) |
+| `artifex-enrich/1.0` | ARTIFEX (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | high | ARTIFEX-SRC (T3) |
+| `artifex-sandbox-egress` | ARTIFEX (ARTEX fork) | UA its sandbox proxy adds to plain HTTP requests that have none (sandbox/egress/proxy.go). Reaches target hosts | high | ARTIFEX-SRC (T3) |
+| `artifex-selfupdate` | ARTIFEX (ARTEX fork) | UA of the update check to api.github.com. Outbound from a host that runs the console, not from an attack | high | ARTIFEX-SRC (T3) |
+| `elenxa-enrich/1.0` | Elenxa (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go) | high | ELENXA-SRC (T3) |
+| `kestrel-enrich/1.0` | KESTREL (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go). Not Microsoft's Kestrel web server | high | KESTREL-SRC (T3) |
+| `PenX-Assessment/1.0` | PenX (ARTEX fork) | UA sent to target hosts only for tasks where the operator turns it on (config/task_user_agents.go) | high | PENX-SRC (T3) |
+| `penx-update-check` | PenX (ARTEX fork) | UA of the update check to GitHub (server/update_check.go). Outbound from a host that runs the console, not from an attack | high | PENX-SRC (T3) |
+| `pojun-mihomo-installer` | Pojun (ARTEX fork) | Downloads the mihomo proxy (mihomo/install_sources.go). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
+| `pojun-hostd` | Pojun (ARTEX fork) | Host helper downloading tools (hostd/server.go). Outbound from a host that runs the console, not from an attack | high | POJUN-SRC (T3) |
 | `Mozilla/5.0 (compatible; enricher/1.0)` | ARTEX-CC (ARTEX fork) | UA of its HTTP probe against target hosts (enrich/enrich.go). The name is generic, so confirm with other signals | low | ARTEXCC-SRC (T3) |
 | `Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
 | `Mozilla/5.0 (compatible; artex-fp/1.0)` | ARTEX (generic) | User agent observed by eSentire | high | ESENTIRE-20261201 (T2) |
@@ -461,13 +481,16 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `artx-readonly` | ARTEX (generic) | AssumeRole session name set by ARTEX agents | high | AWS-20261218 (T2) |
 | `artx-pii` | ARTEX (generic) | AssumeRole session name set by ARTEX agents | high | AWS-20261218 (T2) |
 
-## cloud-resource-name-pattern (3)
+## cloud-resource-name-pattern (6)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `artex* / artx* (IAM roles and users, EC2, Lambda, SQS, MWAA, EKS)` | ARTEX (generic) | AWS resources created by ARTEX agents are often named with an artex or artx prefix, usually with the intent number (AWS regex on CloudTrail requestParameters: '":"/?art(e)?x') | medium | AWS-20261218 (T2) |
 | `artex-i<5 digits>-*` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Kubernetes: ConfigMaps mounted over served JavaScript to inject a loader (artex-i37257-* is one instance) | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `artx-* (Kubernetes pods, e.g. artx-mq, artx-relay, artx-tbot-keepalive-*)` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach: short-lived pods used for database queries, relaying and re-enrolling a machine identity | medium | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
+| `artex-pgrecon-*` | Unattributed (ARTEX, Cloudflare account) | Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token | high | CLOUDFLARE-20261113 (T2) |
+| `artex-pgw-*` | Unattributed (ARTEX, Cloudflare account) | Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token | high | CLOUDFLARE-20261113 (T2) |
+| `artex-do-*` | Unattributed (ARTEX, Cloudflare account) | Name pattern of Worker scripts the attacker created in a customer's Cloudflare account with a stolen CI/CD API token | high | CLOUDFLARE-20261113 (T2) |
 
 ## cloud-resource-name (12)
 
@@ -499,7 +522,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `2399d300-6fca-4e6a-a686-399fefe75b83` | Storm-0940 | ConnectWise Cloud Management app, listed to check (abuse not stated); review, do not blindly block (legit vendor app) | low | HUNTRESS-20261016 (T2) |
 | `412dcf96-176d-4b3a-a1b0-4981ad66971e` | Storm-0940 | ConnectWise Cloud Management - Partner Center app, listed to check (abuse not stated); review, do not blindly block (legit vendor app) | low | HUNTRESS-20261016 (T2) |
 
-## filename (36)
+## filename (39)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -539,6 +562,9 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `sync-memory.sh` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `fofa2.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
 | `proxypool.py` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | low | CISA-SIGMA-261455 (T1) |
+| `WinComponent.lnk` | Unattributed (NemesIIS, ARTEX panel) | Startup folder shortcut that keeps FleetAgent V8 running | medium | CHECKPOINT-20261216 (T2) |
+| `avkiller_2d.zip` | Unattributed (NemesIIS, ARTEX panel) | Archive with a tool that stops security products, downloaded before FleetAgent V8 | medium | CHECKPOINT-20261216 (T2) |
+| `v8agent.exe` | Unattributed (NemesIIS, ARTEX panel) | Download name of FleetAgent V8, saved as C:\ProgramData\winsvc.exe | medium | CHECKPOINT-20261216 (T2) |
 
 ## filename-pattern (14)
 
@@ -559,7 +585,7 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `i###plain.aspx` | AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | low | AWN-20261203 (T2) |
 | `i###page.aspx` | AntiFox operator (Arctic Wolf) | SharePoint write-test file (### is three digits; .html, .js, .xml, .svg, .xsl and .xhtml variants too), uploaded then bulk-deleted. Names are generated per task, so hunt the behaviour | low | AWN-20261203 (T2) |
 
-## path (18)
+## path (20)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -577,10 +603,12 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 | `/etc/cron.d/artx-ngx` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Linux Kubernetes nodes: cron job that runs a chisel reverse tunnel | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `/etc/artx-ngx-node.sh` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Linux Kubernetes nodes: persistence script | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
 | `/usr/local/bin/artx-ngx-chisel` | Unattributed (ARTEX, developer-platform breaches) | Chainstack breach, Linux Kubernetes nodes: chisel binary | high | WIZ-20261216 (T2), CHAINSTACK-20261103 (T4) |
+| `/tmp/.kestrel-<8 hex>/` | KESTREL (ARTEX fork) | Folder on the VICTIM host that holds its chisel tunnel client (ch) and run.log (tunnel/plan.go) | high | KESTREL-SRC (T3) |
+| `%TEMP%\kestrel_<12 hex>.b64` | KESTREL (ARTEX fork) | Temporary file on a Windows VICTIM host, decoded with certutil and then deleted (session/http_shell.go) | high | KESTREL-SRC (T3) |
 | `:\Windows\Temp\artx` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `:\ProgramData\artx` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
 | `:\ProjectX\Merman_New\` | ARTEX (generic) | Listed in CISA ARTEX Sigma rule 261455 (no per-value context given) | medium | CISA-SIGMA-261455 (T1) |
-| `C:\ProgramData\winsvc.exe` | Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | medium | ESENTIRE-20261210 (T2) |
+| `C:\ProgramData\winsvc.exe` | Unattributed (NemesIIS, ARTEX panel) | FleetAgent V8 backdoor location, run every five minutes by scheduled task WinWatchdog | high | ESENTIRE-20261210 (T2), CHECKPOINT-20261216 (T2) |
 
 ## account-pattern (1)
 
@@ -600,13 +628,14 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `i<digits> (e.g. i34211)` | ARTEX (generic) | Leaked ARTEX planner intent ID in command telemetry | high | HUNTRESS-20261207 (T2) |
 
-## docker-image (5)
+## docker-image (6)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
 | `tomicdd/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `congdonglinux/artex` | ARTEX (generic) | Docker image of ARTEX; treat internal pulls as suspicious | high | S1-20261113 (T2), CISA-SIGMA-261455 (T1) |
 | `ghcr.io/baarai/artex` | ARTEX (tool) | Official console image (also -runner, -worker, -egress-proxy) | high | ARTEX-SRC (T3) |
+| `ghcr.io/burakkocer/penx` | PenX (ARTEX fork) | PenX console image (also -runner and -worker); treat internal pulls as suspicious | high | PENX-SRC (T3) |
 | `ruoji6/yueluo` | YUELuo (ARTEX fork) | YUELuo console image (docker-compose.yml default); treat internal pulls as suspicious | high | YUELUO-SRC (T3) |
 | `ghcr.io/chu0119/pojun` | Pojun (ARTEX fork) | Pojun console image (docker-compose.yml); treat internal pulls as suspicious | high | POJUN-SRC (T3) |
 
@@ -652,9 +681,9 @@ _Generated 2026-12-29T03:18:40Z from `iocs.csv`. Network values are defanged her
 |---|---|---|---|---|
 | `c370d03542ed2ec696f7337940b14652e98e9bab` | AntiFox (ARTEX-family fork) | AntiFox web banner hash | high | AWN-20261110 (T2) |
 
-## ipv4 (2972)
+## ipv4 (2974)
 
-_2659 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
+_2661 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs scanning) are not listed here; see [blocklists/ipv4-hunt-low.txt](blocklists/ipv4-hunt-low.txt). Hunt only._
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
@@ -1016,8 +1045,10 @@ _2659 low-confidence IPs (mostly exposed ARTEX consoles from Talos/ReversingLabs
 | `t13d3112h2_e8f1e7e78f70_b26ce05bbdd6` | ARTEX (generic) | Dosu breach: TLS fingerprint of the attacker's curl client; other curl builds share it | low | CISA-SIGMA-261455 (T1), WIZ-20261216 (T2), DOSU-20261108 (T4) |
 | `t13d1813h1_85036bcba153_d339722ba4af` | ARTEX (generic) | Dosu breach: TLS fingerprint of the attacker's Python client; other Python clients share it | low | CISA-SIGMA-261455 (T1), WIZ-20261216 (T2), DOSU-20261108 (T4) |
 
-## scheduled-task (1)
+## scheduled-task (3)
 
 | Indicator | Actor | Context | Confidence | Sources (tier) |
 |---|---|---|---|---|
-| `WinWatchdog` | Unattributed (NemesIIS, ARTEX panel) | Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes | medium | ESENTIRE-20261210 (T2) |
+| `WinWatchdog` | Unattributed (NemesIIS, ARTEX panel) | Scheduled task that runs C:\ProgramData\winsvc.exe every five minutes | high | ESENTIRE-20261210 (T2), CHECKPOINT-20261216 (T2) |
+| `WinComponent` | Unattributed (NemesIIS, ARTEX panel) | Scheduled task that starts FleetAgent V8 (winsvc.exe) | medium | CHECKPOINT-20261216 (T2) |
+| `WinUpdate` | Unattributed (NemesIIS, ARTEX panel) | Scheduled task that starts FleetAgent V8 as SYSTEM. The name is generic: check that it runs C:\ProgramData\winsvc.exe | low | CHECKPOINT-20261216 (T2) |

@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR http_user_agent="artifex-enrich/*" OR http_user_agent="artifex-sandbox-egress" OR http_user_agent="elenxa-enrich/*" OR http_user_agent="kestrel-enrich/*" OR http_user_agent="PenX-Assessment/*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -45,7 +45,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 ``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
-    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*kestrel_pen_*" OR Processes.process="*/tmp/.kestrel*" OR Processes.process="*TEMP%\\kestrel_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
         OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
         OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
     by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
@@ -53,7 +53,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 
 | tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Filesystem
     where (Filesystem.file_name="artex-probe-*" OR Filesystem.file_name IN ("cl1217.jsp","f1219a.jsp","z1219.jsp","graphics-hook-filter64.dll","graphics-hook_config.bin")
-        OR Filesystem.file_path="*\\ProgramData\\artx5v\\*" OR Filesystem.file_path="*\\Windows\\Temp\\artx_*" OR Filesystem.file_path="*\\Users\\Public\\artx*" OR Filesystem.file_path="/tmp/zz*.jsp")
+        OR Filesystem.file_path="*\\ProgramData\\artx5v\\*" OR Filesystem.file_path="*\\Windows\\Temp\\artx_*" OR Filesystem.file_path="*\\Users\\Public\\artx*" OR Filesystem.file_path="/tmp/zz*.jsp" OR Filesystem.file_path="/tmp/.kestrel-*" OR Filesystem.file_path="/tmp/.kestrel_*")
     by Filesystem.dest Filesystem.file_path Filesystem.file_name Filesystem.process_name
 | rename Filesystem.* as *
 
@@ -287,18 +287,29 @@ index=* earliest="10/01/2026:00:00:00" ("artx-" OR "artex-i" OR "185.242.233.68"
 
 ``` ===== H33: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) ===== ```
 index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (1,3,7,11,22) earliest=2026-12-01T00:00:00
-  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
+  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "WinComponent*" OR "avkiller_2d.zip" OR "v8agent.exe" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
    OR "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e" OR "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb")
 | eval signal=case(match(_raw,"179\.43\.140\.215"),"ARTEX panel address",
     match(_raw,"179\.43\.175\.22(\D|$)"),"FleetAgent C2 address",
     match(_raw,"(?i)958313a5d79f9746|64e12790ce9c2034"),"FleetAgent kit hash",
-    match(_raw,"(?i)WinWatchdog|ARTEX-P5"),"persistence or stager marker",
+    match(_raw,"(?i)WinWatchdog|WinComponent|avkiller_2d\.zip|v8agent\.exe|ARTEX-P5"),"persistence or stager marker",
     match(_raw,"(?i)\\\\ProgramData\\\\winsvc\.exe"),"FleetAgent path",
     match(coalesce(ImageLoaded,TargetFilename),"(?i)\\\\Windows\\\\Temp\\\\.*winmm\.dll$"),"WINMM.dll in Temp")
 | where isnotnull(signal)
 | stats min(_time) as first max(_time) as last values(signal) as signals values(CommandLine) as cmds values(TargetFilename) as files by host
 | convert ctime(first) ctime(last)
 | sort first
+
+``` ===== H39: ARTEX-named Worker scripts in your Cloudflare account (Cloudflare, 13 Nov 2026) =====
+    One attacker used a stolen CI/CD API token to create many Workers named artex-*, artex-pgrecon-*, artex-pgw-* and artex-do-*.
+    Needs Cloudflare account audit logs in Splunk. Field names differ by log version, so this reads the raw event. Renamed forks will not match:
+    also review any burst of new Workers from one token.
+    https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/ ```
+index=* sourcetype=cloudflare* "artex-*" earliest=-90d
+| rex field=_raw max_match=20 "(?i)(?<worker>artex-(?:pgrecon-|pgw-|do-)?[a-z0-9_-]+)"
+| where isnotnull(worker) AND match(_raw,"(?i)worker|script")
+| stats count min(_time) as first max(_time) as last values(worker) as workers by sourcetype
+| convert ctime(first) ctime(last)
 
 ``` ===== H34: Storm-3429 service principal sign-ins, and any IP failing against three or more apps (Microsoft 22 Dec 2026; AOF, ARTEX named only by Ivanti per press) =====
     Needs Entra service principal sign-in logs. The IPs are commercial cloud addresses and rotate, so the multi-app failure signal matters more than the list.

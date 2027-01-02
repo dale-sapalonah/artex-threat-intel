@@ -49,6 +49,7 @@ _Read from [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) at commit `7faef393` 
 - **Unreleased (main, `f870da0a`, 15 Dec 2026): AI application testing.** A new `ai-app-security` skill and passive `traffic_ai_surface` detector point agents at your own AI apps: LLM chat routes (`/v1/chat/completions`, `/v1/messages`, `/api/chat`), RAG ingestion (`/ingest`, `/knowledge`, `/documents`, `/vector`) and MCP endpoints (`/mcp`, `/mcp/sse`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/read`). Indirect prompt injection is proved with a Markdown image to the operator's `dnslog` domain (no default domain is hard-coded). Expect unauthenticated `tools/list` calls on exposed MCP servers and LLM-rendered fetches to OOB DNS hosts once this ships in a release. Not yet in v0.7.2.
 - **Unreleased (main, `ffa8a89a`, 24 Dec 2026): CVE lookups, batch probing and three new audit skills.** Agents can now fetch CVE records from CISA's Vulnrichment repository on `raw.githubusercontent.com` with the user agent `ARTEX-cve-lookup` (since `94552d4`, 23 Dec). That traffic leaves the operator's host, so it only helps if someone runs ARTEX inside your network. New worker tools decide SQL injection and timing flaws in code and send values in batches. New skills cover Active Directory, Kubernetes and cloud, and compiled programs. ARTEX now also backs off when a host bans it, so a rate-limited scan may pause and resume instead of hammering on. Not yet in v0.7.2.
 - **Unreleased (main, `0d386d6`, 26 Dec 2026): `py_exec` and `probe_body_contract`.** Workers can keep one Python interpreter open between calls, so a logged-in session carries over and a chain of requests comes from a single `python` process. Its files sit in `/tmp/artex-py-<id>/` on the machine running ARTEX. `probe_body_contract` repeats one JSON request without each field, with other types and with made-up field names, up to 60 times. On your side that looks like a short run of near-identical POSTs to one endpoint, mostly 4xx, with one key changing each time. Neither tool brings a new user agent. Not yet in v0.7.2.
+- **Unreleased (main, `50bf950`, 29 Dec 2026): panel traffic now goes through the per-task egress proxy.** Requests the console makes to a target can now leave through the task's `artex-egress-<id>` container instead of the console itself. The headers used between the two (`X-Artex-Tool`, `X-Artex-Pinned-IP`, `X-Artex-Auth-Error`) are internal to the operator's host. `X-ARTEX-Replay-Nonce`, which some community lists name as an ARTEX header, is also internal: the capture proxy strips it before a request reaches the target, so expect no hits in your web logs. No new user agents. Not yet in v0.7.2.
 - The **planner, worker and reporter** split and the per-task **intent budget** (`ARTEX_INTENT_BUDGET_TURNS`) explain the leaked `i<digits>` intent IDs and the burst-then-pause cadence defenders see.
 - There is **built-in guardrail logic** (target gate, egress proxy, argv allow/deny rules, an LLM "judge"). The CHANGELOG shows these are often bypassed and then patched. Malicious operators run forks with them removed, so never assume a guardrail limits what an attacker's ARTEX will do.
 - An optional **Telegram chat bridge** (`/api/chat-bridges/telegram`) lets operators steer tasks remotely. Watch for Telegram API egress from unexpected servers.
@@ -75,9 +76,26 @@ Read on 28 Dec 2026 at the commits pinned in [`sources.csv`](../iocs/sources.csv
 | [WSARTEX](https://github.com/willsurpass/WSARTEX) | `wsartex-enrich/1.0`, `norma/0.4` | | Env var `WSARTEX_PG_DSN` |
 | [Kaiyang](https://github.com/3169417664/kaiyang) | `pojun-enrich/1.0` | `kaiyang-selfupdate` | Built on Pojun, itself an ARTEX fork |
 | [ARTEX-Pro](https://github.com/wpsec/ARTEX-Pro) | `assessment-probe/1.0` | `artex-selfupdate` | Generic name, medium confidence |
+| [PenX](https://github.com/burakkocer/PenX) (read 30 Dec) | `PenX-Assessment/1.0`, only when the operator turns it on | `penx-update-check` | Env var `PENX_PG_DSN`; containers `penx-worker-<task>` and `penx-egress-<task>`; image `ghcr.io/burakkocer/penx` |
+| [ARTIFEX](https://github.com/sebastianmkk/ARTIFEX) (read 30 Dec) | `artifex-enrich/1.0`, `artifex-sandbox-egress` | `artifex-selfupdate` | Env var `ARTIFEX_PG_DSN`; publishes 8787 and 8788 on all interfaces by default; has its own C2 listener code |
+| [Elenxa](https://github.com/Aporixa/elenxa) (read 30 Dec) | `elenxa-enrich/1.0` | | From ARTEX v0.3.15. Env var `ELENXA_PG_DSN` |
 | [ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC) | `Mozilla/5.0 (compatible; enricher/1.0)` | | Generic name, hunt only |
 
-Sigma `artex_user_agent` and Suricata 9926001 and 9926041 cover all but the last two. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
+Sigma `artex_user_agent` and Suricata 9926001, 9926041 and 9926045 cover the user agents sent to targets, except those of ARTEX-Pro and ARTEX-CC. Two more forks, VulnHunter and Hive (`ProjectZeroDays/ARTEX`), only change the update-check user agent.
+
+## KESTREL (fork)
+
+Read from [blackfoxxx/kestrel](https://github.com/blackfoxxx/kestrel) at commit `5db84738` (28 Nov 2026). Read only, never built or run. It builds on ARTEX v0.5.1 and adds web shell sessions, tunnels and leaked-credential searches. Its other web requests use an ordinary Chrome 124 user agent. **Do not confuse it with Microsoft's Kestrel web server.**
+
+| Artifact | Where it appears |
+|---|---|
+| `/tmp/.kestrel-<8 hex>/ch` and `run.log` | On the **victim** host: its chisel tunnel client and log (`tunnel/plan.go`). Sigma `kestrel_fork_victim_files`, KQL K12, SPL H05, S1 S04 |
+| `/tmp/.kestrel_<task>_<intent>_*`, `/tmp/.kestrel_<12 hex>.so` and `.mark` | On the **victim** host, written through a web shell (`session/session.go`, `session/bypass.go`). Same rules |
+| `KESTRELLDPATHv1` inside that `.so` | An `LD_PRELOAD` library that tests whether PHP can run code when its exec functions are disabled. Each copy is patched, so hashes differ. YARA `KESTREL_ARTEX_Fork_LD_PRELOAD_Probe` |
+| `%TEMP%\kestrel_<12 hex>.b64` | On a Windows **victim** host, decoded with `certutil` and deleted. Sigma `artex_marker_commands` |
+| `echo kestrel_pen_<12 hex>` | On the **victim** host, to test a reverse shell (`server/reverse.go`). Sigma `artex_marker_commands`, KQL K11 |
+| UA `kestrel-enrich/1.0` | Probes sent to **target** hosts. Sigma `artex_user_agent`, Suricata 9926045 |
+| Env var `KESTREL_PG_DSN`, title `KESTREL — Autonomous Penetration Testing Console` | On an operator host |
 
 ## YUELuo (月落, also Moonfall or YCode, fork)
 
@@ -130,7 +148,7 @@ Read from [chu0119/pojun](https://github.com/chu0119/pojun) at commit `7bd23d7e`
 |---|---|
 | Command `echo pojun_probe_<16 hex>` | On the **victim** host, run through a web shell to check it still works (`server/webshell_ledger.go`). Sigma `artex_marker_commands`, KQL K11 |
 | UA `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36` | Default for requests to targets. A real browser string, so it is not in the IOC list |
-| UA `pojun-selfupdate`, `pojun-vulnintel`, `pojun-fofa-probe/1.0` | Console traffic to GitHub and FOFA. Suricata 9926040 |
+| UA `pojun-selfupdate`, `pojun-vulnintel`, `pojun-fofa-probe/1.0`, `pojun-mihomo-installer`, `pojun-hostd` | Console traffic to GitHub, FOFA and tool download sites. Suricata 9926040 and 9926046 |
 | Env vars `POJUN_PG_DSN`, `POJUN_CONFIG` | Process environment, compose files or shell history on an operator host |
 | Image `ghcr.io/chu0119/pojun` | Container pulls |
 | Page title `Console` | Too generic to search for |

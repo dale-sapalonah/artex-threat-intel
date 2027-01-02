@@ -14,9 +14,13 @@ references:
     - https://blog.apify.com/apify-security-incident-november-2026/
     - https://github.com/Arnoedxd/Arnoex/tree/09cfd68cbcef3d26c80111adefc89d66be18dba2
     - https://github.com/2561769445/ycode-attack-kill/tree/8e81c419afaa226c0a931df000e9c07e60f5a529
+    - https://github.com/sebastianmkk/ARTIFEX/tree/a86f3cf57986028a346ccef3e1f01edd7d7cddf7
+    - https://github.com/Aporixa/elenxa/tree/5c77a72b20a465199b2318ab68660d84623a968d
+    - https://github.com/blackfoxxx/kestrel/tree/5db847385d05569532ac91d237e6a206f56e9540
+    - https://github.com/burakkocer/PenX/tree/ae637ee3402f1ace5f0d15721f4fc7fa838f152d
 author: artex-threat-intel community
 date: 2026-12-12
-modified: 2026-12-29
+modified: 2026-12-30
 tags:
     - attack.reconnaissance
     - attack.t1595
@@ -44,6 +48,11 @@ detection:
             - '(compatible; ARTEX)'
             - 'Moonfall-recon/'
             - 'YCode-recon/'
+            - 'artifex-enrich/'
+            - 'artifex-sandbox-egress'
+            - 'elenxa-enrich/'
+            - 'kestrel-enrich/'
+            - 'PenX-Assessment/'
             - 'ReconProbe/'
             - '(spa-api-recon'
     condition: selection
