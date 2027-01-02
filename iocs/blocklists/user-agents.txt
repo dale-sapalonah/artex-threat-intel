@@ -1,4 +1,4 @@
-# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-02T10:23:47Z.
+# ARTEX community IOCs (user-agent), high+medium confidence. Generated 2027-01-02T10:25:40Z.
 # Network IOCs are short-lived and may be reassigned: hunt first, block with care.
 ARNOEX-CORS-Probe/1.0 (authorized external surface verification)
 ARNOEX-GraphQL-Probe/1.0 (authorized external surface verification)
@@ -16,6 +16,8 @@ ARTEX-cve-lookup
 ARTEX-worker/1.0
 ARTeX-authorized-pentest
 Apollo-ARTEX-SecurityAudit/1.0
+AutoAR-MCP-Discovery/1.0
+AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC)
 EdgeFinger/1.0
 FORANG-DirScan
 FORANG-Repeater
@@ -23,11 +25,14 @@ FORANG/1.0
 HTTPS-Evidence-Collector/1.0
 Moonfall-recon/1.0
 Mozilla/5.0 (ARTEX)
+Mozilla/5.0 (KAIYANG)
 Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) research-readonly
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit
 Mozilla/5.0 (artex-recon)
 Mozilla/5.0 (compatible; ARTEX)
 Mozilla/5.0 (compatible; ARTEX-Subfinder-MCP/1.0)
+Mozilla/5.0 (compatible; AutoAR/1.0)
+Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR)
 Mozilla/5.0 (compatible; a-verify-i4786)
 Mozilla/5.0 (compatible; artex-fp/1.0)
 Mozilla/5.0 (compatible; read-only-audit)
@@ -83,10 +88,12 @@ assessment-probe/1.0
 c211-gitprobe/1.0
 c211-readonly-fp
 c211-sweep
+cdn-quick-trace/0.1
 cloud-bucket-osint/1.0
 elenxa-enrich/1.0
 forang-selfupdate
 hysec-artex-enrich/1.0
+kaiyang-recon/1.0
 kestrel-enrich/1.0
 norma/
 norma/0.4

@@ -88,10 +88,21 @@ AzureActivity
 W3CIISLog
 | where TimeGenerated > datetime(2026-08-01)
 | summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem),
-    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich","Moonfall-recon","YCode-recon","artifex-enrich","artifex-sandbox-egress","elenxa-enrich","kestrel-enrich","PenX-Assessment","OlhoDeZeus") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
+    ArtexUA=countif(csUserAgent has_any ("artex","ARTeX","ReconProbe","spa-api-recon","scopeweaver","FORANG","antifox","arnoex","prtseek","apagent-enrich","pojun-enrich","KAIYANG","cdn-quick-trace","AutoAR","Moonfall-recon","YCode-recon","artifex-enrich","artifex-sandbox-egress","elenxa-enrich","kestrel-enrich","PenX-Assessment","OlhoDeZeus") or csUserAgent matches regex @"(?i)(^|[ /(])artx(/|-\d+probe)" or csUserAgent startswith "norma/"),
     UAs=make_set(csUserAgent, 5) by cIP, bin(TimeGenerated, 30s)
 | where ArtexUA > 0 or (Reqs >= 60 and Errs * 2 >= Reqs and Paths >= 30)
 | order by ArtexUA desc, Reqs desc
+
+// ===== K55 (Sentinel, IIS): One source switching browser user agents while it scans (RuoJi6 ARTEX fork; source code, 25 Dec 2026) =====
+// This fork picks one of 20 current Chrome, Edge, Firefox and Safari user agents at random for each request, so user-agent rules miss it.
+// Shared exits (VPN, mobile, office NAT) also show many browsers, so the error and path limits matter. Tune them to your traffic.
+// https://github.com/RuoJi6/ARTEX/blob/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec/internal/httpidentity/useragent.go
+W3CIISLog
+| where TimeGenerated > ago(14d)
+| summarize Reqs=count(), Errs=countif(scStatus >= 400), Paths=dcount(csUriStem), Browsers=dcountif(csUserAgent, csUserAgent startswith "Mozilla/5.0"),
+    Systems=dcount(extract(@"\((Windows|Macintosh|X11)", 1, csUserAgent)), UAs=make_set(csUserAgent, 20) by cIP, sSiteName, bin(TimeGenerated, 10m)
+| where Browsers >= 8 and Systems >= 2 and Paths >= 20 and Errs * 2 >= Reqs
+| order by Browsers desc, Reqs desc
 
 // ===== K10 (Defender XDR): Web/DB server process spawning shells or downloaders =====
 DeviceProcessEvents
@@ -105,7 +116,7 @@ DeviceProcessEvents
 DeviceProcessEvents
 | where Timestamp > ago(30d)
 | where ProcessCommandLine has_any ("==EC2==","==WEBCONFIG==","OKQUOTED","OKENC","artex-probe","artx5v","ArtexProbe","artex-exec-wrap","/app/artex","ghcr.io/baarai/artex","tomicdd/artex","congdonglinux/artex","ghcr.io/chu0119/pojun")
-    or ProcessCommandLine contains "pojun_probe_" or ProcessCommandLine contains "artex-strike_probe_" or ProcessCommandLine contains "kestrel_pen_"
+    or ProcessCommandLine contains "pojun_probe_" or ProcessCommandLine contains "artex-strike_probe_" or ProcessCommandLine contains "kaiyang_probe_" or ProcessCommandLine contains "kestrel_pen_"
     or ProcessCommandLine contains "/tmp/.kestrel" or ProcessCommandLine contains @"TEMP%\kestrel_"
     or ProcessCommandLine matches regex @"(?i)\\artx_|\\Users\\Public\\artx"
 | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine

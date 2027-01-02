@@ -17,7 +17,7 @@
 
 ``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
 index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
-    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR http_user_agent="artifex-enrich/*" OR http_user_agent="artifex-sandbox-egress" OR http_user_agent="elenxa-enrich/*" OR http_user_agent="kestrel-enrich/*" OR http_user_agent="PenX-Assessment/*" OR http_user_agent="OlhoDeZeus-*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="*scopeweaver*" OR http_user_agent="*FORANG-*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR http_user_agent="antifox*" OR http_user_agent="arnoex-*" OR http_user_agent="prtseek*" OR http_user_agent="apagent-enrich/*" OR http_user_agent="pojun-enrich/*" OR http_user_agent="Moonfall-recon/*" OR http_user_agent="YCode-recon/*" OR http_user_agent="artifex-enrich/*" OR http_user_agent="artifex-sandbox-egress" OR http_user_agent="elenxa-enrich/*" OR http_user_agent="kestrel-enrich/*" OR http_user_agent="PenX-Assessment/*" OR http_user_agent="OlhoDeZeus-*" OR http_user_agent="*(KAIYANG)*" OR http_user_agent="cdn-quick-trace/*" OR http_user_agent="*AutoAR*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
 | eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
 | stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
 | convert ctime(first) ctime(last)
@@ -33,6 +33,19 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 | where reqs>=60 AND err_rate>=50 AND paths>=30
 | sort - reqs
 
+``` ===== H42: One source switching browser user agents while it scans (RuoJi6 ARTEX fork; source code, 25 Dec 2026) =====
+    This fork picks one of 20 current Chrome, Edge, Firefox and Safari user agents at random for each request, so user-agent rules miss it.
+    Shared exits (VPN, mobile, office NAT) also show many browsers, so the error and path limits matter. Tune them to your traffic.
+    https://github.com/RuoJi6/ARTEX/blob/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec/internal/httpidentity/useragent.go ```
+| tstats summariesonly=false count from datamodel=Web by _time span=10m Web.src Web.dest Web.status Web.uri_path Web.http_user_agent
+| rename Web.* as *
+| where like(http_user_agent,"Mozilla/5.0%")
+| eval err=if(status>=400,count,0)
+| rex field=http_user_agent "\((?<os>Windows|Macintosh|X11)"
+| stats sum(count) as reqs sum(err) as errs dc(uri_path) as paths dc(http_user_agent) as browsers dc(os) as systems values(http_user_agent) as uas by _time src dest
+| where browsers>=8 AND systems>=2 AND paths>=20 AND errs*2>=reqs
+| sort - browsers
+
 ``` ===== H04: Web server or database process spawning shell / downloader ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
@@ -45,7 +58,7 @@ index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:acce
 ``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
 | tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
     from datamodel=Endpoint.Processes
-    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*artex-strike_probe_*" OR Processes.process="*kestrel_pen_*" OR Processes.process="*/tmp/.kestrel*" OR Processes.process="*TEMP%\\kestrel_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*pojun_probe_*" OR Processes.process="*artex-strike_probe_*" OR Processes.process="*kaiyang_probe_*" OR Processes.process="*kestrel_pen_*" OR Processes.process="*/tmp/.kestrel*" OR Processes.process="*TEMP%\\kestrel_*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
         OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
         OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
     by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
