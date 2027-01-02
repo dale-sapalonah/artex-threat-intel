@@ -16,6 +16,10 @@
 - **Not imported:** Check Point's other hashes and its IP list (not tied to ARTEX one by one). Security Joes (28 Dec) and CrowdSec (28 Dec) are smaller vendors. The Hermite and ALKAID user agents could not be confirmed in current public code. Ivanti's advisory still can't be read.
 - Counts: 3,523 indicators, 729 high/medium (was 3,490 and 699).
 
+## 2026-12-29: Suricata rules checked in CI, MITRE listed as tier 2
+- **CI:** the `validate` check now loads every file in `detections/suricata/` with `suricata -T`. It fails on rules that don't parse, duplicate SIDs and unknown classtypes. This only checks that rules load, not that they match ARTEX traffic.
+- **Sourcing policy:** `CONTRIBUTING.md` and the research routine now list MITRE ATT&CK as tier 2, which is how `MITRE-S9069` was already rated. No indicators changed.
+
 ## 2026-12-29: Singapore advisory, Orlando Health, and the YUELuo fork
 - **New tier 1 source:** Singapore Police Force and Cyber Security Agency, [AD-2026-021, 27 Dec](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) (`CSASG-20261227`). It names ARTEX in recent breaches of Singapore organisations. No indicators.
 - **Tier 1 source missed by earlier sweeps:** Sweden's NCSC, [27 Nov](https://www.ncsc.se/sv/aktuellt/ai-assisterade-cyberangrepp/) (`NCSCSE-20261127`). No indicators.
@@ -93,6 +97,7 @@
 - **1 new indicator:** `HeadlessChrome/159.0.8154.6` (low, hunt only, kept out of the blocklists). Checked in the ARTEX source: the Dockerfile pins Playwright builds with Chromium 159.0.8154.6 since commit `19adbb1e` (3 Dec, released in v0.7.2, still pinned at `c3f4b55` on 23 Dec), the browser runs headless and the code says it does no `HeadlessChrome` rewrite. The report saw it on 13 portal requests. Sourced to `ARTEX-SRC-v072` with the report as corroboration. Added to `intel/tool-artifacts.md`.
 - **Not imported:** the report's lab IPs, internal 10.x addresses, lab account and app names (`MizanPay-Deploy`, `svc_settle`, `helpdesk.temp`) and hashes of public tools (Mimikatz, potato exploits). They are lab or generic artefacts.
 - Counts: 3,367 indicators, 581 high/medium (was 3,366 and 581).
+
 ## 2026-12-23: Two Suricata rules that stopped the file loading
 - Rules 9926026 (self-describing agent user agents) and 9926028 (`deutz-diagnose.de`) had an unescaped semicolon in their message text, so Suricata rejected both and `suricata -T` failed on the whole file. The semicolons are removed; what the rules match is unchanged. All 28 rules load in Suricata 7.0.3.
 
